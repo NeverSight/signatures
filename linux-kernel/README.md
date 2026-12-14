@@ -193,7 +193,8 @@ does not establish the prototype.
 If a raw Image has an independently recovered **complete** text map
 but no matching ELF, the public packs are not the only option. Build
 a local subset from one or more unstripped arm64 kernels. Their release
-strings do not need to match. Their bytes and exact spellings do.
+strings do not need to match. Exact spellings are required. By default
+the entire donor body must be byte-identical at the named offset.
 
 Use the [file-offset format](#using-raw-images-as-negative-evidence)
 above, including aliases. The target Image and its map must be from
@@ -211,15 +212,36 @@ The tool checks a donor's entire ELF function body at an independently
 named target offset. It never estimates a size from the next label.
 Competing donor sizes, a label inside the proposed interval or a copy at
 an unsupported position veto the pattern. Only spelling(s) supported at
-**every** occurrence survive. Different code at the same name never
-qualifies. The tool replays the literal PAT with `neverd sigs --sig-file`
-and checks each result, alias and automatic name before writing:
+**every** occurrence survive.
+
+Optionally repeat the command with a new output path and
+`--verify-branches`. This adds a separate check for arm64 functions
+whose only differences are immediate displacements of direct B or BL
+instructions. It does **not** change the default, rescue a rejected
+exact match or allow wildcards in the PAT.
+
+- The caller and each external destination must have a unique spelling
+  and start in both inputs, with an eligible donor ELF function wholly
+  inside mapped code (`$x`, not `$d`). Missing mapping evidence is not code.
+- Every external B/BL, even an unchanged one, must land at the corresponding
+  named entry. Opcodes must match. Internal branches and all other bytes
+  stay identical, with at least 16 unchanged bytes outside the changed words.
+- A single supported donor length must end exactly at a real next text
+  label. The target body must occur only once in the whole Image, including
+  unaligned positions. The PAT contains **all literal target bytes**.
+
+The tool replays the literal PAT with `neverd sigs --sig-file` and checks
+each result, alias and automatic name before writing:
 
 - `receipt.json`: input and output SHA-256 digests and counts. A pattern
   may have multiple sites and the CLI may not discover every site.
+  With the option, `branch_check` counts the additional sites, returned
+  addresses and automatic names as subsets of the totals.
 - `sites.jsonl`: one record per corroborated site, including file offset,
   donor length, body digest, a source digest for each spelling and the
-  result of replay.
+  result of replay. Only additional sites have `branch_proof`: donor start
+  and body hash, changed-word count and every external B/BL (byte offset
+  in the body, callee, donor VA and target file offset).
 - `kernel-<image-sha256>.pat`: for this **exact Image only**. Check the
   Image and PAT digests against the receipt before loading it explicitly.
   The PAT format itself does not enforce image identity.
@@ -231,6 +253,8 @@ directory or put it under `linux-kernel/`.
 
 Run `python3 -B scripts/tests/test_mapped_kernel.py -v` for coverage of
 conflicting lengths, interior labels, shared spellings and failed replays.
+Run `python3 -B scripts/tests/test_mapped_branches.py -v` for the optional
+checks, including changed opcodes, incorrect destinations and literal pools.
 
 ## Reproducing the six rbtree helpers
 

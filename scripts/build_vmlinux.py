@@ -2,6 +2,7 @@
 """Inventory linked kernel functions and emit collision-checked NeverD patterns."""
 
 import argparse
+from bisect import bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 import gzip
@@ -31,6 +32,14 @@ class Section:
     name: str
     address: int
     data: bytes
+    # Half-open section offsets, only for opt-in arm64 instruction checks.
+    code_ranges: tuple = ()
+
+    def is_code(self, offset, size):
+        # A linked section can alternate code and data thousands of times.
+        # Ranges are disjoint, ordered and half-open.
+        i = bisect_right(self.code_ranges, offset, key=lambda r: r[0])
+        return i > 0 and offset + size <= self.code_ranges[i - 1][1]
 
 
 @dataclass
@@ -43,7 +52,20 @@ class Source:
     metadata: dict
 
 
-def symbols(elf, sections):
+def arm64_code_ranges(marks, length):
+    """Only $x opens a code range. No inference before the first mapping."""
+    start = None
+    for offset, code in sorted(marks.items()):
+        if code and start is None:
+            start = offset
+        elif not code and start is not None:
+            yield start, offset
+            start = None
+    if start is not None:
+        yield start, length
+
+
+def symbols(elf, sections, *, arm64_code=False):
     # Read fixed-width ELF records without materializing millions of mapping
     # symbols. Only STT_FUNC owns a function; a text label is not a boundary.
     table = elf.get_section_by_name(".symtab")
@@ -56,6 +78,7 @@ def symbols(elf, sections):
         raise ValueError("invalid symbol table layout")
     strings = names.data()
     functions = defaultdict(set)
+    mappings = defaultdict(dict)
     markers = {}
     release = None
     for entry in record.iter_unpack(table.data()):
@@ -81,6 +104,17 @@ def symbols(elf, sections):
             continue
         if offset >= len(strings):
             raise ValueError("symbol string outside .strtab")
+        if (arm64_code and info == 0 and
+                strings.startswith((b"$x\0", b"$x.", b"$d\0", b"$d."), offset)):
+            section = sections[idx]
+            pos = address - section.address
+            if not 0 <= pos <= len(section.data):
+                raise ValueError(f"mapping symbol outside {section.name}")
+            # A data marker at a shared offset vetoes a code claim.
+            code = strings[offset + 1] == ord("x")
+            marks = mappings[idx]
+            marks[pos] = code and marks.get(pos, True)
+            continue
         if info & 15 != 2 and not strings.startswith(b"__cfi_jt_", offset):
             continue
         end = strings.find(b"\0", offset)
@@ -104,6 +138,9 @@ def symbols(elf, sections):
     if markers and (len(markers) != 2 or markers["__cfi_jt_start"] > markers["__cfi_jt_end"]):
         raise ValueError("incomplete CFI jump table bounds")
     cfi = (markers.get("__cfi_jt_start", 0), markers.get("__cfi_jt_end", 0))
+    for idx, marks in mappings.items():
+        section = sections[idx]
+        section.code_ranges = tuple(arm64_code_ranges(marks, len(section.data)))
     return functions, cfi, release
 
 
@@ -158,7 +195,7 @@ def check_image(image, target, sections, note):
                     raise ValueError(f"{name} mismatch: {image}")
 
 
-def load(label, path, image):
+def load(label, path, image, *, arm64_code=False):
     from elftools.elf.elffile import ELFFile
 
     with path.open("rb") as stream:
@@ -172,7 +209,8 @@ def load(label, path, image):
                     if s["sh_flags"] & 6 == 6 and s["sh_type"] == "SHT_PROGBITS"}
         if len({s.name for s in sections.values()}) != len(sections):
             raise ValueError(f"duplicate executable sections: {path}")
-        functions, cfi, release = symbols(elf, sections)
+        functions, cfi, release = symbols(
+            elf, sections, arm64_code=arm64_code and target == "arm/64")
         note = build_note(elf)
     if image:
         check_image(image, target, sections, note)
