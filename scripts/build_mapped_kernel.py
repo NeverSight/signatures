@@ -12,9 +12,10 @@ from build_linux_kernel import linked_pattern
 from build_vmlinux import (collect_names, conflicting_patterns, digest, load,
                            load_check, reason, sha)
 from check_vmlinux_matches import candidate_aliases
+from mapped_branches import BranchEvidence, branch_counts
 
 
-def project(image, sources):
+def project(image, sources, *, verify_branches=False):
     """A map can confirm a spelling, never a body or a length."""
     starts = sorted(image.names)
     next_start = dict(zip(starts, starts[1:] + [len(image.data)]))
@@ -26,6 +27,7 @@ def project(image, sources):
     # A cast to a shorter extent is not evidence. Keep competing sizes until
     # every donor has been seen, even if the longer body crosses a label.
     support = defaultdict(dict)
+    branches = BranchEvidence(image, offsets) if verify_branches else None
     for source in sources:
         if source.target != "arm/64":
             raise ValueError("expected an arm64 donor ELF")
@@ -44,6 +46,9 @@ def project(image, sources):
                     proofs = support[address].setdefault(size, {})
                     proofs[name] = min(identity, proofs.get(name, identity))
 
+        if branches is not None:
+            branches.observe(source)
+
     claims, bounds = {}, {}
     for address, sizes in support.items():
         if len(sizes) != 1:
@@ -54,6 +59,10 @@ def project(image, sources):
         body = image.data[address:address + size]
         collect_names(claims, body, proofs)
         bounds[address, size] = proofs
+
+    extra = {}
+    if branches is not None:
+        extra = branches.supplement(starts, support, claims, bounds)
 
     # NeverD matches bytes, not (address, bytes) pairs. One occurrence at
     # an unproven position invalidates the entire pattern on this Image.
@@ -66,6 +75,8 @@ def project(image, sources):
         if body in allowed:
             sites[address] = {"donor_size": size, "body_sha256": sha(body),
                               "sources": {name: proofs[name] for name in sorted(allowed[body])}}
+            if address in extra:
+                sites[address]["branch_proof"] = extra[address]
     return rows, sites
 
 
@@ -89,7 +100,7 @@ def verify_matches(matches, sites):
     return seen
 
 
-def build(image, offsets, donors, neverd, output):
+def build(image, offsets, donors, neverd, output, *, verify_branches=False):
     if output.exists():
         raise FileExistsError(f"expected a new private output directory: {output}")
     check = load_check(image, offsets)
@@ -97,14 +108,14 @@ def build(image, offsets, donors, neverd, output):
 
     def inputs():
         for path in donors:
-            source = load("donor", path, None)
+            source = load("donor", path, None, arm64_code=verify_branches)
             identity = source.metadata["vmlinux_sha256"]
             if identity in identities:
                 raise ValueError(f"duplicate donor: {path}")
             identities.add(identity)
             yield source
 
-    rows, sites = project(check, inputs())
+    rows, sites = project(check, inputs(), verify_branches=verify_branches)
     if not rows:
         raise ValueError("no corroborated whole-body patterns")
     data = ("\n".join(rows) + "\n---\n").encode()
@@ -124,6 +135,8 @@ def build(image, offsets, donors, neverd, output):
                "donors": sorted(identities), "file": name, "pattern_sha256": sha(data),
                "patterns": len(rows), "corroborated_sites": len(sites),
                "matched_addresses": len(seen), "automatic": sum(bool(v) for v in seen.values())}
+    if verify_branches:
+        receipt["branch_check"] = branch_counts(sites, seen, sites)
     output.mkdir(parents=True)
     (output / name).write_bytes(data)
     with (output / "sites.jsonl").open("w", encoding="utf-8") as stream:
@@ -143,5 +156,8 @@ if __name__ == "__main__":
     parser.add_argument("--run", required=True, type=Path, metavar="NEVERD")
     parser.add_argument("--output", type=Path, required=True,
                         help="new private directory outside the runtime tree")
+    parser.add_argument("--verify-branches", action="store_true",
+                        help="also verify exact arm64 B/BL destinations in private mapped profiles")
     args = parser.parse_args()
-    print(json.dumps(build(args.image, args.offsets, args.source, args.run, args.output), indent=2))
+    print(json.dumps(build(args.image, args.offsets, args.source, args.run, args.output,
+                           verify_branches=args.verify_branches), indent=2))
