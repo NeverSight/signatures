@@ -59,12 +59,27 @@ def symbols(elf, sections):
     strings = names.data()
     functions = defaultdict(set)
     markers = {}
+    release = None
     for entry in record.iter_unpack(table.data()):
         if elf.elfclass == 64:
             offset, info, _, idx, address, size = entry
         else:
             offset, address, size, info, _, idx = entry
         if idx not in sections:
+            # Read the actual kernel banner, not a release inferred from the file
+            # name, a format string, or an unrelated string in a debug section.
+            if idx and strings.startswith(b"linux_banner\0", offset):
+                if idx >= elf.num_sections():
+                    raise ValueError("invalid linux_banner section")
+                owner = elf.get_section(idx)
+                start = address - owner["sh_addr"]
+                if not 0 <= start < start + size <= owner["sh_size"]:
+                    raise ValueError("linux_banner outside section")
+                banner = owner.data()[start:start + size]
+                match = re.match(rb"Linux version ([0-9][!-~]*) ", banner)
+                if not match or not banner.endswith(b"\0"):
+                    raise ValueError("invalid linux_banner")
+                release = match[1].decode("ascii")
             continue
         if offset >= len(strings):
             raise ValueError("symbol string outside .strtab")
@@ -90,16 +105,40 @@ def symbols(elf, sections):
         raise ValueError("no executable function symbols")
     if markers and (len(markers) != 2 or markers["__cfi_jt_start"] > markers["__cfi_jt_end"]):
         raise ValueError("incomplete CFI jump table bounds")
-    return functions, (markers.get("__cfi_jt_start", 0), markers.get("__cfi_jt_end", 0))
+    cfi = (markers.get("__cfi_jt_start", 0), markers.get("__cfi_jt_end", 0))
+    return functions, cfi, release
 
 
-def check_image(image, target, sections):
+@dataclass
+class BuildNote:
+    build_id: str
+    address: int
+    data: bytes
+
+
+def build_note(elf):
+    for section in elf.iter_sections():
+        if section["sh_type"] != "SHT_NOTE":
+            continue
+        for note in section.iter_notes():
+            if note["n_name"] == "GNU" and note["n_type"] == "NT_GNU_BUILD_ID":
+                pos = note["n_offset"] - section["sh_offset"]
+                return BuildNote(note["n_desc"], section["sh_addr"] + pos,
+                                 section.data()[pos:pos + note["n_size"]])
+    return None
+
+
+def check_image(image, target, sections, note):
     by_name = {s.name: s for s in sections.values()}
     with image.open("rb") as stream:
         if stream.read(4) == b"\x7fELF":
             elf = ELFFile(stream)
             if not elf.little_endian or TARGETS.get(elf["e_machine"]) != target:
                 raise ValueError(f"image target mismatch: {image}")
+            if note:
+                paired = build_note(elf)
+                if not paired or paired.build_id != note.build_id:
+                    raise ValueError(f"build ID mismatch: {image}")
             for name, section in by_name.items():
                 other = elf.get_section_by_name(name)
                 if (not other or other["sh_flags"] & 6 != 6 or
@@ -111,6 +150,8 @@ def check_image(image, target, sections):
             if target != "arm/64" or data[56:60] != b"ARM\x64" or ".head.text" not in by_name:
                 raise ValueError(f"expected arm64 Image: {image}")
             base = by_name[".head.text"].address
+            if note and (note.address < base or not data.startswith(note.data, note.address - base)):
+                raise ValueError(f"build ID mismatch: {image}")
             for name, section in by_name.items():
                 start = section.address - base
                 if start < 0 or not data.startswith(section.data, start):
@@ -129,16 +170,19 @@ def load(label, path, image):
                     if s["sh_flags"] & 6 == 6 and s["sh_type"] == "SHT_PROGBITS"}
         if len({s.name for s in sections.values()}) != len(sections):
             raise ValueError(f"duplicate executable sections: {path}")
-        functions, cfi = symbols(elf, sections)
-        build_id = next((n["n_desc"] for s in elf.iter_sections() if s["sh_type"] == "SHT_NOTE"
-                         for n in s.iter_notes()
-                         if n["n_name"] == "GNU" and n["n_type"] == "NT_GNU_BUILD_ID"), None)
+        functions, cfi, release = symbols(elf, sections)
+        note = build_note(elf)
     if image:
-        check_image(image, target, sections)
-    meta = {"build_id": build_id, "vmlinux_sha256": digest(path),
-            "image_sha256": digest(image) if image else None,
+        check_image(image, target, sections, note)
+    meta = {"build_id": note.build_id if note else None, "release": release,
+            "vmlinux_sha256": digest(path), "image_sha256": digest(image) if image else None,
             "sections": {s.name: sha(s.data) for s in sections.values()},
             "function_symbols": sum(map(len, functions.values())), "extents": len(functions)}
+    if target == "arm/64":
+        # arm64 boot protocol, flags bits 1:2. Zero means unspecified.
+        head = next((s.data for s in sections.values() if s.name == ".head.text"), b"")
+        if head[56:60] == b"ARM\x64":
+            meta["page_size"] = (None, 4096, 16384, 65536)[(head[24] >> 1) & 3]
     return Source(label, target, sections, functions, cfi, meta)
 
 
@@ -178,7 +222,7 @@ def conflicting_patterns(bodies, regions):
         widths[lead[:MIN_STATED]].add(len(lead))
         windows[lead].add(len(window))
         buckets[lead, len(window), crc16(window)].append(body)
-    rejected = set()
+    rejected, promote = set(), set()
     for text, bounds in regions:
         for pos in range(len(text) - MIN_STATED + 1):
             sizes = widths.get(text[pos:pos + MIN_STATED])
@@ -196,9 +240,13 @@ def conflicting_patterns(bodies, regions):
                     for body in buckets.get((lead, count, crc), ()):
                         if not text.startswith(body[width + count:], after + count):
                             continue
-                        if (pos, len(body)) not in bounds or not text.startswith(body, pos):
+                        if not text.startswith(body, pos):
+                            # A CRC-only collision can be resolved without weakening the
+                            # predicate: store the complete window as literal bytes.
+                            promote.add(body)
+                        elif (pos, len(body)) not in bounds:
                             rejected.add(body)
-    return rejected
+    return rejected, promote - rejected
 
 
 def inventory(sources):
@@ -214,20 +262,24 @@ def inventory(sources):
         for idx, section in source.sections.items():
             regions.append((section.data, valid[idx]))
     print(f"Checking {len(claims)} distinct linked bodies", flush=True)
-    collisions = conflicting_patterns((body for body, names in claims.items() if names), regions)
-    return claims, collisions
+    collisions, promote = conflicting_patterns(
+        (body for body, names in claims.items() if names), regions)
+    print(f"Requiring literal bytes for {len(promote)} CRC collisions", flush=True)
+    return claims, collisions, promote
 
 
-def vmlinux_pattern(body, names, shared_leads):
+def vmlinux_pattern(body, names, shared_leads, promote):
     # With a common prologue and no literal tail, a 16-bit CRC alone
     # distinguishes the remaining instructions from another linked build.
-    literal = LEADING < len(body) <= LEADING + MAX_CRC and body[:LEADING] in shared_leads
+    literal = body in promote or (
+        LEADING < len(body) <= LEADING + MAX_CRC and body[:LEADING] in shared_leads)
     return linked_pattern(body, names, literal=literal)
 
 
-def emit(source, claims, collisions, shared_leads, existing, emitted, output, audit):
+def emit(source, claims, collisions, shared_leads, promote, existing, emitted, output, audit):
     counts = Counter()
     rows = []
+    promoted = 0
     with gzip.open(audit / f"{source.label}.tsv.gz", "wt", encoding="utf-8", compresslevel=1) as log:
         print("section\tva\tsize\tsha256\tstatus\tnames", file=log)
         for (idx, start, size), names in sorted(source.functions.items()):
@@ -244,16 +296,20 @@ def emit(source, claims, collisions, shared_leads, existing, emitted, output, au
                     status = "shared"
                 else:
                     if linked_pattern(body, claims[body]) in existing:
+                        if body in promote:
+                            raise ValueError("CRC collision in base rbtree pack")
                         status = "existing"
                     else:
                         status = "emitted"
-                        rows.append(vmlinux_pattern(body, claims[body], shared_leads))
+                        rows.append(vmlinux_pattern(body, claims[body], shared_leads, promote))
+                        promoted += body in promote
                         emitted.add(body)
             counts[status] += 1
             print(section.name, f"{address:x}", size, sha(body) if size else "-", status,
                   json.dumps(sorted(names), separators=(",", ":")), sep="\t", file=log)
     meta = source.metadata
     meta["status"] = dict(counts)
+    meta["crc_promotions"] = promoted
     if rows:
         pack = output / f"vmlinux-{source.label}.pat"
         pack.write_bytes(("\n".join(sorted(rows)) + "\n---\n").encode())
@@ -279,16 +335,16 @@ def build(sources, output, audit):
         dest.mkdir(parents=True, exist_ok=True)
         base = Path(__file__).resolve().parents[1] / "linux-kernel" / target / "rbtree.pat"
         existing = set(base.read_text().splitlines())
-        claims, collisions = inventory(inputs)
+        claims, collisions, promote = inventory(inputs)
         leads = Counter(body[:LEADING] for body in claims if len(body) >= LEADING)
         shared_leads = {lead for lead, uses in leads.items() if uses > 1}
         emitted = set()
         for source in inputs:
-            emit(source, claims, collisions, shared_leads, existing, emitted, dest, audit)
+            emit(source, claims, collisions, shared_leads, promote, existing, emitted, dest, audit)
         report = {"target": target, "rbtree_sha256": digest(base),
                   "patterns": len(emitted), "sources": {s.label: s.metadata for s in inputs}}
         (dest / "vmlinux.sources.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-        del claims, emitted, collisions, leads, shared_leads
+        del claims, emitted, collisions, leads, shared_leads, promote
 
 
 if __name__ == "__main__":

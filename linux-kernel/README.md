@@ -44,18 +44,20 @@ in the rbtree pack), the inventory can contain:
   can extend over many neighbouring entries; these are not ordinary bodies.
 - `name_conflict`: occurrences of the same bytes do not share any exact
   linkage name. Only names common to **all** occurrences are emitted.
-- `collision`: the compact pattern would match outside a complete
-  source extent with the original bytes. The test covers every byte offset
-  within each input executable section, including non-entry positions,
-  prefixes of longer bodies and equal CRCs on different bytes.
+- `collision`: even a literal match occurs outside a complete valid
+  source extent. The test covers every byte offset within each input
+  executable section, including non-entry positions and prefixes of
+  longer bodies. A CRC match on **different** bytes instead forces the
+  whole window to be stored literally (`crc_promotions` in the receipt).
+  An identical off-entry occurrence still excludes that pattern.
 
 A pattern states up to 32 leading bytes, a FLIRT CRC over up to 255 more
 and **all remaining bytes** as a literal tail. If distinct source bodies
 share their first 32 bytes and the CRC would cover the entire remainder,
 the supplement instead states that remainder literally. Otherwise, for
 example, hundreds of different routines could be distinguished only by
-a 16-bit checksum of their remaining instructions. The initial collision
-audit still uses the weaker compact form. Branch displacements and addresses
+a 16-bit checksum of their remaining instructions. The collision audit
+starts with the weaker compact form. Branch displacements and addresses
 are not wildcarded. A changed link or configuration can invalidate
 a pattern even when source names agree. Conversely, another build can reuse
 an identical body for a different function. NeverD treats these as byte
@@ -65,8 +67,14 @@ against independent symbols, not the number of lines in the database.
 Run from the repository root with Python 3.10+ and pyelftools. Supply
 every build for one architecture in the same invocation. Use each manifest
 key as its build label. The third argument is the paired arm64 Image or
-linked ELF; the executable sections must agree byte for byte. Use `-`
-only when no paired image is available. Use a fresh output directory and
+linked ELF; the executable sections must agree byte for byte. If the
+source carries a GNU build ID, that ID must also match. A raw Image must
+contain the same note at the linked position. For instance, signing an
+EFI header can change `.head.text`; use the corresponding unsigned image,
+not a mask for the changed bytes. Use `-` only for an unpaired input.
+The generator reads the release from `linux_banner` and the arm64 page
+size from the [boot header](https://docs.kernel.org/arch/arm64/booting.html)
+when available. It does not infer them from a file name. Use a fresh output directory and
 replace the complete target supplement, never append to a previous run.
 
 ```sh

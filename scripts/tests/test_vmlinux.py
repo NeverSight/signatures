@@ -34,9 +34,9 @@ class VmlinuxTests(unittest.TestCase):
         a = lead + b"123456789"
         b = lead + b"123456" + bytes.fromhex("8ffb00")
         self.assertEqual(linked_pattern(a, ["f"]), linked_pattern(b, ["f"]))
-        self.assertNotEqual(vmlinux_pattern(a, ["f"], {lead}),
-                            vmlinux_pattern(b, ["f"], {lead}))
-        self.assertEqual(vmlinux_pattern(a, ["f"], set()), linked_pattern(a, ["f"]))
+        self.assertNotEqual(vmlinux_pattern(a, ["f"], {lead}, set()),
+                            vmlinux_pattern(b, ["f"], {lead}, set()))
+        self.assertEqual(vmlinux_pattern(a, ["f"], set(), set()), linked_pattern(a, ["f"]))
 
     def test_collisions(self):
         from build_vmlinux import conflicting_patterns
@@ -50,9 +50,39 @@ class VmlinuxTests(unittest.TestCase):
         code = body + clash + long + long[:-1] + b"b"
         valid = {(0, len(body)), (2 * len(body), len(long))}
         self.assertEqual(conflicting_patterns([short, medium, body, long], [(code, valid)]),
-                         {short, medium, body})
-        self.assertEqual(conflicting_patterns([long], [(b"x" + long, set())]), {long})
-        self.assertEqual(conflicting_patterns([short], [(short, {(0, 16)})]), set())
+                         ({short, medium}, {body}))
+        self.assertEqual(conflicting_patterns([long], [(b"x" + long, set())]), ({long}, set()))
+        self.assertEqual(conflicting_patterns([short], [(short, {(0, 16)})]), (set(), set()))
+
+    def test_promote_crc_only_collision(self):
+        from build_vmlinux import conflicting_patterns, vmlinux_pattern
+        # The same literal tail and CRC can still hide a different 255-byte window.
+        lead = bytes(range(32))
+        tail = b"Z" * 37
+        first = lead + b"123456789" + b"." * 246 + tail
+        other = lead + b"123456" + bytes.fromhex("8ffb00") + b"." * 246 + tail
+        self.assertEqual(linked_pattern(first, ["f"]), linked_pattern(other, ["f"]))
+        rejected, promote = conflicting_patterns([first], [(first + other, {(0, len(first))})])
+        self.assertFalse(rejected)
+        self.assertEqual(promote, {first})
+        self.assertEqual(vmlinux_pattern(first, ["f"], set(), promote),
+                         linked_pattern(first, ["f"], literal=True))
+        # Literal promotion cannot rescue the same bytes at a non-function offset.
+        rejected, _ = conflicting_patterns([first], [(other + first, set())])
+        self.assertEqual(rejected, {first})
+
+    def test_raw_image_note_is_checked_at_its_linked_address(self):
+        from build_vmlinux import BuildNote, Section, check_image
+        head = bytes(56) + b"ARM\x64" + bytes(4)
+        note = BuildNote("01020304", 0x1040, b"GNU-note-fixture")
+        sections = {1: Section(".head.text", 0x1000, head)}
+        with tempfile.TemporaryDirectory() as temp:
+            image = Path(temp) / "Image"
+            image.write_bytes(head + note.data)
+            check_image(image, "arm/64", sections, note)
+            image.write_bytes(head + b"!" + note.data)
+            with self.assertRaisesRegex(ValueError, "build ID mismatch"):
+                check_image(image, "arm/64", sections, note)
 
     def test_published_packs(self):
         for target in TARGETS.values():
@@ -132,6 +162,12 @@ __cfi_jt_end:
 init:
 .fill 300,1,0x33
 .size init,.-init
+.section .rodata,"a"
+.globl linux_banner
+.type linux_banner,@object
+linux_banner:
+.asciz "Linux version 5.10.209-android12-9-test (fixture)"
+.size linux_banner,.-linux_banner
 .data
 .type data_not_a_function,@function
 data_not_a_function:
@@ -154,6 +190,12 @@ data_not_a_function:
                     meta = json.loads((dest / target / "vmlinux.sources.json").read_text())
                     source = meta["sources"]["test"]
                     self.assertRegex(source["build_id"], "^[0-9a-f]{40}$")
+                    different_id = dest / "different-id"
+                    build_id = bytes.fromhex(source["build_id"])
+                    different_id.write_bytes(elf.read_bytes().replace(build_id, b"x" * len(build_id)))
+                    with self.assertRaisesRegex(ValueError, "build ID mismatch"):
+                        load("wrong-build", elf, different_id)
+                    self.assertEqual(source["release"], "5.10.209-android12-9-test")
                     self.assertEqual(source["function_symbols"], 6)
                     self.assertEqual(source["status"], {"emitted": 2, "short": 1,
                                                         "zero_size": 1, "cfi_table": 1})
