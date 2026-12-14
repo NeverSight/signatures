@@ -1,14 +1,71 @@
 {
-  "patterns": 42532,
+  "patterns": 116356,
   "rbtree_sha256": "09b366a1e61fca82dc26383210b88cef9066bba359b26190faadc4bee9050811",
   "sources": {
+    "Debian-4.19.249-2-i386": {
+      "build_id": "bff647a2ee39114238df9f219242478d5ad48d57",
+      "bytes": 8859494,
+      "crc_promotions": 2,
+      "extents": 36802,
+      "file": "vmlinux-Debian-4.19.249-2-i386.pat",
+      "function_symbols": 37266,
+      "image_sha256": "09b0b7c071232b2ca57f9580a11119dad4116710283d677665ff6059e2e3ec98",
+      "release": "4.19.0-21-686-pae",
+      "sections": {
+        ".altinstr_aux": "baddac8cec8ce15da15e1ae65de961fdda33f10ba90a2296e34d3dd1323ad1af",
+        ".altinstr_replacement": "a365ec22b33bc454bca23fbf74d0eb94a79e0e2a7571cea0c1a92ed0f4bfdb39",
+        ".exit.text": "793899e9f166cb2a5ca8782b3d528d0cbfdeefb126c81950d4fec85cfa571372",
+        ".init.text": "fb048846741b558fba5d5cd4d7e652a974187f61fca9156f59eb6ba8b1a37d7d",
+        ".text": "fc6891d7096611035cc4bcc649544706e525d609215eaa0f2205023b436a21b8"
+      },
+      "sha256": "41e10f3a0ca85a7f21818e6a5672fcbfdfb27ca2bf97bdf4011013f90927e306",
+      "status": {
+        "collision": 8,
+        "emitted": 35118,
+        "name_conflict": 68,
+        "shared": 28,
+        "short": 1579,
+        "zero_size": 1
+      },
+      "vmlinux_sha256": "a6d3583a18bedfbb6cbbe4ac1325e0b6bfc46cc2957c849b93902f739a071fba"
+    },
+    "Debian-5.10.223-1-i386": {
+      "build_id": "9c8aa7bad0726824f6ff5e460df8c94506a9f81f",
+      "bytes": 10778487,
+      "crc_promotions": 0,
+      "extents": 41653,
+      "file": "vmlinux-Debian-5.10.223-1-i386.pat",
+      "function_symbols": 41739,
+      "image_sha256": "aa3f26ba57ea07bbf6904b3c8b20733c8fb1b65fe79d515133acdc3008db0722",
+      "release": "5.10.0-32-686-pae",
+      "sections": {
+        ".altinstr_aux": "6c2fd502cc82c1cee0525c815a73dfe3fbec32be097ae3b3ee9840611b644402",
+        ".altinstr_replacement": "247d27be7dbc1f74170e0f838dc686f1f04e397a34e492d6ebdaa2afb7cb77f9",
+        ".exit.text": "4c1836331c13d828e78e79c90fbd1c343391c0d688c6ddb359fb2d67b982e8f3",
+        ".init.text": "0fc9be74c1c4cb7eaabb61550d6208dad178c606c406f96f343bd8448741d4c3",
+        ".text": "987a502e9ab94a33865012c3e34ef8132dce4063f7abf773ad0be5d7f18cf7a0"
+      },
+      "sha256": "4ee29905f3da310ab0d4f985e1fe1d055f6e5aae8f6144775c4d16aa664bbcf7",
+      "status": {
+        "collision": 8,
+        "emitted": 38816,
+        "existing": 2,
+        "name_conflict": 66,
+        "shared": 271,
+        "short": 2489,
+        "zero_size": 1
+      },
+      "vmlinux_sha256": "fbdae86bf46ddeaf9dd590864723ae25731e86c92cb8efabef7690827d4e003a"
+    },
     "Debian-6.1.176-1-i386": {
       "build_id": "624a8b769bdfaa206b2026637863dde5ad75d430",
-      "bytes": 12131535,
+      "bytes": 12140090,
+      "crc_promotions": 0,
       "extents": 45421,
       "file": "vmlinux-Debian-6.1.176-1-i386.pat",
       "function_symbols": 45507,
       "image_sha256": "c80569619bbb07f6c6cbcd5d1d1b383a8a22286f9de52418ac7655315f10ac04",
+      "release": "6.1.0-50-686-pae",
       "sections": {
         ".altinstr_aux": "5c98648c102a4494dd870043472e55f857cf94592ac8585b9d164a42dba43f7d",
         ".altinstr_replacement": "ef8b9a062139376ae7a1bea72724705d1f7ac26223c1b00e7e1c7cb89958e3bb",
@@ -16,12 +73,12 @@
         ".init.text": "4ac408bd517475bb01c9f8ef95c8aa87146db9075307899ec3bd7070166012f5",
         ".text": "27848203bcdf6ea5c5d2a43699089cd32b4761dfb5788e1e90d0d8ec571ef141"
       },
-      "sha256": "b9c932347fa78cb05cbf3c036d8540ffc4a67fae68a99b41ae471d5e5c05fc05",
+      "sha256": "31ea382c87005495facd6f168a51c861c9dbfcf7c68a5b95432acf3a46d80648",
       "status": {
-        "emitted": 42532,
+        "emitted": 42422,
         "existing": 2,
-        "name_conflict": 10,
-        "shared": 32,
+        "name_conflict": 12,
+        "shared": 140,
         "short": 2843,
         "zero_size": 2
       },
