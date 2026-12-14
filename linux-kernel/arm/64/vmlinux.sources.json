@@ -31,13 +31,13 @@
       "veto_occurrences": 525
     }
   ],
-  "patterns": 2079396,
+  "patterns": 2375139,
   "rbtree_sha256": "1919d82192cba2e464d48ee6eae4e79cf1655742e3b59ec309f697cd517bef2a",
   "sources": {
     "5.10.205-android12-9-dirty": {
       "build_id": "e6d8eab7727734158d38eb6201f4a68d587a70b3",
       "bytes": 38223817,
-      "crc_collisions": 63,
+      "crc_collisions": 83,
       "extents": 91441,
       "file": "vmlinux-5.10.205-android12-9-dirty.pat",
       "function_symbols": 91472,
@@ -66,8 +66,8 @@
     },
     "5.10.223-android13-4-00011-ga33040a671e2-dirty": {
       "build_id": "d2c6bededf522a14de184c527101226c3e258942",
-      "bytes": 40933216,
-      "crc_collisions": 110,
+      "bytes": 40930846,
+      "crc_collisions": 156,
       "extents": 97979,
       "file": "vmlinux-5.10.223-android13-4-00011-ga33040a671e2-dirty.pat",
       "function_symbols": 120376,
@@ -80,13 +80,13 @@
         ".init.text": "7714812bbf8ff7a090f066b9856ca2cf7da3aeffbc3c405a955dc12eb464bb00",
         ".text": "acf486d39d4cf60200ca5f164c820fbe97c41dc99cd12935b1cb42796955bea3"
       },
-      "sha256": "8d9faf3414750e029f4d3083617c58253d90f81fd2a43a00e7f2af6cff3b98f9",
+      "sha256": "d2fabaf40bdfb9637066688c0488d189a13fccb403cfa74cefef024c227f2d5e",
       "status": {
         "cfi_table": 32522,
         "collision": 46,
-        "emitted": 57830,
+        "emitted": 57829,
         "existing": 6,
-        "name_conflict": 3034,
+        "name_conflict": 3035,
         "shared": 1455,
         "short": 315,
         "unaligned": 2745,
@@ -96,8 +96,8 @@
     },
     "5.15.153-android13-8-00026-g06276351e9ff-dirty": {
       "build_id": "46bce3e578063bb112e1ba144d4f6067054216ed",
-      "bytes": 40122313,
-      "crc_collisions": 114,
+      "bytes": 40121674,
+      "crc_collisions": 173,
       "extents": 99592,
       "file": "vmlinux-5.15.153-android13-8-00026-g06276351e9ff-dirty.pat",
       "function_symbols": 121629,
@@ -110,14 +110,14 @@
         ".init.text": "6614e177a3f6050afef4f30963ff46a8bc81c040cf866ef989d8b889cb76d15c",
         ".text": "ec8165366199d1b7cbd139ec999527b893d8df62865de86452cfb254069f8467"
       },
-      "sha256": "ff8b3aadf9a7121c9178f4ab7e859c8e929cc55fb6b9959350f81eabac664fdc",
+      "sha256": "ce6dd55426ca1ab5f13cea76bed9c2ec9427edcd0d2bfc5e016bbbb0be01939c",
       "status": {
         "cfi_table": 34279,
         "collision": 44,
-        "emitted": 56264,
+        "emitted": 56262,
         "existing": 6,
-        "name_conflict": 2912,
-        "shared": 2940,
+        "name_conflict": 2915,
+        "shared": 2939,
         "short": 335,
         "unaligned": 2789,
         "zero_size": 23
@@ -586,8 +586,8 @@
     },
     "GKI-android12-5.10-4k-11524091": {
       "build_id": "22cd04e07266b6fb04e987337afef388efa65ee9",
-      "bytes": 49271659,
-      "crc_collisions": 46,
+      "bytes": 49266186,
+      "crc_collisions": 67,
       "extents": 60682,
       "file": "vmlinux-GKI-android12-5.10-4k-11524091.pat",
       "function_symbols": 60713,
@@ -600,13 +600,13 @@
         ".init.text": "a957858ad0d03ac652be027d6cdc05c16d518d1eb7dde453e73986c23d303980",
         ".text": "f4da6258d0e5224cc739b9ae4a395febcdb17c30d0360dd16553835eeafdca81"
       },
-      "sha256": "f4eedb3af4b6163252526b19c9f5136259f8eedce25e91301dc69ff899475d95",
+      "sha256": "732c1d2801878a5a859643ab0aa933c28a4fe393ba1f2b41197dbf26f19d1752",
       "status": {
         "cfi_table": 1503,
         "collision": 125,
-        "emitted": 49928,
+        "emitted": 49918,
         "existing": 4,
-        "name_conflict": 3634,
+        "name_conflict": 3644,
         "shared": 2475,
         "short": 321,
         "unaligned": 2668,
@@ -614,10 +614,70 @@
       },
       "vmlinux_sha256": "2712a657340586ff7ad25c942bf32d8adac8232373575f5775cc53bf77863810"
     },
+    "GKI-android12-5.10-4k-11525972": {
+      "build_id": "7337667d57c2ef9d3f217b3627b8903b408e4b01",
+      "bytes": 47991577,
+      "crc_collisions": 67,
+      "extents": 60703,
+      "file": "vmlinux-GKI-android12-5.10-4k-11525972.pat",
+      "function_symbols": 60734,
+      "image_sha256": "6a2baadfc3d1b7c783aa0a6c5155748f76fdf0b4995aecf4d755c9bec6bee595",
+      "page_size": 4096,
+      "release": "5.10.205-android12-9-00027-g4d6c07fc6342-ab11525972",
+      "sections": {
+        ".exit.text": "8258379f697663b1bc5198c726b6ef53182162e62c9bba0f666108c7ebd095cf",
+        ".head.text": "c811b2ad9442fae6eec2543752940823ebd98358d647a9be38118ae41c99b852",
+        ".init.text": "0a581dd855656f0c5e81921faf20373553f6029065a3d2a3dd64cbdeef871dab",
+        ".text": "ff383cd05383b366937e0e124251bbf483e4273118bfe120796cef1a0b8d89cb"
+      },
+      "sha256": "321ca6401322b7764f583efe6e8c417c9d4d9d8f26f4b563f0478cfda655a127",
+      "status": {
+        "cfi_table": 1504,
+        "collision": 125,
+        "emitted": 46104,
+        "existing": 4,
+        "name_conflict": 3641,
+        "shared": 6302,
+        "short": 331,
+        "unaligned": 2668,
+        "zero_size": 24
+      },
+      "vmlinux_sha256": "b52d4bf3422d7ad9e90ac1a1d9dfca1455b65f894e9e8bfecf1e9e669750724f"
+    },
+    "GKI-android12-5.10-4k-12171750": {
+      "build_id": "c952895866d96bb9c8af74fbe1e1ece3dbb5179e",
+      "bytes": 48272374,
+      "crc_collisions": 63,
+      "extents": 60786,
+      "file": "vmlinux-GKI-android12-5.10-4k-12171750.pat",
+      "function_symbols": 60817,
+      "image_sha256": "f908818547c31019c3da739973fefc2b358a420be60bef6861cb8badca0f8dc7",
+      "page_size": 4096,
+      "release": "5.10.218-android12-9-00023-g7e657aa362f2-ab12171750",
+      "sections": {
+        ".exit.text": "3912bb3ee45ca348d07f46a84186491a7aae1ebc7834046876c25c0aefba88bf",
+        ".head.text": "c9d3d34141cb2d0766e876ccef6931f294ec101152f18f3fefce9632cbdc3462",
+        ".init.text": "180e2f573b1dda8e5a8a560415f2b1fe3e21cde74ae96fe1eb7b6f6520fdecaa",
+        ".text": "ae484138940f1236a56df830e4b3adae3b684a1873a2c0013f688e7903d243b2"
+      },
+      "sha256": "7a007b4e8c9a0e7f8df28c00ee775e3e2df80f4e65ca69832b8a5c2716f92286",
+      "status": {
+        "cfi_table": 1519,
+        "collision": 129,
+        "emitted": 46995,
+        "existing": 4,
+        "name_conflict": 3627,
+        "shared": 5484,
+        "short": 335,
+        "unaligned": 2669,
+        "zero_size": 24
+      },
+      "vmlinux_sha256": "d5c70b6230d3cd2f486a3ad5e9e018b6d44da40311ee6f5cd85f3f0835ea3a71"
+    },
     "GKI-android12-5.10-4k-12220661": {
       "build_id": "c46b63f0cc2dd2698550a582c5b19a9928761224",
-      "bytes": 48239200,
-      "crc_collisions": 47,
+      "bytes": 48026251,
+      "crc_collisions": 70,
       "extents": 60730,
       "file": "vmlinux-GKI-android12-5.10-4k-12220661.pat",
       "function_symbols": 60761,
@@ -630,24 +690,54 @@
         ".init.text": "e17c3afa526ce037984a83ea397b5ddb39e85959831636ee1d7af991c31d1834",
         ".text": "8378bc5fb65e1ea8e20dc4b189449a5866dd985d9c5c71a09742c1cadf596ded"
       },
-      "sha256": "5699e5c31d4964580a13c9f574d427be693df9be2ea36d7dc6eed4e00a766c5a",
+      "sha256": "87adc9acb016b24752a5bb14d2f1381a9f19f3858258f70685ac54b78919b5a1",
       "status": {
         "cfi_table": 1513,
         "collision": 128,
-        "emitted": 46715,
+        "emitted": 46029,
         "existing": 4,
-        "name_conflict": 3637,
-        "shared": 5711,
+        "name_conflict": 3649,
+        "shared": 6385,
         "short": 330,
         "unaligned": 2668,
         "zero_size": 24
       },
       "vmlinux_sha256": "18f45cc0af32b797a118106a683dcadcd4b94ce58a651e1d49b7ada5b7ba0a52"
     },
+    "GKI-android12-5.10-4k-12786767": {
+      "build_id": "be67fb10a833d82c5026fd6a0c9ee1861098623f",
+      "bytes": 48478932,
+      "crc_collisions": 71,
+      "extents": 60922,
+      "file": "vmlinux-GKI-android12-5.10-4k-12786767.pat",
+      "function_symbols": 60953,
+      "image_sha256": "8fdfcb8ba401b82baef2f3a59c46c1bb5d840b0573fc938e1d2c5b28f9dff376",
+      "page_size": 4096,
+      "release": "5.10.226-android12-9-00047-g4968e29b7f92-ab12786767",
+      "sections": {
+        ".exit.text": "9da54995614212274b93d5760eecb11dc2834b4ca19d49a18e22ecc65c4a8cc0",
+        ".head.text": "dee4fe7c5088618e5b08cfc79182e62f87afb5259b76b6a2d4d6e3c98eb2a319",
+        ".init.text": "3c73947351c933f3fc4f2a09262adcbcdab29c29a1989bc0ad8836f6645c969c",
+        ".text": "a9aa08d1228f025ade9d13ff870e16aab069470bdb063c2bc143ba860a8234d9"
+      },
+      "sha256": "94c5ef9e9d46f23b8e5fe3b7adbc767fb0921ebaf6469f9d153a0a09dc04627d",
+      "status": {
+        "cfi_table": 1521,
+        "collision": 128,
+        "emitted": 47203,
+        "existing": 4,
+        "name_conflict": 3632,
+        "shared": 5406,
+        "short": 330,
+        "unaligned": 2674,
+        "zero_size": 24
+      },
+      "vmlinux_sha256": "3c323200f2fd6b2cf9d8796152cd043a3339693fa17e6e7020d7cd3560766938"
+    },
     "GKI-android12-5.10-4k-13656953": {
       "build_id": "bdfd9a30888f8149d1594390e841a7891d47bb12",
-      "bytes": 48861765,
-      "crc_collisions": 39,
+      "bytes": 48704259,
+      "crc_collisions": 62,
       "extents": 61000,
       "file": "vmlinux-GKI-android12-5.10-4k-13656953.pat",
       "function_symbols": 61031,
@@ -660,24 +750,114 @@
         ".init.text": "930248f3e5d35625a4e73384aed911dd43635a219fc71842fc642f6bfe272830",
         ".text": "50926f28bb2a2edbb52043c975a4681e6bcbb548773709fe0c5638a2d3c95bbf"
       },
-      "sha256": "67eeb6d0c5ce22c221bcad87ceb49f51881ede213516f1b9c250b883f1b67453",
+      "sha256": "b289bc6fefe77e2ce1ee7a94d8096dbe0b4dfbc4a8a96884258063b6af9d0207",
       "status": {
         "cfi_table": 1525,
         "collision": 124,
-        "emitted": 48216,
+        "emitted": 47628,
         "existing": 4,
-        "name_conflict": 3569,
-        "shared": 4540,
+        "name_conflict": 3583,
+        "shared": 5114,
         "short": 321,
         "unaligned": 2677,
         "zero_size": 24
       },
       "vmlinux_sha256": "c078c8c80f980da9e37fdc5f23c38be397fb8698d951613fbb499d645d07b0ef"
     },
+    "GKI-android13-5.10-4k-11838729": {
+      "build_id": "c424da9537c3b5be4d159d2dcecc59892aa59019",
+      "bytes": 51801623,
+      "crc_collisions": 100,
+      "extents": 97770,
+      "file": "vmlinux-GKI-android13-5.10-4k-11838729.pat",
+      "function_symbols": 97803,
+      "image_sha256": "1c8482e1ee04507853d3a25b8e64bf7fb61cf349bff0fffd511a5343823e9bb8",
+      "page_size": 4096,
+      "release": "5.10.209-android13-4-00002-g7e9c226bff2e-ab11838729",
+      "sections": {
+        ".exit.text": "546ab3de0f36f3ccaaca3db5efb5f2ab8f9ac35105d67e8984c9af29dc331305",
+        ".head.text": "b19cbdb5d93cb58ca437b280f06d4b100f99644882fd39749a29fefee7f61716",
+        ".init.text": "544aaf25544e1b76c03b65915a50dd6cf5ffb2ba4effb1cc4db4a9511ffdecdf",
+        ".text": "67637f66af7408706c8ea1bcc3260365eebe421b481164f2d53f58a5ba3eb27b"
+      },
+      "sha256": "cb2beeedd33b808f94da4e120ab3b09fb8fd6f5db26ad03e5069cee47738f2bc",
+      "status": {
+        "cfi_table": 32440,
+        "collision": 42,
+        "emitted": 55133,
+        "existing": 6,
+        "name_conflict": 3145,
+        "shared": 3909,
+        "short": 327,
+        "unaligned": 2742,
+        "zero_size": 26
+      },
+      "vmlinux_sha256": "db8ed8f87b487fed3cc42daf17814196ed92944e62825e10d5e1323720a5c708"
+    },
+    "GKI-android13-5.10-4k-12787140": {
+      "build_id": "4ed4cc991287032249a4458cda68a509c289042f",
+      "bytes": 50909703,
+      "crc_collisions": 103,
+      "extents": 97840,
+      "file": "vmlinux-GKI-android13-5.10-4k-12787140.pat",
+      "function_symbols": 97873,
+      "image_sha256": "ebc7c0be4b16dc42ca8953dc33ad6b57429fcdb97e7633a2d5be7e6765e0b48b",
+      "page_size": 4096,
+      "release": "5.10.223-android13-4-00020-gc4f8881830df-ab12787140",
+      "sections": {
+        ".exit.text": "cdae438e6fed8784b66677ee5cfcfa53babf5c3ec73a32ece6cba4812431ba75",
+        ".head.text": "09e988d3d1833cc1f6969f663519f4888441c0db1a428be0378c71d91a969d2d",
+        ".init.text": "04c1cd1c1698570c7f9b30caae9a9a9e2f708842de85d24b8eb19055966a165b",
+        ".text": "2127b2b37d5aceb0050c8d112148b64997c329c67d3d87007e9073eb917567e8"
+      },
+      "sha256": "4937033bd5e7bf9bb6d81b408a47174deb93bc8e241ed2f926f47c416bf638af",
+      "status": {
+        "cfi_table": 32478,
+        "collision": 44,
+        "emitted": 52350,
+        "existing": 6,
+        "name_conflict": 3140,
+        "shared": 6732,
+        "short": 320,
+        "unaligned": 2744,
+        "zero_size": 26
+      },
+      "vmlinux_sha256": "2639d204ff2b1e2b6f40194eeef250a06d155ae225aa3814dda85fff5e6055ce"
+    },
+    "GKI-android13-5.10-4k-13224473": {
+      "build_id": "3375ebc63aef612412a279ec528adbfb966c6576",
+      "bytes": 51021635,
+      "crc_collisions": 115,
+      "extents": 98070,
+      "file": "vmlinux-GKI-android13-5.10-4k-13224473.pat",
+      "function_symbols": 98103,
+      "image_sha256": "304670d72933d812dccf86bb2fc1ef1bd66f3a5d1a87ad390fa10583667bedd3",
+      "page_size": 4096,
+      "release": "5.10.234-android13-4-00003-g8b4b4f374c89-ab13224473",
+      "sections": {
+        ".exit.text": "679526d9ecc4f1c983ad2d3e948be712c3cc5e2806fc3fea517f3f80772b38c2",
+        ".head.text": "09e988d3d1833cc1f6969f663519f4888441c0db1a428be0378c71d91a969d2d",
+        ".init.text": "659d9ffd2bf803233a9613b41991261eac5402f5539be43fcd4bd881ca64d511",
+        ".text": "fe1d13b021e6260fea4e88a92c8f91a40987d6dff2c794121d1c0464eb531992"
+      },
+      "sha256": "fe1a7827db4127f135d17a30127703a531d6ba81c6bb6a207aef38f901fe15aa",
+      "status": {
+        "cfi_table": 32635,
+        "collision": 45,
+        "emitted": 52523,
+        "existing": 6,
+        "name_conflict": 3153,
+        "shared": 6615,
+        "short": 323,
+        "unaligned": 2744,
+        "zero_size": 26
+      },
+      "vmlinux_sha256": "9a578c7af73126807f17ffc1c6a1a7b993cc111730eefba2f6aa2752e52651a1"
+    },
     "GKI-android13-5.10-4k-13792087": {
       "build_id": "968905568d369a2a42f69be51db4a98c489606a2",
-      "bytes": 51996451,
-      "crc_collisions": 60,
+      "bytes": 50943133,
+      "crc_collisions": 109,
       "extents": 98218,
       "file": "vmlinux-GKI-android13-5.10-4k-13792087.pat",
       "function_symbols": 98251,
@@ -690,14 +870,14 @@
         ".init.text": "80d32384a8d52c01cf83daa9fb9bdd04dfdd6780c099efb9c471cd0bf3ad971a",
         ".text": "29700ef1b380e6758b9ea1f8221e356f720ccd2a93100e3ee992689fff431021"
       },
-      "sha256": "4a170bb93eca5eeadec1a1ac97b674152c292a5e47c2d9c9e59113e81f897690",
+      "sha256": "70b4858fbdc56f3cabf85885d53bb2b7d4a8a499f0f593141a8be571e3e07d74",
       "status": {
         "cfi_table": 32754,
-        "collision": 44,
-        "emitted": 55364,
+        "collision": 45,
+        "emitted": 52106,
         "existing": 6,
-        "name_conflict": 3115,
-        "shared": 3842,
+        "name_conflict": 3150,
+        "shared": 7064,
         "short": 323,
         "unaligned": 2744,
         "zero_size": 26
@@ -706,8 +886,8 @@
     },
     "GKI-android13-5.10-4k-16633389": {
       "build_id": "4db370642240b2e9cc29407e1a5f9d743aba17ba",
-      "bytes": 51474231,
-      "crc_collisions": 78,
+      "bytes": 51470382,
+      "crc_collisions": 107,
       "extents": 98582,
       "file": "vmlinux-GKI-android13-5.10-4k-16633389.pat",
       "function_symbols": 98615,
@@ -720,14 +900,14 @@
         ".init.text": "dcc071b3aecbfe4b277b3032ac831c496f2a787244e82df1f5ac47c9588eaf4c",
         ".text": "b19b23a6e345840f9900ec37423659312b22c76f27f12f7a0848b1bf2e1d4ff5"
       },
-      "sha256": "d17e33d8feba4b99a6a77c50fe6ac62988147442eeaa99efd5bd89a8b8379dbe",
+      "sha256": "2829e8eacda1ca9ef25038f9b381b481d4ef53d25ef5ef30487bb442ddad368c",
       "status": {
         "cfi_table": 32869,
         "collision": 45,
-        "emitted": 53267,
+        "emitted": 53250,
         "existing": 6,
-        "name_conflict": 3129,
-        "shared": 6167,
+        "name_conflict": 3135,
+        "shared": 6178,
         "short": 320,
         "unaligned": 2753,
         "zero_size": 26
@@ -736,8 +916,8 @@
     },
     "GKI-android13-5.15-4k-16251464": {
       "build_id": "873e97da4feb1439f75970c3c4299842c6f95f12",
-      "bytes": 49574809,
-      "crc_collisions": 68,
+      "bytes": 49574159,
+      "crc_collisions": 99,
       "extents": 100266,
       "file": "vmlinux-GKI-android13-5.15-4k-16251464.pat",
       "function_symbols": 100302,
@@ -750,14 +930,14 @@
         ".init.text": "654354e3743e5546b1b9d5243e3ce39b770b772433e796278703764083052f87",
         ".text": "db5b67a144d7ff44286208c8ef2a91289df5e00666c29998b8c2f1eb235a0ee9"
       },
-      "sha256": "d27e5274a59e6495bc043badbded6facdb9f75e8c4d862e7f5b67beb4b78a9d9",
+      "sha256": "961e470a38844e57bc45f9099907813b0a21930931ec55156addf4f70cb7036e",
       "status": {
         "cfi_table": 34597,
         "collision": 43,
-        "emitted": 55068,
+        "emitted": 55066,
         "existing": 6,
         "name_conflict": 2995,
-        "shared": 4388,
+        "shared": 4390,
         "short": 346,
         "unaligned": 2800,
         "zero_size": 23
@@ -766,8 +946,8 @@
     },
     "GKI-android13-5.15-4k-17090713": {
       "build_id": "67a98310c80e96b2765291814645c14dc78e5e07",
-      "bytes": 49013539,
-      "crc_collisions": 90,
+      "bytes": 49013321,
+      "crc_collisions": 128,
       "extents": 100577,
       "file": "vmlinux-GKI-android13-5.15-4k-17090713.pat",
       "function_symbols": 100613,
@@ -780,14 +960,14 @@
         ".init.text": "f0ec48029c562235cb0db27a8f5ac31ac90edb259f5f02cae868b560ec32eb13",
         ".text": "fef95ae6095b393306646252b15ac6be958964103c41b74f19a0165ccdfe70ff"
       },
-      "sha256": "50389cf218b7cf8df449be016a40709753dbb2091f36c1c63e9addfae47a8032",
+      "sha256": "e27b81f8b56f560e3b2f495bd014e6c4c6d7ed434386c2ad1911bd703a28193f",
       "status": {
         "cfi_table": 34718,
         "collision": 43,
-        "emitted": 52688,
+        "emitted": 52687,
         "existing": 6,
         "name_conflict": 2999,
-        "shared": 6941,
+        "shared": 6942,
         "short": 347,
         "unaligned": 2812,
         "zero_size": 23

@@ -18,7 +18,7 @@ independent kinds of evidence (types and code patterns):
   candidates, not proof of a name, source version or prototype. There are
   no wildcard relocations or build-specific address rules.
 * The `vmlinux-*.pat` files supplement those helpers with linked functions
-  from 39 arm64, six x86-64 and four i386 kernels. They cover
+  from 45 arm64, six x86-64 and four i386 kernels. They cover
   executable sections, including init and exit code. The files for one
   target form **one set**. Identical bodies shared across builds are
   stored under the first source label in sorted order, not repeated in
@@ -29,7 +29,7 @@ independent kinds of evidence (types and code patterns):
 The [paired-image results](../reports/linux-kernel.md) distinguish exact
 candidate names from entries that NeverD may name automatically. The
 [public input list](../validation/linux-kernel/sources.json) identifies
-20 Android CI builds and 16 Debian package pairs. The other 13 source
+26 Android CI builds and 16 Debian package pairs. The other 13 source
 ELFs are local builds identified by hash in the arm64 manifest. They are
 not prerequisites for using the published patterns. Regenerating with
 only public inputs is a **different corpus**: per-target name agreement,
@@ -37,8 +37,8 @@ uniqueness checks and deduplication depend on the entire input set.
 
 | Public kernel family | Variants |
 | --- | --- |
-| Android 12 / 5.10 | 5.10.198, 5.10.209 and 5.10.237, 4 KiB |
-| Android 13 / 5.10 | 5.10.238 and 5.10.269, 4 KiB |
+| Android 12 / 5.10 | 5.10.198, .205, .209, .218, .226 and .237, 4 KiB |
+| Android 13 / 5.10 | 5.10.209, .223, .234, .238 and .269, 4 KiB |
 | Android 13 / 5.15 | 5.15.211 and 5.15.223, 4 KiB |
 | Android 14 / 5.15 | 5.15.208 and 5.15.216, 4 KiB |
 | Android 14 / 6.1 | 6.1.176 and 6.1.182, 4 KiB |
@@ -187,6 +187,50 @@ Saved JSON has no input digest, so it cannot be used to export a verified
 subset. The [holdout pairs](../validation/linux-kernel/holdouts.json) are
 not used in extraction or vetoes. Matching a name and an extent still
 does not establish the prototype.
+
+## Private patterns for a mapped arm64 Image
+
+If a raw Image has an independently recovered **complete** text map
+but no matching ELF, the public packs are not the only option. Build
+a local subset from one or more unstripped arm64 kernels. Their release
+strings do not need to match. Their bytes and exact spellings do.
+
+Use the [file-offset format](#using-raw-images-as-negative-evidence)
+above, including aliases. The target Image and its map must be from
+the same build. Do not derive names from signature results or substitute
+an export list. Give the tool a **new private directory**, outside
+the repository and any automatic signature search path:
+
+```sh
+python3 -B scripts/build_mapped_kernel.py /path/to/Image /path/to/text.map \
+  --source /path/to/a/vmlinux --source /path/to/b/vmlinux \
+  --run /path/to/neverd --output /tmp/local-kernel-check
+```
+
+The tool checks a donor's entire ELF function body at an independently
+named target offset. It never estimates a size from the next label.
+Competing donor sizes, a label inside the proposed interval or a copy at
+an unsupported position veto the pattern. Only spelling(s) supported at
+**every** occurrence survive. Different code at the same name never
+qualifies. The tool replays the literal PAT with `neverd sigs --sig-file`
+and checks each result, alias and automatic name before writing:
+
+- `receipt.json`: input and output SHA-256 digests and counts. A pattern
+  may have multiple sites and the CLI may not discover every site.
+- `sites.jsonl`: one record per corroborated site, including file offset,
+  donor length, body digest, a source digest for each spelling and the
+  result of replay.
+- `kernel-<image-sha256>.pat`: for this **exact Image only**. Check the
+  Image and PAT digests against the receipt before loading it explicitly.
+  The PAT format itself does not enforce image identity.
+
+Only the donor length is known. This is not independent confirmation of
+the target function's end, a prototype or cross-build accuracy. A private
+pattern is never added to the general library. Never publish the output
+directory or put it under `linux-kernel/`.
+
+Run `python3 -B scripts/tests/test_mapped_kernel.py -v` for coverage of
+conflicting lengths, interior labels, shared spellings and failed replays.
 
 ## Reproducing the six rbtree helpers
 

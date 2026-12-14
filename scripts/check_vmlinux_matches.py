@@ -10,6 +10,13 @@ import subprocess
 from build_vmlinux import load
 
 
+def candidate_aliases(row):
+    aliases = row.get("aliases", [])
+    if not isinstance(aliases, list) or not all(isinstance(a, str) for a in aliases):
+        raise ValueError("expected a list of candidate aliases")
+    return aliases
+
+
 def score(symbols, matches, base, *, functions=None, accepted=None):
     addresses = {int(row["addr"], 16) for row in matches}
     names = defaultdict(set)
@@ -36,9 +43,7 @@ def score(symbols, matches, base, *, functions=None, accepted=None):
     for row in matches:
         address = int(row["addr"], 16)
         name, length = row["name"], row["func_len"]
-        aliases = row.get("aliases", [])
-        if not isinstance(aliases, list) or not all(isinstance(a, str) for a in aliases):
-            raise ValueError("expected a list of candidate aliases")
+        aliases = candidate_aliases(row)
         if not names[address]:
             unknown += 1
             rejected.add(address)

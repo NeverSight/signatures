@@ -212,15 +212,45 @@
     "kind": "android-ci",
     "vmlinux": "https://ci.android.com/builds/submitted/11524091/kernel_aarch64/latest/vmlinux"
   },
+  "GKI-android12-5.10-4k-11525972": {
+    "Image": "https://ci.android.com/builds/submitted/11525972/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/11525972/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android12-5.10-4k-12171750": {
+    "Image": "https://ci.android.com/builds/submitted/12171750/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/12171750/kernel_aarch64/latest/vmlinux"
+  },
   "GKI-android12-5.10-4k-12220661": {
     "Image": "https://ci.android.com/builds/submitted/12220661/kernel_aarch64/latest/Image",
     "kind": "android-ci",
     "vmlinux": "https://ci.android.com/builds/submitted/12220661/kernel_aarch64/latest/vmlinux"
   },
+  "GKI-android12-5.10-4k-12786767": {
+    "Image": "https://ci.android.com/builds/submitted/12786767/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/12786767/kernel_aarch64/latest/vmlinux"
+  },
   "GKI-android12-5.10-4k-13656953": {
     "Image": "https://ci.android.com/builds/submitted/13656953/kernel_aarch64/latest/Image",
     "kind": "android-ci",
     "vmlinux": "https://ci.android.com/builds/submitted/13656953/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android13-5.10-4k-11838729": {
+    "Image": "https://ci.android.com/builds/submitted/11838729/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/11838729/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android13-5.10-4k-12787140": {
+    "Image": "https://ci.android.com/builds/submitted/12787140/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/12787140/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android13-5.10-4k-13224473": {
+    "Image": "https://ci.android.com/builds/submitted/13224473/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/13224473/kernel_aarch64/latest/vmlinux"
   },
   "GKI-android13-5.10-4k-13792087": {
     "Image": "https://ci.android.com/builds/submitted/13792087/kernel_aarch64/latest/Image",

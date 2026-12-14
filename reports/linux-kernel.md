@@ -1,101 +1,114 @@
 # Linux kernel signature checks
 
-The same Release NeverD CLI ran with `sigs --auto --json` on each image.
-Counts are **distinct addresses per image** unless marked as rows or
-patterns. Automatic names are a subset, not an additional count.
-The [previous pack](https://github.com/NeverSight/signatures/blob/a720d3aa9f340d8762929415a649d82339b9e044/reports/linux-kernel.md)
-is the baseline. Both packs are graded with the new checks wherever
-compared below. See [replay instructions](../linux-kernel/README.md#checking-the-actual-matcher).
+This update adds six public 4 KiB arm64 GKI pairs: Android 12 / 5.10.205,
+.218 and .226; Android 13 / 5.10.209, .223 and .234. It also adds two
+disjoint test builds and a way to make a **private** pattern set when the
+target's text map is available. No private patterns are shipped.
 
-## Cross-build test: four independent pairs
+All tables count distinct addresses per image unless otherwise stated.
+Automatic names are a subset, never additional matches. The baseline is
+[1839573](https://github.com/NeverSight/signatures/blob/18395730ae910faa4005ce3dae5baeca5cd84ad1/reports/linux-kernel.md).
+The same Release CLI, input pairs and strict checks are used for both
+sides. See [instructions](../linux-kernel/README.md#checking-the-actual-matcher).
 
-None of these [four builds](../validation/linux-kernel/holdouts.json)
-supplied patterns, helper checks or veto maps. The strict checker requires
-the primary name and **every** alias at the exact address and nonzero ELF
-function size. It also checks automatic name evidence. Any failing row
-excludes the entire address from `--verified-json`. The checker returns
-nonzero on a partial result. **The raw matcher still returns candidates.**
+## Cross-build: public patterns, no target map
 
-| Held-out release | Old raw | Old verified | New raw | New verified | Rejected | Auto | Wrong auto |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `5.10.209-android12-9-00011-gc02e95e82b34-ab11788327` | 10,486 | 10,479 | 10,409 | 10,402 | 7 | 86 | 0 |
-| `5.10.228-android13-4-00002-g136bac6645bb-ab12915951` | 6,095 | 5,979 | 6,674 | 6,653 | 21 | 43 | 0 |
-| `5.10.0-30-cloud-amd64` | 13 | 13 | 13 | 13 | 0 | 0 | 0 |
-| `5.10.0-30-686-pae` | 512 | 511 | 512 | 512 | 0 | 0 | 0 |
-| All | 17,106 | 16,982 | 17,608 | 17,580 | 28 | 129 | 0 |
+The [six evaluation pairs](../validation/linux-kernel/holdouts.json) are
+excluded from generation, helper checks and veto maps. The first four
+repeat the previous evaluation; the last two are new. No per-release
+exceptions are used. The public matcher reports **candidates**. An address
+is verified only if every row, name and alias agrees with the executable
+ELF function and llvm-nm at the exact address and size. Automatic names
+also require independent image evidence.
 
-These are different builds even where the release numbers match. In
-particular, the Android 12 holdout is not the local `-dirty` Image below.
-The new raw output contained 28 unverified addresses;
-0 had automatic names. The reported rejections include
-5 supported primary names with an unsupported alias. A second check
-matched the full donor-body SHA-256 and spelling of every verified row.
+| Release | Old raw | Old verified | New raw | New verified | Rejected | Auto |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `5.10.209-android12-9-00011-gc02e95e82b34-ab11788327` | 10,409 | 10,402 | 10,513 | 10,500 | 13 | 87 |
+| `5.10.228-android13-4-00002-g136bac6645bb-ab12915951` | 6,674 | 6,653 | 8,477 | 8,401 | 76 | 68 |
+| `5.10.0-30-cloud-amd64` | 13 | 13 | 13 | 13 | 0 | 0 |
+| `5.10.0-30-686-pae` | 512 | 512 | 512 | 512 | 0 | 0 |
+| `5.10.233-android12-9-00038-g04560d087a0d-ab13005720` | 6,464 | 6,422 | 6,769 | 6,731 | 38 | 58 |
+| `5.10.236-android13-4-00004-gddfe089e2cec-ab13511973` | 7,550 | 7,531 | 8,253 | 8,211 | 42 | 54 |
+| Total | 31,622 | 31,533 | 34,537 | 34,368 | 169 | 267 |
 
-A preliminary run on these pairs exposed a limitation of a compact PAT:
-one 440-byte function had the expected name and size, yet six instructions
-inside the 255-byte checksum window differed. The prefix, CRC and tail
-all matched. This motivated switching **all** kernel PATs to literals;
-the holdouts were rerun, not used to generate patterns or per-image
-exclusions. They are not a fresh evaluation of that policy choice.
-This is a small cross-build sample,
-not a guarantee about unseen systems. With only an unpaired Image, do not
-interpret raw candidates as verified symbols.
+On the four repeated pairs, verified addresses changed from
+17,580 to 19,426; unverified addresses changed from
+28 to 89. Across all six pairs, the strict checker
+excluded 169 addresses for mismatched primary names (previously
+89 unverified addresses). None carried automatic names. The
+number of rejected candidates **increased**: do not treat the raw output
+as a list of recovered symbols. On the four arm64 pairs, the checker
+returned a nonzero status and wrote a partial `--verified-json` subset;
+on the two x86 pairs it accepted all candidates. Rechecking all six
+exports gave 34,368 verified addresses, with no rejected rows.
+This sample is not a guarantee about unseen kernels.
+Identical bytes do not prove the name, version or prototype.
+
+## With target evidence: separate private replays
+
+These numbers are **not blind coverage**. For each of the four arm64
+test builds, its own llvm-nm text listing supplied file offsets and names
+only. No target ELF sizes or target donor bodies were supplied to the
+[private generator](../linux-kernel/README.md#private-patterns-for-a-mapped-arm64-image).
+The 45 arm64 donors supplied complete literal bodies. The private PAT was
+then reloaded using `--sig-file`. The independent extent check against the
+target ELF rejected no returned address, alias, size or automatic name.
+The images' maps and private outputs never feed the public PATs.
+
+| Mapped release | PATs | Supported sites | Verified replay | Auto |
+| --- | ---: | ---: | ---: | ---: |
+| `5.10.209-android12-9-00011-gc02e95e82b34-ab11788327` | 12,260 | 12,260 | 12,112 | 85 |
+| `5.10.228-android13-4-00002-g136bac6645bb-ab12915951` | 9,289 | 9,289 | 9,156 | 68 |
+| `5.10.233-android12-9-00038-g04560d087a0d-ab13005720` | 8,390 | 8,390 | 8,254 | 56 |
+| `5.10.236-android13-4-00004-gddfe089e2cec-ab13511973` | 9,090 | 9,090 | 8,968 | 54 |
+| Total | 39,029 | 39,029 | 38,490 | 263 |
+
+A single pattern can support multiple sites. NeverD does not discover
+every site. The map alone does not certify an end address. Even where a
+donor body is identical, an interior text label or competing length
+excludes the claim rather than guessing a boundary.
 
 ## Inventory
 
-| Target | ELFs | Function names | Extents | Supplement PATs | Helper PATs | Total PATs |
+[Public input receipts](../validation/linux-kernel/sources.json) list
+26 Android CI builds and 16 Debian package pairs. The per-target
+`vmlinux.sources.json` files record input, section and pack hashes,
+GNU build IDs, page sizes, releases and dispositions for every build.
+
+| Target | ELFs | Function names | Extents | Supplement PATs | Helper PATs | All PATs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| arm/64 | 39 | 2,857,283 | 2,784,538 | 2,079,396 | 16 | 2,079,412 |
+| arm/64 | 45 | 3,333,566 | 3,260,629 | 2,375,139 | 16 | 2,375,155 |
 | x86/64 | 6 | 418,120 | 417,582 | 279,492 | 2 | 279,494 |
 | x86/32 | 4 | 170,019 | 169,297 | 158,164 | 2 | 158,166 |
-| All | 49 | 3,445,422 | 3,371,417 | 2,517,052 | 20 | 2,517,072 |
+| Total | 55 | 3,921,705 | 3,847,508 | 2,812,795 | 20 | 2,812,815 |
 
-Each executable ELF function extent was audited, including those that
-cannot be published safely. 168,969 repeated extents share a stored pattern;
-100 were already represented by a retained helper. Exclusions:
-179,094 conflicting names, 23,496 invalid occurrences or map vetoes,
-332,059 CFI table extents, 114,666 too short, 35,232 unaligned
-and 749 zero length.
-
-All kernel PATs now state every byte with an empty CRC window, including
-the helpers. For 2,879 emitted patterns, the compact alternative would
-also accept different bytes in the inventory or veto checks. This count
-does not include the independent holdouts. Full literals cost more storage;
-they are not a claim that identical code implies the same name.
-
-The helper packs lost 14 padded intervals and two additional 32-byte
-variants of `rb_first` and `rb_last`. The latter also occur as
-`rust_helper_rb_first` and `rust_helper_rb_last` on Debian arm64 7.3.
-A matching body length alone is insufficient. Each retained helper
-passed the joint inventory; the publication tests check this separately.
+Of the source extents, 207,900 share patterns across donors and
+130 are covered by existing helpers. Exclusions include
+199,513 conflicting names, 24,010 invalid occurrences or
+map vetoes, 434,156 CFI table entries, 116,632 short,
+51,473 unaligned and 899 zero-size extents.
+All kernel patterns are literal through the last byte. A compact CRC
+window would also accept different bytes for 3,737 supplement
+patterns on these sources and controls.
 
 ## Same-build replay
 
-| Target | Pairs | Rows | Verified addresses | Auto | Wrong auto |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| arm/64 | 38 | 1,905,818 | 1,905,818 | 174,088 | 0 |
-| x86/64 | 6 | 215,939 | 215,939 | 168,321 | 0 |
-| x86/32 | 4 | 104,621 | 104,621 | 63,296 | 0 |
-| All | 48 | 2,226,378 | 2,226,378 | 405,705 | 0 |
+Every returned address passed the name, alias, size and automatic-name
+checks. The unpaired `7.2.0-rc9-4k` contributes to inventory only. This
+is not a measure of cross-build accuracy or complete function discovery.
 
-Every returned row passed without a name, alias or size exception.
-This is **not** a cross-build estimate or a measure of complete function
-discovery. The unpaired `7.2.0-rc9-4k` contributes to the inventory only.
-For example, before adding the 5.10.238 Android 13 donor the old library
-had 6,375 candidates there. Matching the primary name and length alone
-accepted 6,284, but checking aliases left 6,244. Its new result below is
-a same-build replay, not another holdout.
+| Target | Pairs | Rows | Verified addresses | Auto |
+| --- | ---: | ---: | ---: | ---: |
+| arm/64 | 44 | 2,239,541 | 2,239,541 | 181,000 |
+| x86/64 | 6 | 215,939 | 215,939 | 168,321 |
+| x86/32 | 4 | 104,621 | 104,621 | 63,296 |
+| Total | 54 | 2,560,101 | 2,560,101 | 412,617 |
 
-[Public inputs](../validation/linux-kernel/sources.json) identify Android
-CI builds and Debian packages. Each target's `vmlinux.sources.json` also
-records release banners, build IDs, section and input digests, and per-build
-dispositions. The extent column includes rejected and shared extents.
-
-| Target | Build label | Extents | Verified addresses | Auto |
+| Target | Donor label | Extents | Verified addresses | Auto |
 | --- | --- | ---: | ---: | ---: |
 | arm/64 | `5.10.205-android12-9-dirty` | 91,441 | 52,405 | 974 |
-| arm/64 | `5.10.223-android13-4-00011-ga33040a671e2-dirty` | 97,979 | 59,154 | 1,041 |
-| arm/64 | `5.15.153-android13-8-00026-g06276351e9ff-dirty` | 99,592 | 59,179 | 1,117 |
+| arm/64 | `5.10.223-android13-4-00011-ga33040a671e2-dirty` | 97,979 | 59,153 | 1,041 |
+| arm/64 | `5.15.153-android13-8-00026-g06276351e9ff-dirty` | 99,592 | 59,176 | 1,117 |
 | arm/64 | `5.15.164-android14-11-maybe-dirty` | 89,975 | 48,851 | 1,061 |
 | arm/64 | `6.1.93-android14-11-maybe-dirty` | 58,346 | 47,567 | 7,287 |
 | arm/64 | `6.12.45-android16-5-maybe-dirty-4k` | 65,991 | 48,720 | 7,857 |
@@ -111,11 +124,17 @@ dispositions. The extent column includes rejected and shared extents.
 | arm/64 | `Debian-6.1.176-1-arm64` | 50,491 | 26,486 | 104 |
 | arm/64 | `Debian-6.12.117-1-arm64` | 57,962 | 26,734 | 621 |
 | arm/64 | `Debian-7.3.8-1-arm64` | 67,094 | 32,107 | 729 |
-| arm/64 | `GKI-android12-5.10-4k-11524091` | 60,682 | 52,237 | 1,059 |
-| arm/64 | `GKI-android12-5.10-4k-12220661` | 60,730 | 52,260 | 1,062 |
-| arm/64 | `GKI-android12-5.10-4k-13656953` | 61,000 | 52,588 | 1,060 |
-| arm/64 | `GKI-android13-5.10-4k-13792087` | 98,218 | 59,061 | 1,247 |
-| arm/64 | `GKI-android13-5.10-4k-16633389` | 98,582 | 59,283 | 1,258 |
+| arm/64 | `GKI-android12-5.10-4k-11524091` | 60,682 | 52,227 | 1,059 |
+| arm/64 | `GKI-android12-5.10-4k-11525972` | 60,703 | 52,239 | 1,059 |
+| arm/64 | `GKI-android12-5.10-4k-12171750` | 60,786 | 52,312 | 1,063 |
+| arm/64 | `GKI-android12-5.10-4k-12220661` | 60,730 | 52,248 | 1,062 |
+| arm/64 | `GKI-android12-5.10-4k-12786767` | 60,922 | 52,443 | 1,059 |
+| arm/64 | `GKI-android12-5.10-4k-13656953` | 61,000 | 52,574 | 1,060 |
+| arm/64 | `GKI-android13-5.10-4k-11838729` | 97,770 | 58,890 | 1,243 |
+| arm/64 | `GKI-android13-5.10-4k-12787140` | 97,840 | 58,935 | 1,245 |
+| arm/64 | `GKI-android13-5.10-4k-13224473` | 98,070 | 58,986 | 1,244 |
+| arm/64 | `GKI-android13-5.10-4k-13792087` | 98,218 | 59,025 | 1,246 |
+| arm/64 | `GKI-android13-5.10-4k-16633389` | 98,582 | 59,277 | 1,258 |
 | arm/64 | `GKI-android13-5.15-4k-16251464` | 100,266 | 59,426 | 1,350 |
 | arm/64 | `GKI-android13-5.15-4k-17090713` | 100,577 | 59,599 | 1,361 |
 | arm/64 | `GKI-android14-5.15-4k-15768021` | 90,404 | 47,017 | 1,300 |
@@ -142,29 +161,28 @@ dispositions. The extent column includes rejected and shared extents.
 | x86/32 | `Debian-6.1.170-3-i386` | 45,421 | 19,513 | 0 |
 | x86/32 | `Debian-6.1.176-1-i386` | 45,421 | 19,503 | 0 |
 
-## Five arm64 controls used only for vetoes
+## Five veto controls
 
-These raw Images have text names but no paired ELF sizes. Their maps
-**remove** conflicting patterns; they cannot supply a name or length.
-They are calibration data, not holdouts. The old and new comparisons
-use all text aliases, including labels outside the earlier restricted
-catalog. A bad row has a conflicting spelling or no supporting text
-entry. For every new row, all names agree with that map and the bytes
-over the donor length hash to a matching source extent. This does not
-establish the function end on the target.
+These arm64 Images supply only negative evidence to the public pack and
+are **not holdouts**. Every reported spelling was found in the corresponding
+text map and the complete donor-length bytes were corroborated. Target
+sizes cannot be verified independently on these controls.
 
-| Reference | Old addresses | Old supported | Old bad rows | New supported | Auto |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `5.10.209-android12-9-dirty` | 6,475 | 6,101 | 374 | 6,084 | 57 |
-| `6.12.38+deb13-arm64` | 3,106 | 2,952 | 154 | 2,945 | 63 |
-| `5.10.60-v8+` | 553 | 456 | 97 | 458 | 6 |
-| `4.9.292-gab4493f31457-ab8272301` | 4 | 3 | 1 | 3 | 2 |
-| `4.15.0-20-generic` | 105 | 100 | 5 | 100 | 4 |
+| Reference | Old supported | New supported | Auto |
+| --- | ---: | ---: | ---: |
+| `5.10.209-android12-9-dirty` | 6,084 | 6,084 | 57 |
+| `6.12.38+deb13-arm64` | 2,945 | 2,945 | 63 |
+| `5.10.60-v8+` | 458 | 458 | 6 |
+| `4.9.292-gab4493f31457-ab8272301` | 3 | 3 | 2 |
+| `4.15.0-20-generic` | 100 | 100 | 4 |
 
-For `5.10.209-android12-9-dirty`, 265 conflicting and
-109 unmapped old rows are no longer reported. Compared to
-the old supported set, 17 addresses were lost and 0 gained.
-The new result covers 6,084 of 56,760 cataloged entries
-(10.72%). No unsupported automatic names were observed on these controls.
+The local `5.10.209-android12-9-dirty` control differs from the official
+5.10.209 builds. The public pack supports 6,084 of 56,760 cataloged
+entries (10.72%). In a **separate** private replay using the
+target map, 7,402 addresses were corroborated (13.04%), including
+56 automatic names. The two counts overlap and must not be added.
+Reversing the donor order reproduced the same private PAT, site list and
+receipt. Digest and length evidence here refers to donors, not proof of
+target function boundaries.
 
 CLI SHA-256: `2c7fcb0505515356e2a80c96b1ab0fb880ca52ba69de184e3bafaf0370f841c8`.
