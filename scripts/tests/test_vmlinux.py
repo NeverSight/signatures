@@ -2,7 +2,9 @@
 
 import gzip
 import hashlib
+import importlib.util
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -84,6 +86,102 @@ class VmlinuxTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "build ID mismatch"):
                 check_image(image, "arm/64", sections, note)
 
+    def test_cli_report_counts_distinct_entries_and_wrong_names(self):
+        from check_vmlinux_matches import score
+        nm = ["1000 0010 T foo", "1000 0010 T alias", "1010 0020 t bar", "1030 0010 D data"]
+        matches = [
+            {"addr": "0x0", "name": "foo", "auto_name": "alias", "func_len": 16},
+            {"addr": "0x0", "name": "alias", "auto_name": "", "func_len": 16},
+            {"addr": "0x10", "name": "foo", "auto_name": "foo", "func_len": 32},
+            {"addr": "0x30", "name": "data", "auto_name": "", "func_len": 16},
+        ]
+        self.assertEqual(score(nm, matches, 0x1000), {
+            "rows": 4, "addresses": 3, "exact_name": 1, "exact_name_and_size": 1,
+            "different_name_rows": 1, "different_size_rows": 0, "unknown_rows": 1,
+            "padded_helper_rows": 0, "auto": 2, "wrong_auto": 1,
+        })
+        matches[2].update(name="bar", func_len=16, auto_name="")
+        stats = score(nm, matches, 0x1000)
+        self.assertEqual(stats["exact_name"], 2)
+        self.assertEqual(stats["exact_name_and_size"], 1)
+        self.assertEqual(stats["different_size_rows"], 1)
+        self.assertEqual(stats["wrong_auto"], 0)
+        # A second matching row at the same address must not hide a wrong size.
+        matches.append(dict(matches[2], func_len=32))
+        stats = score(nm, matches, 0x1000)
+        self.assertEqual(stats["exact_name_and_size"], 2)
+        self.assertEqual(stats["different_size_rows"], 1)
+
+    def test_padded_helper_requires_an_exact_supplement(self):
+        from check_vmlinux_matches import score
+        symbols = ["1000 002C T rb_first"]
+        helper = {"addr": "0x1000", "name": "rb_first", "auto_name": "",
+                  "func_len": 48, "library": "rbtree"}
+        exact = dict(helper, func_len=44, library="vmlinux-test")
+        self.assertEqual(score(symbols, [helper], 0)["different_size_rows"], 1)
+        for pair in ([helper, exact], [exact, helper]):
+            stats = score(symbols, pair, 0)
+            self.assertEqual(stats["different_size_rows"], 0)
+            self.assertEqual(stats["padded_helper_rows"], 1)
+        for bad in (dict(helper, func_len=40), dict(helper, library="vmlinux-other")):
+            self.assertEqual(score(symbols, [exact, bad], 0)["different_size_rows"], 1)
+
+    def test_kernel_matrix(self):
+        # Derive coverage from the kernel banner and arm64 boot header. Neither
+        # an extra label nor a duplicate of the same ELF fills a missing cell.
+        root = SCRIPTS.parent / "linux-kernel"
+        public = json.loads((root.parent / "validation/linux-kernel/sources.json").read_text())
+        builds = set()
+        gki = set()
+        debian = set()
+        for target in TARGETS.values():
+            manifest = json.loads((root / target / "vmlinux.sources.json").read_text())
+            for label, source in manifest["sources"].items():
+                self.assertTrue(source["build_id"], label)
+                self.assertNotIn(source["build_id"], builds)
+                builds.add(source["build_id"])
+                release = source.get("release")
+                self.assertTrue(release, label)
+                self.assertGreater(source["status"].get("emitted", 0), 0, label)
+                if label.startswith("Debian-"):
+                    self.assertTrue(source["image_sha256"], label)
+                    origin = public.pop(label)
+                    self.assertEqual(origin["kind"], "debian")
+                    for key in ("image", "vmlinux"):
+                        self.assertRegex(origin[key]["deb_sha256"], r"^[0-9a-f]{64}$")
+                        self.assertTrue(origin[key]["member"].startswith("./"))
+                    debian.add((target, ".".join(release.split(".")[:2])))
+                elif label.startswith("GKI-"):
+                    self.assertEqual(target, "arm/64")
+                    self.assertTrue(source["image_sha256"], label)
+                    match = re.match(r"(\d+\.\d+)\.\d+-(android\d+)-", release)
+                    self.assertIsNotNone(match, label)
+                    branch = f"{match[2]}-{match[1]}"
+                    size = source["page_size"]
+                    self.assertIn(size, (4096, 16384))
+                    self.assertTrue(label.startswith(f"GKI-{branch}-{size // 1024}k-"), label)
+                    origin = public.pop(label)
+                    self.assertEqual(origin["kind"], "android-ci")
+                    target_name = "kernel_aarch64_16k" if size == 16384 else "kernel_aarch64"
+                    build = label.rsplit("-", 1)[-1]
+                    prefix = f"https://ci.android.com/builds/submitted/{build}/{target_name}/latest/"
+                    for key in ("Image", "vmlinux"):
+                        self.assertEqual(origin[key], prefix + key)
+                    gki.add((branch, size))
+        self.assertFalse(public)
+        for branch in ("android12-5.10", "android13-5.10", "android13-5.15",
+                       "android14-5.15", "android14-6.1"):
+            self.assertIn((branch, 4096), gki)
+        for branch in ("android15-6.6", "android16-6.12", "android17-6.18"):
+            for size in (4096, 16384):
+                self.assertIn((branch, size), gki)
+        for target in TARGETS.values():
+            for series in ("4.19", "5.10", "6.1"):
+                self.assertIn((target, series), debian)
+        for target in ("arm/64", "x86/64"):
+            for series in ("6.12", "7.3"):
+                self.assertIn((target, series), debian)
+
     def test_published_packs(self):
         for target in TARGETS.values():
             root = SCRIPTS.parent / "linux-kernel" / target
@@ -125,7 +223,8 @@ class VmlinuxTests(unittest.TestCase):
         collect_names(names, body, {"actual"})
         self.assertEqual(names[body], set())
 
-    @unittest.skipUnless(shutil.which("clang") and shutil.which("ld.lld"), "needs clang and LLD")
+    @unittest.skipUnless(shutil.which("clang") and shutil.which("ld.lld") and
+                         importlib.util.find_spec("elftools"), "needs clang, LLD and pyelftools")
     def test_linked_elf(self):
         from build_vmlinux import build, load
         asm = """

@@ -17,11 +17,46 @@ independent kinds of evidence (types and code patterns):
   candidates, not proof of a name, source version or prototype. There are
   no wildcard relocations or build-specific address rules.
 * The `vmlinux-*.pat` files supplement those helpers with linked functions
-  from 13 arm64 kernels (5.10 through 7.3) and Debian 6.1 x86-64 and
-  i386 kernels. They cover executable sections, including init and exit
-  code. The files for one target form **one set**. Identical bodies
-  shared across builds are stored under the first source label in sorted
-  order, not repeated in every file. A file name is not a version test.
+  from 30 arm64, five x86-64 and three i386 kernels. They cover
+  executable sections, including init and exit code. The files for one
+  target form **one set**. Identical bodies shared across builds are
+  stored under the first source label in sorted order, not repeated in
+  every file. A file name is not a version test.
+
+## Kernel matrix
+
+The [paired-image results](../reports/linux-kernel.md) distinguish exact
+candidate names from entries that NeverD may name automatically. The
+[public input list](../validation/linux-kernel/sources.json) identifies
+12 Android CI builds and 13 Debian package pairs. The other 13 source
+ELFs are local builds identified by hash in the arm64 manifest. They are
+not prerequisites for using the published patterns. Regenerating with
+only public inputs is a **different corpus**: per-target name agreement,
+uniqueness checks and deduplication depend on the entire input set.
+
+| Public kernel family | Variants |
+| --- | --- |
+| Android 12 / 5.10 | 5.10.198 and 5.10.209, 4 KiB |
+| Android 13 / 5.10 | 5.10.269, 4 KiB |
+| Android 13 and 14 / 5.15 | 5.15.223 and 5.15.216, 4 KiB |
+| Android 14 / 6.1 | 6.1.182, 4 KiB |
+| Android 15 / 6.6, 16 / 6.12, 17 / 6.18 | 4 KiB **and** 16 KiB per branch |
+| Debian arm64 and amd64 | 4.19, 5.10, 6.1, 6.12 and 7.3 |
+| Debian i386 (686-pae) | 4.19, 5.10 and 6.1 |
+
+Use the [Android release index](https://source.android.com/docs/core/architecture/kernel/gki-release-builds)
+to identify the branch. The Android platform release matters: the 5.10
+and 5.15 branches each have two distinct KMI lines. Download both public
+artifacts from the same build and target. A source kit, an export list or
+a matching module ABI CRC does not supply a linked function body.
+
+For Debian, verify the package SHA-256 from the public input list before
+extracting the indicated regular member. Use the uncompressed arm64
+Image or the linked ELF payload inside x86 bzImage, not its compressed
+wrapper. For 7.3 the regular debug member is under the release's modules
+directory, not the symlink under boot. The manifests hash the **unpacked**
+files. Public mirrors can rotate packages; if a package disappears, use
+[Debian Snapshot](https://snapshot.debian.org/) and check its digest.
 
 ## Full vmlinux extraction
 
@@ -74,8 +109,9 @@ EFI header can change `.head.text`; use the corresponding unsigned image,
 not a mask for the changed bytes. Use `-` only for an unpaired input.
 The generator reads the release from `linux_banner` and the arm64 page
 size from the [boot header](https://docs.kernel.org/arch/arm64/booting.html)
-when available. It does not infer them from a file name. Use a fresh output directory and
-replace the complete target supplement, never append to a previous run.
+when available. It does not infer them from a file name. Use a fresh
+output directory and replace the complete target supplement, never
+append to a previous run.
 
 ```sh
 python3 -B scripts/build_vmlinux.py --output /tmp/new/linux-kernel --audit /tmp/audit \
@@ -90,6 +126,27 @@ also copy its matching `rbtree.pat` to the target directory or use
 `--sig-base` with the root of this repository. NeverD compares discovered
 entries, not all offsets. Do not interpret a same-build round trip as
 cross-build coverage.
+
+## Checking the actual matcher
+
+From the repository root, using a paired build and LLVM's `llvm-nm`:
+
+```sh
+neverd sigs /path/to/Image --auto --sig-base "$PWD" --json > /tmp/matches.json
+python3 -B scripts/check_vmlinux_matches.py /path/to/vmlinux /path/to/Image /tmp/matches.json
+```
+
+Use the same linked ELF in place of Image in both commands for x86.
+The checker verifies the source/image pair, then compares addresses
+against independently listed text symbols, keeping aliases. It counts
+distinct addresses, names with a matching symbol size, and automatic
+names separately. It reports a longer legacy rbtree interval separately
+as `padded_helper_rows` only if a vmlinux pattern at the same address
+matches both the same name and the exact ELF size. It exits nonzero for
+an empty result, unknown address, different candidate name, any other
+size discrepancy or incorrect automatic name. A name match
+does not establish the function end or prototype. Always regenerate
+the JSON for the image under test; it contains no input digest.
 
 ## Reproducing the six rbtree helpers
 

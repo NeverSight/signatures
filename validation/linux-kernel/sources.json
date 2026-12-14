@@ -1,0 +1,231 @@
+{
+  "Debian-4.19.249-2-amd64": {
+    "image": {
+      "deb": "https://archive.debian.org/debian/pool/main/l/linux/linux-image-4.19.0-21-amd64-unsigned_4.19.249-2_amd64.deb",
+      "deb_sha256": "c241d3109862fbf4b526afdc72faee4e06cab0f90743acf4be724fafab10235d",
+      "member": "./boot/vmlinuz-4.19.0-21-amd64"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://archive.debian.org/debian/pool/main/l/linux/linux-image-4.19.0-21-amd64-dbg_4.19.249-2_amd64.deb",
+      "deb_sha256": "03c26fff673708748c25a1b261081296ab74ad7a56def288120609195a2cf26d",
+      "member": "./usr/lib/debug/boot/vmlinux-4.19.0-21-amd64"
+    }
+  },
+  "Debian-4.19.249-2-arm64": {
+    "image": {
+      "deb": "https://archive.debian.org/debian/pool/main/l/linux/linux-image-4.19.0-21-arm64-unsigned_4.19.249-2_arm64.deb",
+      "deb_sha256": "36426a4ae68565036cc4effa1a9d7dca5e9e4280f0a3a33aeb38610d13a29b72",
+      "member": "./boot/vmlinuz-4.19.0-21-arm64"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://archive.debian.org/debian/pool/main/l/linux/linux-image-4.19.0-21-arm64-dbg_4.19.249-2_arm64.deb",
+      "deb_sha256": "a2874c0ac57e1f8a7fa5873a1539cec6e152c9a1eb5da9941e0554dfd6b9e633",
+      "member": "./usr/lib/debug/boot/vmlinux-4.19.0-21-arm64"
+    }
+  },
+  "Debian-4.19.249-2-i386": {
+    "image": {
+      "deb": "https://archive.debian.org/debian/pool/main/l/linux/linux-image-4.19.0-21-686-pae-unsigned_4.19.249-2_i386.deb",
+      "deb_sha256": "703fda7c527214e7985dc886b06a83117c6b760fbae4b1fd2fd3d4c2ad9aa72c",
+      "member": "./boot/vmlinuz-4.19.0-21-686-pae"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://archive.debian.org/debian/pool/main/l/linux/linux-image-4.19.0-21-686-pae-dbg_4.19.249-2_i386.deb",
+      "deb_sha256": "706408f6069a9c943889e6dfa2a0df33f8507693983abafceb598a6059f60dd6",
+      "member": "./usr/lib/debug/boot/vmlinux-4.19.0-21-686-pae"
+    }
+  },
+  "Debian-5.10.223-1-amd64": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-32-amd64-unsigned_5.10.223-1_amd64.deb",
+      "deb_sha256": "53a0ada535b8b35b3ee80ead5ab88036591963941c42dff6881bdb741deebead",
+      "member": "./boot/vmlinuz-5.10.0-32-amd64"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-32-amd64-dbg_5.10.223-1_amd64.deb",
+      "deb_sha256": "2ef193197476d3181021f0d9fb0cb3718e1cf31aacc6550ea9b70c6083bfaed7",
+      "member": "./usr/lib/debug/boot/vmlinux-5.10.0-32-amd64"
+    }
+  },
+  "Debian-5.10.223-1-arm64": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-32-arm64-unsigned_5.10.223-1_arm64.deb",
+      "deb_sha256": "8dcc7d1dd1af865cab1e7313bb42a82864d24910f14859ecb0f8738e5cf2da81",
+      "member": "./boot/vmlinuz-5.10.0-32-arm64"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-32-arm64-dbg_5.10.223-1_arm64.deb",
+      "deb_sha256": "50f567bc0ad36738c519f70c32aa776a149a5bbfb68604669081c7ce32642397",
+      "member": "./usr/lib/debug/boot/vmlinux-5.10.0-32-arm64"
+    }
+  },
+  "Debian-5.10.223-1-i386": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-32-686-pae-unsigned_5.10.223-1_i386.deb",
+      "deb_sha256": "80b80fbf4b1b77974f32fff24d4a692e64841b6579a27478f89e33d436ab996e",
+      "member": "./boot/vmlinuz-5.10.0-32-686-pae"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-32-686-pae-dbg_5.10.223-1_i386.deb",
+      "deb_sha256": "8ed667d9754bb72db66f17c3de39725d061bc20e1b676f9415891538fe68c58e",
+      "member": "./usr/lib/debug/boot/vmlinux-5.10.0-32-686-pae"
+    }
+  },
+  "Debian-6.1.176-1-amd64": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-50-amd64-unsigned_6.1.176-1_amd64.deb",
+      "deb_sha256": "439422e41d2dbb840b60b81e3bf5e5955bfa56b7a8c268aec83c9ff882d421e6",
+      "member": "./boot/vmlinuz-6.1.0-50-amd64"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-50-amd64-dbg_6.1.176-1_amd64.deb",
+      "deb_sha256": "432bdac42155219d5ef471cf73b27bc86370c3a9ac441eed79ea1d4cb442c417",
+      "member": "./usr/lib/debug/boot/vmlinux-6.1.0-50-amd64"
+    }
+  },
+  "Debian-6.1.176-1-arm64": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-50-arm64-unsigned_6.1.176-1_arm64.deb",
+      "deb_sha256": "31ba9c41615c6e3a2c5397671ecd169af9822871cf19a6ac711d56b39833bd08",
+      "member": "./boot/vmlinuz-6.1.0-50-arm64"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-50-arm64-dbg_6.1.176-1_arm64.deb",
+      "deb_sha256": "b5f01ec0a57e79688872e432bd21767a3f7faa2f3c5c299fe244eb97c23a6030",
+      "member": "./usr/lib/debug/boot/vmlinux-6.1.0-50-arm64"
+    }
+  },
+  "Debian-6.1.176-1-i386": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-50-686-pae-unsigned_6.1.176-1_i386.deb",
+      "deb_sha256": "db3fd09f60b9af71d41a276c3f6363c4002922a889d2900f1a232566339cc05c",
+      "member": "./boot/vmlinuz-6.1.0-50-686-pae"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-50-686-pae-dbg_6.1.176-1_i386.deb",
+      "deb_sha256": "3531205ddd329e56d53b044fede0249d766500797e8fd66cb2adddb1a1d914fa",
+      "member": "./usr/lib/debug/boot/vmlinux-6.1.0-50-686-pae"
+    }
+  },
+  "Debian-6.12.117-1-amd64": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.12.117+deb13-amd64-unsigned_6.12.117-1_amd64.deb",
+      "deb_sha256": "3b80d047f4d70d5f85d834f370b0e4b1bf689ee958c69018a570319b77f49301",
+      "member": "./boot/vmlinuz-6.12.117+deb13-amd64"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.12.117+deb13-amd64-dbg_6.12.117-1_amd64.deb",
+      "deb_sha256": "92537ddee62d004a3fe316373d75cba68f8eda1fe975b05968ac5dd5848b1ffa",
+      "member": "./usr/lib/debug/boot/vmlinux-6.12.117+deb13-amd64"
+    }
+  },
+  "Debian-6.12.117-1-arm64": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.12.117+deb13-arm64-unsigned_6.12.117-1_arm64.deb",
+      "deb_sha256": "cc5be026b4113d670d4355f719b7a0103297a36e59717e45a89d0fbd985af041",
+      "member": "./boot/vmlinuz-6.12.117+deb13-arm64"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.12.117+deb13-arm64-dbg_6.12.117-1_arm64.deb",
+      "deb_sha256": "63a66278ae5b371e87b683e23b99287d2e5b10fc723600ea1dd0c9458fb80cf2",
+      "member": "./usr/lib/debug/boot/vmlinux-6.12.117+deb13-arm64"
+    }
+  },
+  "Debian-7.3.8-1-amd64": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-binary-unsigned-7.3.8+deb14-amd64_7.3.8-1_amd64.deb",
+      "deb_sha256": "5c40175263eec195ce2f96ea5d9c1579e15eb9a18d8ac74a822c4a8ce1649769",
+      "member": "./usr/lib/modules/7.3.8+deb14-amd64/vmlinuz.unsigned"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-7.3.8+deb14-amd64-dbg_7.3.8-1_amd64.deb",
+      "deb_sha256": "457418c3289fd9a9295e8e738d289a399bc1b0ff33b95da071cd5bf403e64176",
+      "member": "./usr/lib/debug/lib/modules/7.3.8+deb14-amd64/vmlinux"
+    }
+  },
+  "Debian-7.3.8-1-arm64": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-binary-unsigned-7.3.8+deb14-arm64_7.3.8-1_arm64.deb",
+      "deb_sha256": "65815cf65e3fcc1cc6889de61bffdb25596862597489b8a6d6b42ea4f194437a",
+      "member": "./usr/lib/modules/7.3.8+deb14-arm64/vmlinuz.unsigned"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-7.3.8+deb14-arm64-dbg_7.3.8-1_arm64.deb",
+      "deb_sha256": "52241f6a95ed60bb97fa7596f0d60d94f353c81300c0f4241eaf28a7ccffb27c",
+      "member": "./usr/lib/debug/lib/modules/7.3.8+deb14-arm64/vmlinux"
+    }
+  },
+  "GKI-android12-5.10-4k-11524091": {
+    "Image": "https://ci.android.com/builds/submitted/11524091/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/11524091/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android12-5.10-4k-12220661": {
+    "Image": "https://ci.android.com/builds/submitted/12220661/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/12220661/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android13-5.10-4k-16633389": {
+    "Image": "https://ci.android.com/builds/submitted/16633389/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/16633389/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android13-5.15-4k-17090713": {
+    "Image": "https://ci.android.com/builds/submitted/17090713/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/17090713/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android14-5.15-4k-16967605": {
+    "Image": "https://ci.android.com/builds/submitted/16967605/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/16967605/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android14-6.1-4k-17087230": {
+    "Image": "https://ci.android.com/builds/submitted/17087230/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/17087230/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android15-6.6-16k-16736937": {
+    "Image": "https://ci.android.com/builds/submitted/16736937/kernel_aarch64_16k/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/16736937/kernel_aarch64_16k/latest/vmlinux"
+  },
+  "GKI-android15-6.6-4k-16736937": {
+    "Image": "https://ci.android.com/builds/submitted/16736937/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/16736937/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android16-6.12-16k-17208047": {
+    "Image": "https://ci.android.com/builds/submitted/17208047/kernel_aarch64_16k/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/17208047/kernel_aarch64_16k/latest/vmlinux"
+  },
+  "GKI-android16-6.12-4k-17208047": {
+    "Image": "https://ci.android.com/builds/submitted/17208047/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/17208047/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android17-6.18-16k-17093686": {
+    "Image": "https://ci.android.com/builds/submitted/17093686/kernel_aarch64_16k/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/17093686/kernel_aarch64_16k/latest/vmlinux"
+  },
+  "GKI-android17-6.18-4k-17093686": {
+    "Image": "https://ci.android.com/builds/submitted/17093686/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/17093686/kernel_aarch64/latest/vmlinux"
+  }
+}
