@@ -1,36 +1,36 @@
 """Extra evidence for private arm64 projections, never for public PATs."""
 
 from collections import Counter, defaultdict
+from pathlib import Path
 import struct
 
 from build_linux_kernel import MIN_STATED
 from build_vmlinux import reason, sha
 from mapped_alternatives import AlternativeTable
+from mapped_references import (ReferenceIndex, branch_target, check_pairs, consumer,
+                               correspondence)
 
 
-def branch_target(pc, word):
-    # A64 B and BL carry a signed displacement in instruction words.
-    if word & 0x7c000000 != 0x14000000:
-        return None
-    value = word & 0x03ffffff
-    return pc + 4 * ((value ^ 0x02000000) - 0x02000000)
-
-
-def check_body(body, address, image, offset, entries):
+def check_body(body, address, image, offset, entries, compare=None):
     """Explain all differences, including the identities of unchanged external edges."""
     size = len(body)
     if offset + size > len(image.data) or image.data.startswith(body, offset):
         return None
     target = image.data[offset:offset + size]
     changed = 0
+    other = set()
     edges = []
     for pos in range(0, size, 4):
         old = struct.unpack_from("<I", body, pos)[0]
         new = struct.unpack_from("<I", target, pos)[0]
         dest = branch_target(address + pos, old)
         if dest is None:
-            if old != new:
+            if old == new:
+                continue
+            if compare is None or (old & 0x9f000000 != 0x90000000 and consumer(old) is None):
                 return None
+            other.add(pos // 4)
+            changed += 1
             continue
         if old >> 26 != new >> 26:
             return None
@@ -46,12 +46,23 @@ def check_body(body, address, image, offset, entries):
                       "donor_va": hex(dest), "image_offset": hex(landing)})
     if not changed or size - 4 * changed < MIN_STATED:
         return None
-    return {"donor_va": hex(address), "donor_body_sha256": sha(body),
-            "changed_words": changed, "edges": edges}
+    proof = {"donor_va": hex(address), "donor_body_sha256": sha(body),
+             "changed_words": changed, "edges": edges}
+    if other:
+        refs = check_pairs(body, address, target, offset, other, compare)
+        if not refs:
+            return None
+        proof["references"] = refs
+        # Allow paired replay to reconstruct the complete donor body, including
+        # changed branches in a mixed proof, not just trust a word count.
+        proof["changes"] = [[i, struct.unpack_from("<I", body, i)[0]]
+                            for i in range(0, size, 4) if body[i:i+4] != target[i:i+4]]
+    return proof
 
 
-def branch_counts(sites, seen, scope):
-    linked = {a for a in scope if a in sites and "branch_proof" in sites[a]}
+def branch_counts(sites, seen, scope, *, references=False):
+    linked = {a for a in scope if a in sites and "branch_proof" in sites[a]
+              and (not references or "references" in sites[a]["branch_proof"])}
     return {"sites": len(linked), "matched_addresses": len(linked & seen.keys()),
             "automatic": sum(bool(seen.get(a)) for a in linked)}
 
@@ -61,6 +72,8 @@ def branch_arguments(parser):
                         help="verify exact arm64 B/BL destinations in private mapped profiles")
     parser.add_argument("--verify-callee-aliases", action="store_true",
                         help="also verify whole-body callee alias groups (requires --verify-branches)")
+    parser.add_argument("--reference-map", type=Path, metavar="DATA_VAS",
+                        help="verify named ADRP pairs using linked data VAs (requires --verify-branches)")
     parser.add_argument("--alternatives", nargs=2, type=lambda s: int(s, 16),
                         metavar=("START", "END"),
                         help="hex Image offsets of the alternatives table (requires --verify-branches)")
@@ -76,7 +89,9 @@ def evidence_settings(verify_callee_aliases, alternatives):
 
 
 class BranchEvidence:
-    def __init__(self, image, offsets, next_start, verify_callee_aliases, alternatives):
+    def __init__(self, image, offsets, next_start, verify_callee_aliases, alternatives,
+                 references=None):
+        self.references = references
         self.image = image
         self.labels = {name: addrs[0] for name, addrs in offsets.items()
                        if len(addrs) == 1 and len(image.names[addrs[0]]) == 1 and not addrs[0] % 4}
@@ -144,6 +159,9 @@ class BranchEvidence:
         aliases = self.alias_targets(source, counts) if self.alias_offsets is not None else {}
         entries.update(aliases)
         donor_table = None
+        compare = None
+        if self.references is not None and source.objects is not None:
+            compare = correspondence(ReferenceIndex.from_source(source), self.references)
 
         identity = source.metadata["vmlinux_sha256"]
         for idx, pos, size in source.functions:
@@ -153,13 +171,15 @@ class BranchEvidence:
                 continue
             offset, entry = entries[address]
             body = section.data[pos:pos + size]
-            proof = check_body(body, address, self.image, offset, entries)
+            proof = check_body(body, address, self.image, offset, entries, compare)
             if not proof:
                 continue
             sizes = self.proofs[offset]
             # Retain every competing size even when it fails the end check.
             current = sizes.setdefault(size, None)
-            if current and current[0] <= identity:
+            # Prefer the existing branch-only witness regardless of donor order.
+            rank = "references" in proof, identity
+            if current and current[0] <= rank:
                 continue
             end = self.next_start[offset]
             if offset + size != end:
@@ -177,7 +197,7 @@ class BranchEvidence:
                        for j, _, _, n in tail["records"]):
                     continue
                 proof["alternatives"] = tail
-            sizes[size] = identity, entry["callee"], proof
+            sizes[size] = rank, entry["callee"], proof
 
     def supplement(self, starts, exact, claims, bounds):
         """Never rescue a rejected literal or override an exact size or alias."""
@@ -189,7 +209,7 @@ class BranchEvidence:
             size, evidence = next(iter(sizes.items()))
             if not evidence:
                 continue
-            identity, name, proof = evidence
+            (_, identity), name, proof = evidence
             # A proved replacement tail is storage, not part of the PAT.
             body = self.image.data[offset:offset + size]
             # Register only the first copy. A second copy, even unaligned,

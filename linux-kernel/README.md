@@ -230,7 +230,7 @@ exact match or allow wildcards in the PAT.
   label. The target body must occur only once in the whole Image, including
   unaligned positions. The PAT contains **all literal target bytes**.
 
-Two additional checks are independently opt-in and require
+The following additional checks are independently opt-in and require
 `--verify-branches`. Use a new private directory for each comparison.
 
 - `--verify-callee-aliases` also permits a direct **destination** with
@@ -251,6 +251,43 @@ Two additional checks are independently opt-in and require
   sites must be unchanged inside the function. Replacement bytes must
   match and tile the entire gap. No callbacks, overlaps or padding.
   Storage never contributes to PAT length.
+- `--reference-map DATA_VAS` checks address changes in addition to B/BL.
+  Use an independent, complete data map for this **exact** raw Image.
+  The first row is the page-aligned linked VA of `_text` followed by
+  `T _text`. Then include every in-file `R/r/D/d/V/v` label, including
+  aliases and interior labels, once per (address, spelling). Use three
+  whitespace-separated fields: **linked hex VA without 0x**, kind and
+  exact name. Unlike the text map these are not file offsets: objects
+  can contain absolute addresses. A unique `linux_banner` must point to
+  the Image banner. This checks coordinates, not map completeness.
+
+### What the reference check accepts
+
+Only the immediate fields of ADRP and a consuming 64-bit ADD (unshifted)
+or unsigned-offset integer load may differ. The same non-SP register
+must be the page destination, base and overwritten destination. Require
+adjacency or one independent NOP, MOVZ, ADRP or self-consuming ADD/load;
+reject a direct branch into the sequence after ADRP. Resolve both pages
+at the actual instruction PCs, including negative displacements and load
+scaling. Even when only one word changed, prove the pair as a unit.
+
+- Data references must agree on one unambiguous, file-backed ELF
+  `STT_OBJECT`, size and field displacement. Both next data labels must
+  coincide with its end. The entire object must match literally or be
+  entirely zeroes and aligned 64-bit addresses with identical nonzero
+  positions and independently matching named destinations. Every such
+  address must be a data start of the same size or a verified jump slot.
+  No arbitrary changed fields, anonymous strings or name normalization.
+- ADD may address a unique eight-byte slot inside both CFI tables. Require
+  matching names, a mapped donor slot, a real next label and BTI c; B
+  to the same unique eligible named destination. This proves an address:
+  it never treats a jump-table symbol's reported length as a function.
+
+All checks for a caller use the same donor. Keep the original branch-only
+witness when available. No instruction bytes are masked in the resulting
+PAT. No option lifts the competing-size, alias or whole-Image copy veto.
+
+### Private outputs
 
 The tool replays the literal PAT with `neverd sigs --sig-file` and checks
 each result, alias and automatic name before writing:
@@ -260,7 +297,9 @@ each result, alias and automatic name before writing:
   With the option, `branch_check` counts the additional sites, returned
   addresses and automatic names as subsets of the totals. Additional
   switches are recorded as `verify_callee_aliases` and `alternatives`
-  (integer offsets), only when requested.
+  (integer offsets), only when requested. The reference option records
+  `reference_map_sha256` and `reference_check` (a subset of `branch_check`,
+  not extra matches).
 - `sites.jsonl`: one record per corroborated site, including file offset,
   donor length, body digest, a source digest for each spelling and the
   result of replay. Only additional sites have `branch_proof`: donor start
@@ -269,7 +308,10 @@ each result, alias and automatic name before writing:
   `callee` is just the first sorted name; check `callee_aliases`, size and
   digest as well. A proved tail carries `alternatives` with its end, byte
   digest and records [patch offset, storage offset, feature, size] relative
-  to the caller start.
+  to the caller start. A reference proof adds `references` (page and low
+  byte positions, resolved VA and Image offset, object or slot evidence)
+  and `changes` (byte position and original word for every difference).
+  In that mode `changed_words` also includes non-branch changes.
 - `kernel-<image-sha256>.pat`: for this **exact Image only**. Check the
   Image and PAT digests against the receipt before loading it explicitly.
   The PAT format itself does not enforce image identity.
@@ -283,6 +325,8 @@ Run `python3 -B scripts/tests/test_mapped_kernel.py -v` for coverage of
 conflicting lengths, interior labels, shared spellings and failed replays.
 Run `python3 -B scripts/tests/test_mapped_branches.py -v` for the optional
 checks, including changed opcodes, incorrect destinations and literal pools.
+Run `python3 -B scripts/tests/test_mapped_references.py -v` for pair,
+object, address-record and jump-slot checks.
 
 ## Reproducing the six rbtree helpers
 
