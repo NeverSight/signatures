@@ -2,6 +2,7 @@
 """Generate linked Linux rbtree candidates from matching text and symbol inputs."""
 
 import argparse
+import binascii
 from collections import defaultdict
 import hashlib
 import json
@@ -13,22 +14,34 @@ NAMES = {"rb_first", "rb_last", "rb_next", "rb_prev",
          "rb_first_postorder", "rb_next_postorder"}
 TARGETS = {"EM_AARCH64": "arm/64", "EM_X86_64": "x86/64", "EM_386": "x86/32"}
 
+MIN_STATED = 16
+LEADING = 32
+MAX_CRC = 255
+REVERSE = bytes(int(f"{i:08b}"[::-1], 2) for i in range(256))
+
 
 def crc16(data):
-    crc = 0xffff
-    for byte in data:
-        crc ^= byte
-        for _ in range(8):
-            crc = (crc >> 1) ^ (0x8408 if crc & 1 else 0)
-    return ((~crc & 0xff) << 8) | (~crc >> 8 & 0xff)
+    # Reflected CCITT, complemented in byte-stream order. Use the C loop
+    # for the many distinct CRC windows behind shared kernel prologues.
+    crc = binascii.crc_hqx(data.translate(REVERSE), 0xffff) ^ 0xffff
+    return REVERSE[crc >> 8] << 8 | REVERSE[crc & 255]
+
+
+def linked_pattern(body, names, *, literal=False):
+    if not MIN_STATED <= len(body) <= 0xffffffff:
+        raise ValueError(f"unsupported length for {names}: {len(body)}")
+    window = b"" if literal else body[LEADING:LEADING + MAX_CRC]
+    tail = body[LEADING + len(window):]
+    row = (f"{body[:LEADING].hex().upper()} {len(window):02X} {crc16(window):04X} "
+           f"{len(body):04X}" + "".join(f" :0000 {name}" for name in sorted(names)))
+    return row + (" " + tail.hex().upper() if tail else "")
 
 
 def pattern(body, name):
-    if not 32 <= len(body) <= 32 + 255:
+    # The original six-helper audit only checks a fixed prefix and CRC.
+    if not LEADING <= len(body) <= LEADING + MAX_CRC:
         raise ValueError(f"unsupported length for {name}: {len(body)}")
-    tail = body[32:]
-    return (f"{body[:32].hex().upper()} {len(tail):02X} {crc16(tail):04X} "
-            f"{len(body):04X} :0000 {name}")
+    return linked_pattern(body, [name])
 
 
 def functions(lines, base, size, *, check_only=False):

@@ -15,7 +15,11 @@ and native-probe validation.
 
 The [Linux kernel](linux-kernel/README.md) tree supplies a Local Types
 header and linked kernel-only patterns under `linux-kernel/{arm/64,x86/64,x86/32}`.
-Keep them out of ordinary user-space libraries.
+Keep them out of ordinary user-space libraries. Its full vmlinux extracts
+are deduplicated per target; load the directory, not just one build label.
+See the [kernel matrix and measured matches](reports/linux-kernel.md) for
+the separate Android 12/13 5.10 and Android 13/14 5.15 branches, 4 KiB
+and 16 KiB arm64 images, and Debian arm64, amd64 and i386 kernels.
 
 Supported formats: `elf`, `pe`, `macho`. Architectures: `x86` and `arm`, each
 at `32` or `64` bits, so Windows ARM64 images use `pe/arm/64` and Windows
