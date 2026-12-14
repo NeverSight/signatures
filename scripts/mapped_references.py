@@ -61,6 +61,12 @@ class ReferenceIndex:
         self.objects = {}
         self.slots = {}
 
+    def add_object(self, start, data, pos, size):
+        # Zero-filled objects of different sizes can occupy exactly the same
+        # interval up to the next label. Alignment bytes are not evidence.
+        if data.count(0, pos, pos + size) != size:
+            self.objects[start] = data, pos, size
+
     @classmethod
     def from_image(cls, image, base, labels):
         counts = Counter(n for group in (labels, image.names)
@@ -76,7 +82,7 @@ class ReferenceIndex:
         index = cls(labels, image.names, counts, cfi, base)
         for a, end in zip(index.starts, index.starts[1:]):
             if a in index.data and a not in image.names:
-                index.objects[a] = image.data, a, end - a
+                index.add_object(a, image.data, a, end - a)
         starts = sorted(image.names)
         for a, end in zip(starts, starts[1:]):
             if a in index.text and cfi[0] <= a < end <= cfi[1] and end == a + 8:
@@ -115,7 +121,7 @@ class ReferenceIndex:
                 continue
             data, pos, size = sizes[a]
             if a in index.data and a not in text and last_end <= a and a + size == end:
-                index.objects[a] = data, pos, size
+                index.add_object(a, data, pos, size)
             last_end = max(last_end, a + size)
         starts = sorted(text)
         for a, end in zip(starts, starts[1:]):

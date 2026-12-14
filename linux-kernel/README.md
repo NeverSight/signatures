@@ -273,7 +273,9 @@ scaling. Even when only one word changed, prove the pair as a unit.
 
 - Data references must agree on one unambiguous, file-backed ELF
   `STT_OBJECT`, size and field displacement. Both next data labels must
-  coincide with its end. The entire object must match literally or be
+  coincide with the donor-sized end. Exclude all-zero objects, even as
+  address destinations: alignment padding can hide a different size.
+  The entire object must match literally or be
   entirely zeroes and aligned 64-bit addresses with identical nonzero
   positions and independently matching named destinations. Every such
   address must be a data start of the same size or a verified jump slot.

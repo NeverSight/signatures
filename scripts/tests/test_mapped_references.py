@@ -253,6 +253,16 @@ zero:
         new = [page(2), low(0x200), 0xd2800040]
         self.assertIsNone(site(*fixture(old, new)))
 
+    def test_zero_fill_does_not_distinguish_an_object_from_alignment(self):
+        # 304 bytes plus 16 bytes of alignment and a 320-byte array are
+        # indistinguishable in a map containing starts but no ELF sizes.
+        self.assertIsNone(site(*fixture(payload=bytes(320))))
+        image, source, labels = fixture(payload=bytes(8))
+        self.assertIsNone(site(image, source, labels))
+        index = ReferenceIndex.from_image(image, BASE, labels)
+        self.assertIsNone(index.links(0x1100, struct.pack("<Q", BASE + 0x2200)))
+        self.assertIsNone(ReferenceIndex.from_source(source).locate(BASE + 0x1100, 0))
+
     def test_reference_map_uses_linked_coordinates_and_real_banner(self):
         image = ImageCheck(bytes(100) + b"Linux version 5.10\0", {0: {"_text"}}, {})
         header = "100000 T _text\n"
