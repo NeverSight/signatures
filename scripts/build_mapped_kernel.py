@@ -12,11 +12,12 @@ from build_linux_kernel import linked_pattern
 from build_vmlinux import (collect_names, conflicting_patterns, digest, load,
                            load_check, reason, sha)
 from check_vmlinux_matches import candidate_aliases
+from mapped_references import read_reference_map
 from mapped_branches import BranchEvidence, branch_arguments, branch_counts, evidence_settings
 
 
 def project(image, sources, *, verify_branches=False, verify_callee_aliases=False,
-            alternatives=None):
+            alternatives=None, references=None):
     """A map can confirm a spelling, never a body or a length."""
     starts = sorted(image.names)
     next_start = dict(zip(starts, starts[1:] + [len(image.data)]))
@@ -28,9 +29,11 @@ def project(image, sources, *, verify_branches=False, verify_callee_aliases=Fals
     # A cast to a shorter extent is not evidence. Keep competing sizes until
     # every donor has been seen, even if the longer body crosses a label.
     support = defaultdict(dict)
-    if not verify_branches and (verify_callee_aliases or alternatives is not None):
+    if not verify_branches and (verify_callee_aliases or alternatives is not None or
+                                references is not None):
         raise ValueError("extra evidence requires --verify-branches")
-    branches = (BranchEvidence(image, offsets, next_start, verify_callee_aliases, alternatives)
+    branches = (BranchEvidence(image, offsets, next_start, verify_callee_aliases,
+                               alternatives, references)
                 if verify_branches else None)
     for source in sources:
         if source.target != "arm/64":
@@ -105,15 +108,20 @@ def verify_matches(matches, sites):
 
 
 def build(image, offsets, donors, neverd, output, *, verify_branches=False,
-          verify_callee_aliases=False, alternatives=None):
+          verify_callee_aliases=False, alternatives=None, reference_map=None):
     if output.exists():
         raise FileExistsError(f"expected a new private output directory: {output}")
     check = load_check(image, offsets)
     identities = set()
+    options = {"arm64_code": verify_branches}
+    references = None
+    if reference_map is not None:
+        references, map_hash = read_reference_map(check, reference_map)
+        options["arm64_objects"] = True
 
     def inputs():
         for path in donors:
-            source = load("donor", path, None, arm64_code=verify_branches)
+            source = load("donor", path, None, **options)
             identity = source.metadata["vmlinux_sha256"]
             if identity in identities:
                 raise ValueError(f"duplicate donor: {path}")
@@ -121,7 +129,8 @@ def build(image, offsets, donors, neverd, output, *, verify_branches=False,
             yield source
 
     settings = evidence_settings(verify_callee_aliases, alternatives)
-    rows, sites = project(check, inputs(), verify_branches=verify_branches, **settings)
+    rows, sites = project(check, inputs(), verify_branches=verify_branches,
+                          references=references, **settings)
     if not rows:
         raise ValueError("no corroborated whole-body patterns")
     data = ("\n".join(rows) + "\n---\n").encode()
@@ -144,6 +153,11 @@ def build(image, offsets, donors, neverd, output, *, verify_branches=False,
     if verify_branches:
         receipt["branch_check"] = branch_counts(sites, seen, sites)
         receipt.update(settings)
+    if references is not None:
+        if digest(reference_map) != map_hash:
+            raise ValueError("reference map changed during verification")
+        receipt["reference_map_sha256"] = map_hash
+        receipt["reference_check"] = branch_counts(sites, seen, sites, references=True)
     output.mkdir(parents=True)
     (output / name).write_bytes(data)
     with (output / "sites.jsonl").open("w", encoding="utf-8") as stream:
@@ -168,4 +182,5 @@ if __name__ == "__main__":
     print(json.dumps(build(args.image, args.offsets, args.source, args.run, args.output,
                            verify_branches=args.verify_branches,
                            verify_callee_aliases=args.verify_callee_aliases,
-                           alternatives=args.alternatives), indent=2))
+                           alternatives=args.alternatives, reference_map=args.reference_map),
+                     indent=2))

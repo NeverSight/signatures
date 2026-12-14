@@ -51,6 +51,7 @@ class Source:
     cfi: tuple
     metadata: dict
     alternatives: tuple | None = None
+    objects: tuple | None = None
 
 
 def arm64_code_ranges(marks, length):
@@ -66,7 +67,7 @@ def arm64_code_ranges(marks, length):
         yield start, length
 
 
-def symbols(elf, sections, *, arm64_code=False):
+def symbols(elf, sections, *, arm64_code=False, objects=None):
     # Read fixed-width ELF records without materializing millions of mapping
     # symbols. Only STT_FUNC owns a function; a text label is not a boundary.
     table = elf.get_section_by_name(".symtab")
@@ -88,6 +89,19 @@ def symbols(elf, sections, *, arm64_code=False):
         else:
             offset, address, size, info, _, idx = entry
         if idx not in sections:
+            if (objects is not None and idx in objects[0] and info & 15 in (0, 1)
+                    and offset and not strings.startswith((b"$d\0", b"$d."), offset)):
+                end = strings.find(b"\0", offset)
+                if end < 0:
+                    raise ValueError("invalid data symbol string")
+                name = strings[offset:end].decode()
+                owner = objects[0][idx]
+                pos = address - owner.address
+                # Linker labels veto aliases and interior starts but are not objects.
+                length = size if info & 15 == 1 else 0
+                if length and not 0 <= pos < pos + length <= len(owner.data):
+                    raise ValueError(f"data symbol outside {owner.name}: {name}")
+                objects[1].append((idx, pos, length, name))
             # Read the actual kernel banner, not a release inferred from the file
             # name, a format string, or an unrelated string in a debug section.
             if idx and strings.startswith(b"linux_banner\0", offset):
@@ -196,7 +210,7 @@ def check_image(image, target, sections, note):
                     raise ValueError(f"{name} mismatch: {image}")
 
 
-def load(label, path, image, *, arm64_code=False):
+def load(label, path, image, *, arm64_code=False, arm64_objects=False):
     from elftools.elf.elffile import ELFFile
 
     with path.open("rb") as stream:
@@ -210,8 +224,14 @@ def load(label, path, image, *, arm64_code=False):
                     if s["sh_flags"] & 6 == 6 and s["sh_type"] == "SHT_PROGBITS"}
         if len({s.name for s in sections.values()}) != len(sections):
             raise ValueError(f"duplicate executable sections: {path}")
+        objects = None
+        if arm64_objects and target == "arm/64":
+            data = {i: Section(s.name, s["sh_addr"], s.data())
+                    for i, s in enumerate(elf.iter_sections())
+                    if s["sh_flags"] & 6 == 2 and s["sh_type"] == "SHT_PROGBITS"}
+            objects = data, []
         functions, cfi, release = symbols(
-            elf, sections, arm64_code=arm64_code and target == "arm/64")
+            elf, sections, arm64_code=arm64_code and target == "arm/64", objects=objects)
         note = build_note(elf)
         alternatives = None
         if arm64_code and target == "arm/64":
@@ -229,7 +249,7 @@ def load(label, path, image, *, arm64_code=False):
         head = next((s.data for s in sections.values() if s.name == ".head.text"), b"")
         if head[56:60] == b"ARM\x64":
             meta["page_size"] = (None, 4096, 16384, 65536)[(head[24] >> 1) & 3]
-    return Source(label, target, sections, functions, cfi, meta, alternatives)
+    return Source(label, target, sections, functions, cfi, meta, alternatives, objects)
 
 
 def reason(source, address, size):
