@@ -1,11 +1,11 @@
 {
-  "patterns": 236999,
-  "rbtree_sha256": "df2f3e18b22dbba1c0f49025b9a143270303b3e4c4ae4ccd0c309559644cc8ac",
+  "patterns": 279492,
+  "rbtree_sha256": "715a2ebf4846ddcdcbb627b0b14befaeb4e8b601b800d4df8d2e246ae7491768",
   "sources": {
     "Debian-4.19.249-2-amd64": {
       "build_id": "a7a79923740cd45a37137a49e4f3ab5c44003331",
-      "bytes": 9553599,
-      "crc_promotions": 1,
+      "bytes": 16896072,
+      "crc_collisions": 1,
       "extents": 39291,
       "file": "vmlinux-Debian-4.19.249-2-amd64.pat",
       "function_symbols": 39393,
@@ -18,7 +18,7 @@
         ".init.text": "9db4ce0d516dbe795cc756c3e9b322877123c7d0bfd7bb76fb6c9919b2ed9b71",
         ".text": "2bf6462194ff19869cc54070245dc69390897776e76a533d6e2ad49a4913d457"
       },
-      "sha256": "b566fc00de8e19ae28459c071fb15b70ca362b8316976c7f98412787c4727d4c",
+      "sha256": "73d19bb47d2facec41f39fe342a0fc824e15e1977537a41b8cedf8fe6b4e5aca",
       "status": {
         "collision": 4,
         "emitted": 36283,
@@ -31,8 +31,8 @@
     },
     "Debian-5.10.223-1-amd64": {
       "build_id": "ad88061a5204bed40b632d94429548b7975f22e4",
-      "bytes": 11899454,
-      "crc_promotions": 0,
+      "bytes": 20864190,
+      "crc_collisions": 0,
       "extents": 44750,
       "file": "vmlinux-Debian-5.10.223-1-amd64.pat",
       "function_symbols": 44819,
@@ -45,19 +45,45 @@
         ".init.text": "b8bb79d566a68ab640ae6dc9e5adc0cd367c43bd7d199c07739892cd946d20e8",
         ".text": "c712ae202291ee2d838956892ef71ac495a8847926496c35a0ece87fd20bc949"
       },
-      "sha256": "079f92e8ef611cc00a6923a16c1bc373fe4b31926a0242cdd9ac0792d88164d8",
+      "sha256": "e0b2e056cdedfe632d87895352c7e8e221b23c0d4837a08983d021089f349db7",
       "status": {
-        "collision": 2,
-        "emitted": 41365,
+        "collision": 3,
+        "emitted": 41364,
         "name_conflict": 49,
         "short": 3334
       },
       "vmlinux_sha256": "32c0d93ffcc41d652a26276806d9a6694e744399610c0e013e130e8f0055a723"
     },
+    "Debian-6.1.170-3-cloud-amd64": {
+      "build_id": "4f61d8f6405b1c6eed15a7a3e2e27067394202d3",
+      "bytes": 22973190,
+      "crc_collisions": 0,
+      "extents": 46252,
+      "file": "vmlinux-Debian-6.1.170-3-cloud-amd64.pat",
+      "function_symbols": 46320,
+      "image_sha256": "ede0ebab818d5a0f514409f8ee7461c2970865d9b4bc5c31466d3c422cf3de57",
+      "release": "6.1.0-47-cloud-amd64",
+      "sections": {
+        ".altinstr_aux": "ca7202f731c2ce7d660701a35d154ba8d314b922a2165839294393ea9514e8cd",
+        ".altinstr_replacement": "764154c3a76ac3eeca5e9250f5ac84cef2a7b198684076249b004064c3cd0920",
+        ".exit.text": "a190a9ad6625aa41ab3715a12335e53b6ddc420e7b354a16d8d7ee6e217b3a3e",
+        ".init.text": "82d9a8ed2e58d799fe2498a50b10b6cfc96c321c57da307f190a7d2aaca08d90",
+        ".text": "aeef7a4947e14c7139460a4b0fa1c52ece632115a3898d9b6ce88dabdf164990"
+      },
+      "sha256": "6471141ba6c4ad96d1f987e235cb43518748591a15ae843528ab2c1a566dedfd",
+      "status": {
+        "collision": 2,
+        "emitted": 42529,
+        "shared": 6,
+        "short": 3714,
+        "zero_size": 1
+      },
+      "vmlinux_sha256": "faf59fd21881ac99bddb51434beb9ffeeecd73fd511bfd08dc2bd98c77f750d4"
+    },
     "Debian-6.1.176-1-amd64": {
       "build_id": "06f8bde30046985060c60820f7a11515a33afb06",
-      "bytes": 13627928,
-      "crc_promotions": 0,
+      "bytes": 23682335,
+      "crc_collisions": 0,
       "extents": 49274,
       "file": "vmlinux-Debian-6.1.176-1-amd64.pat",
       "function_symbols": 49347,
@@ -70,12 +96,12 @@
         ".init.text": "34cc6074be1ca078ca94ec0211e06992ae684885592652c2c709337687b3fe1c",
         ".text": "dfea0157f3586eeeda1b50aff2b1fcfe8167397dc31063752de1ef5e4d900ae3"
       },
-      "sha256": "6fe624736283b7d2a40334a945a6146a65133338c98e09446da42b466cacd64c",
+      "sha256": "9fddb39ec80c1d81f77c039c9b485b819575f3db5d581bf113714fd7ffb82d90",
       "status": {
         "collision": 2,
-        "emitted": 45470,
+        "emitted": 45435,
         "existing": 2,
-        "shared": 7,
+        "shared": 42,
         "short": 3792,
         "zero_size": 1
       },
@@ -83,8 +109,8 @@
     },
     "Debian-6.12.117-1-amd64": {
       "build_id": "b1d7a9114053a488ef493f85f85e9fc75ba9f632",
-      "bytes": 16629694,
-      "crc_promotions": 0,
+      "bytes": 28321401,
+      "crc_collisions": 0,
       "extents": 110633,
       "file": "vmlinux-Debian-6.12.117-1-amd64.pat",
       "function_symbols": 110781,
@@ -97,7 +123,7 @@
         ".init.text": "79fda15b7af2af97891682c46a6a6261390e7d824aa22ccd80e9c37beb36e4a2",
         ".text": "5702a243edfdf90ad244fa0856c73ef0e0976b6f09bb7531d281c65af6b74a75"
       },
-      "sha256": "bfa048ec0f25f81d12d66533fde544b6f75fecbc6a8c34c9fcd2115379ea19af",
+      "sha256": "cbe7329cb6aade9a2f0fff87e9a09391adf570ff282fad92bc0b3f0b6a6af8b5",
       "status": {
         "emitted": 52564,
         "name_conflict": 51770,
@@ -109,8 +135,8 @@
     },
     "Debian-7.3.8-1-amd64": {
       "build_id": "6b000e00600730bea2c229f70854ab8527627681",
-      "bytes": 22334923,
-      "crc_promotions": 0,
+      "bytes": 36913918,
+      "crc_collisions": 0,
       "extents": 127382,
       "file": "vmlinux-Debian-7.3.8-1-amd64.pat",
       "function_symbols": 127460,
@@ -124,7 +150,7 @@
         ".init.text": "64f525b74a18bb493c94ad8e204b7c6ed871a09bcf23c2faddcbbc91dd1d9630",
         ".text": "c762303172531522a1e582f0e46720b2bf62c3384f2c25966e61e08fbb097454"
       },
-      "sha256": "7bf0a73e2a317841a31a684d2a2045efab628feb21f87dd621245377974c6e9e",
+      "sha256": "523e15d61b340f18e04329570b098776c5c470dad9fe80467b82bf3549b75f8a",
       "status": {
         "collision": 2,
         "emitted": 61317,
@@ -136,5 +162,6 @@
       "vmlinux_sha256": "92a2be5d224511ac9edacbf79dda946a5fe88f5d589b3f5c98529c90db519f32"
     }
   },
-  "target": "x86/64"
+  "target": "x86/64",
+  "verified_rbtree_patterns": 2
 }

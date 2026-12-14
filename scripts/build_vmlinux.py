@@ -210,22 +210,54 @@ def collect_names(claims, body, names):
         claims[body] = set(names)
 
 
-def conflicting_patterns(bodies, regions):
-    # Test the compact PAT predicate at every byte, not just at symbol starts.
-    # Literal-tail promotion below is strictly stronger than this audit.
+@dataclass
+class ImageCheck:
+    data: bytes
+    names: dict
+    metadata: dict
+
+
+def load_check(image, offsets):
+    """Read a veto-only raw Image and a text map in file-offset coordinates."""
+    data = image.read_bytes()
+    if data[56:60] != b"ARM\x64":
+        raise ValueError(f"expected arm64 Image: {image}")
+    names = defaultdict(set)
+    with offsets.open(encoding="utf-8") as lines:
+        for line_number, line in enumerate(lines, 1):
+            fields = line.split()
+            if (len(fields) != 3 or not re.fullmatch(r"[0-9a-fA-F]+", fields[0]) or
+                    fields[1] not in ("t", "T", "w", "W") or not fields[2].isprintable()):
+                raise ValueError(f"{offsets}:{line_number}: expected hex offset, text kind, name")
+            address = int(fields[0], 16)
+            if address >= len(data):
+                raise ValueError(f"{offsets}:{line_number}: offset outside Image")
+            names[address].add(fields[2])
+    if len(names) < 2 or "_text" not in names.get(0, ()):
+        raise ValueError(f"expected _text at zero and nonzero text offsets: {offsets}")
+    return ImageCheck(data, dict(names), {"image_sha256": sha(data), "map_sha256": digest(offsets),
+                                          "addresses": len(names)})
+
+
+def conflicting_patterns(claims, regions, checks=()):
+    # Audit every byte, not just symbol starts. Track where compact PATs
+    # would collide, but only literal matches can disqualify a body.
     # The first 16 bytes index possible prefix widths. A common prologue
     # requires one CRC per window length, not one per function.
     widths = defaultdict(set)
     windows = defaultdict(set)
     buckets = defaultdict(list)
-    for body in bodies:
+    for body, names in claims.items():
+        if not names:
+            continue
         lead = body[:LEADING]
         window = body[LEADING:LEADING + MAX_CRC]
         widths[lead[:MIN_STATED]].add(len(lead))
         windows[lead].add(len(window))
         buckets[lead, len(window), crc16(window)].append(body)
-    rejected, promote = set(), set()
-    for text, bounds in regions:
+    rejected, crc_only = set(), set()
+
+    def literal_hits(text):
         for pos in range(len(text) - MIN_STATED + 1):
             sizes = widths.get(text[pos:pos + MIN_STATED])
             if not sizes:
@@ -243,15 +275,27 @@ def conflicting_patterns(bodies, regions):
                         if not text.startswith(body[width + count:], after + count):
                             continue
                         if not text.startswith(body, pos):
-                            # A CRC-only collision can be resolved without weakening the
-                            # predicate: store the complete window as literal bytes.
-                            promote.add(body)
-                        elif (pos, len(body)) not in bounds:
-                            rejected.add(body)
-    return rejected, promote - rejected
+                            crc_only.add(body)
+                        else:
+                            yield pos, body
+
+    for text, bounds in regions:
+        for pos, body in literal_hits(text):
+            if (pos, len(body)) not in bounds:
+                rejected.add(body)
+    for check in checks:
+        # Maps provide no size proof and never donate a name or an extent.
+        # Every occurrence has to support every advertised spelling.
+        vetoes = 0
+        for pos, body in literal_hits(check.data):
+            if not claims[body].issubset(check.names.get(pos, ())):
+                rejected.add(body)
+                vetoes += 1
+        check.metadata["veto_occurrences"] = vetoes
+    return rejected, crc_only - rejected
 
 
-def inventory(sources):
+def inventory(sources, checks):
     claims = {}
     regions = []
     for source in sources:
@@ -264,24 +308,15 @@ def inventory(sources):
         for idx, section in source.sections.items():
             regions.append((section.data, valid[idx]))
     print(f"Checking {len(claims)} distinct linked bodies", flush=True)
-    collisions, promote = conflicting_patterns(
-        (body for body, names in claims.items() if names), regions)
-    print(f"Requiring literal bytes for {len(promote)} CRC collisions", flush=True)
-    return claims, collisions, promote
+    collisions, crc_only = conflicting_patterns(claims, regions, checks)
+    print(f"Found {len(crc_only)} bodies with CRC-only collisions", flush=True)
+    return claims, collisions, crc_only
 
 
-def vmlinux_pattern(body, names, shared_leads, promote):
-    # With a common prologue and no literal tail, a 16-bit CRC alone
-    # distinguishes the remaining instructions from another linked build.
-    literal = body in promote or (
-        LEADING < len(body) <= LEADING + MAX_CRC and body[:LEADING] in shared_leads)
-    return linked_pattern(body, names, literal=literal)
-
-
-def emit(source, claims, collisions, shared_leads, promote, existing, emitted, output, audit):
+def emit(source, claims, collisions, crc_only, existing, emitted, output, audit):
     counts = Counter()
     rows = []
-    promoted = 0
+    crc_collisions = 0
     with gzip.open(audit / f"{source.label}.tsv.gz", "wt", encoding="utf-8", compresslevel=1) as log:
         print("section\tva\tsize\tsha256\tstatus\tnames", file=log)
         for (idx, start, size), names in sorted(source.functions.items()):
@@ -297,21 +332,21 @@ def emit(source, claims, collisions, shared_leads, promote, existing, emitted, o
                 elif body in emitted:
                     status = "shared"
                 else:
-                    if linked_pattern(body, claims[body]) in existing:
-                        if body in promote:
-                            raise ValueError("CRC collision in base rbtree pack")
+                    row = linked_pattern(body, claims[body])
+                    if row in existing:
+                        existing[row] = True
                         status = "existing"
                     else:
                         status = "emitted"
-                        rows.append(vmlinux_pattern(body, claims[body], shared_leads, promote))
-                        promoted += body in promote
+                        rows.append(row)
+                        crc_collisions += body in crc_only
                         emitted.add(body)
             counts[status] += 1
             print(section.name, f"{address:x}", size, sha(body) if size else "-", status,
                   json.dumps(sorted(names), separators=(",", ":")), sep="\t", file=log)
     meta = source.metadata
     meta["status"] = dict(counts)
-    meta["crc_promotions"] = promoted
+    meta["crc_collisions"] = crc_collisions
     if rows:
         pack = output / f"vmlinux-{source.label}.pat"
         pack.write_bytes(("\n".join(sorted(rows)) + "\n---\n").encode())
@@ -319,7 +354,7 @@ def emit(source, claims, collisions, shared_leads, promote, existing, emitted, o
     print(source.label, dict(counts), flush=True)
 
 
-def build(sources, output, audit):
+def build(sources, output, audit, check_maps=()):
     targets = defaultdict(list)
     seen = set()
     for label, path, image in sorted(sources):
@@ -329,6 +364,8 @@ def build(sources, output, audit):
         source = load(label, Path(path), None if image == "-" else Path(image))
         print(f"{label}: {source.target}, {len(source.functions)} extents", flush=True)
         targets[source.target].append(source)
+    if check_maps and "arm/64" not in targets:
+        raise ValueError("--check-map requires an arm64 source")
     audit.mkdir(parents=True, exist_ok=True)
     for target, inputs in targets.items():
         dest = output / target
@@ -336,24 +373,41 @@ def build(sources, output, audit):
             raise ValueError(f"regenerate into a clean directory: {dest}")
         dest.mkdir(parents=True, exist_ok=True)
         base = Path(__file__).resolve().parents[1] / "linux-kernel" / target / "rbtree.pat"
-        existing = set(base.read_text().splitlines())
-        claims, collisions, promote = inventory(inputs)
-        leads = Counter(body[:LEADING] for body in claims if len(body) >= LEADING)
-        shared_leads = {lead for lead, uses in leads.items() if uses > 1}
+        # Deduplication is not a waiver. Record only helpers that passed
+        # the same checks as newly emitted bodies. Subsets can verify fewer.
+        existing = dict.fromkeys(base.read_text().splitlines(), False)
+        checks = []
+        if target == "arm/64":
+            seen_images = {s.metadata["image_sha256"] for s in inputs}
+            for image, offsets in sorted(check_maps):
+                check = load_check(Path(image), Path(offsets))
+                image_hash = check.metadata["image_sha256"]
+                if image_hash in seen_images:
+                    raise ValueError(f"duplicate source or check image: {image}")
+                seen_images.add(image_hash)
+                checks.append(check)
+            checks.sort(key=lambda c: c.metadata["image_sha256"])
+        claims, collisions, crc_only = inventory(inputs, checks)
         emitted = set()
         for source in inputs:
-            emit(source, claims, collisions, shared_leads, promote, existing, emitted, dest, audit)
+            emit(source, claims, collisions, crc_only, existing, emitted, dest, audit)
         report = {"target": target, "rbtree_sha256": digest(base),
+                  "verified_rbtree_patterns": sum(existing.values()),
                   "patterns": len(emitted), "sources": {s.label: s.metadata for s in inputs}}
+        if checks:
+            report["check_maps"] = [check.metadata for check in checks]
         (dest / "vmlinux.sources.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-        del claims, emitted, collisions, leads, shared_leads, promote
+        del claims, emitted, collisions, crc_only
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", action="append", nargs=3, required=True,
                         metavar=("LABEL", "VMLINUX", "IMAGE_OR_DASH"))
+    parser.add_argument("--check-map", action="append", nargs=2, default=[],
+                        metavar=("ARM64_IMAGE", "TEXT_OFFSETS"),
+                        help="reject conflicting arm64 patterns; never import check-map names")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--audit", required=True, type=Path)
     args = parser.parse_args()
-    build(args.source, args.output, args.audit)
+    build(args.source, args.output, args.audit, args.check_map)

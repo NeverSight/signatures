@@ -27,21 +27,14 @@ def crc16(data):
     return REVERSE[crc >> 8] << 8 | REVERSE[crc & 255]
 
 
-def linked_pattern(body, names, *, literal=False):
+def linked_pattern(body, names):
     if not MIN_STATED <= len(body) <= 0xffffffff:
         raise ValueError(f"unsupported length for {names}: {len(body)}")
-    window = b"" if literal else body[LEADING:LEADING + MAX_CRC]
-    tail = body[LEADING + len(window):]
-    row = (f"{body[:LEADING].hex().upper()} {len(window):02X} {crc16(window):04X} "
-           f"{len(body):04X}" + "".join(f" :0000 {name}" for name in sorted(names)))
-    return row + (" " + tail.hex().upper() if tail else "")
-
-
-def pattern(body, name):
-    # The original six-helper audit only checks a fixed prefix and CRC.
-    if not LEADING <= len(body) <= LEADING + MAX_CRC:
-        raise ValueError(f"unsupported length for {name}: {len(body)}")
-    return linked_pattern(body, [name])
+    # Equal CRCs are possible even with an identical prefix, tail, name
+    # and size. State the entire body, never a checksum-only window.
+    row = (f"{body[:LEADING].hex().upper()} 00 0000 {len(body):04X}"
+           + "".join(f" :0000 {name}" for name in sorted(names)))
+    return row + (" " + body[LEADING:].hex().upper() if len(body) > LEADING else "")
 
 
 def functions(lines, base, size, *, check_only=False):
@@ -104,14 +97,12 @@ def collisions(patterns, text, bounds):
     # Check every possible start, not just the named functions. A prefix
     # match is also ambiguous if a shorter record matches a longer body.
     for body, name in patterns.items():
-        start = text.find(body[:32])
+        start = text.find(body)
         while start >= 0:
-            end = start + len(body)
-            if (end <= len(text) and (start, end) != bounds.get(name)
-                    and crc16(text[start + 32:end]) == crc16(body[32:])):
+            if (start, start + len(body)) != bounds.get(name):
                 yield body
                 break
-            start = text.find(body[:32], start + 1)
+            start = text.find(body, start + 1)
 
 
 def build(sources, checks, output):
@@ -136,16 +127,16 @@ def build(sources, checks, output):
                 body = text[start:end]
                 if patterns.setdefault(body, name) != name:
                     raise ValueError(f"conflicting names for {name}")
-                rows.append(pattern(body, name))
+                rows.append(linked_pattern(body, [name]))
             records[label] = {"text_sha256": hashlib.sha256(text).hexdigest(),
                               "patterns": rows}
-        rejected = {pattern(body, patterns[body])
+        rejected = {linked_pattern(body, [patterns[body]]): patterns[body]
                     for text, bounds in (inputs | audit[target]).values()
                     for body in collisions(patterns, text, bounds)}
         for entry in records.values():
             rows = entry["patterns"]
             entry["patterns"] = [row for row in rows if row not in rejected]
-            entry["ambiguous"] = [row.split()[-1] for row in rows if row in rejected]
+            entry["ambiguous"] = [rejected[row] for row in rows if row in rejected]
         dest = output / target
         dest.mkdir(parents=True, exist_ok=True)
         lines = sorted({row for entry in records.values() for row in entry["patterns"]})

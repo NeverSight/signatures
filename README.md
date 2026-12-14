@@ -20,6 +20,8 @@ are deduplicated per target; load the directory, not just one build label.
 See the [kernel matrix and measured matches](reports/linux-kernel.md) for
 the separate Android 12/13 5.10 and Android 13/14 5.15 branches, 4 KiB
 and 16 KiB arm64 images, and Debian arm64, amd64 and i386 kernels.
+For a paired image, [verify every reported name, alias and function size](linux-kernel/README.md#checking-the-actual-matcher)
+before relying on cross-build candidates.
 
 Supported formats: `elf`, `pe`, `macho`. Architectures: `x86` and `arm`, each
 at `32` or `64` bits, so Windows ARM64 images use `pe/arm/64` and Windows

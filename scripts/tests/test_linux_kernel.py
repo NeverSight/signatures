@@ -44,7 +44,8 @@ class LinuxKernelTests(unittest.TestCase):
             rows = set()
             for source in sources["sources"].values():
                 self.assertRegex(source["text_sha256"], "^[a-f0-9]{64}$")
-                included = {s.split()[-1] for s in source["patterns"]}
+                # The PAT public name follows :0000, before any literal tail.
+                included = {s.split()[5] for s in source["patterns"]}
                 self.assertTrue(included.isdisjoint(source["ambiguous"]))
                 self.assertEqual(included | set(source["ambiguous"]), kernel.NAMES)
                 rows.update(source["patterns"])

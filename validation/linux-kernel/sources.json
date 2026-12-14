@@ -77,6 +77,45 @@
       "member": "./usr/lib/debug/boot/vmlinux-5.10.0-32-686-pae"
     }
   },
+  "Debian-6.1.170-3-cloud-amd64": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-47-cloud-amd64-unsigned_6.1.170-3_amd64.deb",
+      "deb_sha256": "554cf5c453f93c86d9af849d98f21826fe9ea3d0eeec6a5c6ed603a5788ff054",
+      "member": "./boot/vmlinuz-6.1.0-47-cloud-amd64"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-47-cloud-amd64-dbg_6.1.170-3_amd64.deb",
+      "deb_sha256": "7ad48c59de359b78ceec77ab8330fbfa982360c674444a1df7be8eaf11d3863b",
+      "member": "./usr/lib/debug/boot/vmlinux-6.1.0-47-cloud-amd64"
+    }
+  },
+  "Debian-6.1.170-3-cloud-arm64": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-47-cloud-arm64-unsigned_6.1.170-3_arm64.deb",
+      "deb_sha256": "dde73c3da16c414fa4f789b75f02c902db045b02c8aed32353ce30e6515e4522",
+      "member": "./boot/vmlinuz-6.1.0-47-cloud-arm64"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-47-cloud-arm64-dbg_6.1.170-3_arm64.deb",
+      "deb_sha256": "0d6faa93405d571ba061bda1440e2c237e54487d8b98e87cfc758c2d06652074",
+      "member": "./usr/lib/debug/boot/vmlinux-6.1.0-47-cloud-arm64"
+    }
+  },
+  "Debian-6.1.170-3-i386": {
+    "image": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-47-686-pae-unsigned_6.1.170-3_i386.deb",
+      "deb_sha256": "2645dcbbab250ec2694044e5cb1c3979270f9f20c90494f298311a50986f9750",
+      "member": "./boot/vmlinuz-6.1.0-47-686-pae"
+    },
+    "kind": "debian",
+    "vmlinux": {
+      "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-47-686-pae-dbg_6.1.170-3_i386.deb",
+      "deb_sha256": "666c2f59927c6adbf51e126cfcbf8dd56c339a2ba600683a46a7b16346c74344",
+      "member": "./usr/lib/debug/boot/vmlinux-6.1.0-47-686-pae"
+    }
+  },
   "Debian-6.1.176-1-amd64": {
     "image": {
       "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-6.1.0-50-amd64-unsigned_6.1.176-1_amd64.deb",
@@ -178,25 +217,55 @@
     "kind": "android-ci",
     "vmlinux": "https://ci.android.com/builds/submitted/12220661/kernel_aarch64/latest/vmlinux"
   },
+  "GKI-android12-5.10-4k-13656953": {
+    "Image": "https://ci.android.com/builds/submitted/13656953/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/13656953/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android13-5.10-4k-13792087": {
+    "Image": "https://ci.android.com/builds/submitted/13792087/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/13792087/kernel_aarch64/latest/vmlinux"
+  },
   "GKI-android13-5.10-4k-16633389": {
     "Image": "https://ci.android.com/builds/submitted/16633389/kernel_aarch64/latest/Image",
     "kind": "android-ci",
     "vmlinux": "https://ci.android.com/builds/submitted/16633389/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android13-5.15-4k-16251464": {
+    "Image": "https://ci.android.com/builds/submitted/16251464/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/16251464/kernel_aarch64/latest/vmlinux"
   },
   "GKI-android13-5.15-4k-17090713": {
     "Image": "https://ci.android.com/builds/submitted/17090713/kernel_aarch64/latest/Image",
     "kind": "android-ci",
     "vmlinux": "https://ci.android.com/builds/submitted/17090713/kernel_aarch64/latest/vmlinux"
   },
+  "GKI-android14-5.15-4k-15768021": {
+    "Image": "https://ci.android.com/builds/submitted/15768021/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/15768021/kernel_aarch64/latest/vmlinux"
+  },
   "GKI-android14-5.15-4k-16967605": {
     "Image": "https://ci.android.com/builds/submitted/16967605/kernel_aarch64/latest/Image",
     "kind": "android-ci",
     "vmlinux": "https://ci.android.com/builds/submitted/16967605/kernel_aarch64/latest/vmlinux"
   },
+  "GKI-android14-6.1-4k-16362431": {
+    "Image": "https://ci.android.com/builds/submitted/16362431/kernel_aarch64/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/16362431/kernel_aarch64/latest/vmlinux"
+  },
   "GKI-android14-6.1-4k-17087230": {
     "Image": "https://ci.android.com/builds/submitted/17087230/kernel_aarch64/latest/Image",
     "kind": "android-ci",
     "vmlinux": "https://ci.android.com/builds/submitted/17087230/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android15-6.6-16k-15768211": {
+    "Image": "https://ci.android.com/builds/submitted/15768211/kernel_aarch64_16k/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/15768211/kernel_aarch64_16k/latest/vmlinux"
   },
   "GKI-android15-6.6-16k-16736937": {
     "Image": "https://ci.android.com/builds/submitted/16736937/kernel_aarch64_16k/latest/Image",
@@ -208,6 +277,11 @@
     "kind": "android-ci",
     "vmlinux": "https://ci.android.com/builds/submitted/16736937/kernel_aarch64/latest/vmlinux"
   },
+  "GKI-android16-6.12-16k-16367734": {
+    "Image": "https://ci.android.com/builds/submitted/16367734/kernel_aarch64_16k/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/16367734/kernel_aarch64_16k/latest/vmlinux"
+  },
   "GKI-android16-6.12-16k-17208047": {
     "Image": "https://ci.android.com/builds/submitted/17208047/kernel_aarch64_16k/latest/Image",
     "kind": "android-ci",
@@ -217,6 +291,11 @@
     "Image": "https://ci.android.com/builds/submitted/17208047/kernel_aarch64/latest/Image",
     "kind": "android-ci",
     "vmlinux": "https://ci.android.com/builds/submitted/17208047/kernel_aarch64/latest/vmlinux"
+  },
+  "GKI-android17-6.18-16k-16245911": {
+    "Image": "https://ci.android.com/builds/submitted/16245911/kernel_aarch64_16k/latest/Image",
+    "kind": "android-ci",
+    "vmlinux": "https://ci.android.com/builds/submitted/16245911/kernel_aarch64_16k/latest/vmlinux"
   },
   "GKI-android17-6.18-16k-17093686": {
     "Image": "https://ci.android.com/builds/submitted/17093686/kernel_aarch64_16k/latest/Image",

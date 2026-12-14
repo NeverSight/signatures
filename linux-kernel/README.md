@@ -12,12 +12,13 @@ independent kinds of evidence (types and code patterns):
   the header but require unpacking for code signatures.
 * The `rbtree.pat` files cover linked variants of six traversal helpers
   from [Linux lib/rbtree.c](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/lib/rbtree.c).
-  The 32-byte prefix and CRC cover the linked extent, including any
-  alignment before the next text symbol for a stripped build. These are
+  Literal bytes cover the entire linked extent. The stripped Debian
+  intervals have also been checked against ELF sizes. Alignment before
+  the next symbol is not part of the match. These are
   candidates, not proof of a name, source version or prototype. There are
   no wildcard relocations or build-specific address rules.
 * The `vmlinux-*.pat` files supplement those helpers with linked functions
-  from 30 arm64, five x86-64 and three i386 kernels. They cover
+  from 39 arm64, six x86-64 and four i386 kernels. They cover
   executable sections, including init and exit code. The files for one
   target form **one set**. Identical bodies shared across builds are
   stored under the first source label in sorted order, not repeated in
@@ -28,7 +29,7 @@ independent kinds of evidence (types and code patterns):
 The [paired-image results](../reports/linux-kernel.md) distinguish exact
 candidate names from entries that NeverD may name automatically. The
 [public input list](../validation/linux-kernel/sources.json) identifies
-12 Android CI builds and 13 Debian package pairs. The other 13 source
+20 Android CI builds and 16 Debian package pairs. The other 13 source
 ELFs are local builds identified by hash in the arm64 manifest. They are
 not prerequisites for using the published patterns. Regenerating with
 only public inputs is a **different corpus**: per-target name agreement,
@@ -36,13 +37,14 @@ uniqueness checks and deduplication depend on the entire input set.
 
 | Public kernel family | Variants |
 | --- | --- |
-| Android 12 / 5.10 | 5.10.198 and 5.10.209, 4 KiB |
-| Android 13 / 5.10 | 5.10.269, 4 KiB |
-| Android 13 and 14 / 5.15 | 5.15.223 and 5.15.216, 4 KiB |
-| Android 14 / 6.1 | 6.1.182, 4 KiB |
-| Android 15 / 6.6, 16 / 6.12, 17 / 6.18 | 4 KiB **and** 16 KiB per branch |
-| Debian arm64 and amd64 | 4.19, 5.10, 6.1, 6.12 and 7.3 |
-| Debian i386 (686-pae) | 4.19, 5.10 and 6.1 |
+| Android 12 / 5.10 | 5.10.198, 5.10.209 and 5.10.237, 4 KiB |
+| Android 13 / 5.10 | 5.10.238 and 5.10.269, 4 KiB |
+| Android 13 / 5.15 | 5.15.211 and 5.15.223, 4 KiB |
+| Android 14 / 5.15 | 5.15.208 and 5.15.216, 4 KiB |
+| Android 14 / 6.1 | 6.1.176 and 6.1.182, 4 KiB |
+| Android 15 / 6.6, 16 / 6.12, 17 / 6.18 | 4 KiB and two 16 KiB builds per branch |
+| Debian arm64 and amd64 | 4.19, 5.10, 6.1, 6.12, 7.3 and a 6.1 cloud build |
+| Debian i386 (686-pae) | 4.19, 5.10 and two 6.1 builds |
 
 Use the [Android release index](https://source.android.com/docs/core/architecture/kernel/gki-release-builds)
 to identify the branch. The Android platform release matters: the 5.10
@@ -79,20 +81,19 @@ in the rbtree pack), the inventory can contain:
   can extend over many neighbouring entries; these are not ordinary bodies.
 - `name_conflict`: occurrences of the same bytes do not share any exact
   linkage name. Only names common to **all** occurrences are emitted.
-- `collision`: even a literal match occurs outside a complete valid
-  source extent. The test covers every byte offset within each input
-  executable section, including non-entry positions and prefixes of
-  longer bodies. A CRC match on **different** bytes instead forces the
-  whole window to be stored literally (`crc_promotions` in the receipt).
-  An identical off-entry occurrence still excludes that pattern.
+- `collision`: a literal match occurs outside a complete valid source
+  extent or fails a check map. The test covers every byte offset within
+  each executable section, including non-entry positions and prefixes
+  of longer bodies.
 
-A pattern states up to 32 leading bytes, a FLIRT CRC over up to 255 more
-and **all remaining bytes** as a literal tail. If distinct source bodies
-share their first 32 bytes and the CRC would cover the entire remainder,
-the supplement instead states that remainder literally. Otherwise, for
-example, hundreds of different routines could be distinguished only by
-a 16-bit checksum of their remaining instructions. The collision audit
-starts with the weaker compact form. Branch displacements and addresses
+Each kernel pattern states up to 32 leading bytes and **all remaining
+bytes** as a literal tail. The PAT checksum window is empty (`00 0000`),
+for both short and long functions. A matching prefix, length, CRC and
+tail can still conceal different instructions inside the checksum window.
+The generator uses CRC only to narrow the search and count how many
+supplement patterns a compact encoding would have put at risk
+(`crc_collisions`), never as a substitute for matching the bytes.
+Branch displacements and addresses
 are not wildcarded. A changed link or configuration can invalidate
 a pattern even when source names agree. Conversely, another build can reuse
 an identical body for a different function. NeverD treats these as byte
@@ -127,9 +128,54 @@ also copy its matching `rbtree.pat` to the target directory or use
 entries, not all offsets. Do not interpret a same-build round trip as
 cross-build coverage.
 
+### Using raw Images as negative evidence
+
+For arm64, repeat `--check-map IMAGE TEXT_OFFSETS` for independent Images
+without a paired ELF. Each UTF-8 line is a hexadecimal **file offset**
+(no `0x` prefix), a text kind (`T`, `t`, `W` or `w`) and one exact symbol
+name, separated by whitespace. Include every text label and alias, with
+`_text` at zero. Convert linked addresses using the actual image origin,
+not the first listed address of a partial map. Example:
+
+```text
+0 T _text
+10000 T _stext
+10000 t first_handler
+```
+
+Each occurrence must support **all** proposed names at that offset. A
+missing entry, conflicting spelling or unsupported alias excludes that
+body from the entire arm64 supplement. A CRC-only collision is not a
+literal occurrence. The map never contributes names or function
+lengths. Use independently verified complete maps: a shifted or incomplete
+one can remove good candidates. The five published check receipts record
+image and map hashes and veto occurrences, not private symbol tables.
+Counts can overlap across checks and with other exclusions. These Images
+are controls used to build the pack, **not** holdout measurements.
+
 ## Checking the actual matcher
 
-From the repository root, using a paired build and LLVM's `llvm-nm`:
+From the repository root, using a paired build and LLVM's `llvm-nm`, run
+the matcher and write a new file of strictly verified rows:
+
+```sh
+python3 -B scripts/check_vmlinux_matches.py /path/to/vmlinux /path/to/Image \
+  --run /path/to/neverd --sig-base "$PWD" --verified-json /tmp/new-verified.json
+```
+
+The checker compares **each** name and alias with both the executable
+ELF function extent and the independent text-symbol listing. An automatic
+name must be one of the candidate spellings at the same size, have
+`image_symbol` evidence, and agree with other automatic names there.
+One bad row excludes the whole address, including otherwise valid
+duplicates. A padded legacy helper still fails if another row has the
+right size. The output retains original rows only; it never promotes a
+candidate to an automatic name or changes the installed matcher.
+
+Exit status is nonzero for no results or any rejected address, even when
+the command wrote a partial verified subset. Inspect `verified_addresses`,
+not only `exact_name`. The output path must not already exist. For a
+diagnostic comparison with saved output, use:
 
 ```sh
 neverd sigs /path/to/Image --auto --sig-base "$PWD" --json > /tmp/matches.json
@@ -137,16 +183,10 @@ python3 -B scripts/check_vmlinux_matches.py /path/to/vmlinux /path/to/Image /tmp
 ```
 
 Use the same linked ELF in place of Image in both commands for x86.
-The checker verifies the source/image pair, then compares addresses
-against independently listed text symbols, keeping aliases. It counts
-distinct addresses, names with a matching symbol size, and automatic
-names separately. It reports a longer legacy rbtree interval separately
-as `padded_helper_rows` only if a vmlinux pattern at the same address
-matches both the same name and the exact ELF size. It exits nonzero for
-an empty result, unknown address, different candidate name, any other
-size discrepancy or incorrect automatic name. A name match
-does not establish the function end or prototype. Always regenerate
-the JSON for the image under test; it contains no input digest.
+Saved JSON has no input digest, so it cannot be used to export a verified
+subset. The [holdout pairs](../validation/linux-kernel/holdouts.json) are
+not used in extraction or vetoes. Matching a name and an extent still
+does not establish the prototype.
 
 ## Reproducing the six rbtree helpers
 
@@ -164,7 +204,15 @@ For a stripped ELF, supply a matching System.map (hex VA, symbol kind,
 name). For a raw Image, supply **file offsets**, not linked VAs; use
 `offset size T name` with hex sizes or include all consecutive text symbols
 so the next start bounds each interval. A dash selects llvm-nm -S for
-an unstripped vmlinux. Use a scratch output directory when testing a subset.
+an unstripped vmlinux. For each donor ELF not already
+present as a sized ELF source or check, including the debug vmlinux for
+each stripped input, pass `--check sized-<manifest-label> /path/to/vmlinux -`.
+This catches both intervals extending past actual function ends and
+functions reused under other names (e.g. Rust wrappers). Regenerate the
+helper pack before the full supplement, which deduplicates against it.
+The publication tests require `verified_rbtree_patterns` to cover the
+entire helper pack: no old pattern may bypass the joint collision checks.
+Use a scratch output directory when testing a subset.
 
 ```sh
 python3 scripts/build_linux_kernel.py --output /tmp/kernel-packs \
