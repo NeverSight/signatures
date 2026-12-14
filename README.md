@@ -15,7 +15,8 @@ and native-probe validation.
 
 The [Linux kernel](linux-kernel/README.md) tree supplies a Local Types
 header and linked kernel-only patterns under `linux-kernel/{arm/64,x86/64,x86/32}`.
-Keep them out of ordinary user-space libraries.
+Keep them out of ordinary user-space libraries. Its full vmlinux extracts
+are deduplicated per target; load the directory, not just one build label.
 
 Supported formats: `elf`, `pe`, `macho`. Architectures: `x86` and `arm`, each
 at `32` or `64` bits, so Windows ARM64 images use `pe/arm/64` and Windows

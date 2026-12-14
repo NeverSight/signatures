@@ -3,3 +3,6 @@
 /features/** -text
 /features/evidence/*.json whitespace=cr-at-eol
 /elf/x86/64/musl-1.2.5-memory.* -text
+
+# Vmlinux receipts hash the exact PAT bytes, including the rbtree baseline.
+/linux-kernel/**/*.pat text eol=lf

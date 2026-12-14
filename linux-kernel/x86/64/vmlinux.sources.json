@@ -1,0 +1,30 @@
+{
+  "patterns": 45479,
+  "rbtree_sha256": "df2f3e18b22dbba1c0f49025b9a143270303b3e4c4ae4ccd0c309559644cc8ac",
+  "sources": {
+    "Debian-6.1.176-1-amd64": {
+      "build_id": "06f8bde30046985060c60820f7a11515a33afb06",
+      "bytes": 13580337,
+      "extents": 49274,
+      "file": "vmlinux-Debian-6.1.176-1-amd64.pat",
+      "function_symbols": 49347,
+      "image_sha256": "e073b7cd71a8c37569e03b4080a69cfce606a89f3ce8a5848fd1e4eaeea5d771",
+      "sections": {
+        ".altinstr_aux": "cca5becd3b8f2b854580c804b7d5d3a2e92ac6c8b0ea9c98a288c2be90e243e3",
+        ".altinstr_replacement": "0959c88b30760ef89d4f1541ba1df72ce67c79d0c7cb8fe111655d16ff7a9295",
+        ".exit.text": "185032cb6f251db5d82a7d7ed4aeebb892eefa7a6bee482de489822a1601feac",
+        ".init.text": "34cc6074be1ca078ca94ec0211e06992ae684885592652c2c709337687b3fe1c",
+        ".text": "dfea0157f3586eeeda1b50aff2b1fcfe8167397dc31063752de1ef5e4d900ae3"
+      },
+      "sha256": "5da3d96e55a877b3f722ab95a6d121a2b1f4855dc0f069c8f43822ba6ee63647",
+      "status": {
+        "emitted": 45479,
+        "existing": 2,
+        "short": 3792,
+        "zero_size": 1
+      },
+      "vmlinux_sha256": "20628a167594caf0147e00b07f40540f1c54349d2c4c5b23d708a9a922992160"
+    }
+  },
+  "target": "x86/64"
+}

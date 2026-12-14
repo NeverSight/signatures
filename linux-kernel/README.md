@@ -2,7 +2,7 @@
 
 This tree is separate from user-space ELF and Windows PE libraries. It
 covers arm64 (including Android GKI), x86-64 and i386. NeverD uses two
-independent kinds of evidence:
+independent kinds of evidence (types and code patterns):
 
 * [LinuxKernel.h](LinuxKernel.h) supplies the common Local Types fallback
   previously carried in [NeverD](https://github.com/NeverSight/NeverD/blob/5602729d34/lib/types/headers/LinuxKernel.h).
@@ -16,8 +16,74 @@ independent kinds of evidence:
   alignment before the next text symbol for a stripped build. These are
   candidates, not proof of a name, source version or prototype. There are
   no wildcard relocations or build-specific address rules.
+* The `vmlinux-*.pat` files supplement those helpers with linked functions
+  from 13 arm64 kernels (5.10 through 7.3) and Debian 6.1 x86-64 and
+  i386 kernels. They cover executable sections, including init and exit
+  code. The files for one target form **one set**. Identical bodies
+  shared across builds are stored under the first source label in sorted
+  order, not repeated in every file. A file name is not a version test.
 
-## Reproduction
+## Full vmlinux extraction
+
+The extractor reads every defined `STT_FUNC` in allocated executable
+`SHT_PROGBITS` sections of the linked ELF. It groups aliases only at the
+same section, address and size. It does not use the next symbol to invent
+a size. Each build gets a compressed TSV with the section, virtual address,
+decimal length, SHA-256 of the complete extent, disposition and original
+names. A zero size gets no digest. Keep the audit directory outside the
+runtime tree.
+
+Each target's `vmlinux.sources.json` records the input hashes, GNU build
+IDs, executable-section hashes, counts by disposition and hash of each
+output pack. In addition to `emitted`, `shared` and `existing` (already
+in the rbtree pack), the inventory can contain:
+
+- `zero_size`, `unaligned` (arm64, including one-byte CFI type identifiers)
+  and `short` (below NeverD's 16-byte evidence floor).
+- `cfi_table`: within the linker-declared CFI jump table. A stub's ELF size
+  can extend over many neighbouring entries; these are not ordinary bodies.
+- `name_conflict`: occurrences of the same bytes do not share any exact
+  linkage name. Only names common to **all** occurrences are emitted.
+- `collision`: the compact pattern would match outside a complete
+  source extent with the original bytes. The test covers every byte offset
+  within each input executable section, including non-entry positions,
+  prefixes of longer bodies and equal CRCs on different bytes.
+
+A pattern states up to 32 leading bytes, a FLIRT CRC over up to 255 more
+and **all remaining bytes** as a literal tail. If distinct source bodies
+share their first 32 bytes and the CRC would cover the entire remainder,
+the supplement instead states that remainder literally. Otherwise, for
+example, hundreds of different routines could be distinguished only by
+a 16-bit checksum of their remaining instructions. The initial collision
+audit still uses the weaker compact form. Branch displacements and addresses
+are not wildcarded. A changed link or configuration can invalidate
+a pattern even when source names agree. Conversely, another build can reuse
+an identical body for a different function. NeverD treats these as byte
+candidates, not proof of a name or ABI. Compare distinct candidate addresses
+against independent symbols, not the number of lines in the database.
+
+Run from the repository root with Python 3.10+ and pyelftools. Supply
+every build for one architecture in the same invocation. Use each manifest
+key as its build label. The third argument is the paired arm64 Image or
+linked ELF; the executable sections must agree byte for byte. Use `-`
+only when no paired image is available. Use a fresh output directory and
+replace the complete target supplement, never append to a previous run.
+
+```sh
+python3 -B scripts/build_vmlinux.py --output /tmp/new/linux-kernel --audit /tmp/audit \
+  --source build-a /path/to/a/vmlinux /path/to/a/Image \
+  --source build-b /path/to/b/vmlinux -
+python3 -B scripts/tests/test_vmlinux.py -v
+neverd sigs /path/to/other/Image --auto --sig-base /tmp/new --json
+```
+
+The scratch target contains only supplements. To test the combined tree,
+also copy its matching `rbtree.pat` to the target directory or use
+`--sig-base` with the root of this repository. NeverD compares discovered
+entries, not all offsets. Do not interpret a same-build round trip as
+cross-build coverage.
+
+## Reproducing the six rbtree helpers
 
 See each `rbtree.sources.json` for build labels, SHA-256 of the scanned
 bytes (ELF .text or the complete raw Image), retained patterns, omitted
