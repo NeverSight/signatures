@@ -230,18 +230,46 @@ exact match or allow wildcards in the PAT.
   label. The target body must occur only once in the whole Image, including
   unaligned positions. The PAT contains **all literal target bytes**.
 
+Two additional checks are independently opt-in and require
+`--verify-branches`. Use a new private directory for each comparison.
+
+- `--verify-callee-aliases` also permits a direct **destination** with
+  several names for a single nonzero donor function extent. Require every
+  function spelling at just one start on each side, the same complete
+  literal callee body without an interior target label, and no unexplained
+  labels. A co-located zero-size donor marker may account for an extra map
+  label, but never supplies an extent or an emitted name. This does not
+  admit aliased callers or create a PAT for the destination.
+- `--alternatives START END` also permits a gap between the donor-sized
+  caller and the next real label **only** for matching arm64 alternative
+  storage. Supply the full, independently known `__alt_instructions` and
+  `__alt_instructions_end` as hex **file offsets** in this Image (exclusive
+  end), not VAs, a guessed span or offsets from another build. Omit this
+  option if either bound is missing. The donor must have a mapped
+  `.altinstructions` section. Its records and the Image records must agree
+  on the relative patch sites, storage, feature IDs and sizes. The patch
+  sites must be unchanged inside the function. Replacement bytes must
+  match and tile the entire gap. No callbacks, overlaps or padding.
+  Storage never contributes to PAT length.
+
 The tool replays the literal PAT with `neverd sigs --sig-file` and checks
 each result, alias and automatic name before writing:
 
 - `receipt.json`: input and output SHA-256 digests and counts. A pattern
   may have multiple sites and the CLI may not discover every site.
   With the option, `branch_check` counts the additional sites, returned
-  addresses and automatic names as subsets of the totals.
+  addresses and automatic names as subsets of the totals. Additional
+  switches are recorded as `verify_callee_aliases` and `alternatives`
+  (integer offsets), only when requested.
 - `sites.jsonl`: one record per corroborated site, including file offset,
   donor length, body digest, a source digest for each spelling and the
   result of replay. Only additional sites have `branch_proof`: donor start
   and body hash, changed-word count and every external B/BL (byte offset
-  in the body, callee, donor VA and target file offset).
+  in the body, callee, donor VA and target file offset). For alias groups,
+  `callee` is just the first sorted name; check `callee_aliases`, size and
+  digest as well. A proved tail carries `alternatives` with its end, byte
+  digest and records [patch offset, storage offset, feature, size] relative
+  to the caller start.
 - `kernel-<image-sha256>.pat`: for this **exact Image only**. Check the
   Image and PAT digests against the receipt before loading it explicitly.
   The PAT format itself does not enforce image identity.

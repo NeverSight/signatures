@@ -12,10 +12,11 @@ from build_linux_kernel import linked_pattern
 from build_vmlinux import (collect_names, conflicting_patterns, digest, load,
                            load_check, reason, sha)
 from check_vmlinux_matches import candidate_aliases
-from mapped_branches import BranchEvidence, branch_counts
+from mapped_branches import BranchEvidence, branch_arguments, branch_counts, evidence_settings
 
 
-def project(image, sources, *, verify_branches=False):
+def project(image, sources, *, verify_branches=False, verify_callee_aliases=False,
+            alternatives=None):
     """A map can confirm a spelling, never a body or a length."""
     starts = sorted(image.names)
     next_start = dict(zip(starts, starts[1:] + [len(image.data)]))
@@ -27,7 +28,10 @@ def project(image, sources, *, verify_branches=False):
     # A cast to a shorter extent is not evidence. Keep competing sizes until
     # every donor has been seen, even if the longer body crosses a label.
     support = defaultdict(dict)
-    branches = BranchEvidence(image, offsets) if verify_branches else None
+    if not verify_branches and (verify_callee_aliases or alternatives is not None):
+        raise ValueError("extra evidence requires --verify-branches")
+    branches = (BranchEvidence(image, offsets, next_start, verify_callee_aliases, alternatives)
+                if verify_branches else None)
     for source in sources:
         if source.target != "arm/64":
             raise ValueError("expected an arm64 donor ELF")
@@ -100,7 +104,8 @@ def verify_matches(matches, sites):
     return seen
 
 
-def build(image, offsets, donors, neverd, output, *, verify_branches=False):
+def build(image, offsets, donors, neverd, output, *, verify_branches=False,
+          verify_callee_aliases=False, alternatives=None):
     if output.exists():
         raise FileExistsError(f"expected a new private output directory: {output}")
     check = load_check(image, offsets)
@@ -115,7 +120,8 @@ def build(image, offsets, donors, neverd, output, *, verify_branches=False):
             identities.add(identity)
             yield source
 
-    rows, sites = project(check, inputs(), verify_branches=verify_branches)
+    settings = evidence_settings(verify_callee_aliases, alternatives)
+    rows, sites = project(check, inputs(), verify_branches=verify_branches, **settings)
     if not rows:
         raise ValueError("no corroborated whole-body patterns")
     data = ("\n".join(rows) + "\n---\n").encode()
@@ -137,6 +143,7 @@ def build(image, offsets, donors, neverd, output, *, verify_branches=False):
                "matched_addresses": len(seen), "automatic": sum(bool(v) for v in seen.values())}
     if verify_branches:
         receipt["branch_check"] = branch_counts(sites, seen, sites)
+        receipt.update(settings)
     output.mkdir(parents=True)
     (output / name).write_bytes(data)
     with (output / "sites.jsonl").open("w", encoding="utf-8") as stream:
@@ -156,8 +163,9 @@ if __name__ == "__main__":
     parser.add_argument("--run", required=True, type=Path, metavar="NEVERD")
     parser.add_argument("--output", type=Path, required=True,
                         help="new private directory outside the runtime tree")
-    parser.add_argument("--verify-branches", action="store_true",
-                        help="also verify exact arm64 B/BL destinations in private mapped profiles")
+    branch_arguments(parser)
     args = parser.parse_args()
     print(json.dumps(build(args.image, args.offsets, args.source, args.run, args.output,
-                           verify_branches=args.verify_branches), indent=2))
+                           verify_branches=args.verify_branches,
+                           verify_callee_aliases=args.verify_callee_aliases,
+                           alternatives=args.alternatives), indent=2))

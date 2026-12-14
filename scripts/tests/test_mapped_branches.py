@@ -47,6 +47,144 @@ def linked(image, *sources):
     return sites.get(64)
 
 
+def record(pc, patch, replacement, cap=8, length=4):
+    return struct.pack("<iiHBB", patch - pc, replacement - pc - 4, cap, length, length)
+
+
+def with_tail():
+    image, source = target(), donor()
+    image.names[96] = image.names.pop(88)
+    # Two distinct records point from the caller to the following eight bytes.
+    image.data += record(160, 64, 88) + record(172, 80, 92, 9)
+    source.alternatives = (0x2000, record(0x2000, 0x1020, 0x1038) +
+                           record(0x200c, 0x1030, 0x103c, 9))
+    return image, source
+
+
+def extended(image, *sources, aliases=False, bounds=None):
+    return project(image, sources, verify_branches=True, verify_callee_aliases=aliases,
+                   alternatives=bounds)[1].get(64)
+
+
+class ExtendedEvidenceTests(unittest.TestCase):
+    def test_proved_tail_is_not_part_of_the_pattern(self):
+        image, source = with_tail()
+        self.assertIsNone(linked(image, source))
+        rows, sites = project(image, [source], verify_branches=True, alternatives=(160, 184))
+        self.assertIn(f"{TARGET.hex().upper()} 00 0000 0018 :0000 caller", rows)
+        self.assertEqual(sites[64]["donor_size"], 24)
+        tail = sites[64]["branch_proof"]["alternatives"]
+        self.assertEqual(tail["end"], "0x60")
+        self.assertEqual(tail["records"], [[0, 24, 8, 4], [16, 28, 9, 4]])
+
+    def test_no_partial_or_unpaired_storage(self):
+        for bad in ("gap", "other_record", "bytes", "source", "crossing", "changed",
+                    "callback", "overlap", "duplicate", "mixed"):
+            image, source = with_tail()
+            if bad == "source":
+                source.alternatives = None
+            elif bad == "bytes":
+                image.data = image.data[:88] + words(NOP) + image.data[92:]
+            elif bad == "mixed":
+                source.sections[1].code_ranges = ((0, 56), (64, 96))
+            elif bad == "gap":
+                image.data = image.data[:-12]
+            elif bad == "callback":
+                image.data = image.data[:-1] + bytes(1)
+            elif bad == "other_record":
+                image.data = image.data[:-12] + record(172, 80, 92, 10)
+            elif bad == "duplicate":
+                image.data += record(184, 64, 88)
+            else:
+                # Malformed coverage on both sides must still fail.
+                patch = {"crossing": 24, "changed": 8, "overlap": 0}[bad]
+                image.data = image.data[:-12] + record(172, 64 + patch, 92, 9)
+                source.alternatives = (0x2000, source.alternatives[1][:12] +
+                                       record(0x200c, 0x1020 + patch, 0x103c, 9))
+            with self.subTest(bad=bad):
+                self.assertIsNone(extended(image, source, bounds=(160, len(image.data))))
+
+    def test_bad_raw_table_bounds_and_records_are_rejected(self):
+        image, source = with_tail()
+        for invalid in ((-4, 20), (160, 160), (160, 183), (164, 188), (158, 182)):
+            with self.subTest(bounds=invalid), self.assertRaises(ValueError):
+                extended(image, source, bounds=invalid)
+        image.data = image.data[:-12] + record(172, 80, 188)
+        with self.assertRaises(ValueError):
+            extended(image, source, bounds=(160, 184))
+
+    def test_alias_group_has_one_literal_extent_and_all_names(self):
+        image, source = target(), donor()
+        image.names[120].add("alias")
+        source.functions[1, 64, 16].add("alias")
+        self.assertIsNone(linked(image, source))
+        site = extended(image, source, aliases=True)
+        edge = site["branch_proof"]["edges"][0]
+        self.assertEqual([edge["callee"], *edge["callee_aliases"]], ["alias", "forward"])
+        self.assertEqual(edge["callee_size"], 16)
+        self.assertEqual(edge["callee_sha256"], hashlib.sha256(bytes(16)).hexdigest())
+        self.assertEqual(set(site["sources"]), {"caller"})
+        source.functions[1, 64, 0] = {"marker"}
+        image.names[120].add("marker")
+        self.assertEqual(extended(image, source, aliases=True), site)
+
+    def test_alias_subset_collision_changed_bytes_and_other_lengths_veto(self):
+        for bad in ("partial", "unexplained", "repeat", "length", "interior", "donor",
+                    "target", "caller", "short"):
+            image, source = target(), donor()
+            image.names[120].add("alias")
+            source.functions[1, 64, 16].add("alias")
+            if bad == "partial":
+                image.names[120].remove("forward")
+            elif bad == "unexplained":
+                image.names[120].add("other")
+            elif bad == "repeat":
+                image.names[152] = {"alias"}
+            elif bad == "length":
+                source.functions[1, 64, 20] = {"conflicting"}
+            elif bad == "interior":
+                image.names[128] = {"inner"}
+            elif bad == "donor":
+                source.functions[1, 80, 16] = {"alias"}
+            elif bad == "target":
+                image.data = image.data[:132] + words(NOP) + image.data[136:]
+            elif bad == "caller":
+                image.names[64].add("other")
+                source.functions[1, 32, 24].add("other")
+            elif bad == "short":
+                source.functions[1, 64, 12] = source.functions.pop((1, 64, 16))
+            with self.subTest(bad=bad):
+                self.assertIsNone(extended(image, source, aliases=True))
+
+    def test_both_witnesses_must_come_from_one_donor(self):
+        image, source = with_tail()
+        image.names[120].add("alias")
+        source.functions[1, 64, 16].add("alias")
+        other = donor(identity="b")
+        other.functions[1, 64, 16].add("alias")
+        self.assertIsNone(extended(image, source, bounds=(160, 184)))
+        self.assertIsNone(extended(image, source, aliases=True))
+        options = {"aliases": True, "bounds": (160, 184)}
+        site = extended(image, source, other, **options)
+        self.assertEqual(site["sources"], {"caller": "a" * 64})
+        self.assertEqual(extended(image, other, source, **options), site)
+        # The good alias group is now in one donor and the good table
+        # in another: combining them would invent a witness.
+        source.functions[1, 64, 16].remove("alias")
+        self.assertIsNone(extended(image, source, other, **options))
+
+    def test_other_extent_or_duplicate_vetoes_even_a_proved_tail(self):
+        image, source = with_tail()
+        self.assertIsNone(extended(image, source, donor(SOURCE[:20], "b"), bounds=(160, 184)))
+        image.data += b"!" + TARGET
+        self.assertIsNone(extended(image, source, bounds=(160, 184)))
+
+    def test_extra_evidence_requires_opt_in(self):
+        for kwargs in ({"alternatives": (160, 184)}, {"verify_callee_aliases": True}):
+            with self.assertRaisesRegex(ValueError, "verify-branches"):
+                project(target(), [donor()], **kwargs)
+
+
 class DirectBranchTests(unittest.TestCase):
     def test_opt_in_emits_every_target_byte_and_records_both_directions(self):
         self.assertNotIn(64, project(target(), [donor()])[1])
