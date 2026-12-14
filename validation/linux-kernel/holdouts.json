@@ -58,5 +58,27 @@
     },
     "target": "arm/64",
     "vmlinux_sha256": "0110d4224c63dda7fcd4c719c403e0660d988d8b19319cf5eca2c78285acb6a2"
+  },
+  "5.10.233-android12-9-00038-g04560d087a0d-ab13005720": {
+    "build_id": "7f325657f0c1ad2be9763ed2e203dfebba39f2a8",
+    "image_sha256": "5b562a138d8d2ae6a1c6a3e216f77943862ea0bbe3205b6aa06e39c63f608956",
+    "origin": {
+      "Image": "https://ci.android.com/builds/submitted/13005720/kernel_aarch64/latest/Image",
+      "kind": "android-ci",
+      "vmlinux": "https://ci.android.com/builds/submitted/13005720/kernel_aarch64/latest/vmlinux"
+    },
+    "target": "arm/64",
+    "vmlinux_sha256": "5868af8d5db0e61935372bb3102bdab0c77e060a2d3d6c3bc77c5c0063b74268"
+  },
+  "5.10.236-android13-4-00004-gddfe089e2cec-ab13511973": {
+    "build_id": "aa7f2e7c6ef079d850bc934b0c760f8006155c4a",
+    "image_sha256": "3046edd369c7d4b723b204e1cb89fd1ced086b671fea81c8c4811a8843801536",
+    "origin": {
+      "Image": "https://ci.android.com/builds/submitted/13511973/kernel_aarch64/latest/Image",
+      "kind": "android-ci",
+      "vmlinux": "https://ci.android.com/builds/submitted/13511973/kernel_aarch64/latest/vmlinux"
+    },
+    "target": "arm/64",
+    "vmlinux_sha256": "04d2622a18531ee922a9bce66259ce3fab791d35fd0d5ac1e66cc0e690622fbf"
   }
 }

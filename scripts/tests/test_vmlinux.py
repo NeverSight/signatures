@@ -290,8 +290,10 @@ class VmlinuxTests(unittest.TestCase):
         held = json.loads((root.parent / "validation/linux-kernel/holdouts.json").read_text())
         self.assertEqual({s["target"] for s in held.values()}, set(TARGETS.values()))
         for version in ("android12", "android13"):
-            self.assertTrue(any(re.match(rf"5\.10\.\d+-{version}-", label)
-                                for label in held), version)
+            releases = {label.split("-")[0] for label, entry in held.items()
+                        if entry["target"] == "arm/64" and
+                        re.match(rf"5\.10\.\d+-{version}-", label)}
+            self.assertGreaterEqual(len(releases), 2, version)
         for label, source in held.items():
             self.assertRegex(source["build_id"], r"^[0-9a-f]+$", label)
             for key in ("vmlinux_sha256", "image_sha256"):
@@ -302,8 +304,9 @@ class VmlinuxTests(unittest.TestCase):
             builds.add(source["build_id"])
             binaries.add(source["vmlinux_sha256"])
             images.add(source["image_sha256"])
-        for branch in ("android12-5.10", "android13-5.10", "android13-5.15",
-                       "android14-5.15", "android14-6.1"):
+        for branch in ("android12-5.10", "android13-5.10"):
+            self.assertGreaterEqual(gki[branch, 4096], 5, branch)
+        for branch in ("android13-5.15", "android14-5.15", "android14-6.1"):
             self.assertGreaterEqual(gki[branch, 4096], 2, branch)
         for branch in ("android15-6.6", "android16-6.12", "android17-6.18"):
             self.assertIn((branch, 4096), gki)
