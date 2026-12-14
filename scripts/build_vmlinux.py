@@ -11,8 +11,6 @@ from pathlib import Path
 import re
 import struct
 
-from elftools.elf.elffile import ELFFile
-
 from build_linux_kernel import LEADING, MAX_CRC, MIN_STATED, TARGETS, crc16, linked_pattern
 
 
@@ -132,6 +130,8 @@ def check_image(image, target, sections, note):
     by_name = {s.name: s for s in sections.values()}
     with image.open("rb") as stream:
         if stream.read(4) == b"\x7fELF":
+            from elftools.elf.elffile import ELFFile
+
             elf = ELFFile(stream)
             if not elf.little_endian or TARGETS.get(elf["e_machine"]) != target:
                 raise ValueError(f"image target mismatch: {image}")
@@ -159,6 +159,8 @@ def check_image(image, target, sections, note):
 
 
 def load(label, path, image):
+    from elftools.elf.elffile import ELFFile
+
     with path.open("rb") as stream:
         elf = ELFFile(stream)
         target = TARGETS.get(elf["e_machine"])
