@@ -50,6 +50,7 @@ class Source:
     functions: dict
     cfi: tuple
     metadata: dict
+    alternatives: tuple | None = None
 
 
 def arm64_code_ranges(marks, length):
@@ -212,6 +213,11 @@ def load(label, path, image, *, arm64_code=False):
         functions, cfi, release = symbols(
             elf, sections, arm64_code=arm64_code and target == "arm/64")
         note = build_note(elf)
+        alternatives = None
+        if arm64_code and target == "arm/64":
+            table = elf.get_section_by_name(".altinstructions")
+            if table is not None and table["sh_type"] == "SHT_PROGBITS" and table["sh_flags"] & 2:
+                alternatives = table["sh_addr"], table.data()
     if image:
         check_image(image, target, sections, note)
     meta = {"build_id": note.build_id if note else None, "release": release,
@@ -223,7 +229,7 @@ def load(label, path, image, *, arm64_code=False):
         head = next((s.data for s in sections.values() if s.name == ".head.text"), b"")
         if head[56:60] == b"ARM\x64":
             meta["page_size"] = (None, 4096, 16384, 65536)[(head[24] >> 1) & 3]
-    return Source(label, target, sections, functions, cfi, meta)
+    return Source(label, target, sections, functions, cfi, meta, alternatives)
 
 
 def reason(source, address, size):
