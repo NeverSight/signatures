@@ -1,0 +1,62 @@
+{
+  "5.10.0-30-686-pae": {
+    "build_id": "874e7b07ba87b9eb51aa444fd71c462014abe769",
+    "image_sha256": "3c236468ca4cbfd96dd884038328768f2248ebb75414c55a89cc53a70d6247af",
+    "origin": {
+      "image": {
+        "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-30-686-pae-unsigned_5.10.218-1_i386.deb",
+        "deb_sha256": "6bef1f5b95faa0b2689411153dda6c3e73d21bb17744327143169a594bc8ce2a",
+        "member": "./boot/vmlinuz-5.10.0-30-686-pae"
+      },
+      "kind": "debian",
+      "vmlinux": {
+        "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-30-686-pae-dbg_5.10.218-1_i386.deb",
+        "deb_sha256": "fb8bd79998fae63b43b59a4752963e15a4c9ce5d869da3a9285f35f1dcdef8ad",
+        "member": "./usr/lib/debug/boot/vmlinux-5.10.0-30-686-pae"
+      }
+    },
+    "target": "x86/32",
+    "vmlinux_sha256": "2ca46008b42c47fe318b9ee9de2a3ca5873bc7f070c6921585b9cb927045339d"
+  },
+  "5.10.0-30-cloud-amd64": {
+    "build_id": "3dc3085910cfc51675d191cfee872ff7b7a25d1f",
+    "image_sha256": "000334f3eb07d88c21a051f9d92c64ce03a121787a6cb8cd7b7533c171e1015b",
+    "origin": {
+      "image": {
+        "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-30-cloud-amd64-unsigned_5.10.218-1_amd64.deb",
+        "deb_sha256": "247cdc7e8340b40cd6ae1473aafb3fa3b0b20e8995d8d5f07a2a7bfb903d5fe8",
+        "member": "./boot/vmlinuz-5.10.0-30-cloud-amd64"
+      },
+      "kind": "debian",
+      "vmlinux": {
+        "deb": "https://deb.debian.org/debian/pool/main/l/linux/linux-image-5.10.0-30-cloud-amd64-dbg_5.10.218-1_amd64.deb",
+        "deb_sha256": "3ca4c1dc422dbf3dd42acf340b0342312104dae9f62855b09d12ae5ee4010c81",
+        "member": "./usr/lib/debug/boot/vmlinux-5.10.0-30-cloud-amd64"
+      }
+    },
+    "target": "x86/64",
+    "vmlinux_sha256": "a4a449820473aa4c76a0542210f07da7971531742690c46de415f41d5e846ae7"
+  },
+  "5.10.209-android12-9-00011-gc02e95e82b34-ab11788327": {
+    "build_id": "13476c628557406aa915ce4b3467170c65bcb03f",
+    "image_sha256": "565179cec2bab6e36958e0349d3f6abe8c2199863bfc6faaa64d605217749388",
+    "origin": {
+      "Image": "https://ci.android.com/builds/submitted/11788327/kernel_aarch64/latest/Image",
+      "kind": "android-ci",
+      "vmlinux": "https://ci.android.com/builds/submitted/11788327/kernel_aarch64/latest/vmlinux"
+    },
+    "target": "arm/64",
+    "vmlinux_sha256": "52668aa56f5637f8fbb984ff951654913f5595ae1e9eab049eb3e3551a6a2e32"
+  },
+  "5.10.228-android13-4-00002-g136bac6645bb-ab12915951": {
+    "build_id": "b583c726c429f2411c7d0e0fe81e431264f51146",
+    "image_sha256": "075b352bdfd3e5fe6943cbd3155f4564c17062b683c7a75daa14374d27573372",
+    "origin": {
+      "Image": "https://ci.android.com/builds/submitted/12915951/kernel_aarch64/latest/Image",
+      "kind": "android-ci",
+      "vmlinux": "https://ci.android.com/builds/submitted/12915951/kernel_aarch64/latest/vmlinux"
+    },
+    "target": "arm/64",
+    "vmlinux_sha256": "0110d4224c63dda7fcd4c719c403e0660d988d8b19319cf5eca2c78285acb6a2"
+  }
+}
