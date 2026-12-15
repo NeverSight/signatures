@@ -67,6 +67,19 @@ def branch_counts(sites, seen, scope, *, references=False):
             "automatic": sum(bool(seen.get(a)) for a in linked)}
 
 
+def linkage_counts(sites, scope):
+    total = {"sites": 0, "export_loads": 0, "marked_slots": 0}
+    for a in scope:
+        proof = sites.get(a, {}).get("branch_proof", {})
+        refs = proof.get("references", ())
+        loads = sum("export" in ref for ref in refs)
+        slots = sum("donor_marker" in ref for ref in refs)
+        total["sites"] += bool(loads or slots)
+        total["export_loads"] += loads
+        total["marked_slots"] += slots
+    return total
+
+
 def branch_arguments(parser):
     parser.add_argument("--verify-branches", action="store_true",
                         help="verify exact arm64 B/BL destinations in private mapped profiles")
@@ -74,6 +87,10 @@ def branch_arguments(parser):
                         help="also verify whole-body callee alias groups (requires --verify-branches)")
     parser.add_argument("--reference-map", type=Path, metavar="DATA_VAS",
                         help="verify named ADRP pairs using linked data VAs (requires --verify-branches)")
+    parser.add_argument("--export-versions", type=Path, metavar="MODULE_SYMVERS",
+                        help="check repeated exported data loads (requires --reference-map)")
+    parser.add_argument("--verify-cfi-markers", action="store_true",
+                        help="check hidden donor type markers on named slots (requires --reference-map)")
     parser.add_argument("--alternatives", nargs=2, type=lambda s: int(s, 16),
                         metavar=("START", "END"),
                         help="hex Image offsets of the alternatives table (requires --verify-branches)")
@@ -161,7 +178,10 @@ class BranchEvidence:
         donor_table = None
         compare = None
         if self.references is not None and source.objects is not None:
-            compare = correspondence(ReferenceIndex.from_source(source), self.references)
+            donor = ReferenceIndex.from_source(
+                source, versions=self.references.versions,
+                verify_cfi_markers=self.references.verify_cfi_markers)
+            compare = correspondence(donor, self.references)
 
         identity = source.metadata["vmlinux_sha256"]
         for idx, pos, size in source.functions:
@@ -178,7 +198,8 @@ class BranchEvidence:
             # Retain every competing size even when it fails the end check.
             current = sizes.setdefault(size, None)
             # Prefer the existing branch-only witness regardless of donor order.
-            rank = "references" in proof, identity
+            linkage = any("export" in r or "donor_marker" in r for r in proof.get("references", ()))
+            rank = linkage, "references" in proof, identity
             if current and current[0] <= rank:
                 continue
             end = self.next_start[offset]
@@ -209,7 +230,7 @@ class BranchEvidence:
             size, evidence = next(iter(sizes.items()))
             if not evidence:
                 continue
-            (_, identity), name, proof = evidence
+            (_, _, identity), name, proof = evidence
             # A proved replacement tail is storage, not part of the PAT.
             body = self.image.data[offset:offset + size]
             # Register only the first copy. A second copy, even unaligned,

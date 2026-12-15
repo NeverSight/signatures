@@ -12,8 +12,9 @@ from build_linux_kernel import linked_pattern
 from build_vmlinux import (collect_names, conflicting_patterns, digest, load,
                            load_check, reason, sha)
 from check_vmlinux_matches import candidate_aliases
-from mapped_references import read_reference_map
-from mapped_branches import BranchEvidence, branch_arguments, branch_counts, evidence_settings
+from mapped_references import check_reference_inputs, reference_inputs
+from mapped_branches import (BranchEvidence, branch_arguments, branch_counts,
+                             evidence_settings, linkage_counts)
 
 
 def project(image, sources, *, verify_branches=False, verify_callee_aliases=False,
@@ -108,15 +109,16 @@ def verify_matches(matches, sites):
 
 
 def build(image, offsets, donors, neverd, output, *, verify_branches=False,
-          verify_callee_aliases=False, alternatives=None, reference_map=None):
+          verify_callee_aliases=False, alternatives=None, reference_map=None,
+          export_versions=None, verify_cfi_markers=False):
     if output.exists():
         raise FileExistsError(f"expected a new private output directory: {output}")
     check = load_check(image, offsets)
     identities = set()
     options = {"arm64_code": verify_branches}
-    references = None
-    if reference_map is not None:
-        references, map_hash = read_reference_map(check, reference_map)
+    references, ref_settings = reference_inputs(check, reference_map, export_versions,
+                                                verify_cfi_markers)
+    if references is not None:
         options["arm64_objects"] = True
 
     def inputs():
@@ -154,9 +156,10 @@ def build(image, offsets, donors, neverd, output, *, verify_branches=False,
         receipt["branch_check"] = branch_counts(sites, seen, sites)
         receipt.update(settings)
     if references is not None:
-        if digest(reference_map) != map_hash:
-            raise ValueError("reference map changed during verification")
-        receipt["reference_map_sha256"] = map_hash
+        check_reference_inputs(reference_map, export_versions, ref_settings)
+        receipt.update(ref_settings)
+        if export_versions is not None or verify_cfi_markers:
+            receipt["linkage_check"] = linkage_counts(sites, sites)
         receipt["reference_check"] = branch_counts(sites, seen, sites, references=True)
     output.mkdir(parents=True)
     (output / name).write_bytes(data)
@@ -182,5 +185,7 @@ if __name__ == "__main__":
     print(json.dumps(build(args.image, args.offsets, args.source, args.run, args.output,
                            verify_branches=args.verify_branches,
                            verify_callee_aliases=args.verify_callee_aliases,
-                           alternatives=args.alternatives, reference_map=args.reference_map),
+                           alternatives=args.alternatives, reference_map=args.reference_map,
+                           export_versions=args.export_versions,
+                           verify_cfi_markers=args.verify_cfi_markers),
                      indent=2))
