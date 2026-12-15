@@ -52,6 +52,7 @@ class Source:
     metadata: dict
     alternatives: tuple | None = None
     objects: tuple | None = None
+    type_markers: frozenset = frozenset()
 
 
 def arm64_code_ranges(marks, length):
@@ -67,7 +68,11 @@ def arm64_code_ranges(marks, length):
         yield start, length
 
 
-def symbols(elf, sections, *, arm64_code=False, objects=None):
+def is_type_marker(name):
+    return re.fullmatch(r"__typeid__ZTSF[!-~]+E_global_addr", name) is not None
+
+
+def symbols(elf, sections, *, arm64_code=False, objects=None, type_markers=None):
     # Read fixed-width ELF records without materializing millions of mapping
     # symbols. Only STT_FUNC owns a function; a text label is not a boundary.
     table = elf.get_section_by_name(".symtab")
@@ -147,6 +152,10 @@ def symbols(elf, sections, *, arm64_code=False, objects=None):
             raise ValueError(f"function outside {section.name}: {name}")
         if not name or not name.isprintable() or any(c.isspace() for c in name):
             raise ValueError(f"invalid function name: {name!r}")
+        if (type_markers is not None and size == 1 and info == 2 and entry[2] == 2
+                and is_type_marker(name)):
+            # STB_LOCAL, STT_FUNC, STV_HIDDEN. Keep it in the normal inventory.
+            type_markers.add((idx, start, name))
         functions[idx, start, size].add(name)
     if not functions:
         raise ValueError("no executable function symbols")
@@ -230,8 +239,10 @@ def load(label, path, image, *, arm64_code=False, arm64_objects=False):
                     for i, s in enumerate(elf.iter_sections())
                     if s["sh_flags"] & 6 == 2 and s["sh_type"] == "SHT_PROGBITS"}
             objects = data, []
+        type_markers = set()
         functions, cfi, release = symbols(
-            elf, sections, arm64_code=arm64_code and target == "arm/64", objects=objects)
+            elf, sections, arm64_code=arm64_code and target == "arm/64", objects=objects,
+            type_markers=type_markers if objects is not None else None)
         note = build_note(elf)
         alternatives = None
         if arm64_code and target == "arm/64":
@@ -249,7 +260,8 @@ def load(label, path, image, *, arm64_code=False, arm64_objects=False):
         head = next((s.data for s in sections.values() if s.name == ".head.text"), b"")
         if head[56:60] == b"ARM\x64":
             meta["page_size"] = (None, 4096, 16384, 65536)[(head[24] >> 1) & 3]
-    return Source(label, target, sections, functions, cfi, meta, alternatives, objects)
+    return Source(label, target, sections, functions, cfi, meta, alternatives, objects,
+                  frozenset(type_markers))
 
 
 def reason(source, address, size):

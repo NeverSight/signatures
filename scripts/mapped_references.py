@@ -5,7 +5,8 @@ from collections import Counter, defaultdict
 import re
 import struct
 
-from build_vmlinux import reason, sha
+from build_vmlinux import digest, reason, sha
+from mapped_exports import exported_addresses, read_versions
 
 
 def branch_target(pc, word):
@@ -16,7 +17,30 @@ def branch_target(pc, word):
     return pc + 4 * ((value ^ 0x02000000) - 0x02000000)
 
 
-def read_reference_map(image, path):
+def reference_inputs(image, path, export_versions, verify_cfi_markers):
+    if path is None:
+        if export_versions is not None or verify_cfi_markers:
+            raise ValueError("linkage evidence requires --reference-map")
+        return None, {}
+    metadata = {}
+    versions = None
+    if export_versions is not None:
+        versions, metadata["export_versions_sha256"] = read_versions(export_versions)
+    refs, metadata["reference_map_sha256"] = read_reference_map(image, path, versions=versions)
+    if verify_cfi_markers:
+        refs.verify_cfi_markers = True
+        metadata["verify_cfi_markers"] = True
+    return refs, metadata
+
+
+def check_reference_inputs(path, export_versions, metadata):
+    if digest(path) != metadata["reference_map_sha256"]:
+        raise ValueError("reference map changed during verification")
+    if export_versions is not None and digest(export_versions) != metadata["export_versions_sha256"]:
+        raise ValueError("export versions changed during verification")
+
+
+def read_reference_map(image, path, *, versions=None):
     """Unlike the text map, these are linked VAs: data can hold absolute addresses."""
     raw = path.read_bytes()
     labels = defaultdict(set)
@@ -41,7 +65,7 @@ def read_reference_map(image, path):
     banners = [a for a, ns in labels.items() if "linux_banner" in ns]
     if len(banners) != 1 or not image.data.startswith(b"Linux version ", banners[0]):
         raise ValueError(f"{path}: expected a unique linux_banner in this Image")
-    return ReferenceIndex.from_image(image, base, labels), sha(raw)
+    return ReferenceIndex.from_image(image, base, labels, versions=versions), sha(raw)
 
 
 def unique(labels, counts):
@@ -60,15 +84,22 @@ class ReferenceIndex:
         self.text = unique(text, counts)
         self.objects = {}
         self.slots = {}
+        self.versions = None
+        self.exports = {}
+        self.verify_cfi_markers = False
+        self.marked_slots = {}
 
-    def add_object(self, start, data, pos, size):
+    def add_object(self, start, data, pos, size, exports):
         # Zero-filled objects of different sizes can occupy exactly the same
         # interval up to the next label. Alignment bytes are not evidence.
         if data.count(0, pos, pos + size) != size:
             self.objects[start] = data, pos, size
+        elif (size == 8 and start % 8 == 0 and start in exports and start + size in self.data):
+            # This is address evidence only. Never admit zeroes to objects or links.
+            self.exports[start] = {**exports[start], "following": self.data[start + size]}
 
     @classmethod
-    def from_image(cls, image, base, labels):
+    def from_image(cls, image, base, labels, *, versions=None):
         counts = Counter(n for group in (labels, image.names)
                          for ns in group.values() for n in ns)
         bounds = {}
@@ -80,9 +111,11 @@ class ReferenceIndex:
         if len(bounds) != 2:
             cfi = (0, 0)
         index = cls(labels, image.names, counts, cfi, base)
+        index.versions = versions
+        exports = exported_addresses(labels, counts, versions, image=image.data)
         for a, end in zip(index.starts, index.starts[1:]):
             if a in index.data and a not in image.names:
-                index.add_object(a, image.data, a, end - a)
+                index.add_object(a, image.data, a, end - a, exports)
         starts = sorted(image.names)
         for a, end in zip(starts, starts[1:]):
             if a in index.text and cfi[0] <= a < end <= cfi[1] and end == a + 8:
@@ -90,7 +123,7 @@ class ReferenceIndex:
         return index
 
     @classmethod
-    def from_source(cls, source):
+    def from_source(cls, source, *, versions=None, verify_cfi_markers=False):
         sections, symbols = source.objects
         labels = defaultdict(set)
         counts = Counter()
@@ -104,49 +137,80 @@ class ReferenceIndex:
                 sizes[a] = section.data, pos, size
         text = defaultdict(set)
         mapped = {}
+        candidates = {}
+        markers = {}
         lo, hi = source.cfi
         for (idx, pos, size), names in source.functions.items():
             section = source.sections[idx]
             a = section.address + pos
             text[a].update(names)
             counts.update(names)
+            if verify_cfi_markers and lo <= a < hi:
+                if size == 1 and len(names) == 1 and (idx, pos, next(iter(names))) in source.type_markers:
+                    markers[a] = idx, next(iter(names))
+                    continue
+                if size >= 8 and len(names) == 1:
+                    candidates[a] = idx, next(iter(names))
             if size >= 8 and lo <= a and a + 8 <= hi and section.is_code(pos, 8):
                 mapped[a] = section.data, pos
             elif reason(source, a, size) or not section.is_code(pos, size):
                 counts.update(names)  # Not an eligible branch destination.
         index = cls(labels, text, counts, source.cfi, 0)
+        exports = exported_addresses(labels, counts, versions, sections=sections)
         last_end = 0
         for a, end in zip(index.starts, index.starts[1:]):
             if a not in sizes:
                 continue
             data, pos, size = sizes[a]
             if a in index.data and a not in text and last_end <= a and a + size == end:
-                index.add_object(a, data, pos, size)
+                index.add_object(a, data, pos, size, exports)
             last_end = max(last_end, a + size)
         starts = sorted(text)
         for a, end in zip(starts, starts[1:]):
-            if a in index.text and a in mapped and end == a + 8:
+            if a not in mapped or end != a + 8:
+                continue
+            if a in index.text:
                 index.slots[a] = mapped[a]
+            elif a in candidates and a in markers and a not in labels:
+                idx, name = candidates[a]
+                owner, marker = markers[a]
+                if (idx == owner and text[a] == {name, marker} and name.endswith(".cfi_jt")
+                        and counts[name] == counts[marker] == 1):
+                    index.marked_slots[a] = mapped[a], name, marker
         return index
 
-    def slot(self, address):
+    def slot(self, address, *, allow_marker=False):
         # Prove an address, NOT a function size. CFI symbol sizes can cover
         # unrelated following slots. Require a complete BTI c; B pair instead.
-        if address not in self.slots or address % 4:
+        if address % 4:
             return None
-        data, pos = self.slots[address]
+        marker = None
+        if address in self.slots:
+            data, pos = self.slots[address]
+            name = self.text[address]
+        elif allow_marker and address in self.marked_slots:
+            (data, pos), name, marker = self.marked_slots[address]
+        else:
+            return None
         bti, jump = struct.unpack_from("<II", data, pos)
         if bti != 0xd503245f or jump >> 26 != 0x05:
             return None
         dest = branch_target(address + 4, jump)
         if dest not in self.text or self.cfi[0] <= dest < self.cfi[1]:
             return None
-        return {"slot": self.text[address], "callee": self.text[dest]}
+        result = {"slot": name, "callee": self.text[dest]}
+        if marker:
+            if name != self.text[dest] + ".cfi_jt":
+                return None
+            result["donor_marker"] = marker
+        return result
 
     def locate(self, address, width):
         if self.cfi[0] <= address < self.cfi[1]:
-            slot = self.slot(address) if not width else None
+            slot = self.slot(address, allow_marker=True) if not width else None
             return (slot, b"") if slot else None
+        if width == 8 and address in self.exports:
+            return self.exports[address], b""
         i = bisect_right(self.starts, address)
         if not i or self.starts[i - 1] not in self.objects:
             return None
@@ -184,10 +248,14 @@ def correspondence(donor, target):
         if not left:
             return None
         right = target.locate(offset, width)
-        if not right or left[0] != right[0]:
+        if not right:
             return None
         identity, data = right
-        if "slot" in identity:
+        if "donor_marker" in left[0]:
+            identity = {**identity, "donor_marker": left[0]["donor_marker"]}
+        if left[0] != identity:
+            return None
+        if "slot" in identity or "export" in identity:
             return identity
         identity["sha256"] = sha(data)
         if left[1] != data:
@@ -240,6 +308,14 @@ def independent(word, reg):
             consumer(word) is not None)
 
 
+def separate_stack_load(word, reg):
+    # Exactly one unchanged 64-bit SP/FP-relative read. No writeback, and
+    # neither the address nor the loaded register can use the live page.
+    base = word >> 5 & 31
+    return (base in (29, 31) and base != reg and word & 31 != reg and
+            (word & 0xffc00000 == 0xf9400000 or word & 0xffe00c00 == 0xf8400000))
+
+
 def check_pairs(body, address, target, offset, changed, compare):
     """Every differing non-branch word must belong to one proved page/low pair."""
     old = [w for w, in struct.iter_unpack("<I", body)]
@@ -254,7 +330,11 @@ def check_pairs(body, address, target, offset, changed, compare):
             continue
         # Adjacent or separated by one demonstrably independent operation.
         j = i + 1
+        stack_gap = False
         if j < len(old) and independent(old[j], reg) and independent(new[j], reg):
+            j += 1
+        elif j < len(old) and old[j] == new[j] and separate_stack_load(old[j], reg):
+            stack_gap = True
             j += 1
         if j >= len(old) or (i not in changed and j not in changed):
             continue
@@ -266,10 +346,15 @@ def check_pairs(body, address, target, offset, changed, compare):
         src = effective(address + 4 * i, high, low, width)
         dst = effective(offset + 4 * i, new[i], new[j], width)
         evidence = compare(src, dst, width)
-        if not evidence:
+        if not evidence or (stack_gap and "export" not in evidence):
             return None
         refs.append({"page": i * 4, "low": j * 4, "donor_va": hex(src),
                      "image_offset": hex(dst), **evidence})
         changed.discard(i)
         changed.discard(j)
-    return refs if not changed else None
+    if changed:
+        return None
+    # A single use of an exported address is insufficient. Each distinct
+    # endpoint pair needs two separately materialized full-width loads.
+    uses = Counter((r["donor_va"], r["image_offset"]) for r in refs if "export" in r)
+    return refs if all(n >= 2 for n in uses.values()) else None

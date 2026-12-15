@@ -273,8 +273,8 @@ scaling. Even when only one word changed, prove the pair as a unit.
 
 - Data references must agree on one unambiguous, file-backed ELF
   `STT_OBJECT`, size and field displacement. Both next data labels must
-  coincide with the donor-sized end. Exclude all-zero objects, even as
-  address destinations: alignment padding can hide a different size.
+  coincide with the donor-sized end. In this mode, exclude all-zero objects,
+  even as address destinations: alignment padding can hide a different size.
   The entire object must match literally or be
   entirely zeroes and aligned 64-bit addresses with identical nonzero
   positions and independently matching named destinations. Every such
@@ -284,6 +284,30 @@ scaling. Even when only one word changed, prove the pair as a unit.
   matching names, a mapped donor slot, a real next label and BTI c; B
   to the same unique eligible named destination. This proves an address:
   it never treats a jump-table symbol's reported length as a function.
+
+Two additional switches require both `--reference-map` and
+`--verify-branches`. Neither is implicit:
+
+- `--export-versions /path/to/Module.symvers` checks an **address**, not
+  the size of a zero-filled target object. Supply five tab-separated
+  columns per row: nonzero eight-digit hex CRC with `0x`, unique symbol,
+  `vmlinux`, `EXPORT_SYMBOL` or `EXPORT_SYMBOL_GPL`, and namespace
+  (keep the final tab if empty). Both files must have the matching
+  PREL32 export triple, name and namespace strings, and absolute CRC at
+  the corresponding ordinal in that class. Require a unique aligned
+  eight-byte donor object, a zero-filled interval on both sides and the
+  same unique next label at +8. Each address pair needs at least two
+  separately proved 64-bit loads from its exact start in the same caller.
+  Only for those loads, an unchanged independent 64-bit SP/FP-relative
+  load without writeback may separate the pair. A matching CRC alone
+  cannot establish identity. Zero-filled intervals still cannot supply
+  general object or pointer evidence.
+- `--verify-cfi-markers` allows a single additional donor symbol on a
+  direct slot ADD: a local hidden one-byte ELF function symbol named
+  `__typeid__ZTSF…E_global_addr`. The slot must be named exactly
+  `<callee>.cfi_jt` on both sides. All other slot checks still apply.
+  Never treat the marker as an alias, a callee, a pointer-chain witness
+  or an independent function.
 
 All checks for a caller use the same donor. Keep the original branch-only
 witness when available. No instruction bytes are masked in the resulting
@@ -301,7 +325,10 @@ each result, alias and automatic name before writing:
   switches are recorded as `verify_callee_aliases` and `alternatives`
   (integer offsets), only when requested. The reference option records
   `reference_map_sha256` and `reference_check` (a subset of `branch_check`,
-  not extra matches).
+  not extra matches). The two linkage switches record
+  `export_versions_sha256` and/or `verify_cfi_markers` plus `linkage_check`:
+  distinct sites and counts of export loads and marked slots. Multiple
+  references can contribute to the same site.
 - `sites.jsonl`: one record per corroborated site, including file offset,
   donor length, body digest, a source digest for each spelling and the
   result of replay. Only additional sites have `branch_proof`: donor start
@@ -313,6 +340,8 @@ each result, alias and automatic name before writing:
   to the caller start. A reference proof adds `references` (page and low
   byte positions, resolved VA and Image offset, object or slot evidence)
   and `changes` (byte position and original word for every difference).
+  An export records its name, version, class, namespace and following
+  name. A marked slot also records `donor_marker`.
   In that mode `changed_words` also includes non-branch changes.
 - `kernel-<image-sha256>.pat`: for this **exact Image only**. Check the
   Image and PAT digests against the receipt before loading it explicitly.
@@ -328,7 +357,9 @@ conflicting lengths, interior labels, shared spellings and failed replays.
 Run `python3 -B scripts/tests/test_mapped_branches.py -v` for the optional
 checks, including changed opcodes, incorrect destinations and literal pools.
 Run `python3 -B scripts/tests/test_mapped_references.py -v` for pair,
-object, address-record and jump-slot checks.
+object, address-record and jump-slot checks. Run
+`python3 -B scripts/tests/test_mapped_linkage.py -v` for export and
+hidden-marker checks.
 
 ## Reproducing the six rbtree helpers
 
