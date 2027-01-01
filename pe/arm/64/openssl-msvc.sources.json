@@ -1,0 +1,36 @@
+{
+  "file": "pe/arm/64/openssl-msvc.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 20335,
+  "sha256": "7ad0291b9f6af149851723e235b737eac665aa12b342739285b462d615c1a449",
+  "sources": [
+    {
+      "archive_sha256": "4266740e1f0b13ca8d319d2bf821d9407e08cf53a11dc9f89a04a44866d55ebc",
+      "asset": "libcrypto_static_v142.lib",
+      "kind": "library",
+      "library_version": "3.5.9"
+    },
+    {
+      "archive_sha256": "2aee3e2fa3ce4feba76db95cd7744e89e399da2546ef538109fff1df5c2e7695",
+      "asset": "libcrypto_static_v143.lib",
+      "kind": "library",
+      "library_version": "3.5.9"
+    },
+    {
+      "archive_sha256": "c7df95d2b85732369fc0bc44a65c8ab187fb25b55a53d500267729affa9a848b",
+      "asset": "libssl_static_v142.lib",
+      "kind": "library",
+      "library_version": "3.5.9"
+    },
+    {
+      "archive_sha256": "5a91ae91ab33e3723bb7065a968a47f9201749e229693531d25d9baa7c9b2788",
+      "asset": "libssl_static_v143.lib",
+      "kind": "library",
+      "library_version": "3.5.9"
+    }
+  ]
+}

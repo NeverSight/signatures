@@ -1,0 +1,18 @@
+{
+  "file": "pe/x86/64/libcurl-msvc.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 836,
+  "sha256": "c3969bec2c88b0ce195838c03e7589fdef03b5c9d7e240aa45f9fb616ffea1ca",
+  "sources": [
+    {
+      "archive_sha256": "358c977d38fe92c32a52a974f96b44f95b787a06e801c9286c87bd7758f5997f",
+      "asset": "libcurl.lib",
+      "kind": "library",
+      "library_version": "7.53.0"
+    }
+  ]
+}

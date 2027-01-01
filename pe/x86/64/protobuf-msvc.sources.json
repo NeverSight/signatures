@@ -1,0 +1,588 @@
+{
+  "file": "pe/x86/64/protobuf-msvc.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 12658,
+  "sha256": "a3270c8b0875fbe4f9a22e57b9706fd2772d82a295b65885bfcd94d9c4814428",
+  "sources": [
+    {
+      "archive_sha256": "104224fbe1810b8cb1baec0fc9750602266b81118e9fb5b37f22ce72c1e87a9a",
+      "asset": "absl_base.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "460afa52a1af6680575e7e56e31655d72e6f18f0a371a047be6c8d60afc83c48",
+      "asset": "absl_borrowed_fixup_buffer.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "49ee59bb4cb2de07636f613b754642237e83cd911064995c7e41172c33cecc10",
+      "asset": "absl_city.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "d78446fbaea26ec203cc44265327911620619351ee9c2d425ef43b7859320482",
+      "asset": "absl_civil_time.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "e80c96a1ab4392fda7a71018d56a0a8f4001d8918adb8dc924717602e78e81f8",
+      "asset": "absl_cord.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "89c78aefde7817f767bd2e07f1d9262e3dafa63a09fd95743bdad621fba206f2",
+      "asset": "absl_cord_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "fe8e4afa1d01bc83d9505984047db4b98c15ffde8ded2cda229c356cd0412d64",
+      "asset": "absl_cordz_functions.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "9008d4a688bc4831b7e2e23cb504befcf4f6b7080fa6e46d6a1c022ae1b016aa",
+      "asset": "absl_cordz_handle.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "2a6df26422e8dab712c89c9166e8038fdd2806a3b51510def4c3827cc8340a1f",
+      "asset": "absl_cordz_info.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "81302dc4dafb4e0b383c27928e4ae6a8ef785c79045d6a3729e690f438b8ef48",
+      "asset": "absl_cordz_sample_token.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "dc3a24868ea621883967c4c21276119a9f3c56a13ab280e34f88ab864fc45e48",
+      "asset": "absl_crc32c.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "2a233c8f3749d51ce9f1f48125581902e674070bf30754e689b40678ce2aabd3",
+      "asset": "absl_crc_cord_state.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "a9ee2ebd7c4341a45f04e8a13975f1ae25f9df0decfb9febb503cb21dba60287",
+      "asset": "absl_crc_cpu_detect.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "bca7fee898f9b010cbe136efbd2b09ae57b2b73c2e0e3525afeebe3196f0573d",
+      "asset": "absl_crc_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "cf3ef537b0fa43a9ff7fe000bd21ff20c43e8f401e8095b54894b9c343611425",
+      "asset": "absl_debugging_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "14cdcf7ef583373b75a75ba013b380ef1d83839823cc78ff6a072ef7b4c2c320",
+      "asset": "absl_decode_rust_punycode.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "71c56687fc055dd2f15764840e783ea6021e7020a952f626940cdb547d5e941a",
+      "asset": "absl_demangle_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "7308f7d7dec21b2ccae50c842061c4b18697ba440b9159dac88368645defa57f",
+      "asset": "absl_demangle_rust.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "3f993911788d1b0d60524ed7f439ac0198595a30ea635d4fce74f4c4d6032aeb",
+      "asset": "absl_die_if_null.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "d898319e59bb24ad42a5f74e6e905284115e3d46b31a0b34488e898fb1916b2c",
+      "asset": "absl_examine_stack.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "4f8767b13d8bfd92b96b7115a2bd7c631021820c29337d48aad7cf4ba7571691",
+      "asset": "absl_exponential_biased.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "6b8ccb6bea7192fc6357b21b659d9b05916915781d691efcca1269c042198922",
+      "asset": "absl_failure_signal_handler.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "e16299d54ad0c78a9088cbca62490e23d0d6b46387b8976d3d5209c81699d311",
+      "asset": "absl_flags_commandlineflag.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "859389f9daa2bbf0456da6c13ba5fde04e68dd8161283669656abe4262750f9f",
+      "asset": "absl_flags_commandlineflag_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "a9d734f37405eac5af1236f8e9c42b90b8d7e4b2bfc81429b93be15e3efecac0",
+      "asset": "absl_flags_config.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "84a856ba58f781fd4ea51c55e6c57f26cc48c47ef92a990fc73f31a75b219ff8",
+      "asset": "absl_flags_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "a9a2bed7f6cd99f035cd82018fd1bd01351ac3a759d8b55a261b3fc961a7abd8",
+      "asset": "absl_flags_marshalling.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "ecdd8483427a724d55e1c44804849750bed5311212bf4eaed5b58dc82004e36c",
+      "asset": "absl_flags_parse.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "01460ade606ff6d446d56dd496bede751ce2d8043f239acb5318734568b748ff",
+      "asset": "absl_flags_private_handle_accessor.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "1a1cc6383efa2e29acc8df7befe0eaae2d2f858f5409cc62f0d0f30c90093708",
+      "asset": "absl_flags_program_name.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "1264a60fe503e9fc5c1cf2a0ad7c6f54f1a20e7d8cae5e954289eafb683d590f",
+      "asset": "absl_flags_reflection.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "5b0c8a7a35de0632a2262957e77d07ba7eba94a744d203798d17a5c2a6995665",
+      "asset": "absl_flags_usage.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "43f27db35dcc3035b4a8dd2197227a548925f2a3bd0772eccb0f07f57f0e5efc",
+      "asset": "absl_flags_usage_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "536476847e088efc155c5df72bc30a35419014e47cf584f052e1eea3a3ab128b",
+      "asset": "absl_generic_printer_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "aff52101f9a81c5cc7fea265601a52682c9df3fded82c7017dc2ef1e166c6b2f",
+      "asset": "absl_graphcycles_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "95a468d7816415d876a275c45fd99818900b60b065014817dbc66ae242461d32",
+      "asset": "absl_hash.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "1df413a7458877c59f0db2e6348fef055704cc7b864379c97440659994baed88",
+      "asset": "absl_hashtable_profiler.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "719fc70f3329f913f2086573356a488a127f30b3f351f12e5c868250fb77300e",
+      "asset": "absl_hashtablez_sampler.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "bf0aa180a12def2db74d343ad59783f1234bfd40fdd50d50b3bf8eb8bacbb2a5",
+      "asset": "absl_int128.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "d1f1d3706e0461be6d7ede1eaad4dd4977768e71e28d7ac82d1e04dfa5212b45",
+      "asset": "absl_kernel_timeout_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "f4fdf6b516d1bd73151a2e858d0761168e6a32686849ed960d8aa40ea41e9a0b",
+      "asset": "absl_leak_check.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "a94405357f4b5615e8200240d5ee108232bd3fe0f97df63781b009b85264e148",
+      "asset": "absl_log_entry.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "6665fd94037c0f376c501692a2e9586551c43d6b7ce583028eeb7daf368e5080",
+      "asset": "absl_log_flags.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "626ce9cdf636e1a9f06832fea561c5da5b32651be9a91b747aa452f09bada558",
+      "asset": "absl_log_globals.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "6d9bfe829cdb06935ec39cc24707722ab561dd9807d1b78aaf06a6847b6f17cb",
+      "asset": "absl_log_initialize.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "4e6d2fa1a8fdc743fbfe6d20a6a721242c26482f9fab76a5fe33ce2fb718abad",
+      "asset": "absl_log_internal_check_op.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "a9f9ab0cc561b74519ef021486f14d9924fccff0b45fd36d832b80be4d486c08",
+      "asset": "absl_log_internal_conditions.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "bdbfc0bedbec63e760b1e43261d2ef202fd2b77a3585871b498dc54290f876ce",
+      "asset": "absl_log_internal_fnmatch.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "8660ba393014e2986ec05f6fc3688ac295562c79ed077eb29b377956f30f35c8",
+      "asset": "absl_log_internal_format.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "92bf40aa2bedc759a8e470b59e9ef4a86511655345fac94f5b6b5f34c0914091",
+      "asset": "absl_log_internal_globals.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "30d484cbf447d2149dfe8e229e072f870cc1c1f466ba55914aa35d67fc614856",
+      "asset": "absl_log_internal_log_sink_set.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "ce9092edfa17e31dd243c3a0850e75b5a3a11cf4f1204505ea6520dfee248870",
+      "asset": "absl_log_internal_message.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "f5765b936036b4d31bec925f4b1aa337a80e376f0c1218bb935316c42db8d0b1",
+      "asset": "absl_log_internal_nullguard.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "457199ed57f9d6ddeb5fec89ffe3920dd035dfd758b75f66f4925b0282119101",
+      "asset": "absl_log_internal_proto.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "34fb435d68a156be5025b6a3ae6466fa99206784f4c6bcd7360f972f1721bbf2",
+      "asset": "absl_log_internal_structured_proto.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "fcf6db10dfe009daf7bf4436a4114bc1211412958f34f2ead1ddbf876a2a34df",
+      "asset": "absl_log_severity.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "ab4ed81f05644a742e2ce6001d9aa5260b10c5c9dfd884c6e0dd516a78c7fd92",
+      "asset": "absl_log_sink.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "63d233b0b85b947c367e7eee2def61339a00a5d68f1643629447900db3ce4ad6",
+      "asset": "absl_malloc_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "09e122ace09963904425abaed4ae9e42d6780f6308c13953e58bb68bbcbc6fc2",
+      "asset": "absl_periodic_sampler.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "36462bed2001cc4fdd0a0e2bdf53403244bee792ce5c9d96d7985e1ab29c6d29",
+      "asset": "absl_poison.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "bc874658a97d3c1aed0b7b907750f5172da875ff53d73f307ac6b7948c900d2e",
+      "asset": "absl_profile_builder.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "0f1bfc8688814702efd29757fd41c136b4e4a7674dc482a2c914c1e24530d0f1",
+      "asset": "absl_random_distributions.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "761c767e0ab1004b9365dac8c83a936375c26aaf58466006631dd6265f771b79",
+      "asset": "absl_random_internal_distribution_test_util.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "6fea75ba70afc962f942c8ae1ddbb943958e6da20e755addb1cecd6493648683",
+      "asset": "absl_random_internal_entropy_pool.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "4cda760511f92183fbb068fbb014503207659447f30df94e09f59edee2fa6761",
+      "asset": "absl_random_internal_platform.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "65bd33e61174820fd53fd6feb13b15fa20889dbe2132e6250d8d30863b9d7bf4",
+      "asset": "absl_random_internal_randen.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "c1715e0e669ec1fc7867e93a66e77b2f38878c23d7fe0a4a4d39de6dfed88a8d",
+      "asset": "absl_random_internal_randen_hwaes.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "f0a9fb4952beaac74abe644d16fb9cbc35af84e8011e3890e200a35feaf5b085",
+      "asset": "absl_random_internal_randen_hwaes_impl.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "050d180367d74e36930dc0d2f91a627e933660c8df0ced002b29dcddb3bdf3bb",
+      "asset": "absl_random_internal_randen_slow.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "853b8d34a060fffa3908f9e6c37d38b30c182c30e8b454355744da273a70d1dd",
+      "asset": "absl_random_internal_seed_material.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "36653f8c03b7358f7b6d49bd2aedaeaf418ba8f5be7da326021b36aba5ead6d8",
+      "asset": "absl_random_seed_gen_exception.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "76937de3f9becd09ebde88f909f57032c7d92e326865e586a0fc66db637520cb",
+      "asset": "absl_random_seed_sequences.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "4481244075ec79a2e006c1db64448db9a6e6428b7fcdd8b610068ed4513ec2f2",
+      "asset": "absl_raw_hash_set.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "a21d4a9d688f26a4d4399370c99429bdf317e97249e7bf390d6c88544ad4cce5",
+      "asset": "absl_raw_logging_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "5b43d6f6ec8a0964910122cd5ae85f45aa7be9d0c698455ec859811916ba008e",
+      "asset": "absl_scoped_set_env.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "7169f7df153d36380d944f122fa5a353cae1943370efd224407630b3da4bc3e2",
+      "asset": "absl_spinlock_wait.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "7245288728770856a0b7864829ab8bb63bf2c9129f78c308284192d74347f8c8",
+      "asset": "absl_stacktrace.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "a83408cf5cd346c6766c6fd38ef97c775ebfc741cfba7ba240b83704ec4c16fc",
+      "asset": "absl_status.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "5dc417a8710f482cd4329cad1889f905204e2e5cc1957e6fc538ab207be49432",
+      "asset": "absl_statusor.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "6c401fbe7ad43907e3ad054fa149fff064f93ef29dbd59a902efc64dc66d15b6",
+      "asset": "absl_str_format_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "0f2a92d158f4ea9886d15059ed77ccc69f6a525c1e95033f16def3b479b68d2f",
+      "asset": "absl_strerror.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "32c3d29da78ac2b85623e308cf051a6a15b2714dd9d56172c16efb058969686d",
+      "asset": "absl_strings.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "cf1ef5af166ecba924160311402eadb0c0570789b6df963e4e0d23ba1f3a2612",
+      "asset": "absl_strings_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "2b7a21272e20ef1da7ebc102ea47945b8fabbad5e2774d10983bcfedef3ac149",
+      "asset": "absl_symbolize.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "07a47a50d46b4c46996a0e5ba433d6d9f12fa402fff5a2909d3e024cf024f356",
+      "asset": "absl_synchronization.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "86683d2a45a54be3d41a2ac5da449341c26806f402465e93bb86cf8c03ce3c19",
+      "asset": "absl_throw_delegate.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "878f4f36b26363ebddabca9ad16a0d26aaca2b232e8b626d5f91e956ea602f17",
+      "asset": "absl_time.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "09fca4b91a3c25895df2b49fc83bebb263f9a09072f3d3c9024a7f3a75feffc3",
+      "asset": "absl_time_zone.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "0a410923f9e1293acf77b5257c9d14fd05c870b5ba6bd08c95dd79a74691476c",
+      "asset": "absl_tracing_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "ee0bf9ce90a0948bfa811b84b2b0558bceed20a5380be6a8456284d09db627d4",
+      "asset": "absl_utf8_for_code_point.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "3c0fe727e25c3a4caa3189c4dde623ee15e5f7085052aa578d5cedff9fdd08b9",
+      "asset": "absl_vlog_config_internal.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "2eb41b13a9c6e46910898f4e677a3b8cc545680f88c31bdbef8564bf177b24d2",
+      "asset": "libprotobuf-lite.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "3681c8b63ff916eca685a1088c18fd563529151fecffb36b4bc6603af60ad5c5",
+      "asset": "libprotobuf.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "7359442b692724360fdb4b3f24fdd032d089836e97720c045cd34ffa90efd890",
+      "asset": "libupb.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "65eba8d62de127c91b58008f6332df73273a861d88bd9615c3ef68af9a120b7b",
+      "asset": "utf8_range.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "4a5fb0a4831866d91f873500152e7805e8dad52786fd650960fa71970c39e8a8",
+      "asset": "utf8_validity.lib",
+      "kind": "library",
+      "library_version": "6.33.4.2"
+    }
+  ]
+}

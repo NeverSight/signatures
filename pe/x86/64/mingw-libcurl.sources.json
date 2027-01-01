@@ -1,0 +1,18 @@
+{
+  "file": "pe/x86/64/mingw-libcurl.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 1225,
+  "sha256": "bac5ac529db708e80ec2ffb4ca1e69007fafcf8339317c4546a996c325ffb6d3",
+  "sources": [
+    {
+      "archive_sha256": "732f7d58b3deecd27b0a69bfb019c0b76a289a55300ce3a72029ebda39a51cd5",
+      "asset": "libcurl.a",
+      "kind": "library",
+      "library_version": "8.11.1"
+    }
+  ]
+}

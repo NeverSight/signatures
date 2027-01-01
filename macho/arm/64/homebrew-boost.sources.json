@@ -1,0 +1,264 @@
+{
+  "file": "macho/arm/64/homebrew-boost.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 6127,
+  "sha256": "762aa3e5e3e471730245ac35f8da0269ef08946001f363429f78096652aa9582",
+  "sources": [
+    {
+      "archive_sha256": "25378189044bfdde88f0a5dfcd743bf6bf7d2a30b08078f4674db9f87d5a30bc",
+      "asset": "libboost_atomic.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "d6b0278118ed06f042b2c6bf8437fcbcd28605d8cfff3dbfa1e542185d26c745",
+      "asset": "libboost_charconv.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "4fdb0e4c928e03d65e3c39241edce07431674c97e71984538b5d1d66e1e40b35",
+      "asset": "libboost_chrono.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "f5ac817aec66b838fd5a226addf893090aaf0c4cf06eacd46b9ca72b41ea49dd",
+      "asset": "libboost_container.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "4bafd074ffa64091fb86d1f3974a560a15c8b1b7e5ccff2707c0a729f622aa5c",
+      "asset": "libboost_context.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "4e7f22ffd269a7e3100156eb284aec11344532b81178e44c58b9ccdeed8968e5",
+      "asset": "libboost_contract.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "73456a61e74ddcf85c83067c6f6251c07e1c1b645b34ea903b73d6ae013d87c4",
+      "asset": "libboost_coroutine.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "3a305dc458b48e2ae263b5a50a30e0a7829e1bed55f3501fd18aeeb0971e1994",
+      "asset": "libboost_date_time.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "5c87b24f943623716dbf3ba5970cc8db81056ecff2187c2ce5931d92aaa3f63d",
+      "asset": "libboost_exception.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "8dd223d87bc990a8606e834528d1109730ae135124a5ead546949540453f9724",
+      "asset": "libboost_fiber.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "8831215b466bf4eeef8f28fb15ef2f24b12d5e14bd39a231df523ac9bf606228",
+      "asset": "libboost_filesystem.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "1882d0af4aa08aeaa876d7d92e07e04718341be4dd848021374ab5e8f9329047",
+      "asset": "libboost_graph.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "ddd8dfb7c137a3ce6dd30e5b9633618aa98ee0f25b74db8aad8f762c614b881e",
+      "asset": "libboost_iostreams.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "898bbfafac54f6a565d3bda9111765776d8ef5426f381d8d95a5a6ad0cf35aed",
+      "asset": "libboost_json.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "0dcdbdcd370a3d84ca48819c4aa4185335217c1a9eebfeb7fcf68561b97b9a7a",
+      "asset": "libboost_locale.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "caf504c4066a908727ac672ac33311f2189f139592efb21e922fd67a7e7b8a57",
+      "asset": "libboost_log.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "79f38a14e7473c6bc9f2a6d748c393ff402ffbe5d5e0896029e436bc032b3418",
+      "asset": "libboost_log_setup.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "7299fd935427e5c31af662493465c04b5c8cbbf7b826a18f818f41bb0d565eba",
+      "asset": "libboost_math_c99.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "eb5b7726d4417300e095261176b1af3c1973f9c1c90e814e87aab7708cbcdbff",
+      "asset": "libboost_math_c99f.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "e02fbabebde3a79d471e564e36c3d19ddf16945afe0b10cc2f212c4287eafe03",
+      "asset": "libboost_math_c99l.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "c34f8ef9e3092bc6e1e1c195a195192d54876e8fa923956bc4b9977ae3bd8b4e",
+      "asset": "libboost_math_tr1.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "e4779c12f713f8058651faa57765551470af8df08cef87fe483299e942aa13ca",
+      "asset": "libboost_math_tr1f.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "9a95cb6435e98953cc4adaf1f2f6fd80bff507a7193688057c67eea301c3535c",
+      "asset": "libboost_math_tr1l.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "e4ee02eb677d0211f4f94e6ed58a9ad3b5036e6d159f42b0623569abe539a171",
+      "asset": "libboost_nowide.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "620523bffd0e081fe6bf5e0fbbca56a1494d0c83ad4fda3eb62f0b0f3dfa52b3",
+      "asset": "libboost_prg_exec_monitor.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "53eeeb563ffbd5f8d6313e241e1c7e60ccd83c46cb98e7eda16db17f072323e2",
+      "asset": "libboost_process.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "0fd42bf196af99bbc764adf38c84082e30792dbfa0204fdbd7b653b0afa7a1fc",
+      "asset": "libboost_program_options.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "f922d23b96e7248aa5c3e5fb8e5893eff20328c57b48a8ecb48ee7c987c85a43",
+      "asset": "libboost_random.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "41817e3f35c381bad9e70d69bc8435bf702b14618b27a40797a5665ce96e3c44",
+      "asset": "libboost_regex.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "f8e2539d28038dc02c0c321630ae85e690e541ad42e3de866357a629e0865270",
+      "asset": "libboost_serialization.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "e2651fc25dca2fc83bc9e180350cd1d73259386f66997ab666897695b5d7d919",
+      "asset": "libboost_stacktrace_addr2line.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "87b4e28595b131a20061300f77dea97528e2008f92bbae2414cc243872e50c6d",
+      "asset": "libboost_stacktrace_basic.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "0df6a26f4b0807205fa87c8fdf51622c5aaa5d91b652662557c4fc0c52693eee",
+      "asset": "libboost_stacktrace_noop.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "c28e1b282eae32bbf441672b4c546483553a7f6c3a4d76b9ef85bc1f41cf8da1",
+      "asset": "libboost_system.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "c46990056ad9be8268ae9fe42cf8c2d60541e3e03f5ddb78cf928de573d769ef",
+      "asset": "libboost_test_exec_monitor.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "644ac3ee49fe0d3145bdbf76dfe5f6e219d3b0916afa48e9d1da69183df3a448",
+      "asset": "libboost_thread.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "11c8459f3889b7171b0613b48b487029a7488ce3962c9664c97fe8c65e345d0f",
+      "asset": "libboost_timer.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "30e40d0f2a3af660aae89af8d455fa306ff2c6cfc58bc787272501e4a24d7d02",
+      "asset": "libboost_type_erasure.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "a91a6f67374f94dbaf127fa33494afbdfcc2da64384f81dfa8672b1aa1a6e3d6",
+      "asset": "libboost_unit_test_framework.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "27b10509be2536c0cbbc5b5229e5f7869f1523c8bb96d978b6f00ac2a665010b",
+      "asset": "libboost_url.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "f2a9fe587eb42f7c26337f93fadafc477fa85a893c911737a3238e027e3a9c54",
+      "asset": "libboost_wave.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    },
+    {
+      "archive_sha256": "9554ef9f90282fec0fb547f793c0446ef3f47ffe5db93794165ef08719ff772c",
+      "asset": "libboost_wserialization.a",
+      "kind": "library",
+      "library_version": "1.88.0"
+    }
+  ]
+}

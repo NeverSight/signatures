@@ -1,0 +1,25 @@
+{
+  "file": "pe/x86/64/mingw-openssl.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 8180,
+  "sha256": "401e2d9aaa33107c8ae3b99a9a95ff5e4e7fef5e35a2bee90f0a59e6b0d303f1",
+  "sources": [
+    {
+      "archive_sha256": "988884386f47a370ccf67d0c68d688cfda93046d776aed65bef89b924bfa1bbc",
+      "asset": "libcrypto.a",
+      "kind": "library",
+      "library_version": "3.0.16"
+    },
+    {
+      "archive_sha256": "e7220be30c6a55ce56c7a84465fb3bd90427dfd46c0dea88d31e4ea2d55a6af9",
+      "asset": "libssl.a",
+      "kind": "library",
+      "library_version": "3.0.16"
+    }
+  ],
+  "notes": "MinGW-w64 x86_64 build of OpenSSL 3.0.16. Dropped the 16-byte SCT_get_validation_status getter after it named lua_gethookcount."
+}

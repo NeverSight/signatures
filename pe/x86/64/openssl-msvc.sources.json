@@ -1,0 +1,96 @@
+{
+  "file": "pe/x86/64/openssl-msvc.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 34259,
+  "sha256": "e1360b7727fa1700d4599f1f1f968f1d7b23d3ef373c51342e4fc9e96c0b565a",
+  "sources": [
+    {
+      "archive_sha256": "0fa0e06113674989bb98133d1ac17d924f182cbd9e691bbb69eb7385d884fe24",
+      "asset": "libcrypto_static.lib",
+      "kind": "library",
+      "library_version": "1.1.0"
+    },
+    {
+      "archive_sha256": "dbbd85b89f89d153d0b30daa68340bdfe70fdd90977c941aef3acefcebd8e434",
+      "asset": "libssl_static.lib",
+      "kind": "library",
+      "library_version": "1.1.0"
+    },
+    {
+      "archive_sha256": "def8e26fc84ef938413bd105003da9903e3a30fc9270703efb1b98df1e015468",
+      "asset": "libcrypto_static_v141.lib",
+      "kind": "library",
+      "library_version": "3.0.16"
+    },
+    {
+      "archive_sha256": "f160dd5546db81235581c0b9c86b65fb82ae60b0ec6ef8ab738be47c4ae3dfd9",
+      "asset": "libcrypto_static_v142.lib",
+      "kind": "library",
+      "library_version": "3.0.16"
+    },
+    {
+      "archive_sha256": "c49c8e71d5ce729773863af1be0ffc70d8c901d549127f14e407640142cc7944",
+      "asset": "libcrypto_static_v143.lib",
+      "kind": "library",
+      "library_version": "3.0.16"
+    },
+    {
+      "archive_sha256": "4c1404db4c6d3c3ee7eef987dde3241c06301cdb770218d5294766856fdd8d55",
+      "asset": "libssl_static_v141.lib",
+      "kind": "library",
+      "library_version": "3.0.16"
+    },
+    {
+      "archive_sha256": "4a9dfbba9239fdcf37f3828ffd3567680ef8ff53d90bd119cf16be4129831936",
+      "asset": "libssl_static_v142.lib",
+      "kind": "library",
+      "library_version": "3.0.16"
+    },
+    {
+      "archive_sha256": "46cbbf6cd662fd59a75cc052a95746ac2ca3d7e27b8e57358e60c89ac676b07b",
+      "asset": "libssl_static_v143.lib",
+      "kind": "library",
+      "library_version": "3.0.16"
+    },
+    {
+      "archive_sha256": "29c27198b7649d561fc37dbe9289d35b32cbabe4777412dc21eecfa2a3561142",
+      "asset": "libcrypto_static_v141.lib",
+      "kind": "library",
+      "library_version": "3.5.9"
+    },
+    {
+      "archive_sha256": "fa788b12289c1c451faf6990f4c66ae49d978b8707ae8410c7449088e643b2e3",
+      "asset": "libcrypto_static_v142.lib",
+      "kind": "library",
+      "library_version": "3.5.9"
+    },
+    {
+      "archive_sha256": "43616712e111db5db21aaf6b5fa749ff114c905dddf3bdcb6996514118963fed",
+      "asset": "libcrypto_static_v143.lib",
+      "kind": "library",
+      "library_version": "3.5.9"
+    },
+    {
+      "archive_sha256": "813e0dbe54603b6952c3d8e09fe5899718944d09b9e6dd3a4acb0622cc6c04a2",
+      "asset": "libssl_static_v141.lib",
+      "kind": "library",
+      "library_version": "3.5.9"
+    },
+    {
+      "archive_sha256": "11f6a4852c6883b05e13da1abfb006e50a94c808f1ec2cd24b3b63ec051b11c7",
+      "asset": "libssl_static_v142.lib",
+      "kind": "library",
+      "library_version": "3.5.9"
+    },
+    {
+      "archive_sha256": "2b38032aa5461e466c8e69f03990add2cb87df25a409da86bbacf4e78a9b9df6",
+      "asset": "libssl_static_v143.lib",
+      "kind": "library",
+      "library_version": "3.5.9"
+    }
+  ]
+}

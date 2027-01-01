@@ -5,7 +5,9 @@ FLIRT-style signature libraries for [NeverD](https://github.com/NeverSight/Never
 Supplemental legacy PE coverage is documented in
 [the coverage report](reports/legacy-library-coverage.md). The
 `supplemental-*.pat` packs add missing symbols with duplicate, collision
-and native-probe validation.
+and native-probe validation. Independently generated OpenSSL, curl, Lua,
+Boost and protobuf coverage is documented in
+[the user-library report](reports/user-library-coverage.md).
 
 The [Unreal Engine database](engines/unreal/README.md) provides offline file
 fingerprints and version evidence for UE3/UDK through UE5. See its query
@@ -211,6 +213,15 @@ routine too.
 | `vs2013.pat` | Visual Studio 2013 Professional (12.0.21005) with ATL/MFC and the Windows SDK 7.1A (x86, x64, ARM32) |
 | `masm32.pat` | The MASM32 SDK 8.2, 9, 10 and 11: `masm32.lib`, `fpu.lib` and `datetime.lib` built from their sources with the SDK's own assembler, and the prebuilt `debug.lib` (x86) |
 | `mingw32-zlib.pat` | zlib 1.3 compiled without optimization, as the code of rizin's `mingw32-zlib` lines reads, by Ubuntu's MinGW-w64 GCC (x86, x64) |
+| `mingw-openssl.pat` | OpenSSL 3.0.16 `libcrypto.a` and `libssl.a` built with MinGW-w64 GCC (x86, x64) |
+| `mingw-libcurl.pat` | curl 8.11.1 `libcurl.a` built with MinGW-w64 GCC (x86, x64) |
+| `mingw-lua.pat` | Lua 5.4.7 `liblua.a` built with MinGW-w64 GCC (x86, x64) |
+| `mingw-lua50.pat` | Lua 5.0.3 `liblua.a` built with MinGW-w64 GCC (x86, x64); 16-byte lines omitted |
+| `openssl-msvc.pat` | OpenSSL 1.1.0, 3.0.16 and 3.5.9 static libraries for MSVC v141–v143 (x86, x64); ARM64 uses 3.5.9 v142/v143 |
+| `libcurl-msvc.pat` | curl 7.53.0 static MSVC libraries (x86, x64) |
+| `lua-win.pat` | Lua 5.4.8 and 5.5.1 ClangCL Release `lua_static.lib` (x86, x64) |
+| `boost-msvc.pat` | Boost 1.87.0 `/MT` static release libraries for MSVC v143 (x86, x64). The older `supplemental-bdsboost.pat` pack is kept |
+| `protobuf-msvc.pat` | protobuf 6.33.4.2 release static libraries, including Abseil (x64) |
 
 The Visual Studio 2005 to 2013 libraries come from Microsoft's installation
 media, which no current Windows image can install; they are unpacked on
@@ -344,6 +355,9 @@ dynamically linked program the import whose PLT stub it is.
 | `homebrew-zlib.pat` | zlib 1.3.2's `libz.a` from Homebrew's `arm64_sonoma`, `arm64_sequoia`, `arm64_tahoe` and `arm64_golden_gate` bottles (arm64), and from its `sonoma` bottle (x64) |
 | `homebrew-xz.pat` | xz 5.8.4's `liblzma.a` from the `arm64_sequoia`, `arm64_tahoe` and `arm64_golden_gate` bottles (arm64) |
 | `homebrew-pcre2.pat` | PCRE2 10.49's `libpcre2-8.a`, `libpcre2-16.a`, `libpcre2-32.a` and `libpcre2-posix.a` from the `arm64_sequoia`, `arm64_tahoe` and `arm64_golden_gate` bottles (arm64) |
+| `homebrew-openssl.pat` | OpenSSL 3.6.3 `libcrypto.a` and `libssl.a` from the local Homebrew arm64 installation |
+| `homebrew-boost.pat` | Boost 1.88.0 static libraries from the local Homebrew arm64 installation |
+| `macos-lua.pat` | Lua 5.4.7 `liblua.a` built locally for arm64 macOS |
 
 One Ubuntu job per row of
 [`.github/homebrew-matrix.json`](.github/homebrew-matrix.json)
@@ -406,6 +420,16 @@ fields and retain their historical settlement, labeled `legacy`; `disputed`
 then counts unresolved competing names. Mixed or inconsistent responses fail
 evaluation. A strict policy may defer correct suggestions as well as wrong
 ones, so always report candidate coverage alongside automatic naming.
+
+The MinGW and Mach-O user-library probes in
+[the user-library report](reports/user-library-coverage.md) were matched with
+`neverd sigs --json --no-debug --no-symtab --no-map`. Candidate names were
+compared with GNU linker maps, Mach-O `nm` tables and, for local symbols that
+the maps omit, the source archives. Those probes are compatibility tests of
+the same libraries the packs were built from. MSVC-linked OpenSSL, curl, Lua,
+Boost and protobuf images were not available on the generation host, so native
+MSVC accuracy remains unmeasured. Two short MinGW OpenSSL lines were removed
+after they named unrelated Lua 5.0 helpers.
 
 The following measurements predate independent-identity admission and describe
 the historical engine explicitly identified below.

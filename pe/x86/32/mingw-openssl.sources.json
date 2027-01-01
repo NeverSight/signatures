@@ -1,0 +1,25 @@
+{
+  "file": "pe/x86/32/mingw-openssl.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 7914,
+  "sha256": "986fd9a65bacf2f79dd4b10bac68544b2ce09b8d92372b3d173a7d3a04c39a16",
+  "sources": [
+    {
+      "archive_sha256": "797388cd862ff1b07d14ec9f5b39a73dbf273bd3b3964f9574877cf2f4d7752e",
+      "asset": "libcrypto.a",
+      "kind": "library",
+      "library_version": "3.0.16"
+    },
+    {
+      "archive_sha256": "a77ac967c15aaf1f17c3e3a982beb0f226b35939bbf94d5a01e04a93e89402d1",
+      "asset": "libssl.a",
+      "kind": "library",
+      "library_version": "3.0.16"
+    }
+  ],
+  "notes": "MinGW-w64 i686 build of OpenSSL 3.0.16. Dropped the 48-byte _BIO_f_readbuffer getter after it named luaU_endianness."
+}

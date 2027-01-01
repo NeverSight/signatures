@@ -1,0 +1,18 @@
+{
+  "file": "macho/arm/64/macos-lua.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 615,
+  "sha256": "2428cee649546bdcebf6d06aeca4d88f3e8ec27d6ccb22524e0fe60f4c3d798c",
+  "sources": [
+    {
+      "archive_sha256": "dc1ad102c270e47781e49505cb56434fa02bf348ea54c1da98f2eef627d5f157",
+      "asset": "liblua.a",
+      "kind": "library",
+      "library_version": "5.4.7"
+    }
+  ]
+}
