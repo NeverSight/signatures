@@ -1,12 +1,12 @@
 {
   "format_version": 1,
-  "description": "Pinned Unreal Engine API declarations and export-name evidence. These records support source/symbol identification only; they are not machine-code patterns and do not identify functions in stripped binaries.",
+  "description": "Pinned Unreal Engine API declarations and import/export-name evidence. These records support source/symbol identification only; they are not machine-code patterns and do not identify functions in stripped binaries.",
   "scope": {
     "verified_source_release": "5.9",
     "platforms": [
       "pe-x86_64"
     ],
-    "binary_status": "export_prefix_only"
+    "binary_status": "import_export_prefix_only"
   },
   "sources": {
     "unreal_release": "https://github.com/UnrealEngine/UnrealEngine/tree/57158df66100894d30bfab1ef1050c8ca62b4707",
@@ -34,21 +34,21 @@
       "msvc_export_prefix": "?ProcessEvent@UObject@@"
     },
     {
-      "id": "ugameplaystatics_project_world_to_screen",
-      "feature": "world_to_screen",
-      "qualified_name": "UGameplayStatics::ProjectWorldToScreen",
-      "class": "UGameplayStatics",
-      "name": "ProjectWorldToScreen",
+      "id": "aactor_process_event",
+      "feature": "event",
+      "qualified_name": "AActor::ProcessEvent",
+      "class": "AActor",
+      "name": "ProcessEvent",
       "module": "Engine",
       "api_macro": "ENGINE_API",
-      "kind": "static_member_function",
-      "declaration": "static bool ProjectWorldToScreen(APlayerController const* Player, const FVector& WorldPosition, FVector2D& ScreenPosition, bool bPlayerViewportRelative = false)",
-      "header": "Engine/Source/Runtime/Engine/Classes/Kismet/GameplayStatics.h",
-      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Kismet/GameplayStatics.h#L1422",
+      "kind": "virtual_member_function",
+      "declaration": "virtual void ProcessEvent(UFunction* Function, void* Parameters) override",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/Actor.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/GameFramework/Actor.h#L2345",
       "verified_series": [
         "5.9"
       ],
-      "msvc_export_prefix": "?ProjectWorldToScreen@UGameplayStatics@@"
+      "msvc_export_prefix": "?ProcessEvent@AActor@@"
     },
     {
       "id": "aplayercontroller_project_world_location_to_screen",
@@ -66,6 +66,125 @@
         "5.9"
       ],
       "msvc_export_prefix": "?ProjectWorldLocationToScreen@APlayerController@@"
+    },
+    {
+      "id": "aplayercontroller_project_world_location_to_screen_with_distance",
+      "feature": "player_screen_distance",
+      "qualified_name": "APlayerController::ProjectWorldLocationToScreenWithDistance",
+      "class": "APlayerController",
+      "name": "ProjectWorldLocationToScreenWithDistance",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "bool ProjectWorldLocationToScreenWithDistance(FVector WorldLocation, FVector& ScreenLocation, bool bPlayerViewportRelative = false) const",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h#L760",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?ProjectWorldLocationToScreenWithDistance@APlayerController@@"
+    },
+    {
+      "id": "aplayercontroller_deproject_screen_position_to_world",
+      "feature": "player_deprojection",
+      "qualified_name": "APlayerController::DeprojectScreenPositionToWorld",
+      "class": "APlayerController",
+      "name": "DeprojectScreenPositionToWorld",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "bool DeprojectScreenPositionToWorld(float ScreenX, float ScreenY, FVector& WorldLocation, FVector& WorldDirection) const",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h#L747",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?DeprojectScreenPositionToWorld@APlayerController@@"
+    },
+    {
+      "id": "aplayercontroller_post_process_world_to_screen",
+      "feature": "player_screen_adjustment",
+      "qualified_name": "APlayerController::PostProcessWorldToScreen",
+      "class": "APlayerController",
+      "name": "PostProcessWorldToScreen",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "virtual_member_function",
+      "declaration": "virtual bool PostProcessWorldToScreen(FVector WorldLocation, FVector2D& ScreenLocation, bool bPlayerViewportRelative) const",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h#L766",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?PostProcessWorldToScreen@APlayerController@@"
+    },
+    {
+      "id": "aplayercontroller_get_viewport_size",
+      "feature": "viewport_size",
+      "qualified_name": "APlayerController::GetViewportSize",
+      "class": "APlayerController",
+      "name": "GetViewportSize",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "void GetViewportSize(int32& SizeX, int32& SizeY) const",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h#L1203",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?GetViewportSize@APlayerController@@"
+    },
+    {
+      "id": "aplayercontroller_deproject_mouse_position_to_world",
+      "feature": "mouse_deprojection",
+      "qualified_name": "APlayerController::DeprojectMousePositionToWorld",
+      "class": "APlayerController",
+      "name": "DeprojectMousePositionToWorld",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "bool DeprojectMousePositionToWorld(FVector& WorldLocation, FVector& WorldDirection) const",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h#L743",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?DeprojectMousePositionToWorld@APlayerController@@"
+    },
+    {
+      "id": "ugameplaystatics_project_world_to_screen",
+      "feature": "world_to_screen",
+      "qualified_name": "UGameplayStatics::ProjectWorldToScreen",
+      "class": "UGameplayStatics",
+      "name": "ProjectWorldToScreen",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "static_member_function",
+      "declaration": "static bool ProjectWorldToScreen(APlayerController const* Player, const FVector& WorldPosition, FVector2D& ScreenPosition, bool bPlayerViewportRelative = false)",
+      "header": "Engine/Source/Runtime/Engine/Classes/Kismet/GameplayStatics.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Kismet/GameplayStatics.h#L1422",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?ProjectWorldToScreen@UGameplayStatics@@"
+    },
+    {
+      "id": "ugameplaystatics_deproject_screen_to_world",
+      "feature": "player_deprojection",
+      "qualified_name": "UGameplayStatics::DeprojectScreenToWorld",
+      "class": "UGameplayStatics",
+      "name": "DeprojectScreenToWorld",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "static_member_function",
+      "declaration": "static bool DeprojectScreenToWorld(APlayerController const* Player, const FVector2D& ScreenPosition, FVector& WorldPosition, FVector& WorldDirection)",
+      "header": "Engine/Source/Runtime/Engine/Classes/Kismet/GameplayStatics.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Kismet/GameplayStatics.h#L1392",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?DeprojectScreenToWorld@UGameplayStatics@@"
     },
     {
       "id": "fsceneview_world_to_screen",
@@ -100,6 +219,299 @@
         "5.9"
       ],
       "msvc_export_prefix": "?ProjectWorldToScreen@FSceneView@@"
+    },
+    {
+      "id": "fsceneview_screen_to_world",
+      "feature": "view_inverse",
+      "qualified_name": "FSceneView::ScreenToWorld",
+      "class": "FSceneView",
+      "name": "ScreenToWorld",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "FVector ScreenToWorld(const FVector4& ScreenPoint) const",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L1977",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?ScreenToWorld@FSceneView@@"
+    },
+    {
+      "id": "fsceneview_screen_to_pixel",
+      "feature": "view_pixel_conversion",
+      "qualified_name": "FSceneView::ScreenToPixel",
+      "class": "FSceneView",
+      "name": "ScreenToPixel",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "bool ScreenToPixel(const FVector4& ScreenPoint, FVector2D& OutPixelLocation) const",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L1980",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?ScreenToPixel@FSceneView@@"
+    },
+    {
+      "id": "fsceneview_project",
+      "feature": "view_projection",
+      "qualified_name": "FSceneView::Project",
+      "class": "FSceneView",
+      "name": "Project",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "FPlane Project(const FVector& WorldPoint) const",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L1998",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?Project@FSceneView@@"
+    },
+    {
+      "id": "fsceneview_deproject",
+      "feature": "view_inverse",
+      "qualified_name": "FSceneView::Deproject",
+      "class": "FSceneView",
+      "name": "Deproject",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "FVector Deproject(const FPlane& ScreenPoint) const",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L2004",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?Deproject@FSceneView@@"
+    },
+    {
+      "id": "fsceneview_deproject_screen_to_world",
+      "feature": "view_deprojection",
+      "qualified_name": "FSceneView::DeprojectScreenToWorld",
+      "class": "FSceneView",
+      "name": "DeprojectScreenToWorld",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "static_member_function",
+      "declaration": "static void DeprojectScreenToWorld(const FVector2D& ScreenPos, const FIntRect& ViewRect, const FMatrix& InvViewMatrix, const FMatrix& InvProjMatrix, FVector& out_WorldOrigin, FVector& out_WorldDirection)",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L2023",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?DeprojectScreenToWorld@FSceneView@@",
+      "overloads": [
+        "static void DeprojectScreenToWorld(const FVector2D& ScreenPos, const FIntRect& ViewRect, const FMatrix& InvViewMatrix, const FMatrix& InvProjMatrix, FVector& out_WorldOrigin, FVector& out_WorldDirection)",
+        "static void DeprojectScreenToWorld(const FVector2D& ScreenPos, const FIntRect& ViewRect, const FMatrix& InvViewProjMatrix, FVector& out_WorldOrigin, FVector& out_WorldDirection)"
+      ]
+    },
+    {
+      "id": "fsceneview_pixel_to_screen",
+      "feature": "view_pixel_conversion",
+      "qualified_name": "FSceneView::PixelToScreen",
+      "class": "FSceneView",
+      "name": "PixelToScreen",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "FVector4 PixelToScreen(float X, float Y, float Z) const",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L1983",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?PixelToScreen@FSceneView@@"
+    },
+    {
+      "id": "fsceneview_world_to_pixel",
+      "feature": "view_pixels",
+      "qualified_name": "FSceneView::WorldToPixel",
+      "class": "FSceneView",
+      "name": "WorldToPixel",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "bool WorldToPixel(const FVector& WorldPoint, FVector2D& OutPixelLocation) const",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L1989",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?WorldToPixel@FSceneView@@"
+    },
+    {
+      "id": "fsceneview_pixel_to_world",
+      "feature": "view_inverse",
+      "qualified_name": "FSceneView::PixelToWorld",
+      "class": "FSceneView",
+      "name": "PixelToWorld",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "FVector4 PixelToWorld(float X, float Y, float Z) const",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L1992",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?PixelToWorld@FSceneView@@"
+    },
+    {
+      "id": "ucanvas_project",
+      "feature": "canvas_projection",
+      "qualified_name": "UCanvas::Project",
+      "class": "UCanvas",
+      "name": "Project",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "FVector Project(FVector Location, bool bClampToZeroPlane = true) const",
+      "header": "Engine/Source/Runtime/Engine/Classes/Engine/Canvas.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Engine/Canvas.h#L383",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?Project@UCanvas@@"
+    },
+    {
+      "id": "ucanvas_deproject",
+      "feature": "canvas_deprojection",
+      "qualified_name": "UCanvas::Deproject",
+      "class": "UCanvas",
+      "name": "Deproject",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "void Deproject(FVector2D ScreenPos, FVector& WorldOrigin, FVector& WorldDirection) const",
+      "header": "Engine/Source/Runtime/Engine/Classes/Engine/Canvas.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Engine/Canvas.h#L392",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?Deproject@UCanvas@@"
+    },
+    {
+      "id": "ucanvas_k2_project",
+      "feature": "canvas_projection",
+      "qualified_name": "UCanvas::K2_Project",
+      "class": "UCanvas",
+      "name": "K2_Project",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "FVector K2_Project(FVector WorldLocation)",
+      "header": "Engine/Source/Runtime/Engine/Classes/Engine/Canvas.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Engine/Canvas.h#L664",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?K2_Project@UCanvas@@"
+    },
+    {
+      "id": "ucanvas_k2_deproject",
+      "feature": "canvas_deprojection",
+      "qualified_name": "UCanvas::K2_Deproject",
+      "class": "UCanvas",
+      "name": "K2_Deproject",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "void K2_Deproject(FVector2D ScreenPosition, FVector& WorldOrigin, FVector& WorldDirection)",
+      "header": "Engine/Source/Runtime/Engine/Classes/Engine/Canvas.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Engine/Canvas.h#L674",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?K2_Deproject@UCanvas@@"
+    },
+    {
+      "id": "ahud_project",
+      "feature": "hud_projection",
+      "qualified_name": "AHUD::Project",
+      "class": "AHUD",
+      "name": "Project",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "FVector Project(FVector Location, bool bClampToZeroPlane = true) const",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/HUD.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/GameFramework/HUD.h#L333",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?Project@AHUD@@"
+    },
+    {
+      "id": "ahud_deproject",
+      "feature": "hud_deprojection",
+      "qualified_name": "AHUD::Deproject",
+      "class": "AHUD",
+      "name": "Deproject",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "void Deproject(float ScreenX, float ScreenY, FVector& WorldPosition, FVector& WorldDirection) const",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/HUD.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/GameFramework/HUD.h#L337",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?Deproject@AHUD@@"
+    },
+    {
+      "id": "uwidgetlayoutlibrary_project_world_location_to_widget_position",
+      "feature": "widget_position",
+      "qualified_name": "UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPosition",
+      "class": "UWidgetLayoutLibrary",
+      "name": "ProjectWorldLocationToWidgetPosition",
+      "module": "UMG",
+      "api_macro": "UMG_API",
+      "kind": "static_member_function",
+      "declaration": "static bool ProjectWorldLocationToWidgetPosition(const APlayerController* PlayerController, FVector WorldLocation, FVector2D& ScreenPosition, bool bPlayerViewportRelative)",
+      "header": "Engine/Source/Runtime/UMG/Public/Blueprint/WidgetLayoutLibrary.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/UMG/Public/Blueprint/WidgetLayoutLibrary.h#L65",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?ProjectWorldLocationToWidgetPosition@UWidgetLayoutLibrary@@"
+    },
+    {
+      "id": "uwidgetlayoutlibrary_project_world_location_to_widget_position_with_distance",
+      "feature": "widget_position_distance",
+      "qualified_name": "UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPositionWithDistance",
+      "class": "UWidgetLayoutLibrary",
+      "name": "ProjectWorldLocationToWidgetPositionWithDistance",
+      "module": "UMG",
+      "api_macro": "UMG_API",
+      "kind": "static_member_function",
+      "declaration": "static bool ProjectWorldLocationToWidgetPositionWithDistance(const APlayerController* PlayerController, FVector WorldLocation, FVector& ScreenPosition, bool bPlayerViewportRelative)",
+      "header": "Engine/Source/Runtime/UMG/Public/Blueprint/WidgetLayoutLibrary.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/UMG/Public/Blueprint/WidgetLayoutLibrary.h#L73",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?ProjectWorldLocationToWidgetPositionWithDistance@UWidgetLayoutLibrary@@"
+    },
+    {
+      "id": "uwidgetlayoutlibrary_get_viewport_size",
+      "feature": "viewport_size",
+      "qualified_name": "UWidgetLayoutLibrary::GetViewportSize",
+      "class": "UWidgetLayoutLibrary",
+      "name": "GetViewportSize",
+      "module": "UMG",
+      "api_macro": "UMG_API",
+      "kind": "static_member_function",
+      "declaration": "static FVector2D GetViewportSize(const UObject* WorldContextObject)",
+      "header": "Engine/Source/Runtime/UMG/Public/Blueprint/WidgetLayoutLibrary.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/UMG/Public/Blueprint/WidgetLayoutLibrary.h#L90",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?GetViewportSize@UWidgetLayoutLibrary@@"
     }
   ]
 }
