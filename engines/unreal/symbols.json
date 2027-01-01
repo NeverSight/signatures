@@ -69,7 +69,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?ProjectWorldLocationToScreen@APlayerController@@",
-      "itanium_prefix": "_ZN17APlayerController28ProjectWorldLocationToScreen"
+      "itanium_prefix": "_ZNK17APlayerController28ProjectWorldLocationToScreen"
     },
     {
       "id": "aplayercontroller_project_world_location_to_screen_with_distance",
@@ -87,7 +87,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?ProjectWorldLocationToScreenWithDistance@APlayerController@@",
-      "itanium_prefix": "_ZN17APlayerController40ProjectWorldLocationToScreenWithDistance"
+      "itanium_prefix": "_ZNK17APlayerController40ProjectWorldLocationToScreenWithDistance"
     },
     {
       "id": "aplayercontroller_deproject_screen_position_to_world",
@@ -105,7 +105,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?DeprojectScreenPositionToWorld@APlayerController@@",
-      "itanium_prefix": "_ZN17APlayerController30DeprojectScreenPositionToWorld"
+      "itanium_prefix": "_ZNK17APlayerController30DeprojectScreenPositionToWorld"
     },
     {
       "id": "aplayercontroller_post_process_world_to_screen",
@@ -123,7 +123,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?PostProcessWorldToScreen@APlayerController@@",
-      "itanium_prefix": "_ZN17APlayerController24PostProcessWorldToScreen"
+      "itanium_prefix": "_ZNK17APlayerController24PostProcessWorldToScreen"
     },
     {
       "id": "aplayercontroller_get_viewport_size",
@@ -141,7 +141,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?GetViewportSize@APlayerController@@",
-      "itanium_prefix": "_ZN17APlayerController15GetViewportSize"
+      "itanium_prefix": "_ZNK17APlayerController15GetViewportSize"
     },
     {
       "id": "aplayercontroller_deproject_mouse_position_to_world",
@@ -159,7 +159,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?DeprojectMousePositionToWorld@APlayerController@@",
-      "itanium_prefix": "_ZN17APlayerController29DeprojectMousePositionToWorld"
+      "itanium_prefix": "_ZNK17APlayerController29DeprojectMousePositionToWorld"
     },
     {
       "id": "ugameplaystatics_project_world_to_screen",
@@ -213,7 +213,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?WorldToScreen@FSceneView@@",
-      "itanium_prefix": "_ZN10FSceneView13WorldToScreen"
+      "itanium_prefix": "_ZNK10FSceneView13WorldToScreen"
     },
     {
       "id": "fsceneview_project_world_to_screen",
@@ -249,7 +249,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?ScreenToWorld@FSceneView@@",
-      "itanium_prefix": "_ZN10FSceneView13ScreenToWorld"
+      "itanium_prefix": "_ZNK10FSceneView13ScreenToWorld"
     },
     {
       "id": "fsceneview_screen_to_pixel",
@@ -267,7 +267,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?ScreenToPixel@FSceneView@@",
-      "itanium_prefix": "_ZN10FSceneView13ScreenToPixel"
+      "itanium_prefix": "_ZNK10FSceneView13ScreenToPixel"
     },
     {
       "id": "fsceneview_project",
@@ -285,7 +285,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?Project@FSceneView@@",
-      "itanium_prefix": "_ZN10FSceneView7Project"
+      "itanium_prefix": "_ZNK10FSceneView7Project"
     },
     {
       "id": "fsceneview_deproject",
@@ -303,7 +303,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?Deproject@FSceneView@@",
-      "itanium_prefix": "_ZN10FSceneView9Deproject"
+      "itanium_prefix": "_ZNK10FSceneView9Deproject"
     },
     {
       "id": "fsceneview_deproject_screen_to_world",
@@ -343,7 +343,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?PixelToScreen@FSceneView@@",
-      "itanium_prefix": "_ZN10FSceneView13PixelToScreen"
+      "itanium_prefix": "_ZNK10FSceneView13PixelToScreen"
     },
     {
       "id": "fsceneview_world_to_pixel",
@@ -361,7 +361,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?WorldToPixel@FSceneView@@",
-      "itanium_prefix": "_ZN10FSceneView12WorldToPixel"
+      "itanium_prefix": "_ZNK10FSceneView12WorldToPixel"
     },
     {
       "id": "fsceneview_pixel_to_world",
@@ -379,7 +379,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?PixelToWorld@FSceneView@@",
-      "itanium_prefix": "_ZN10FSceneView12PixelToWorld"
+      "itanium_prefix": "_ZNK10FSceneView12PixelToWorld"
     },
     {
       "id": "ucanvas_project",
@@ -397,7 +397,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?Project@UCanvas@@",
-      "itanium_prefix": "_ZN7UCanvas7Project"
+      "itanium_prefix": "_ZNK7UCanvas7Project"
     },
     {
       "id": "ucanvas_deproject",
@@ -415,7 +415,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?Deproject@UCanvas@@",
-      "itanium_prefix": "_ZN7UCanvas9Deproject"
+      "itanium_prefix": "_ZNK7UCanvas9Deproject"
     },
     {
       "id": "ucanvas_k2_project",
@@ -469,7 +469,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?Project@AHUD@@",
-      "itanium_prefix": "_ZN4AHUD7Project"
+      "itanium_prefix": "_ZNK4AHUD7Project"
     },
     {
       "id": "ahud_deproject",
@@ -487,7 +487,7 @@
         "5.9"
       ],
       "msvc_export_prefix": "?Deproject@AHUD@@",
-      "itanium_prefix": "_ZN4AHUD9Deproject"
+      "itanium_prefix": "_ZNK4AHUD9Deproject"
     },
     {
       "id": "uwidgetlayoutlibrary_project_world_location_to_widget_position",

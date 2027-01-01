@@ -20,6 +20,8 @@ DATA = 0xC0000040
 PROCESS_EVENT = "?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z"
 PROJECT = "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBVFVector@@AEAV?$TVector2@N@@_N@Z"
 ITANIUM_PROCESS_EVENT = "_ZN7UObject12ProcessEventEP9UFunctionPv"
+ITANIUM_PROJECT_CONST = ("_ZNK17APlayerController28ProjectWorldLocationToScreen"
+                         "EN2UE4Math7TVectorIdEERNS1_8TVector2IdEEb")
 
 
 def symbol(name: bytes, section: int, storage: int, strings: bytearray) -> bytes:
@@ -156,7 +158,8 @@ class UnrealPatTests(unittest.TestCase):
     def test_scan_finds_cataloged_linux_definitions(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)
-            (root / "UObject.o").write_bytes(elf_object([ITANIUM_PROCESS_EVENT]))
+            (root / "UObject.o").write_bytes(
+                elf_object([ITANIUM_PROCESS_EVENT, ITANIUM_PROJECT_CONST]))
             (root / "Other.o").write_bytes(elf_object(["_Z5Otherv"]))
             result = unreal_pat.scan(root)
             self.assertEqual(result["candidate_files"], 2)
@@ -166,6 +169,12 @@ class UnrealPatTests(unittest.TestCase):
             self.assertEqual(row["itanium_prefix"], "_ZN7UObject12ProcessEvent")
             self.assertEqual(row["status"], "definitions_present")
             self.assertEqual(row["definitions"][0]["names"], [ITANIUM_PROCESS_EVENT])
+            const_row = next(row for row in result["symbols"]
+                             if row["id"] == "aplayercontroller_project_world_location_to_screen")
+            self.assertEqual(const_row["itanium_prefix"],
+                             "_ZNK17APlayerController28ProjectWorldLocationToScreen")
+            self.assertEqual(const_row["status"], "definitions_present")
+            self.assertEqual(const_row["definitions"][0]["names"], [ITANIUM_PROJECT_CONST])
 
     def test_public_names_and_catalog_lines(self):
         lines = [line(PROCESS_EVENT), line("?Unrelated@@YAXXZ"),
