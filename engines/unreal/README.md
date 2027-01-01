@@ -77,16 +77,19 @@ official repository root and line numbers are one-based.
 | `ambiguous` | A default is shared or the reference tables disagree. Keep all candidates. |
 | `conflict` | The PE release branch disagrees with its fixed file version. |
 | `export_prefix` | A PE export name begins with a catalogued MSVC class/name prefix. This is symbol evidence, not proof of one overload, ABI or machine-code identity. |
+| `import_prefix` | A PE import name begins with a catalogued MSVC class/name prefix. This proves a module references the engine symbol through its import table; it does not mean the implementation is in that module. |
 | `unknown` | No supported conclusion. Do not select the latest version. |
 
 [symbols.json](symbols.json) records pinned official UE 5.9 declarations for
 `UObject::ProcessEvent` and the world-to-screen APIs exposed by
 `UGameplayStatics`, `APlayerController` and `FSceneView`. File inspection can
-report these declarations when a PE export table contains the corresponding
-MSVC class/name prefix. These records cannot establish an executable ABI,
-identify functions in stripped binaries or authorize automatic names. No PAT
-files, machine-code patterns, engine source or sample binaries are bundled.
-NeverD CLI and GUI integration remains separate.
+report these declarations when a PE export or import table contains the
+corresponding MSVC class/name prefix. In official sample game modules these
+records commonly appear as imports from engine DLLs; that proves a reference,
+not ownership of the implementation. These records cannot establish an
+executable ABI, identify functions in stripped binaries or authorize automatic
+names. No PAT files, machine-code patterns, engine source or sample binaries
+are bundled. NeverD CLI and GUI integration remains separate.
 
 ## Evidence and limits
 
@@ -134,7 +137,7 @@ A renamed file retains its digest. A rebuilt file needs fresh evidence.
    Verify metadata independently before adding an entry to `files` or
    `controls`. Keep private inputs and artifacts out of the repository.
 3. Run the tests above and query the original files again. Check exact
-   results separately from generic declarations and export-prefix evidence.
+   results separately from generic declarations and import/export-prefix evidence.
    Track native product validation separately in the release inventory.
 
 The tests use synthetic headers and pinned metadata. They need no network

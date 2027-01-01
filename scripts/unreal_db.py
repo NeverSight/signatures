@@ -95,19 +95,19 @@ def symbol_query(db, text):
                    for key in ("id", "feature", "name", "qualified_name"))]
 
 
-def symbol_evidence(db, exports):
-    if exports is None:
-        return {"status": "unknown"}
+def symbol_evidence(db, names, lane):
+    if names is None:
+        return {"status": "unknown", "matches": []}
     matches = []
     for row in db["functions"]:
         prefix = row["msvc_export_prefix"]
-        names = sorted(name for name in exports if name.startswith(prefix))
-        if names:
+        found = sorted(name for name in names if name.startswith(prefix))
+        if found:
             matches.append({"id": row["id"],
                             "qualified_name": row["qualified_name"],
                             "feature": row["feature"],
-                            "exports": names})
-    return {"status": "export_prefix" if matches else "unknown",
+                            "symbols": found})
+    return {"status": lane + "_prefix" if matches else "unknown",
             "matches": matches}
 
 
@@ -131,9 +131,15 @@ def inspect(path, db, series, symbols=None):
             elif path.name.lower() == "build.version" and size == len(head):
                 result = manifest(head, series)
         if symbols is not None and head.startswith(b"MZ"):
-            evidence = symbol_evidence(symbols, unreal_pe.exports(stream))
-            if evidence["status"] != "unknown" or evidence.get("matches"):
-                result["unreal_symbols"] = evidence
+            exports = symbol_evidence(symbols, unreal_pe.exports(stream), "export")
+            imported = unreal_pe.imports(stream)
+            imports = symbol_evidence(
+                symbols, None if imported is None else [row["name"] for row in imported],
+                "import")
+            lanes = {key: value for key, value in
+                     (("exports", exports), ("imports", imports)) if value["matches"]}
+            if lanes:
+                result["unreal_symbols"] = {"status": "symbol_names", "lanes": lanes}
         return {"file": str(path), "sha256": digest, "size": size, **result}
 
 
