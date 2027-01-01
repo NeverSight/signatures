@@ -144,6 +144,7 @@ def generate(root, sigmaker, output, machine, tail, catalog_only, require_all):
         raise ValueError("no cataloged Unreal API definitions found in object input")
     rows = unreal_db.load("symbols.json")["functions"]
     summary = run_sigmaker(sigmaker, inputs, machine, tail, output)
+    summary = summary.replace(str(output), output.name)
     lines = [line.rstrip("\n") for line in output.read_text(encoding="utf-8").splitlines()
              if line.strip()]
     if catalog_only:
@@ -159,7 +160,7 @@ def generate(root, sigmaker, output, machine, tail, catalog_only, require_all):
         raise ValueError("cataloged Unreal API symbols missing PAT coverage: " + ", ".join(missing))
     record = {"format_version": 1, "kind": "unreal_api_pat_sources",
               "machine": machine, "tail": tail, "catalog_only": catalog_only,
-              "root": str(root), "sigmaker_sha256": sha256(sigmaker),
+              "sigmaker_sha256": sha256(sigmaker),
               "sigmaker_summary": summary, "output_lines": len(lines),
               "inputs": result["inputs"], "scan_symbols": result["symbols"],
               "covered_symbols": covered, "missing_symbols": missing,

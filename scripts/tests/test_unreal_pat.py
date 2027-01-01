@@ -108,6 +108,8 @@ class UnrealPatTests(unittest.TestCase):
             self.assertEqual(manifest["output_lines"], 1)
             self.assertEqual(manifest["covered_names"]["ugameplaystatics_project_world_to_screen"], [PROJECT])
             self.assertEqual(len(manifest["inputs"]), 1)
+            self.assertNotIn("root", manifest)
+            self.assertNotIn(str(output), manifest["sigmaker_summary"])
 
 
 if __name__ == "__main__":
