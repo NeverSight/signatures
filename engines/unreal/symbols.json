@@ -1,0 +1,105 @@
+{
+  "format_version": 1,
+  "description": "Pinned Unreal Engine API declarations and export-name evidence. These records support source/symbol identification only; they are not machine-code patterns and do not identify functions in stripped binaries.",
+  "scope": {
+    "verified_source_release": "5.9",
+    "platforms": [
+      "pe-x86_64"
+    ],
+    "binary_status": "export_prefix_only"
+  },
+  "sources": {
+    "unreal_release": "https://github.com/UnrealEngine/UnrealEngine/tree/57158df66100894d30bfab1ef1050c8ca62b4707",
+    "process_event_header": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Public/UObject/Object.h#L1505",
+    "gameplay_statics_header": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Kismet/GameplayStatics.h#L1422",
+    "player_controller_header": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h#L754",
+    "scene_view_header": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L1974"
+  },
+  "functions": [
+    {
+      "id": "uobject_process_event",
+      "feature": "event_dispatch",
+      "qualified_name": "UObject::ProcessEvent",
+      "class": "UObject",
+      "name": "ProcessEvent",
+      "module": "CoreUObject",
+      "api_macro": "COREUOBJECT_API",
+      "kind": "virtual_member_function",
+      "declaration": "virtual void ProcessEvent(UFunction* Function, void* Parms)",
+      "header": "Engine/Source/Runtime/CoreUObject/Public/UObject/Object.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Public/UObject/Object.h#L1505",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?ProcessEvent@UObject@@"
+    },
+    {
+      "id": "ugameplaystatics_project_world_to_screen",
+      "feature": "world_to_screen",
+      "qualified_name": "UGameplayStatics::ProjectWorldToScreen",
+      "class": "UGameplayStatics",
+      "name": "ProjectWorldToScreen",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "static_member_function",
+      "declaration": "static bool ProjectWorldToScreen(APlayerController const* Player, const FVector& WorldPosition, FVector2D& ScreenPosition, bool bPlayerViewportRelative = false)",
+      "header": "Engine/Source/Runtime/Engine/Classes/Kismet/GameplayStatics.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Kismet/GameplayStatics.h#L1422",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?ProjectWorldToScreen@UGameplayStatics@@"
+    },
+    {
+      "id": "aplayercontroller_project_world_location_to_screen",
+      "feature": "world_to_screen",
+      "qualified_name": "APlayerController::ProjectWorldLocationToScreen",
+      "class": "APlayerController",
+      "name": "ProjectWorldLocationToScreen",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "bool ProjectWorldLocationToScreen(FVector WorldLocation, FVector2D& ScreenLocation, bool bPlayerViewportRelative = false) const",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h#L754",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?ProjectWorldLocationToScreen@APlayerController@@"
+    },
+    {
+      "id": "fsceneview_world_to_screen",
+      "feature": "world_to_screen",
+      "qualified_name": "FSceneView::WorldToScreen",
+      "class": "FSceneView",
+      "name": "WorldToScreen",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "member_function",
+      "declaration": "FVector4 WorldToScreen(const FVector& WorldPoint) const",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L1974",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?WorldToScreen@FSceneView@@"
+    },
+    {
+      "id": "fsceneview_project_world_to_screen",
+      "feature": "world_to_screen",
+      "qualified_name": "FSceneView::ProjectWorldToScreen",
+      "class": "FSceneView",
+      "name": "ProjectWorldToScreen",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "static_member_function",
+      "declaration": "static bool ProjectWorldToScreen(const FVector& WorldPosition, const FIntRect& ViewRect, const FMatrix& ViewProjectionMatrix, FVector2D& out_ScreenPos, bool bShouldCalcOutsideViewPosition = false)",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Public/SceneView.h#L2036",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_export_prefix": "?ProjectWorldToScreen@FSceneView@@"
+    }
+  ]
+}

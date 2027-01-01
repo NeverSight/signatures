@@ -16,11 +16,45 @@ import unreal_pe
 
 SERIES = ue.load("serialization.json")["series"]
 DB = ue.load("fingerprints.json")
+SYMBOLS = ue.load("symbols.json")
 PIN = r"^https://github\.com/[^/]+/[^/]+/blob/[a-f0-9]{40}/.+$"
 
 
 def prefix(*values):
     return (ue.TAG + struct.pack("<" + "i" * len(values), *values)).ljust(32, b"\0")
+
+
+def export_pe(names):
+    # One synthetic x64 export section. No executable code.
+    image = bytearray(0x800)
+    image[:2] = b"MZ"
+    struct.pack_into("<I", image, 60, 64)
+    struct.pack_into("<4sHH12xH", image, 64, b"PE\0\0", 0x8664, 1, 240)
+    struct.pack_into("<H", image, 88, 0x20B)
+    struct.pack_into("<III", image, 196, 3, 0x1000, 1024)
+    image[328:336] = b".edata\0\0"
+    struct.pack_into("<IIIIIIHHI", image, 336, 1024, 0x1000, 1024, 512,
+                     0, 0, 0, 0, 0)
+    table = 0x1100
+    module = 0x11F0
+    strings = 0x1200
+    image[512 + module - 0x1000:512 + module - 0x1000 + 9] = b"Test.dll\0"
+    encoded = []
+    cursor = strings
+    for name in names:
+        data = name.encode("ascii") + b"\0"
+        encoded.append((cursor, data))
+        cursor += len(data)
+    struct.pack_into("<IIHHIIIIIII", image, 512, 0, 0, 0, 0, module,
+                     1, len(names), len(names), table + 4 * len(names), table,
+                     table + 8 * len(names))
+    for index, (rva, data) in enumerate(encoded):
+        offset = 512 + rva - 0x1000
+        image[offset:offset + len(data)] = data
+        struct.pack_into("<I", image, 512 + table - 0x1000 + 4 * index, rva)
+        struct.pack_into("<H", image, 512 + table + 8 * len(names) - 0x1000 +
+                         2 * index, index)
+    return image
 
 
 def version_pe(product):
@@ -79,6 +113,30 @@ class DatabaseTests(unittest.TestCase):
                 seen.add(digest)
                 self.assertEqual(ue.lookup(DB, digest), {"status": status, "record": row})
         self.assertEqual(ue.lookup(DB, "0" * 64)["status"], "unknown")
+
+    def test_symbol_metadata(self):
+        seen = set()
+        for row in SYMBOLS["functions"]:
+            self.assertNotIn(row["id"], seen)
+            seen.add(row["id"])
+            self.assertRegex(row["source"], PIN)
+            self.assertEqual(row["verified_series"], ["5.9"])
+            self.assertTrue(row["msvc_export_prefix"].startswith("?"))
+        self.assertEqual(len(ue.symbol_query(SYMBOLS, "world_to_screen")), 4)
+        self.assertEqual(ue.symbol_query(SYMBOLS, "processEvent")[0]["id"],
+                         "uobject_process_event")
+
+    def test_pe_exports(self):
+        names = ["?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z",
+                 "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBVFVector@@AEAV?$TVector2@N@@_N@Z"]
+        self.assertEqual(unreal_pe.exports(io.BytesIO(export_pe(names))), set(names))
+        evidence = ue.symbol_evidence(SYMBOLS, set(names))
+        self.assertEqual(evidence["status"], "export_prefix")
+        self.assertEqual({row["id"] for row in evidence["matches"]},
+                         {"uobject_process_event",
+                          "ugameplaystatics_project_world_to_screen"})
+        self.assertEqual(ue.symbol_evidence(SYMBOLS, set())["status"], "unknown")
+        self.assertEqual(ue.symbol_evidence(SYMBOLS, None), {"status": "unknown"})
 
     def test_shared_and_disputed_versions(self):
         for gen, value, labels in [(4, 517, ["4.21", "4.22", "4.23"]),
@@ -142,6 +200,11 @@ class DatabaseTests(unittest.TestCase):
             self.assertEqual(ue.inspect(path, db, SERIES)["status"], "exact_file")
             path.write_bytes(image + b"changed")
             self.assertEqual(ue.inspect(path, db, SERIES)["status"], "module_declaration")
+            path.write_bytes(export_pe(["?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z"]))
+            exported = ue.inspect(path, db, SERIES, SYMBOLS)
+            self.assertEqual(exported["status"], "unknown")
+            self.assertEqual(exported["unreal_symbols"]["matches"][0]["id"],
+                             "uobject_process_event")
             path.write_bytes(b"++UE5+Release-5.2-CL-26001984")
             self.assertEqual(ue.inspect(path, db, SERIES)["status"], "unknown")
 

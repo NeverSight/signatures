@@ -14,6 +14,8 @@ Run from the signatures repository root with Python 3.10 or later.
 python3 scripts/unreal_db.py package 5 1018
 python3 scripts/unreal_db.py package 4 519
 python3 scripts/unreal_db.py sha256 b1b0b588015bb9bd8010ae14d337e21f51462017ab7065d2a0e58e23d2dfbeb2
+python3 scripts/unreal_db.py symbol ProcessEvent
+python3 scripts/unreal_db.py symbol world_to_screen
 python3 scripts/unreal_db.py file /path/to/Build.version /path/to/module.dll /path/to/example.uasset
 python3 -m unittest discover -s scripts/tests -p 'test_unreal_db.py' -v
 ```
@@ -74,11 +76,17 @@ official repository root and line numbers are one-based.
 | `candidate` | One series has this serialization default in the current table. Other builds and custom forks remain possible. |
 | `ambiguous` | A default is shared or the reference tables disagree. Keep all candidates. |
 | `conflict` | The PE release branch disagrees with its fixed file version. |
+| `export_prefix` | A PE export name begins with a catalogued MSVC class/name prefix. This is symbol evidence, not proof of one overload, ABI or machine-code identity. |
 | `unknown` | No supported conclusion. Do not select the latest version. |
 
-These records cannot establish an executable ABI, identify functions or
-authorize automatic names. No PAT files, engine source or sample binaries
-are bundled. NeverD CLI and GUI integration remains separate.
+[symbols.json](symbols.json) records pinned official UE 5.9 declarations for
+`UObject::ProcessEvent` and the world-to-screen APIs exposed by
+`UGameplayStatics`, `APlayerController` and `FSceneView`. File inspection can
+report these declarations when a PE export table contains the corresponding
+MSVC class/name prefix. These records cannot establish an executable ABI,
+identify functions in stripped binaries or authorize automatic names. No PAT
+files, machine-code patterns, engine source or sample binaries are bundled.
+NeverD CLI and GUI integration remains separate.
 
 ## Evidence and limits
 
@@ -126,8 +134,8 @@ A renamed file retains its digest. A rebuilt file needs fresh evidence.
    Verify metadata independently before adding an entry to `files` or
    `controls`. Keep private inputs and artifacts out of the repository.
 3. Run the tests above and query the original files again. Check exact
-   results separately from generic declarations. Track native product
-   validation separately in the release inventory.
+   results separately from generic declarations and export-prefix evidence.
+   Track native product validation separately in the release inventory.
 
 The tests use synthetic headers and pinned metadata. They need no network
 or third-party assets. The original files remain subject to their own terms.
