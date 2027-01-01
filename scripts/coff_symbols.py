@@ -1,11 +1,11 @@
-"""The names COFF and ELF objects and archives define in their code sections.
+"""The names COFF, ELF and Mach-O objects and archives define in code sections.
 
 neverd-sigmaker writes a line only for the functions its rules accept, so its
 output cannot say which routines a library holds; the symbol tables can.  This
-reads them directly: regular and /bigobj COFF objects, and ELF relocatable
-objects of either class and byte order, alone or in an archive.  Import
-objects and link-time-code-generation objects hold no machine code and are
-passed over.
+reads them directly: regular and /bigobj COFF objects, ELF relocatable objects
+of either class and byte order, and Mach-O objects of either class and byte
+order, alone or in an archive.  Import objects and link-time-code-generation
+objects hold no machine code and are passed over.
 """
 
 from __future__ import annotations
@@ -28,6 +28,22 @@ SHT_SYMTAB = 2
 SHF_EXECINSTR = 0x4
 STT_FUNC = 2
 STT_GNU_IFUNC = 10
+
+MACHO_MAGICS = {
+    b"\xce\xfa\xed\xfe": ("<", False),
+    b"\xcf\xfa\xed\xfe": ("<", True),
+    b"\xfe\xed\xfa\xce": (">", False),
+    b"\xfe\xed\xfa\xcf": (">", True),
+}
+LC_SEGMENT = 0x1
+LC_SYMTAB = 0x2
+LC_SEGMENT_64 = 0x19
+MH_OBJECT = 0x1
+N_STAB = 0xE0
+N_TYPE = 0x0E
+N_SECT = 0x0E
+S_ATTR_PURE_INSTRUCTIONS = 0x80000000
+S_ATTR_SOME_INSTRUCTIONS = 0x00000400
 
 
 def archive_members(data: bytes):
@@ -106,11 +122,86 @@ def elf_object_symbols(data: bytes) -> set[str]:
     return names
 
 
+def macho_object_symbols(data: bytes) -> set[str]:
+    """The names one Mach-O object defines in executable sections."""
+
+    order, wide = MACHO_MAGICS[data[:4]]
+    header_size = 32 if wide else 28
+    if len(data) < header_size:
+        return set()
+    _, _, filetype, ncmds, sizeofcmds = struct.unpack_from(order + "IIIII", data, 4)
+    if filetype != MH_OBJECT:
+        return set()
+    if header_size + sizeofcmds > len(data):
+        raise ValueError("load command table runs past the object")
+
+    executable = set()
+    symtab = None
+    ordinal = 1
+    at = header_size
+    for _ in range(ncmds):
+        if at + 8 > len(data):
+            raise ValueError("load command table runs past the object")
+        command, size = struct.unpack_from(order + "II", data, at)
+        if size < 8 or at + size > len(data):
+            raise ValueError("load command lies outside the object")
+        if command in (LC_SEGMENT, LC_SEGMENT_64):
+            if command == LC_SEGMENT_64 and wide and size >= 72:
+                count = struct.unpack_from(order + "I", data, at + 64)[0]
+                section_at, section_size, flags_at = at + 72, 80, 64
+            elif command == LC_SEGMENT and not wide and size >= 56:
+                count = struct.unpack_from(order + "I", data, at + 48)[0]
+                section_at, section_size, flags_at = at + 56, 68, 56
+            else:
+                count = 0
+            for index in range(count):
+                header = section_at + index * section_size
+                if header + section_size > at + size:
+                    raise ValueError("section table runs past its segment command")
+                flags = struct.unpack_from(order + "I", data, header + flags_at)[0]
+                if flags & (S_ATTR_PURE_INSTRUCTIONS | S_ATTR_SOME_INSTRUCTIONS):
+                    executable.add(ordinal)
+                ordinal += 1
+        elif command == LC_SYMTAB:
+            if size < 24:
+                raise ValueError("truncated Mach-O symbol-table command")
+            symtab = struct.unpack_from(order + "IIII", data, at + 8)
+        at += size
+
+    if symtab is None:
+        return set()
+    symoff, count, stroff, strsize = symtab
+    width = 16 if wide else 12
+    if symoff > len(data) or count > (len(data) - symoff) // width:
+        raise ValueError("symbol table runs past the object")
+    if stroff > len(data) or strsize > len(data) - stroff:
+        raise ValueError("string table runs past the object")
+
+    names = set()
+    for index in range(count):
+        entry = symoff + index * width
+        name_offset, kind, section = struct.unpack_from(order + "IBB", data, entry)
+        if (not name_offset or kind & N_STAB or (kind & N_TYPE) != N_SECT
+                or section not in executable):
+            continue
+        if name_offset >= strsize:
+            raise ValueError("symbol name lies outside the string table")
+        start = stroff + name_offset
+        end = data.find(b"\x00", start, stroff + strsize)
+        text = data[start:end if end >= 0 else stroff + strsize].decode(
+            "utf-8", errors="replace")
+        if text:
+            names.add(text)
+    return names
+
+
 def object_symbols(data: bytes) -> set[str]:
     """The names one object defines in its code sections."""
 
     if data[:4] == ELF_MAGIC:
         return elf_object_symbols(data)
+    if data[:4] in MACHO_MAGICS:
+        return macho_object_symbols(data)
     if len(data) < 20:
         return set()
     if data[:4] == b"\x00\x00\xff\xff":

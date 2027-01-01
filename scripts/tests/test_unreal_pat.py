@@ -12,8 +12,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import unreal_pat  # noqa: E402
+from test_coff_symbols import macho_object  # noqa: E402
 
 CODE = 0x60000020
 DATA = 0xC0000040
@@ -176,16 +178,29 @@ class UnrealPatTests(unittest.TestCase):
             self.assertEqual(const_row["status"], "definitions_present")
             self.assertEqual(const_row["definitions"][0]["names"], [ITANIUM_PROJECT_CONST])
 
+
+    def test_scan_finds_cataloged_macho_definitions(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "UObject.o").write_bytes(
+                macho_object())
+            result = unreal_pat.scan(root)
+            row = next(row for row in result["symbols"]
+                       if row["id"] == "uobject_process_event")
+            self.assertEqual(row["status"], "definitions_present")
+            self.assertEqual(row["definitions"][0]["names"],
+                             ["__ZN7UObject12ProcessEventEP9UFunctionPv"])
+
     def test_public_names_and_catalog_lines(self):
         lines = [line(PROCESS_EVENT), line("?Unrelated@@YAXXZ"),
                  line(PROJECT, "?Alias@@YAXXZ") + " ^0008 ?Callee@@YAXXZ",
-                 line(ITANIUM_PROCESS_EVENT)]
+                 line(ITANIUM_PROCESS_EVENT), line("_" + ITANIUM_PROCESS_EVENT)]
         self.assertEqual(unreal_pat.public_names(lines[0]), [PROCESS_EVENT])
         rows = unreal_pat.unreal_db.load("symbols.json")["functions"]
-        self.assertEqual(unreal_pat.catalog_lines(lines, rows), [lines[0], lines[2], lines[3]])
+        self.assertEqual(unreal_pat.catalog_lines(lines, rows), [lines[0], lines[2], lines[3], lines[4]])
         found = unreal_pat.coverage(lines, rows)
         self.assertEqual(found["uobject_process_event"],
-                         {PROCESS_EVENT, ITANIUM_PROCESS_EVENT})
+                         {PROCESS_EVENT, ITANIUM_PROCESS_EVENT, "_" + ITANIUM_PROCESS_EVENT})
         self.assertEqual(found["ugameplaystatics_project_world_to_screen"], {PROJECT})
 
     def test_generate_verifies_and_writes_manifest(self):

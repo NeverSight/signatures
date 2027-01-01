@@ -69,12 +69,13 @@ table is unchanged.
 
 `scripts/unreal_pat.py` can build a local PAT file from the object files or
 machine-code archives produced by an authorized Unreal build. It accepts MSVC
-COFF `.obj`/`.lib` input and ELF `.o`/`.a` input. COFF input is matched by the
-catalogued MSVC decorated-name prefixes; ELF input is matched by the
-corresponding Itanium member-name prefixes for the same catalogued global
-classes, including the `K` qualifier of const member functions. Select one
-intermediate build directory for one target, platform and
-configuration; do not mix configurations. Scan it first:
+COFF `.obj`/`.lib` input and ELF or Mach-O `.o`/`.a` input. COFF input is
+matched by the catalogued MSVC decorated-name prefixes; ELF input is matched
+by the corresponding Itanium member-name prefixes for the same catalogued
+global classes, including the `K` qualifier of const member functions. Mach-O
+input uses the same Itanium spellings with the additional leading underscore
+required by that platform. Select one intermediate build directory for one
+target, platform and configuration; do not mix configurations. Scan it first:
 
 ```sh
 python3 scripts/unreal_pat.py scan /path/to/UnrealEngine/Engine/Intermediate/Build/Win64/x64/UnrealEditor/Development

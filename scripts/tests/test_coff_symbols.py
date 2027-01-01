@@ -63,6 +63,64 @@ def archive(*members: bytes) -> bytes:
     return bytes(data)
 
 
+def macho_object(wide: bool = True, order: str = "<") -> bytes:
+    magic = {
+        ("<", True): b"\xcf\xfa\xed\xfe",
+        ("<", False): b"\xce\xfa\xed\xfe",
+        (">", True): b"\xfe\xed\xfa\xcf",
+        (">", False): b"\xfe\xed\xfa\xce",
+    }[(order, wide)]
+    executable = coff_symbols.S_ATTR_PURE_INSTRUCTIONS | coff_symbols.S_ATTR_SOME_INSTRUCTIONS
+    if wide:
+        segment_header_size, section_size, sym_width = 72, 80, 16
+        command = coff_symbols.LC_SEGMENT_64
+    else:
+        segment_header_size, section_size, sym_width = 56, 68, 12
+        command = coff_symbols.LC_SEGMENT
+    segment_size = segment_header_size + 2 * section_size
+    commands_size = segment_size + 24
+    header_size = 32 if wide else 28
+    symoff = header_size + commands_size
+    strings = (b"\x00__ZN7UObject12ProcessEventEP9UFunctionPv\x00"
+               b"_local_text\x00_data\x00_undef\x00")
+    offsets = {}
+    cursor = 1
+    for name in (b"__ZN7UObject12ProcessEventEP9UFunctionPv", b"_local_text", b"_data", b"_undef"):
+        offsets[name] = cursor
+        cursor += len(name) + 1
+    entries = [
+        (offsets[b"__ZN7UObject12ProcessEventEP9UFunctionPv"], 0x0F, 1),
+        (offsets[b"_local_text"], 0x0E, 1),
+        (offsets[b"_data"], 0x0F, 2),
+        (offsets[b"_undef"], 0x0F, 0),
+    ]
+    stroff = symoff + len(entries) * sym_width
+    if wide:
+        header = magic + struct.pack(order + "IIIIIII", 0x0100000C, 0, 1, 2, commands_size, 0, 0)
+        segment = struct.pack(order + "II16sQQQQIIII", command, segment_size, b"__TEXT".ljust(16, b"\x00"),
+                              0, 0, 0, 0, 0, 0, 2, 0)
+        text = struct.pack(order + "16s16sQQIIIIIIII", b"__text".ljust(16, b"\x00"),
+                           b"__TEXT".ljust(16, b"\x00"), 0, 0, 0, 0, 0, 0, executable, 0, 0, 0)
+        data = struct.pack(order + "16s16sQQIIIIIIII", b"__data".ljust(16, b"\x00"),
+                           b"__DATA".ljust(16, b"\x00"), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    else:
+        header = magic + struct.pack(order + "IIIIII", 12, 0, 1, 2, commands_size, 0)
+        segment = struct.pack(order + "II16sIIIIIIII", command, segment_size, b"__TEXT".ljust(16, b"\x00"),
+                              0, 0, 0, 0, 0, 0, 2, 0)
+        text = struct.pack(order + "16s16sIIIIIIIII", b"__text".ljust(16, b"\x00"),
+                           b"__TEXT".ljust(16, b"\x00"), 0, 0, 0, 0, 0, 0, executable, 0, 0)
+        data = struct.pack(order + "16s16sIIIIIIIII", b"__data".ljust(16, b"\x00"),
+                           b"__DATA".ljust(16, b"\x00"), 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    symtab = struct.pack(order + "IIIIII", coff_symbols.LC_SYMTAB, 24, symoff, len(entries), stroff, len(strings))
+    if wide:
+        symbols = b"".join(struct.pack(order + "IBBHQ", name, kind, section, 0, 0)
+                           for name, kind, section in entries)
+    else:
+        symbols = b"".join(struct.pack(order + "IBBHI", name, kind, section, 0, 0)
+                           for name, kind, section in entries)
+    return header + segment + text + data + symtab + symbols + strings
+
+
 class CodeSymbolTests(unittest.TestCase):
     @staticmethod
     def bsd_member(name: bytes, body: bytes) -> bytes:
@@ -100,6 +158,14 @@ class CodeSymbolTests(unittest.TestCase):
             path = Path(scratch) / "x.lib"
             path.write_bytes(archive(coff_object(), import_object, coff_object(True)))
             self.assertEqual(coff_symbols.code_symbols(path), {"?Run@@YAXXZ", "_static"})
+
+    def test_macho_names_defined_in_executable_sections(self) -> None:
+        for wide in (False, True):
+            for order in ("<", ">"):
+                with self.subTest(wide=wide, order=order):
+                    self.assertEqual(
+                        coff_symbols.object_symbols(macho_object(wide, order)),
+                        {"__ZN7UObject12ProcessEventEP9UFunctionPv", "_local_text"})
 
 
 if __name__ == "__main__":

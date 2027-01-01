@@ -42,7 +42,8 @@ def itanium_prefix(row):
 
 
 def object_prefixes(row):
-    return (row["msvc_export_prefix"], itanium_prefix(row))
+    itanium = itanium_prefix(row)
+    return (row["msvc_export_prefix"], itanium, "_" + itanium)
 
 
 def sha256(path):
