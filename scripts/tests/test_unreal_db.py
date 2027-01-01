@@ -142,13 +142,24 @@ class DatabaseTests(unittest.TestCase):
 
     def test_symbol_metadata(self):
         seen = set()
+        catalog = ue.load("public-api.json")
+        cataloged = {owner + "::" + method
+                     for owner, entry in catalog["owners"].items()
+                     for method in entry["methods"]}
+        self.assertEqual({row["qualified_name"] for row in SYMBOLS["functions"]}, cataloged)
+        self.assertEqual(len(SYMBOLS["functions"]), 29)
         for row in SYMBOLS["functions"]:
             self.assertNotIn(row["id"], seen)
             seen.add(row["id"])
             self.assertRegex(row["source"], PIN)
             self.assertEqual(row["verified_series"], ["5.9"])
-            self.assertTrue(row["msvc_export_prefix"].startswith("?"))
-        self.assertEqual(len(ue.symbol_query(SYMBOLS, "world_to_screen")), 4)
+            self.assertEqual(row["msvc_export_prefix"],
+                             f'?{row["name"]}@{row["class"]}@@')
+            self.assertTrue(row["api_macro"].endswith("_API"))
+        overloaded = next(row for row in SYMBOLS["functions"]
+                          if row["qualified_name"] == "FSceneView::DeprojectScreenToWorld")
+        self.assertEqual(len(overloaded["overloads"]), 2)
+        self.assertEqual(len(ue.symbol_query(SYMBOLS, "world_to_screen")), 5)
         self.assertEqual(ue.symbol_query(SYMBOLS, "processEvent")[0]["id"],
                          "uobject_process_event")
 
