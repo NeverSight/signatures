@@ -75,18 +75,24 @@ not mix configurations. Scan it first:
 ```sh
 python3 scripts/unreal_pat.py scan /path/to/UnrealEngine/Engine/Intermediate/Build/Win64/x64/UnrealEditor/Development
 python3 scripts/unreal_pat.py generate /path/to/UnrealEngine/Engine/Intermediate/Build/Win64/x64/UnrealEditor/Development \
-  --sigmaker /path/to/neverd --output unreal-api.pat --catalog-only
+  --sigmaker /path/to/neverd --output unreal-api.pat --catalog-only \
+  --neverd-source /path/to/NeverD
 ```
 
 The generator passes every object file containing a cataloged API definition
-to a trusted NeverD `sigmaker`, verifies the resulting PAT with NeverD itself
-and writes `unreal-api.sources.json` with input hashes, matched decorated
-names, coverage and missing symbols. Without `--catalog-only`, all acceptable
-functions in those containing objects are retained so direct references and
-collision evidence keep their source context. Use `--require-all` when a
-build is expected to cover the whole catalog. Missing entries commonly mean
-that the method was inlined, compiled away, built with link-time code
-generation, or belongs to a module outside the selected intermediates.
+to a trusted NeverD `sigmaker`, folds duplicate byte claims and drops
+ambiguous or covered ones with NeverD's tested signature builder, verifies
+the resulting PAT with NeverD itself and writes `unreal-api.sources.json`
+with input hashes, matched decorated names, coverage, collision counts and
+missing symbols. When the executable is not inside a NeverD source checkout,
+pass `--neverd-source /path/to/NeverD` so the same reviewed collision rules
+are used. Without `--catalog-only`, all acceptable functions in those
+containing objects are retained so direct references and collision evidence
+keep their source context. Use `--require-all` when a build is expected to
+cover the whole catalog. Missing entries commonly mean that the method was
+inlined, compiled away, built with link-time code generation, dropped as
+ambiguous byte evidence, or belongs to a module outside the selected
+intermediates.
 
 A final linked DLL is not a valid PAT input even when it exports the same
 names. Its machine code no longer marks every byte the linker rewrote, and
@@ -94,7 +100,9 @@ RIP-relative operands may need wildcards without appearing in the base
 relocation table. NeverD's wildcard placement comes from object relocations;
 inferring those bytes after linking would invent evidence. The public sample
 DLLs cataloged here are therefore fingerprint/import/export evidence only,
-not PAT sources.
+not PAT sources. A generated PAT contains machine-code bytes derived from
+Epic-licensed engine code; keep it local unless redistribution permission has
+been separately confirmed.
 
 ## Public API reference
 

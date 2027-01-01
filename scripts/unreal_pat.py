@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -130,7 +131,48 @@ def verify(sigmaker, output):
         raise ValueError(f"generated PAT does not verify: {detail}")
 
 
-def generate(root, sigmaker, output, machine, tail, catalog_only, require_all):
+def load_settler(sigmaker, neverd_source=None):
+    """Load NeverD's tested PAT collision settler beside a source checkout."""
+
+    script = None
+    if neverd_source is not None:
+        script = neverd_source.resolve() / "scripts/signatures/build_msvc_signatures.py"
+        if not script.is_file():
+            raise ValueError(f"NeverD signature builder not found: {script}")
+    else:
+        for parent in sigmaker.resolve().parents:
+            candidate = parent / "scripts/signatures/build_msvc_signatures.py"
+            if candidate.is_file():
+                script = candidate
+                break
+    if script is None:
+        raise ValueError("collision settling requires NeverD's "
+                         "scripts/signatures/build_msvc_signatures.py; pass --neverd-source")
+    spec = importlib.util.spec_from_file_location("neverd_unreal_pat_settler", script)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module, script
+
+
+def settle_lines(lines, builder):
+    try:
+        folded = builder.fold(lines)
+        builder.settle_directory({Path("unreal-api.pat"): folded})
+    except builder.BuildError as exc:
+        raise ValueError(f"generated PAT collision settling failed: {exc}") from exc
+    stats = {"duplicates": folded.duplicates,
+             "merged_aliases": folded.merged_aliases,
+             "conflicting_groups": folded.conflicting_groups,
+             "conflicting_lines": folded.conflicting_lines,
+             "distinguished_lines": folded.distinguished_lines,
+             "dropped_across_files": folded.dropped_across_files,
+             "dropped_covered": folded.dropped_covered}
+    return folded.texts, stats
+
+
+def generate(root, sigmaker, output, machine, tail, catalog_only, require_all,
+             neverd_source=None):
     root = root.resolve()
     sigmaker = sigmaker.resolve()
     output = output.resolve()
@@ -143,15 +185,18 @@ def generate(root, sigmaker, output, machine, tail, catalog_only, require_all):
     if not inputs:
         raise ValueError("no cataloged Unreal API definitions found in object input")
     rows = unreal_db.load("symbols.json")["functions"]
+    builder, builder_script = load_settler(sigmaker, neverd_source)
     summary = run_sigmaker(sigmaker, inputs, machine, tail, output)
     summary = summary.replace(str(output), output.name)
-    lines = [line.rstrip("\n") for line in output.read_text(encoding="utf-8").splitlines()
-             if line.strip()]
+    generated_lines = [line.rstrip("\n")
+                       for line in output.read_text(encoding="utf-8").splitlines()
+                       if line.strip()]
+    lines, settlement = settle_lines(generated_lines, builder)
     if catalog_only:
         lines = catalog_lines(lines, rows)
         if not lines:
             raise ValueError("sigmaker wrote no lines for cataloged Unreal API symbols")
-        output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
     verify(sigmaker, output)
     found = coverage(lines, rows)
     covered = sorted(row["id"] for row in rows if found[row["id"]])
@@ -161,7 +206,10 @@ def generate(root, sigmaker, output, machine, tail, catalog_only, require_all):
     record = {"format_version": 1, "kind": "unreal_api_pat_sources",
               "machine": machine, "tail": tail, "catalog_only": catalog_only,
               "sigmaker_sha256": sha256(sigmaker),
-              "sigmaker_summary": summary, "output_lines": len(lines),
+              "collision_settler": "neverd/scripts/signatures/build_msvc_signatures.py",
+              "collision_settler_sha256": sha256(builder_script),
+              "sigmaker_summary": summary, "generated_lines": len(generated_lines),
+              "settlement": settlement, "output_lines": len(lines),
               "inputs": result["inputs"], "scan_symbols": result["symbols"],
               "covered_symbols": covered, "missing_symbols": missing,
               "covered_names": {key: sorted(value) for key, value in sorted(found.items()) if value}}
@@ -189,12 +237,15 @@ def main():
                      help="keep only lines whose public names are in the Unreal API catalog")
     gen.add_argument("--require-all", action="store_true",
                      help="fail unless every cataloged API has at least one emitted public name")
+    gen.add_argument("--neverd-source", type=Path,
+                     help="NeverD source checkout containing scripts/signatures/build_msvc_signatures.py")
     args = parser.parse_args()
     if args.mode == "scan":
         result = scan(args.root)
     else:
         result = generate(args.root, args.sigmaker, args.output, args.machine,
-                          args.tail, args.catalog_only, args.require_all)
+                          args.tail, args.catalog_only, args.require_all,
+                          args.neverd_source)
     print(json.dumps(result, indent=2))
 
 
