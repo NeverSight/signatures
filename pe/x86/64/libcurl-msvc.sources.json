@@ -5,14 +5,36 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 836,
-  "sha256": "c3969bec2c88b0ce195838c03e7589fdef03b5c9d7e240aa45f9fb616ffea1ca",
+  "lines": 1990,
+  "sha256": "065bf5fa7251fd8195cf3f435cc78433023e173404f2f210db604129f727cbf3",
   "sources": [
     {
       "archive_sha256": "358c977d38fe92c32a52a974f96b44f95b787a06e801c9286c87bd7758f5997f",
       "asset": "libcurl.lib",
       "kind": "library",
       "library_version": "7.53.0"
+    },
+    {
+      "archive_sha256": "c05cb16256f24603070a91752cbb7c37a063a22929226a5febbcc123231ad300",
+      "asset": "srccurl.lib",
+      "kind": "library",
+      "library_version": "8.11.1",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /MT, Schannel and SSPI, no optional dependencies",
+      "source_url": "https://curl.se/download/curl-8.11.1.tar.xz",
+      "source_sha256": "c7ca7db48b0909743eaef34250da02c19bc61d4f1dcedd6603f109409536ab56"
     }
-  ]
+  ],
+  "filter": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "c6d8d1bd8b9af9c1b6c232c9261dd81539612448576cf8377de794b15fc693c4",
+    "min_stated_bytes": 48,
+    "kept": 1990,
+    "dropped": {
+      "c_runtime": 2,
+      "few_stated_bytes": 386,
+      "near_identical_sibling": 44,
+      "shared_in_other_version": 34
+    }
+  }
 }

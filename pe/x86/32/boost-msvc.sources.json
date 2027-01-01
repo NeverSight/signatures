@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 9087,
-  "sha256": "f5af2c502374dc7ab9a8c0e658a6d6ec6326ba29de74912ff4129ab9aec2a403",
+  "lines": 3881,
+  "sha256": "ca97231ec0274dd7661fe40bde866bbc79084a97b29e3d182ef646854b2341f8",
   "sources": [
     {
       "archive_sha256": "6e7980d7ed29ee8577a506c0deb30724c27db673bcafb5946469f5834989555c",
@@ -278,5 +278,20 @@
       "kind": "library",
       "library_version": "1.87.0"
     }
-  ]
+  ],
+  "filter": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "c6d8d1bd8b9af9c1b6c232c9261dd81539612448576cf8377de794b15fc693c4",
+    "min_stated_bytes": 64,
+    "kept": 3881,
+    "dropped": {
+      "c_runtime": 2,
+      "exception_funclet": 613,
+      "few_stated_bytes": 1792,
+      "near_identical_sibling": 313,
+      "opaque_name": 124,
+      "shared_in_other_version": 1181,
+      "standard_library": 1181
+    }
+  }
 }
