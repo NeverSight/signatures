@@ -26,7 +26,7 @@ def _image(stream):
     if not directories or len(optional) < directories:
         return None
     sections = _read(stream, pe + 24 + length, 40 * count)
-    return optional, directories, sections
+    return optional, directories, sections, magic == 0x20B
 
 
 def _raw(stream, sections, rva, size):
@@ -49,11 +49,22 @@ def _raw_available(stream, sections, rva, limit):
     raise ValueError("unmapped RVA")
 
 
+def _cstring(stream, sections, rva, limit=512):
+    data = _raw_available(stream, sections, rva, limit)
+    end = data.find(b"\0")
+    if end < 0:
+        raise ValueError("unterminated PE string")
+    name = data[:end]
+    if not name or any(byte < 0x20 or byte > 0x7E for byte in name):
+        raise ValueError("invalid PE string")
+    return name.decode("ascii")
+
+
 def _resource(stream):
     image = _image(stream)
     if not image:
         return None
-    optional, directories, sections = image
+    optional, directories, sections, _ = image
     if struct.unpack_from("<I", optional, directories - 4)[0] < 3:
         return None
     root, span = struct.unpack_from("<II", optional, directories + 16)
@@ -133,7 +144,7 @@ def _exports(stream):
     image = _image(stream)
     if not image:
         return set()
-    optional, directories, sections = image
+    optional, directories, sections, _ = image
     if struct.unpack_from("<I", optional, directories - 4)[0] < 1:
         return set()
     root, span = struct.unpack_from("<II", optional, directories)
@@ -151,20 +162,57 @@ def _exports(stream):
     for rva, in struct.iter_unpack("<I", table):
         if not rva:
             raise ValueError("empty export name RVA")
-        data = _raw_available(stream, sections, rva, 512)
-        end = data.find(b"\0")
-        if end < 0:
-            raise ValueError("unterminated export name")
-        name = data[:end]
-        if not name or any(byte < 0x20 or byte > 0x7E for byte in name):
-            raise ValueError("invalid export name")
-        found.add(name.decode("ascii"))
+        found.add(_cstring(stream, sections, rva))
     return found
 
 
 def exports(stream):
     try:
         return _exports(stream)
+    except (ValueError, struct.error, OverflowError):
+        return None
+
+
+def _imports(stream):
+    image = _image(stream)
+    if not image:
+        return []
+    optional, directories, sections, is64 = image
+    if struct.unpack_from("<I", optional, directories - 4)[0] < 2:
+        return []
+    root, span = struct.unpack_from("<II", optional, directories + 8)
+    if not root or not 20 <= span <= 20 * 4096:
+        return []
+    found = []
+    entry_size = 8 if is64 else 4
+    ordinal_flag = 1 << 63 if is64 else 1 << 31
+    for index in range(span // 20):
+        descriptor = _raw(stream, sections, root + index * 20, 20)
+        first, _, _, module_rva, thunk_rva = struct.unpack("<IIIII", descriptor)
+        if not any((first, module_rva, thunk_rva)):
+            break
+        if not module_rva or not thunk_rva:
+            raise ValueError("invalid import descriptor")
+        module = _cstring(stream, sections, module_rva)
+        lookup = first or thunk_rva
+        for slot in range(1000000):
+            raw = _raw(stream, sections, lookup + slot * entry_size, entry_size)
+            value, = struct.unpack("<Q" if is64 else "<I", raw)
+            if not value:
+                break
+            if value & ordinal_flag:
+                name = f"Ordinal {value & 0xffff}"
+            else:
+                name = _cstring(stream, sections, value + 2)
+            found.append({"module": module, "name": name})
+        else:
+            raise ValueError("unterminated import lookup table")
+    return found
+
+
+def imports(stream):
+    try:
+        return _imports(stream)
     except (ValueError, struct.error, OverflowError):
         return None
 

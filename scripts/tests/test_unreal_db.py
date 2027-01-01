@@ -57,6 +57,32 @@ def export_pe(names):
     return image
 
 
+def import_pe(names):
+    # One synthetic x64 import section. No executable code.
+    image = bytearray(0x800)
+    image[:2] = b"MZ"
+    struct.pack_into("<I", image, 60, 64)
+    struct.pack_into("<4sHH12xH", image, 64, b"PE\0\0", 0x8664, 1, 240)
+    struct.pack_into("<H", image, 88, 0x20B)
+    struct.pack_into("<I", image, 196, 3)
+    struct.pack_into("<II", image, 208, 0x1000, 1024)
+    image[328:336] = b".idata\0\0"
+    struct.pack_into("<IIIIIIHHI", image, 336, 1024, 0x1000, 1024, 512,
+                     0, 0, 0, 0, 0)
+    struct.pack_into("<IIIII", image, 512, 0x1180, 0, 0, 0x1100, 0x1180)
+    module = b"UnrealEditor-CoreUObject.dll\0"
+    image[768:768 + len(module)] = module
+    cursor = 0x1200
+    for slot, name in enumerate(names):
+        rva = 0x1180 + 8 * slot
+        struct.pack_into("<Q", image, 512 + rva - 0x1000, cursor)
+        data = struct.pack("<H", slot) + name.encode("ascii") + b"\0"
+        offset = 512 + cursor - 0x1000
+        image[offset:offset + len(data)] = data
+        cursor += len(data)
+    return image
+
+
 def version_pe(product):
     # One synthetic x64 resource section. No executable code.
     def block(name, value=b"", child=b"", text=True):
@@ -130,13 +156,27 @@ class DatabaseTests(unittest.TestCase):
         names = ["?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z",
                  "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBVFVector@@AEAV?$TVector2@N@@_N@Z"]
         self.assertEqual(unreal_pe.exports(io.BytesIO(export_pe(names))), set(names))
-        evidence = ue.symbol_evidence(SYMBOLS, set(names))
+        evidence = ue.symbol_evidence(SYMBOLS, set(names), "export")
         self.assertEqual(evidence["status"], "export_prefix")
         self.assertEqual({row["id"] for row in evidence["matches"]},
                          {"uobject_process_event",
                           "ugameplaystatics_project_world_to_screen"})
-        self.assertEqual(ue.symbol_evidence(SYMBOLS, set())["status"], "unknown")
-        self.assertEqual(ue.symbol_evidence(SYMBOLS, None), {"status": "unknown"})
+        self.assertEqual(ue.symbol_evidence(SYMBOLS, set(), "export")["status"], "unknown")
+        self.assertEqual(ue.symbol_evidence(SYMBOLS, None, "export"),
+                         {"status": "unknown", "matches": []})
+
+    def test_pe_imports(self):
+        names = ["?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z",
+                 "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBVFVector@@AEAV?$TVector2@N@@_N@Z"]
+        rows = unreal_pe.imports(io.BytesIO(import_pe(names)))
+        self.assertEqual([row["name"] for row in rows], names)
+        self.assertEqual({row["module"] for row in rows},
+                         {"UnrealEditor-CoreUObject.dll"})
+        evidence = ue.symbol_evidence(SYMBOLS, [row["name"] for row in rows], "import")
+        self.assertEqual(evidence["status"], "import_prefix")
+        self.assertEqual({row["id"] for row in evidence["matches"]},
+                         {"uobject_process_event",
+                          "ugameplaystatics_project_world_to_screen"})
 
     def test_shared_and_disputed_versions(self):
         for gen, value, labels in [(4, 517, ["4.21", "4.22", "4.23"]),
@@ -203,8 +243,8 @@ class DatabaseTests(unittest.TestCase):
             path.write_bytes(export_pe(["?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z"]))
             exported = ue.inspect(path, db, SERIES, SYMBOLS)
             self.assertEqual(exported["status"], "unknown")
-            self.assertEqual(exported["unreal_symbols"]["matches"][0]["id"],
-                             "uobject_process_event")
+            lane = exported["unreal_symbols"]["lanes"]["exports"]
+            self.assertEqual(lane["matches"][0]["id"], "uobject_process_event")
             path.write_bytes(b"++UE5+Release-5.2-CL-26001984")
             self.assertEqual(ue.inspect(path, db, SERIES)["status"], "unknown")
 
