@@ -60,7 +60,18 @@ jobs:
             validation
             .github
             features
-      - run: python3 -m unittest discover -s scripts/tests -v
+      # This checkout is sparse, so run the tests covering the workflow's
+      # library/object tooling rather than integration tests for multi-GB
+      # signature corpora outside the checkout.
+      - run: >-
+          python3 -m unittest
+          scripts.tests.test_coff_symbols
+          scripts.tests.test_collect_elf_packages
+          scripts.tests.test_collect_fedora_library
+          scripts.tests.test_library_feature_probes
+          scripts.tests.test_library_features
+          scripts.tests.test_migrate_imported_signatures
+          -v
       - name: Validate feature contracts and compiler evidence
         run: python3 scripts/validate_library_features.py
 
