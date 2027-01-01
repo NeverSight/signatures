@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 396,
-  "sha256": "480405c8407e6974ec6f86ac0531395e2859a9b9a1eb9d369bd3852eabdc1d6c",
+  "lines": 358,
+  "sha256": "53f8c8eb6bdb73421b1ee2b38497ffb7bd9e13f50cb954a2195657ac1c7b612a",
   "sources": [
     {
       "archive_sha256": "69b13fdbfc85a370b5c58302f345052b7c8eb6c485f33ee34feeb2059e3ff667",
@@ -15,5 +15,16 @@
       "library_version": "5.0.3"
     }
   ],
-  "notes": "Dropped length<=16 lines that named unrelated OpenSSL and curl helpers."
+  "notes": "Dropped length<=16 lines that named unrelated OpenSSL and curl helpers.",
+  "filter": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "c6d8d1bd8b9af9c1b6c232c9261dd81539612448576cf8377de794b15fc693c4",
+    "min_stated_bytes": 48,
+    "kept": 358,
+    "dropped": {
+      "few_stated_bytes": 31,
+      "near_identical_sibling": 5,
+      "shared_in_other_version": 2
+    }
+  }
 }

@@ -216,12 +216,12 @@ routine too.
 | `mingw-openssl.pat` | OpenSSL 3.0.16 `libcrypto.a` and `libssl.a` built with MinGW-w64 GCC (x86, x64) |
 | `mingw-libcurl.pat` | curl 8.11.1 `libcurl.a` built with MinGW-w64 GCC (x86, x64) |
 | `mingw-lua.pat` | Lua 5.4.7 `liblua.a` built with MinGW-w64 GCC (x86, x64) |
-| `mingw-lua50.pat` | Lua 5.0.3 `liblua.a` built with MinGW-w64 GCC (x86, x64); 16-byte lines omitted |
+| `mingw-lua50.pat` | Lua 5.0.3 `liblua.a` built with MinGW-w64 GCC (x86, x64) |
 | `openssl-msvc.pat` | OpenSSL 1.1.0, 3.0.16 and 3.5.9 static libraries for MSVC v141–v143 (x86, x64); ARM64 uses 3.5.9 v142/v143 |
-| `libcurl-msvc.pat` | curl 7.53.0 static MSVC libraries (x86, x64) |
-| `lua-win.pat` | Lua 5.4.8 and 5.5.1 ClangCL Release `lua_static.lib` (x86, x64) |
+| `libcurl-msvc.pat` | curl 7.53.0 and 8.11.1 (Schannel) static MSVC libraries (x86, x64) |
+| `lua-win.pat` | Lua 5.4.8 and 5.5.1 ClangCL Release `lua_static.lib`, and Lua 5.0.3 and 5.4.7 built with MSVC v143 (x86, x64) |
 | `boost-msvc.pat` | Boost 1.87.0 `/MT` static release libraries for MSVC v143 (x86, x64). The older `supplemental-bdsboost.pat` pack is kept |
-| `protobuf-msvc.pat` | protobuf 6.33.4.2 release static libraries, including Abseil (x64) |
+| `protobuf-msvc.pat` | protobuf 6.33.4.2 release static libraries, including Abseil (x64); protobuf 3.21.12 built with MSVC v143 (x86) |
 
 The Visual Studio 2005 to 2013 libraries come from Microsoft's installation
 media, which no current Windows image can install; they are unpacked on
@@ -421,15 +421,12 @@ then counts unresolved competing names. Mixed or inconsistent responses fail
 evaluation. A strict policy may defer correct suggestions as well as wrong
 ones, so always report candidate coverage alongside automatic naming.
 
-The MinGW and Mach-O user-library probes in
+The user-library probes in
 [the user-library report](reports/user-library-coverage.md) were matched with
-`neverd sigs --json --no-debug --no-symtab --no-map`. Candidate names were
-compared with GNU linker maps, Mach-O `nm` tables and, for local symbols that
-the maps omit, the source archives. Those probes are compatibility tests of
-the same libraries the packs were built from. MSVC-linked OpenSSL, curl, Lua,
-Boost and protobuf images were not available on the generation host, so native
-MSVC accuracy remains unmeasured. Two short MinGW OpenSSL lines were removed
-after they named unrelated Lua 5.0 helpers.
+`neverd sigs --json --no-debug --no-symtab --no-map`. They cover held-out
+library releases, same-library builds and unrelated CRT and MFC programs.
+`scripts/filter_user_library_patterns.py` removes short, generic and
+near-identical lines from the PE packs.
 
 The following measurements predate independent-identity admission and describe
 the historical engine explicitly identified below.

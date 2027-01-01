@@ -1,0 +1,4581 @@
+{
+ "engine": {
+  "version": "v3389.0.1",
+  "sha256": "c6d8d1bd8b9af9c1b6c232c9261dd81539612448576cf8377de794b15fc693c4",
+  "host": "macOS arm64"
+ },
+ "options": "sigs --json --no-debug --no-symtab --no-map --sig-dir=<dir>",
+ "previous_revision": "2c3ca016588f173cadae625c57b93c5b488eba74",
+ "baseline": "previous_revision without the packs listed here",
+ "directory_bytes": {
+  "pe/x86/32": {
+   "baseline": 496019830,
+   "final": 541350442
+  },
+  "pe/x86/64": {
+   "baseline": 469643682,
+   "final": 525476357
+  },
+  "pe/arm/64": {
+   "baseline": 246598797,
+   "final": 259882809
+  }
+ },
+ "packs": {
+  "pe/arm/64/openssl-msvc.pat": {
+   "sha256": "b82679427d3bfe1a20942dfb2cd861bc7c0f3863a1019682c04b5bc07169ace0",
+   "bytes": 13284012,
+   "min_stated_bytes": 48,
+   "kept": 14263,
+   "dropped": {
+    "c_runtime": 16,
+    "few_stated_bytes": 2608,
+    "near_identical_sibling": 2891,
+    "shared_in_other_version": 557
+   }
+  },
+  "pe/x86/32/boost-msvc.pat": {
+   "sha256": "ca97231ec0274dd7661fe40bde866bbc79084a97b29e3d182ef646854b2341f8",
+   "bytes": 8330881,
+   "min_stated_bytes": 64,
+   "kept": 3881,
+   "dropped": {
+    "c_runtime": 2,
+    "exception_funclet": 613,
+    "few_stated_bytes": 1792,
+    "near_identical_sibling": 313,
+    "opaque_name": 124,
+    "shared_in_other_version": 1181,
+    "standard_library": 1181
+   }
+  },
+  "pe/x86/32/libcurl-msvc.pat": {
+   "sha256": "7f6ab4f8ae5647663bc368d28b052b761caa2abe59f3a7574a271957ccc96e19",
+   "bytes": 1551855,
+   "min_stated_bytes": 48,
+   "kept": 1929,
+   "dropped": {
+    "few_stated_bytes": 562,
+    "near_identical_sibling": 22,
+    "shared_in_other_version": 29
+   }
+  },
+  "pe/x86/32/lua-win.pat": {
+   "sha256": "8df847957ab44504ab044d672cd02afcae98836d4f0cb9e4bb29830f4c75d12b",
+   "bytes": 1526948,
+   "min_stated_bytes": 48,
+   "kept": 2117,
+   "dropped": {
+    "c_runtime": 4,
+    "few_stated_bytes": 496,
+    "near_identical_sibling": 12,
+    "shared_in_other_version": 41
+   }
+  },
+  "pe/x86/32/mingw-libcurl.pat": {
+   "sha256": "67ca7cac10170c952f9f4266430f2356acd144e1104155ccc5aba06c1dac9811",
+   "bytes": 1067407,
+   "min_stated_bytes": 48,
+   "kept": 1061,
+   "dropped": {
+    "few_stated_bytes": 144,
+    "near_identical_sibling": 34,
+    "shared_in_other_version": 3
+   }
+  },
+  "pe/x86/32/mingw-lua.pat": {
+   "sha256": "fda54cf9dc78013b54d5dc9e37709db8e7eb324f9bf1dcbbe8062d1640ec2784",
+   "bytes": 387598,
+   "min_stated_bytes": 48,
+   "kept": 592,
+   "dropped": {
+    "few_stated_bytes": 57,
+    "near_identical_sibling": 16,
+    "shared_in_other_version": 12
+   }
+  },
+  "pe/x86/32/mingw-lua50.pat": {
+   "sha256": "83a04e3eb87ef485765d0b5950e6954cc555de9d47bf5d7bbb4f9f93262698b3",
+   "bytes": 230417,
+   "min_stated_bytes": 48,
+   "kept": 368,
+   "dropped": {
+    "few_stated_bytes": 16,
+    "near_identical_sibling": 10,
+    "shared_in_other_version": 2
+   }
+  },
+  "pe/x86/32/mingw-openssl.pat": {
+   "sha256": "65c5655ff832d94aa31a8fc694eb91aa0ff0fc8d39c0e9c684ade34de948ccbb",
+   "bytes": 6642354,
+   "min_stated_bytes": 48,
+   "kept": 5725,
+   "dropped": {
+    "few_stated_bytes": 1166,
+    "near_identical_sibling": 814,
+    "shared_in_other_version": 209
+   }
+  },
+  "pe/x86/32/openssl-msvc.pat": {
+   "sha256": "7af1a4852632bfe69222ea907c15aae5f939b8c9a5df010208920154afc4d1f9",
+   "bytes": 21231705,
+   "min_stated_bytes": 48,
+   "kept": 20328,
+   "dropped": {
+    "c_runtime": 9,
+    "few_stated_bytes": 5162,
+    "near_identical_sibling": 1529,
+    "shared_in_other_version": 792
+   }
+  },
+  "pe/x86/64/boost-msvc.pat": {
+   "sha256": "55ec709bb904f3304ba1b539c12f37ca040b40aa7754e82df480205a69e45793",
+   "bytes": 8534472,
+   "min_stated_bytes": 64,
+   "kept": 3968,
+   "dropped": {
+    "c_runtime": 2,
+    "exception_funclet": 384,
+    "few_stated_bytes": 1738,
+    "near_identical_sibling": 168,
+    "opaque_name": 140,
+    "shared_in_other_version": 1686,
+    "standard_library": 1100
+   }
+  },
+  "pe/x86/64/libcurl-msvc.pat": {
+   "sha256": "065bf5fa7251fd8195cf3f435cc78433023e173404f2f210db604129f727cbf3",
+   "bytes": 1659641,
+   "min_stated_bytes": 48,
+   "kept": 1990,
+   "dropped": {
+    "c_runtime": 2,
+    "few_stated_bytes": 386,
+    "near_identical_sibling": 44,
+    "shared_in_other_version": 34
+   }
+  },
+  "pe/x86/64/lua-win.pat": {
+   "sha256": "45ed541e7a22f0162ab0ec81b62d8ea6f8d8cbb329cac3626ecac25d2c18f558",
+   "bytes": 1607711,
+   "min_stated_bytes": 48,
+   "kept": 2213,
+   "dropped": {
+    "c_runtime": 5,
+    "few_stated_bytes": 343,
+    "near_identical_sibling": 21,
+    "shared_in_other_version": 46
+   }
+  },
+  "pe/x86/64/mingw-libcurl.pat": {
+   "sha256": "7179889563b4581caed786fa52a2251e8c2c142e26599709ceacaa5d0dc63f94",
+   "bytes": 1032951,
+   "min_stated_bytes": 48,
+   "kept": 1028,
+   "dropped": {
+    "few_stated_bytes": 168,
+    "near_identical_sibling": 28,
+    "shared_in_other_version": 1
+   }
+  },
+  "pe/x86/64/mingw-lua.pat": {
+   "sha256": "1d7c33b31625efc24def03df7f724ab820d07def563c30a96c1b473c490737d8",
+   "bytes": 361262,
+   "min_stated_bytes": 48,
+   "kept": 580,
+   "dropped": {
+    "few_stated_bytes": 89,
+    "near_identical_sibling": 8,
+    "shared_in_other_version": 2
+   }
+  },
+  "pe/x86/64/mingw-lua50.pat": {
+   "sha256": "53f8c8eb6bdb73421b1ee2b38497ffb7bd9e13f50cb954a2195657ac1c7b612a",
+   "bytes": 219681,
+   "min_stated_bytes": 48,
+   "kept": 358,
+   "dropped": {
+    "few_stated_bytes": 31,
+    "near_identical_sibling": 5,
+    "shared_in_other_version": 2
+   }
+  },
+  "pe/x86/64/mingw-openssl.pat": {
+   "sha256": "72d8476b15fb9e04904719a8de3364eff8c4981ee6309a5baf9a8da8bfc2c002",
+   "bytes": 6735096,
+   "min_stated_bytes": 48,
+   "kept": 5819,
+   "dropped": {
+    "few_stated_bytes": 1451,
+    "near_identical_sibling": 735,
+    "shared_in_other_version": 175
+   }
+  },
+  "pe/x86/64/openssl-msvc.pat": {
+   "sha256": "cfae0bcaacab173209dac1a26373048ddee571c82b2bf16936dde20300a896f5",
+   "bytes": 27054698,
+   "min_stated_bytes": 48,
+   "kept": 25743,
+   "dropped": {
+    "c_runtime": 22,
+    "few_stated_bytes": 4547,
+    "near_identical_sibling": 2384,
+    "shared_in_other_version": 1563
+   }
+  },
+  "pe/x86/64/protobuf-msvc.pat": {
+   "sha256": "448821bceea039db645992c418303e84b30603b0093fb761d3c82db137dc564c",
+   "bytes": 8627163,
+   "min_stated_bytes": 64,
+   "kept": 5749,
+   "dropped": {
+    "c_runtime": 10,
+    "exception_funclet": 385,
+    "few_stated_bytes": 2979,
+    "near_identical_sibling": 323,
+    "opaque_name": 502,
+    "shared_in_other_version": 896,
+    "standard_library": 1814
+   }
+  },
+  "pe/x86/32/protobuf-msvc.pat": {
+   "sha256": "591d1e61fc07a9eca12d365fffc891c2b986f38826063581609a44f67650d959",
+   "bytes": 4361447,
+   "min_stated_bytes": 64,
+   "kept": 2498,
+   "dropped": {
+    "c_runtime": 2,
+    "exception_funclet": 291,
+    "few_stated_bytes": 1494,
+    "near_identical_sibling": 242,
+    "opaque_name": 61,
+    "shared_in_other_version": 357,
+    "standard_library": 1555
+   }
+  }
+ },
+ "probes": {
+  "hello-arm64-probe": {
+   "kind": "negative",
+   "sha256": "63d20093f8ade5feee2108d7a94b16416d2cdf39680c0d5dfb40d151cafe604b",
+   "map_sha256": "7d7b7ae38d9b1c8d355a204d32cf9e6c8d8f6e0b8786d2da1e5ee021bea10935",
+   "baseline": {
+    "correct": 261,
+    "wrong": 0,
+    "disputed": 6,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 436,
+   "previous": {
+    "correct": 261,
+    "wrong": 0,
+    "disputed": 6,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 261,
+    "wrong": 0,
+    "disputed": 6,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "openssl-arm64-probe": {
+   "kind": "compatibility",
+   "sha256": "9e311f02452e895c9328be78fce702d93d6642b1b63f4bee42e432d49f2b1bfa",
+   "map_sha256": "1a5dd16a2ee4ab6af287dd81264420cfaefbd661affac8a02cc413f8fb8909b0",
+   "baseline": {
+    "correct": 518,
+    "wrong": 14,
+    "disputed": 19,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 9603,
+   "previous": {
+    "correct": 6761,
+    "wrong": 13,
+    "disputed": 94,
+    "new_pack_correct": {
+     "openssl-msvc": 6243
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 5042,
+    "wrong": 13,
+    "disputed": 19,
+    "new_pack_correct": {
+     "openssl-msvc": 4524
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "boost-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "6ba42d05828bcb2cb09c6891a3203da6889a32ab8a80a4495130d07725c71935",
+   "map_sha256": "cfdb8e3f388b8b1589d540f8fd055ad54b6d7231b5c32ab9314843e00ab8adbd",
+   "baseline": {
+    "correct": 1074,
+    "wrong": 3,
+    "disputed": 18,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1587,
+   "previous": {
+    "correct": 1148,
+    "wrong": 3,
+    "disputed": 18,
+    "new_pack_correct": {
+     "boost-msvc": 72
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1118,
+    "wrong": 3,
+    "disputed": 18,
+    "new_pack_correct": {
+     "boost-msvc": 43
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "curl-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "3a3473c490a7615cb8de5a3808fef5810776a928c68ee6ccd57ad3230154c7e2",
+   "map_sha256": "6abcf1af8a7e20f5ce36c2e59fef0422e167171d001870849317e0c041fd1c5a",
+   "baseline": {
+    "correct": 749,
+    "wrong": 1,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 6161,
+   "previous": {
+    "correct": 4566,
+    "wrong": 1,
+    "disputed": 51,
+    "new_pack_correct": {
+     "libcurl-msvc": 647,
+     "mingw-openssl": 9,
+     "openssl-msvc": 3151
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 3648,
+    "wrong": 1,
+    "disputed": 5,
+    "new_pack_correct": {
+     "libcurl-msvc": 521,
+     "mingw-openssl": 7,
+     "openssl-msvc": 2363
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "hello-x64-probe": {
+   "kind": "negative",
+   "sha256": "a74c7a2982b128be4ff6a855cd7f12c43de7427c7f2f4c5b517b86cca2ed8ac0",
+   "map_sha256": "3503d12d024510410c416de149dced45c3d63237ceb89a370f2f2121945012b4",
+   "baseline": {
+    "correct": 399,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 541,
+   "previous": {
+    "correct": 399,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 399,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "lua-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "36d6c9dcdc3c584d269671590317ef677b1b6221c5e73324c70eafcbe5620457",
+   "map_sha256": "f3c4e7e2e1ab88bc4f229e80ed143bea094fc97dd4c3bab5e167d85a46751ad4",
+   "baseline": {
+    "correct": 42,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 759,
+   "previous": {
+    "correct": 653,
+    "wrong": 0,
+    "disputed": 8,
+    "new_pack_correct": {
+     "lua-win": 611
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 571,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 529
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "openssl-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "a8ca436c4b57c00ecc12a4f3af5b3f4e70947e999236e718f341c30814289839",
+   "map_sha256": "748a5f6d89d32b7cfd0a03fe409f14b104b4e37413ed2fdb88e18e519b20fa7d",
+   "baseline": {
+    "correct": 722,
+    "wrong": 29,
+    "disputed": 13,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 10233,
+   "previous": {
+    "correct": 7138,
+    "wrong": 4,
+    "disputed": 99,
+    "new_pack_correct": {
+     "boost-msvc": 1,
+     "mingw-openssl": 9,
+     "openssl-msvc": 6398
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 5522,
+    "wrong": 6,
+    "disputed": 6,
+    "new_pack_correct": {
+     "mingw-openssl": 6,
+     "openssl-msvc": 4787
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "protobuf-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "b0c689f9b5eea3af4faa4f160e9d20e6e75fa70ed67e6474ff79fdddcc17e465",
+   "map_sha256": "8c0bb2efeb99c0c8d36a69fbd38d76f62b9b1e5fa44c60cfcc4acf6d28cdd7f3",
+   "baseline": {
+    "correct": 60,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 217,
+   "previous": {
+    "correct": 137,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "protobuf-msvc": 76
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 116,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "protobuf-msvc": 55
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "boost-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "d722eed15308827952d647b16719e860e04aea2c4ad5e8b708dfa06dcd149860",
+   "map_sha256": "3d7a087a1c6cbe5b0e17011cb3b15b93060ded8a4ebf97ba64b7f065cd537d28",
+   "baseline": {
+    "correct": 861,
+    "wrong": 1,
+    "disputed": 123,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2023,
+   "previous": {
+    "correct": 946,
+    "wrong": 1,
+    "disputed": 122,
+    "new_pack_correct": {
+     "boost-msvc": 81
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 906,
+    "wrong": 1,
+    "disputed": 123,
+    "new_pack_correct": {
+     "boost-msvc": 45
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "curl-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "0aacace7c8eb1f382be1e6ff7afd64b2b4e1846f4c8469d41fcc73fe6e5b9196",
+   "map_sha256": "da575e8b0b36985cd2391560e7329d36d27a0e1ff7227807338f38ed3a96cda3",
+   "baseline": {
+    "correct": 706,
+    "wrong": 12,
+    "disputed": 35,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 6203,
+   "previous": {
+    "correct": 4413,
+    "wrong": 1,
+    "disputed": 74,
+    "new_pack_correct": {
+     "libcurl-msvc": 677,
+     "mingw-openssl": 7,
+     "openssl-msvc": 3023
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 3436,
+    "wrong": 1,
+    "disputed": 35,
+    "new_pack_correct": {
+     "libcurl-msvc": 514,
+     "mingw-openssl": 3,
+     "openssl-msvc": 2213
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "hello-x86-probe": {
+   "kind": "negative",
+   "sha256": "bee07866f21645f93762253427e3062926308843053824ec33d83f974f0c5a6b",
+   "map_sha256": "6226bb8491eff691b0d212133df831c195d59d6d52b26eb3c2376d077883b3d2",
+   "baseline": {
+    "correct": 346,
+    "wrong": 0,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 628,
+   "previous": {
+    "correct": 346,
+    "wrong": 0,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 346,
+    "wrong": 0,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "lua-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "1f5cdb54c0fcd0c4ea08ecc9ebf7c3b1696cceb7b6b10d42a652e0a15321ca50",
+   "map_sha256": "b207ba5358a13429c7f7672c3aca210519fcd0aed20b836997e0b048167cf7d2",
+   "baseline": {
+    "correct": 27,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 791,
+   "previous": {
+    "correct": 648,
+    "wrong": 0,
+    "disputed": 10,
+    "new_pack_correct": {
+     "lua-win": 621
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 539,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 512
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "openssl-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "a6d544873ebd186610eb28634cb32763faf05d6e32e309338c45669880470432",
+   "map_sha256": "690978360395eb44e1d544afb0d5b28385cd477435cc1f15d8f1aff5f87d9790",
+   "baseline": {
+    "correct": 678,
+    "wrong": 14,
+    "disputed": 45,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 10361,
+   "previous": {
+    "correct": 7356,
+    "wrong": 2,
+    "disputed": 133,
+    "new_pack_correct": {
+     "mingw-openssl": 10,
+     "openssl-msvc": 6668
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 5074,
+    "wrong": 3,
+    "disputed": 36,
+    "new_pack_correct": {
+     "mingw-openssl": 5,
+     "openssl-msvc": 4391
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldboost-x64-probe": {
+   "kind": "held_out",
+   "sha256": "4042505524c0adbfeee6e2cb3efa323b57b572c6805e2af1d4bddf066e8f7b01",
+   "map_sha256": "bfe0c013bcf27505c8dd4bf48391c454a111da670ea72760f0ad56c7f3cd6cc9",
+   "baseline": {
+    "correct": 1074,
+    "wrong": 3,
+    "disputed": 18,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1587,
+   "previous": {
+    "correct": 1146,
+    "wrong": 3,
+    "disputed": 18,
+    "new_pack_correct": {
+     "boost-msvc": 70
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1116,
+    "wrong": 3,
+    "disputed": 18,
+    "new_pack_correct": {
+     "boost-msvc": 41
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldboost-x86-probe": {
+   "kind": "held_out",
+   "sha256": "e0446b19403db0ed45b338d69f3bfde775702038a892d7967acc7749a298a0e6",
+   "map_sha256": "70e1614ef480d42061442c015d1dcf8c140c614eb9d0e030e0f3a0a057e7ae87",
+   "baseline": {
+    "correct": 861,
+    "wrong": 1,
+    "disputed": 123,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2023,
+   "previous": {
+    "correct": 946,
+    "wrong": 1,
+    "disputed": 122,
+    "new_pack_correct": {
+     "boost-msvc": 81
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 906,
+    "wrong": 1,
+    "disputed": 123,
+    "new_pack_correct": {
+     "boost-msvc": 45
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua-x64-probe": {
+   "kind": "held_out",
+   "sha256": "2ab278bae9af135632e88cbf6dc88f1e460da602f7d92e196e194693621d62fa",
+   "map_sha256": "825e0585c0e207d5f1fd7acd50ff9b45c70cd8f2fdf1f71a478bbc5dfe38538e",
+   "baseline": {
+    "correct": 42,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 719,
+   "previous": {
+    "correct": 595,
+    "wrong": 0,
+    "disputed": 8,
+    "new_pack_correct": {
+     "lua-win": 553
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 516,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 474
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua-x86-probe": {
+   "kind": "held_out",
+   "sha256": "61720a93826c821a0152ee9068bd35fa96f04994970aa0be6cd42b4a6103a602",
+   "map_sha256": "0f75865e579aef41c3899347a99316912ba7a1240a612414362326488d77963b",
+   "baseline": {
+    "correct": 27,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 751,
+   "previous": {
+    "correct": 592,
+    "wrong": 0,
+    "disputed": 10,
+    "new_pack_correct": {
+     "lua-win": 565
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 490,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 463
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldopenssl-x64-probe": {
+   "kind": "held_out",
+   "sha256": "b4b929dac9fa1662abcbc2b9ec8855575e41a7084ec769728f43c0a9912f44d9",
+   "map_sha256": "8dec2f43158364f6b0cf92f3a0a2e8e4fac0de4d33247d5f331891ef33408801",
+   "baseline": {
+    "correct": 720,
+    "wrong": 4,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 10255,
+   "previous": {
+    "correct": 1935,
+    "wrong": 38,
+    "disputed": 240,
+    "new_pack_correct": {
+     "mingw-openssl": 9,
+     "openssl-msvc": 1203
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x140117e20",
+      "name": "SSL_CTX_set_client_CA_list",
+      "map": [
+       "SSL_CTX_set0_CA_list"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140136410",
+      "name": "ecx_priv_print",
+      "map": [
+       "ossl_quic_peek"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140159d90",
+      "name": "alg_copy",
+      "map": [
+       "free_buf_mem"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140159de0",
+      "name": "alg_copy",
+      "map": [
+       "free_peer_token"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14015e6f0",
+      "name": "collect_name",
+      "map": [
+       "release_each"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14016fd00",
+      "name": "bio_sock_cleanup_int",
+      "map": [
+       "ossl_wsa_cleanup"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140178380",
+      "name": "collect_name",
+      "map": [
+       "lcidm_delete_conn_"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401c9660",
+      "name": "print_gens",
+      "map": [
+       "OSSL_GENERAL_NAMES_print"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401e3ee0",
+      "name": "sigx_cmp_BSEARCH_CMP_FN",
+      "map": [
+       "sigx_cmp"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401e5240",
+      "name": "evp_keymgmt_gen_set_params",
+      "map": [
+       "evp_keymgmt_gen_get_params"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401ecec0",
+      "name": "EVP_KDF_CTX_get_params",
+      "map": [
+       "EVP_KDF_CTX_set_params"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140208b80",
+      "name": "X509_CRL_get_signature_nid",
+      "map": [
+       "rand_cleanup_entropy"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140208ba0",
+      "name": "X509_CRL_get_signature_nid",
+      "map": [
+       "rand_cleanup_user_entropy"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140208c00",
+      "name": "X509_CRL_get_signature_nid",
+      "map": [
+       "rand_cleanup_nonce"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140208c20",
+      "name": "X509_CRL_get_signature_nid",
+      "map": [
+       "rand_cleanup_user_nonce"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14021c890",
+      "name": "SSL_COMP_get_compression_methods",
+      "map": [
+       "X509_get_default_cert_area"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14021c8c0",
+      "name": "SSL_COMP_get_compression_methods",
+      "map": [
+       "X509_get_default_cert_dir"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14021c900",
+      "name": "SSL_COMP_get_compression_methods",
+      "map": [
+       "X509_get_default_cert_file"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140235440",
+      "name": "property_defns_free",
+      "map": [
+       "ossl_property_defns_free"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140281e20",
+      "name": "i2v_BASIC_CONSTRAINTS",
+      "map": [
+       "i2v_OSSL_BASIC_ATTR_CONSTRAINTS"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14029d6e0",
+      "name": "policy_node_match",
+      "map": [
+       "ossl_policy_node_match"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1402b5f50",
+      "name": "gf_sqr",
+      "map": [
+       "ossl_gf_sqr"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140327790",
+      "name": "OBJ_bsearch_pbe2",
+      "map": [
+       "ml_dsa_verify_msg_init"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1403280c0",
+      "name": "OBJ_bsearch_pbe2",
+      "map": [
+       "slh_dsa_verify_msg_init"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140346300",
+      "name": "ossl_property_value_str",
+      "map": [
+       "dh_d2i_PUBKEY"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140346320",
+      "name": "ossl_property_value_str",
+      "map": [
+       "dhx_d2i_PUBKEY"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140346390",
+      "name": "ossl_property_value_str",
+      "map": [
+       "dsa_d2i_PUBKEY"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140346400",
+      "name": "ossl_property_value_str",
+      "map": [
+       "ec_d2i_PUBKEY"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1403464d0",
+      "name": "ossl_property_value_str",
+      "map": [
+       "ed25519_d2i_PUBKEY"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1403464f0",
+      "name": "ossl_property_value_str",
+      "map": [
+       "ed448_d2i_PUBKEY"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140346510",
+      "name": "ossl_property_value_str",
+      "map": [
+       "x25519_d2i_PUBKEY"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140346530",
+      "name": "ossl_property_value_str",
+      "map": [
+       "x448_d2i_PUBKEY"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140346a20",
+      "name": "ossl_property_value_str",
+      "map": [
+       "rsa_d2i_PUBKEY"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140354b70",
+      "name": "ssl_clear_hash_ctx",
+      "map": [
+       "aes_gcm_siv_clean_ctx"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 1311,
+    "wrong": 6,
+    "disputed": 5,
+    "new_pack_correct": {
+     "mingw-openssl": 6,
+     "openssl-msvc": 583
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1401c9660",
+      "name": "print_gens",
+      "map": [
+       "OSSL_GENERAL_NAMES_print"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14029d6e0",
+      "name": "policy_node_match",
+      "map": [
+       "ossl_policy_node_match"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   }
+  },
+  "heldopenssl-x86-probe": {
+   "kind": "held_out",
+   "sha256": "a23abf7758507cd62b2c5c21099a949316a9d1fb951e2724e40f0f4c21287b1b",
+   "map_sha256": "45eb9e79f43180563c2e21efd3c29700cc7f777b1e4452671809c66bf7a96b27",
+   "baseline": {
+    "correct": 678,
+    "wrong": 14,
+    "disputed": 45,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 10337,
+   "previous": {
+    "correct": 4748,
+    "wrong": 6,
+    "disputed": 258,
+    "new_pack_correct": {
+     "mingw-openssl": 10,
+     "openssl-msvc": 4060
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x4f0a50",
+      "name": "_a2i_ipadd",
+      "map": [
+       "_ossl_a2i_ipadd"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x5b4890",
+      "name": "_gf_mulw_unsigned",
+      "map": [
+       "_ossl_gf_mulw_unsigned"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x5b4b80",
+      "name": "_curve448_scalar_add",
+      "map": [
+       "_ossl_curve448_scalar_add"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 2843,
+    "wrong": 7,
+    "disputed": 45,
+    "new_pack_correct": {
+     "mingw-openssl": 5,
+     "openssl-msvc": 2160
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x4f0a50",
+      "name": "_a2i_ipadd",
+      "map": [
+       "_ossl_a2i_ipadd"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x5b4890",
+      "name": "_gf_mulw_unsigned",
+      "map": [
+       "_ossl_gf_mulw_unsigned"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x5b4b80",
+      "name": "_curve448_scalar_add",
+      "map": [
+       "_ossl_curve448_scalar_add"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   }
+  },
+  "heldsrccurl-x64-probe": {
+   "kind": "held_out",
+   "sha256": "baebc2c1d1f30e442d49b7ff740c37179723039d82d05e4632bd161ded5d35c8",
+   "map_sha256": "90e33c48e17a998ec4e5bb410fd7cfb26f63db44eefb9ab1a801be77489d946a",
+   "baseline": {
+    "correct": 708,
+    "wrong": 2,
+    "disputed": 3,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2030,
+   "previous": {
+    "correct": 718,
+    "wrong": 4,
+    "disputed": 3,
+    "new_pack_correct": {
+     "libcurl-msvc": 8,
+     "mingw-libcurl": 2
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x140003280",
+      "name": "llist_init",
+      "map": [
+       "Curl_llist_init"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14002e0e0",
+      "name": "Curl_ossl_connect",
+      "map": [
+       "schannel_connect"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 1527,
+    "wrong": 2,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 812
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400214a0",
+      "name": "dynhds_add_custom",
+      "map": [
+       "Curl_dynhds_add_custom"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   }
+  },
+  "heldsrccurl-x86-probe": {
+   "kind": "held_out",
+   "sha256": "af885ac61322cfa1eaf0015bd04c709eb8f8d2020de1c194722143f3cba9251f",
+   "map_sha256": "b209959c2ab06133ef1f5f58daee919102d3664f61ec927b9b3cb232fc7f5ba0",
+   "baseline": {
+    "correct": 666,
+    "wrong": 1,
+    "disputed": 20,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2298,
+   "previous": {
+    "correct": 667,
+    "wrong": 1,
+    "disputed": 20,
+    "new_pack_correct": {
+     "openssl-msvc": 1
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1456,
+    "wrong": 2,
+    "disputed": 19,
+    "new_pack_correct": {
+     "libcurl-msvc": 790
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x41d600",
+      "name": "_dynhds_add_custom",
+      "map": [
+       "_Curl_dynhds_add_custom"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   }
+  },
+  "heldsrclua50-x64-probe": {
+   "kind": "held_out",
+   "sha256": "ea2a7d20cbc25cece3d1c7ace2eec8b721d8d14d066a1ea02961b68cdff10ec6",
+   "map_sha256": "553650fae17361a61553926f86f5a2a7e71789f30c91c97574978daafd975163",
+   "baseline": {
+    "correct": 884,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1709,
+   "previous": {
+    "correct": 884,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 929,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 44
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldsrclua50-x86-probe": {
+   "kind": "held_out",
+   "sha256": "28004028afd5ecb664110cf8e5110fb7791f5a8ab932d8ac47433cfcf4ae252c",
+   "map_sha256": "12dd12964026df50b932dce505e2688a024051d53815f21d8786a4a21a2bfe4c",
+   "baseline": {
+    "correct": 825,
+    "wrong": 1,
+    "disputed": 29,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1917,
+   "previous": {
+    "correct": 826,
+    "wrong": 1,
+    "disputed": 29,
+    "new_pack_correct": {
+     "lua-win": 1
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 830,
+    "wrong": 1,
+    "disputed": 29,
+    "new_pack_correct": {
+     "lua-win": 5
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldsrclua54-x64-probe": {
+   "kind": "held_out",
+   "sha256": "453061437851451acd88ac4b68ed1b4b85cdf5d91b9b2afe2ea94eb0d3486aff",
+   "map_sha256": "4d2787aef6dae1bf6092916210cd22b52136309dbd01267267db5a8a1742fc02",
+   "baseline": {
+    "correct": 859,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1937,
+   "previous": {
+    "correct": 866,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "boost-msvc": 1,
+     "lua-win": 6
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1383,
+    "wrong": 2,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 518
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x140021080",
+      "name": "tryfuncTM",
+      "map": [
+       "luaD_tryfuncTM"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140026090",
+      "name": "exp2RK",
+      "map": [
+       "luaK_exp2RK"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   }
+  },
+  "heldsrclua54-x86-probe": {
+   "kind": "held_out",
+   "sha256": "03d4dce54442ffd8cb42b453e4101ef78a1f504de21ae1535c26e85c5934da29",
+   "map_sha256": "ff5fdbf209831c01231d7cfeed9707994bef98b0ea42c3fdbddf605304d802c1",
+   "baseline": {
+    "correct": 794,
+    "wrong": 0,
+    "disputed": 18,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2082,
+   "previous": {
+    "correct": 800,
+    "wrong": 0,
+    "disputed": 18,
+    "new_pack_correct": {
+     "boost-msvc": 1,
+     "lua-win": 5
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1305,
+    "wrong": 2,
+    "disputed": 16,
+    "new_pack_correct": {
+     "lua-win": 511
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x41f930",
+      "name": "_tryfuncTM",
+      "map": [
+       "_luaD_tryfuncTM"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x423b70",
+      "name": "_codeAsBx",
+      "map": [
+       "_luaK_codeAsBx"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   }
+  },
+  "heldsrcprotobuf-x86-probe": {
+   "kind": "held_out",
+   "sha256": "7c01f2bb39cfd05962bed69f9c28af190e62a916691ffb890bc3595ecc99e52d",
+   "map_sha256": "a3e3c0a696854bd2ce16cbd2dfb952557d07ad936bb9759cc475e83974c564eb",
+   "baseline": {
+    "correct": 641,
+    "wrong": 28,
+    "disputed": 20,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 6701,
+   "previous": {
+    "correct": 685,
+    "wrong": 55,
+    "disputed": 42,
+    "new_pack_correct": {
+     "boost-msvc": 44
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x413e60",
+      "name": "?swap@path@filesystem@boost@@QAEXAAV123@@Z",
+      "map": [
+       "?swap@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXAAV12@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x41b8e0",
+      "name": "??0?$set@PBUparameter_cla_id@runtime@boost@@U?$less@PBUparameter_cla_id@runtime@boost@@@std@@V?$allocator@PBUparameter_cla_id@runtime@boost@@@5@@std@@QAE@XZ",
+      "map": [
+       "??0?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@QAE@XZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x43b170",
+      "name": "??$?0V?$allocator@D@std@@@?$basic_string_view@DU?$char_traits@D@std@@@boost@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "map": [
+       "??0SubstituteArg@internal@strings@protobuf@google@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x43d2f0",
+      "name": "??_Glocalization_backend@locale@boost@@UAEPAXI@Z",
+      "map": [
+       "??_EErrorCollector@io@protobuf@google@@UAEPAXI@Z",
+       "??_GErrorCollector@io@protobuf@google@@UAEPAXI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x43d410",
+      "name": "??_Glocalization_backend@locale@boost@@UAEPAXI@Z",
+      "map": [
+       "??_EFinder@TextFormat@protobuf@google@@UAEPAXI@Z",
+       "??_GFinder@TextFormat@protobuf@google@@UAEPAXI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x463bc0",
+      "name": "?what@execution_exception@boost@@QBE?AV?$basic_cstring@$$CBD@unit_test@2@XZ",
+      "map": [
+       "?Peek@ArrayByteSource@strings@protobuf@google@@UAE?AVStringPiece@stringpiece_internal@34@XZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x467140",
+      "name": "_BIO_int_ctrl",
+      "map": [
+       "?SplitStringUsing@protobuf@google@@YAXVStringPiece@stringpiece_internal@12@PBDPAV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x47ebe0",
+      "name": "?reset@?$unique_ptr@Vbase_converter@util@locale@boost@@U?$default_delete@Vbase_converter@util@locale@boost@@@std@@@std@@QAEXPAVbase_converter@util@locale@boost@@@Z",
+      "map": [
+       "?reset@?$unique_ptr@VItem@ProtoStreamObjectWriter@converter@util@protobuf@google@@U?$default_delete@VItem@ProtoStreamObjectWriter@converter@util@protobuf@google@@@std@@@std@@QAEXPAVItem@ProtoStreamObjectWriter@converter@util@protobuf@google@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x480fc0",
+      "name": "??0?$vector@V?$basic_cstring@$$CBD@unit_test@boost@@V?$allocator@V?$basic_cstring@$$CBD@unit_test@boost@@@std@@@std@@QAE@XZ",
+      "map": [
+       "??0?$RepeatedField@H@protobuf@google@@QAE@XZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x497b70",
+      "name": "??_Gname_filter@impl@framework@unit_test@boost@@UAEPAXI@Z",
+      "map": [
+       "??_EOneofDescriptorProto@protobuf@google@@UAEPAXI@Z",
+       "??_GOneofDescriptorProto@protobuf@google@@UAEPAXI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e40b0",
+      "name": "__unwindfunclet$?all_pids@v2@process@boost@@YA?AV?$vector@KV?$allocator@K@std@@@std@@AAVerror_code@system@3@@Z$0",
+      "map": [
+       "__unwindfunclet$?SerializeAsString@MessageLite@protobuf@google@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e4150",
+      "name": "__unwindfunclet$?bool_switch@program_options@boost@@YAPAV?$typed_value@_ND@12@PA_N@Z$16",
+      "map": [
+       "__unwindfunclet$?InternalExtend@RepeatedPtrFieldBase@internal@protobuf@google@@AAEPAPAXH@Z$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e4208",
+      "name": "__ehhandler$?serialize@json@boost@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVstring@12@ABUserialize_options@12@@Z",
+      "map": [
+       "__ehhandler$?PrintUTF8ErrorLog@internal@protobuf@google@@YAXVStringPiece@stringpiece_internal@23@0PBD_N@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e65d0",
+      "name": "__ehhandler$?_Getmfld@?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@ABE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@AAV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@0_NAAVios_base@2@AAY0M@_W@Z",
+      "map": [
+       "__ehhandler$?AddNotDefinedError@DescriptorBuilder@protobuf@google@@AAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVMessage@23@W4ErrorLocation@ErrorCollector@DescriptorPool@23@0@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e6813",
+      "name": "__ehhandler$?_Getmfld@?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@ABE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@AAV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@0_NAAVios_base@2@AAY0M@_W@Z",
+      "map": [
+       "__ehhandler$?AddSymbol@DescriptorBuilder@protobuf@google@@AAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBX0ABVMessage@23@VSymbol@23@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e75d0",
+      "name": "__ehhandler$?exe@ext@v2@process@boost@@YA?AVpath@filesystem@4@PAXAAVerror_code@system@4@@Z",
+      "map": [
+       "__ehhandler$?DebugString@EnumValueDescriptor@protobuf@google@@ABEXHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABUDebugStringOptions@23@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e7f95",
+      "name": "__ehhandler$?load@?$xml_iarchive_impl@Vxml_iarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?InterpretOptions@OptionInterpreter@DescriptorBuilder@protobuf@google@@QAE_NPAUOptionsToInterpret@?A0xb7e2115b@34@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e8dab",
+      "name": "__ehhandler$?child_pids@v2@process@boost@@YA?AV?$vector@KV?$allocator@K@std@@@std@@KAAVerror_code@system@3@@Z",
+      "map": [
+       "__ehhandler$?SuggestFieldNumbers@DescriptorBuilder@protobuf@google@@AAEXPAVFileDescriptor@23@ABVFileDescriptorProto@23@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e8e20",
+      "name": "__unwindfunclet$??$tolower_@D@?A0x2ac8aa05@program_options@boost@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z$0",
+      "map": [
+       "__unwindfunclet$?ToCamelCase@?A0xb7e2115b@protobuf@google@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV45@_N@Z$0",
+       "__unwindfunclet$?ToJsonName@?A0xb7e2115b@protobuf@google@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV45@@Z$0",
+       "__unwindfunclet$?ToSnakeCase@converter@util@protobuf@google@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VStringPiece@stringpiece_internal@34@@Z$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e99e0",
+      "name": "__unwindfunclet$?bool_switch@program_options@boost@@YAPAV?$typed_value@_ND@12@PA_N@Z$16",
+      "map": [
+       "__unwindfunclet$?safe_strtob@protobuf@google@@YA_NVStringPiece@stringpiece_internal@12@PA_N@Z$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4eb658",
+      "name": "__ehhandler$?get_source_file_line_impl@debugging_symbols@detail@stacktrace@boost@@QBE?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@PBX@Z",
+      "map": [
+       "__ehhandler$?StartList@ProtoStreamObjectWriter@converter@util@protobuf@google@@UAEPAV12345@VStringPiece@stringpiece_internal@45@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4eb975",
+      "name": "__ehhandler$?log_exception_start@junit_log_formatter@output@unit_test@boost@@UAEXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@ABUlog_checkpoint_data@34@ABVexecution_exception@4@@Z",
+      "map": [
+       "__ehhandler$?ParseTypeUrl@DescriptorPoolTypeResolver@?A0x7b9e19ed@util@protobuf@google@@AAE?AVStatus@status_internal@345@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV89@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4ebcd0",
+      "name": "__unwindfunclet$?codecvt@path@filesystem@boost@@SAABV?$codecvt@_WDU_Mbstatet@@@std@@XZ$0",
+      "map": [
+       "__unwindfunclet$?GrowCapacity@ExtensionSet@internal@protobuf@google@@AAEXI@Z$1"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4ecac1",
+      "name": "__ehhandler$?format_time@?$base_num_format@_W@util@locale@boost@@ABE?AV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@V56@AAVios_base@6@_W_JABV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@6@@Z",
+      "map": [
+       "__ehhandler$?PrintAny@Printer@TextFormat@protobuf@google@@ABE_NABVMessage@34@PAVTextGenerator@1234@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4ed935",
+      "name": "__ehhandler$?rotate_file@text_file_backend@sinks@v2s_mt_nt62@log@boost@@QAEXXZ",
+      "map": [
+       "__ehhandler$?SubstituteAndAppend@strings@protobuf@google@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBDABVSubstituteArg@internal@123@222222222@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4ee2e3",
+      "name": "__ehhandler$?match_pattern@output_test_stream@test_tools@boost@@UAE?AVassertion_result@23@_N@Z",
+      "map": [
+       "__ehhandler$??$StringToNumber@H@DataPiece@converter@util@protobuf@google@@ABE?AV?$StatusOr@H@statusor_internal@234@P6A_NVStringPiece@stringpiece_internal@34@PAH@Z@Z",
+       "__ehhandler$??$StringToNumber@I@DataPiece@converter@util@protobuf@google@@ABE?AV?$StatusOr@I@statusor_internal@234@P6A_NVStringPiece@stringpiece_internal@34@PAI@Z@Z",
+       "__ehhandler$??$StringToNumber@M@DataPiece@converter@util@protobuf@google@@ABE?AV?$StatusOr@M@statusor_internal@234@P6A_NVStringPiece@stringpiece_internal@34@PAM@Z@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4ee3c3",
+      "name": "__ehhandler$?match_pattern@output_test_stream@test_tools@boost@@UAE?AVassertion_result@23@_N@Z",
+      "map": [
+       "__ehhandler$??$StringToNumber@_N@DataPiece@converter@util@protobuf@google@@ABE?AV?$StatusOr@_N@statusor_internal@234@P6A_NVStringPiece@stringpiece_internal@34@PA_N@Z@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 1747,
+    "wrong": 26,
+    "disputed": 19,
+    "new_pack_correct": {
+     "protobuf-msvc": 1106
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srccurl-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "9d4f1826b762ef8aaee23a3b528702702d78cf2604de16cddd76309b54e8aef3",
+   "map_sha256": "936bc76becbf873516c659cf94915a4e5b50bd52d54b13b68927101364ac875d",
+   "baseline": {
+    "correct": 708,
+    "wrong": 2,
+    "disputed": 3,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2032,
+   "previous": {
+    "correct": 718,
+    "wrong": 4,
+    "disputed": 3,
+    "new_pack_correct": {
+     "libcurl-msvc": 8,
+     "mingw-libcurl": 2
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x140003280",
+      "name": "llist_init",
+      "map": [
+       "Curl_llist_init"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14002e090",
+      "name": "Curl_ossl_connect",
+      "map": [
+       "schannel_connect"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 1538,
+    "wrong": 1,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 823
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srccurl-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "22d826006635d9f7446aa07acaedcee3cdd1205a9b08d9c4865327c4b1cabee2",
+   "map_sha256": "84938272bacd6572187a31e1171519a6d1c7eb370351dc3d60c26c060812d59d",
+   "baseline": {
+    "correct": 666,
+    "wrong": 1,
+    "disputed": 20,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2301,
+   "previous": {
+    "correct": 667,
+    "wrong": 1,
+    "disputed": 20,
+    "new_pack_correct": {
+     "openssl-msvc": 1
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1468,
+    "wrong": 1,
+    "disputed": 19,
+    "new_pack_correct": {
+     "libcurl-msvc": 802
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srclua50-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "caa59a6a49a943e3fbfc1963290e93451aa6277d10a86023bfe9951caf78d270",
+   "map_sha256": "553a10cfaae5f62e9fb485b1ce8c96aa108a48fa4025bd7899f9ec38c32a933d",
+   "baseline": {
+    "correct": 882,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1672,
+   "previous": {
+    "correct": 883,
+    "wrong": 1,
+    "disputed": 2,
+    "new_pack_correct": {
+     "boost-msvc": 1
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x14000f8e0",
+      "name": "fprintf",
+      "map": [
+       "fscanf"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 1236,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 347
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srclua50-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "3f16bb3872355acdd8c39fd2f8350005e120343288e7dd86ef63abd6cf040ef6",
+   "map_sha256": "7c4b36aa1594aa96f94b31b4cacec94a58a9449789003e263ad90df82b69034f",
+   "baseline": {
+    "correct": 830,
+    "wrong": 1,
+    "disputed": 19,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1801,
+   "previous": {
+    "correct": 832,
+    "wrong": 1,
+    "disputed": 19,
+    "new_pack_correct": {
+     "boost-msvc": 1,
+     "lua-win": 1
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1164,
+    "wrong": 1,
+    "disputed": 18,
+    "new_pack_correct": {
+     "lua-win": 334
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srclua54-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "7714162f9367e658102b7bbba2c6f8d5063f72b47ab4ee5794f031a8c0088e77",
+   "map_sha256": "a911e81a6093e8c3061f05ce69e7cab7e661f2fbffcce16f539a84f9ac77931f",
+   "baseline": {
+    "correct": 859,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1940,
+   "previous": {
+    "correct": 866,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "boost-msvc": 1,
+     "lua-win": 6
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1434,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 567
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srclua54-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "852add616c8c1bd13f1a60f1ace868948d2e157b6a6842471cbf63f4d97aef9a",
+   "map_sha256": "e6268f5adf3c98dd9ffa5f2cd9860729169a7f951c4a34385796c79a372211e4",
+   "baseline": {
+    "correct": 793,
+    "wrong": 0,
+    "disputed": 18,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2081,
+   "previous": {
+    "correct": 799,
+    "wrong": 0,
+    "disputed": 18,
+    "new_pack_correct": {
+     "boost-msvc": 1,
+     "lua-win": 5
+    },
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1354,
+    "wrong": 0,
+    "disputed": 16,
+    "new_pack_correct": {
+     "lua-win": 561
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srcprotobuf-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "daf4e944c13a490fbef1e3cea1b30c465fcbcfe0e53a46b82da5d4f05c7962f3",
+   "map_sha256": "13ba610e08bcdb5311671ac9576880627fa2aa76e4e507eac6073a9faa7ea84d",
+   "baseline": {
+    "correct": 641,
+    "wrong": 28,
+    "disputed": 20,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 6701,
+   "previous": {
+    "correct": 685,
+    "wrong": 55,
+    "disputed": 42,
+    "new_pack_correct": {
+     "boost-msvc": 44
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x413e60",
+      "name": "?swap@path@filesystem@boost@@QAEXAAV123@@Z",
+      "map": [
+       "?swap@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXAAV12@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x41b8e0",
+      "name": "??0?$set@PBUparameter_cla_id@runtime@boost@@U?$less@PBUparameter_cla_id@runtime@boost@@@std@@V?$allocator@PBUparameter_cla_id@runtime@boost@@@5@@std@@QAE@XZ",
+      "map": [
+       "??0?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@QAE@XZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x43b170",
+      "name": "??$?0V?$allocator@D@std@@@?$basic_string_view@DU?$char_traits@D@std@@@boost@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "map": [
+       "??0SubstituteArg@internal@strings@protobuf@google@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x43d2f0",
+      "name": "??_Glocalization_backend@locale@boost@@UAEPAXI@Z",
+      "map": [
+       "??_EErrorCollector@io@protobuf@google@@UAEPAXI@Z",
+       "??_GErrorCollector@io@protobuf@google@@UAEPAXI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x43d410",
+      "name": "??_Glocalization_backend@locale@boost@@UAEPAXI@Z",
+      "map": [
+       "??_EFinder@TextFormat@protobuf@google@@UAEPAXI@Z",
+       "??_GFinder@TextFormat@protobuf@google@@UAEPAXI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x463bc0",
+      "name": "?what@execution_exception@boost@@QBE?AV?$basic_cstring@$$CBD@unit_test@2@XZ",
+      "map": [
+       "?Peek@ArrayByteSource@strings@protobuf@google@@UAE?AVStringPiece@stringpiece_internal@34@XZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x467140",
+      "name": "_BIO_int_ctrl",
+      "map": [
+       "?SplitStringUsing@protobuf@google@@YAXVStringPiece@stringpiece_internal@12@PBDPAV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x47ebe0",
+      "name": "?reset@?$unique_ptr@Vbase_converter@util@locale@boost@@U?$default_delete@Vbase_converter@util@locale@boost@@@std@@@std@@QAEXPAVbase_converter@util@locale@boost@@@Z",
+      "map": [
+       "?reset@?$unique_ptr@VItem@ProtoStreamObjectWriter@converter@util@protobuf@google@@U?$default_delete@VItem@ProtoStreamObjectWriter@converter@util@protobuf@google@@@std@@@std@@QAEXPAVItem@ProtoStreamObjectWriter@converter@util@protobuf@google@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x480fc0",
+      "name": "??0?$vector@V?$basic_cstring@$$CBD@unit_test@boost@@V?$allocator@V?$basic_cstring@$$CBD@unit_test@boost@@@std@@@std@@QAE@XZ",
+      "map": [
+       "??0?$RepeatedField@H@protobuf@google@@QAE@XZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x497b70",
+      "name": "??_Gname_filter@impl@framework@unit_test@boost@@UAEPAXI@Z",
+      "map": [
+       "??_EOneofDescriptorProto@protobuf@google@@UAEPAXI@Z",
+       "??_GOneofDescriptorProto@protobuf@google@@UAEPAXI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e40b0",
+      "name": "__unwindfunclet$?all_pids@v2@process@boost@@YA?AV?$vector@KV?$allocator@K@std@@@std@@AAVerror_code@system@3@@Z$0",
+      "map": [
+       "__unwindfunclet$?SerializeAsString@MessageLite@protobuf@google@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e4150",
+      "name": "__unwindfunclet$?bool_switch@program_options@boost@@YAPAV?$typed_value@_ND@12@PA_N@Z$16",
+      "map": [
+       "__unwindfunclet$?InternalExtend@RepeatedPtrFieldBase@internal@protobuf@google@@AAEPAPAXH@Z$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e4208",
+      "name": "__ehhandler$?serialize@json@boost@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVstring@12@ABUserialize_options@12@@Z",
+      "map": [
+       "__ehhandler$?PrintUTF8ErrorLog@internal@protobuf@google@@YAXVStringPiece@stringpiece_internal@23@0PBD_N@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e65d0",
+      "name": "__ehhandler$?_Getmfld@?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@ABE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@AAV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@0_NAAVios_base@2@AAY0M@_W@Z",
+      "map": [
+       "__ehhandler$?AddNotDefinedError@DescriptorBuilder@protobuf@google@@AAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVMessage@23@W4ErrorLocation@ErrorCollector@DescriptorPool@23@0@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e6813",
+      "name": "__ehhandler$?_Getmfld@?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@ABE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@AAV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@0_NAAVios_base@2@AAY0M@_W@Z",
+      "map": [
+       "__ehhandler$?AddSymbol@DescriptorBuilder@protobuf@google@@AAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBX0ABVMessage@23@VSymbol@23@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e75d0",
+      "name": "__ehhandler$?exe@ext@v2@process@boost@@YA?AVpath@filesystem@4@PAXAAVerror_code@system@4@@Z",
+      "map": [
+       "__ehhandler$?DebugString@EnumValueDescriptor@protobuf@google@@ABEXHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABUDebugStringOptions@23@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e7f95",
+      "name": "__ehhandler$?load@?$xml_iarchive_impl@Vxml_iarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?InterpretOptions@OptionInterpreter@DescriptorBuilder@protobuf@google@@QAE_NPAUOptionsToInterpret@?A0xd3026aa5@34@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e8dab",
+      "name": "__ehhandler$?child_pids@v2@process@boost@@YA?AV?$vector@KV?$allocator@K@std@@@std@@KAAVerror_code@system@3@@Z",
+      "map": [
+       "__ehhandler$?SuggestFieldNumbers@DescriptorBuilder@protobuf@google@@AAEXPAVFileDescriptor@23@ABVFileDescriptorProto@23@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e8e20",
+      "name": "__unwindfunclet$??$tolower_@D@?A0x2ac8aa05@program_options@boost@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z$0",
+      "map": [
+       "__unwindfunclet$?ToCamelCase@?A0xd3026aa5@protobuf@google@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV45@_N@Z$0",
+       "__unwindfunclet$?ToJsonName@?A0xd3026aa5@protobuf@google@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV45@@Z$0",
+       "__unwindfunclet$?ToSnakeCase@converter@util@protobuf@google@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VStringPiece@stringpiece_internal@34@@Z$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e99e0",
+      "name": "__unwindfunclet$?bool_switch@program_options@boost@@YAPAV?$typed_value@_ND@12@PA_N@Z$16",
+      "map": [
+       "__unwindfunclet$?safe_strtob@protobuf@google@@YA_NVStringPiece@stringpiece_internal@12@PA_N@Z$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4eb658",
+      "name": "__ehhandler$?get_source_file_line_impl@debugging_symbols@detail@stacktrace@boost@@QBE?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@PBX@Z",
+      "map": [
+       "__ehhandler$?StartList@ProtoStreamObjectWriter@converter@util@protobuf@google@@UAEPAV12345@VStringPiece@stringpiece_internal@45@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4eb975",
+      "name": "__ehhandler$?log_exception_start@junit_log_formatter@output@unit_test@boost@@UAEXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@ABUlog_checkpoint_data@34@ABVexecution_exception@4@@Z",
+      "map": [
+       "__ehhandler$?ParseTypeUrl@DescriptorPoolTypeResolver@?A0x31076e99@util@protobuf@google@@AAE?AVStatus@status_internal@345@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV89@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4ebcd0",
+      "name": "__unwindfunclet$?codecvt@path@filesystem@boost@@SAABV?$codecvt@_WDU_Mbstatet@@@std@@XZ$0",
+      "map": [
+       "__unwindfunclet$?GrowCapacity@ExtensionSet@internal@protobuf@google@@AAEXI@Z$1"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4ecac1",
+      "name": "__ehhandler$?format_time@?$base_num_format@_W@util@locale@boost@@ABE?AV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@V56@AAVios_base@6@_W_JABV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@6@@Z",
+      "map": [
+       "__ehhandler$?PrintAny@Printer@TextFormat@protobuf@google@@ABE_NABVMessage@34@PAVTextGenerator@1234@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4ed935",
+      "name": "__ehhandler$?rotate_file@text_file_backend@sinks@v2s_mt_nt62@log@boost@@QAEXXZ",
+      "map": [
+       "__ehhandler$?SubstituteAndAppend@strings@protobuf@google@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBDABVSubstituteArg@internal@123@222222222@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4ee2e3",
+      "name": "__ehhandler$?match_pattern@output_test_stream@test_tools@boost@@UAE?AVassertion_result@23@_N@Z",
+      "map": [
+       "__ehhandler$??$StringToNumber@H@DataPiece@converter@util@protobuf@google@@ABE?AV?$StatusOr@H@statusor_internal@234@P6A_NVStringPiece@stringpiece_internal@34@PAH@Z@Z",
+       "__ehhandler$??$StringToNumber@I@DataPiece@converter@util@protobuf@google@@ABE?AV?$StatusOr@I@statusor_internal@234@P6A_NVStringPiece@stringpiece_internal@34@PAI@Z@Z",
+       "__ehhandler$??$StringToNumber@M@DataPiece@converter@util@protobuf@google@@ABE?AV?$StatusOr@M@statusor_internal@234@P6A_NVStringPiece@stringpiece_internal@34@PAM@Z@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4ee3c3",
+      "name": "__ehhandler$?match_pattern@output_test_stream@test_tools@boost@@UAE?AVassertion_result@23@_N@Z",
+      "map": [
+       "__ehhandler$??$StringToNumber@_N@DataPiece@converter@util@protobuf@google@@ABE?AV?$StatusOr@_N@statusor_internal@234@P6A_NVStringPiece@stringpiece_internal@34@PA_N@Z@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 1747,
+    "wrong": 26,
+    "disputed": 19,
+    "new_pack_correct": {
+     "protobuf-msvc": 1106
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-arm64-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "91460a0a07057b1932024a79b7dd0365436561d38510e0c06a39ae282eea0d39",
+   "map_sha256": "bdd6cc90e233d5700953011a2358956008eed9637a4b986e669213c8fba208d5",
+   "baseline": {
+    "correct": 6364,
+    "wrong": 0,
+    "disputed": 229,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 9939,
+   "previous": {
+    "correct": 6362,
+    "wrong": 2,
+    "disputed": 230,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400bcad0",
+      "name": "PKCS12_mac_present",
+      "map": [
+       "?IsWindowsThemingSupported@CMFCVisualManagerOffice2003@@UEBAHXZ"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401b05f0",
+      "name": "fe_0",
+      "map": [
+       "??0PAGE_INFO@CPreviewView@@QEAA@XZ"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 6364,
+    "wrong": 0,
+    "disputed": 229,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-arm64-mt-o2": {
+   "kind": "negative",
+   "sha256": "846b638654630358aa8bf3b6a437377cbf32c9932f227cd77582893eaa77e19c",
+   "map_sha256": "b8ccf0a60c41e18cf12ab0e3e5d0a54d023e52eabf5a47842e9923c62a435a31",
+   "baseline": {
+    "correct": 625,
+    "wrong": 0,
+    "disputed": 14,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 893,
+   "previous": {
+    "correct": 625,
+    "wrong": 0,
+    "disputed": 14,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 625,
+    "wrong": 0,
+    "disputed": 14,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-arm64-mtd-od": {
+   "kind": "negative",
+   "sha256": "49a33431b11ae5a07fd478f03bf4f2d5f8601185ae68ae0e94b9621ebdda3b65",
+   "map_sha256": "2a8274114bed98eefc3377a6cd1a5952e1dffe3b30e3c9ae12292ebee729e917",
+   "baseline": {
+    "correct": 1159,
+    "wrong": 1,
+    "disputed": 153,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1862,
+   "previous": {
+    "correct": 1159,
+    "wrong": 1,
+    "disputed": 153,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1159,
+    "wrong": 1,
+    "disputed": 153,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x64-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "2bcadd6ff483dea2418f4a68a839a6c71a9f6e94c86dac105cefabb01483152c",
+   "map_sha256": "8d85e7ed6fa1e70b03f5e3cbb6165f07ef36275c7464a546f4b734cb47f06c40",
+   "baseline": {
+    "correct": 6203,
+    "wrong": 0,
+    "disputed": 91,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 9944,
+   "previous": {
+    "correct": 6203,
+    "wrong": 0,
+    "disputed": 91,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 6203,
+    "wrong": 0,
+    "disputed": 91,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x64-mt-o2": {
+   "kind": "negative",
+   "sha256": "8639639b97e90803b0dcff909f7c7d2bd04994fcd5b23b67f797d0df94545609",
+   "map_sha256": "c2f432d67515df5bcc5d8e9de0be7dea7e13850f3b5a563c32271fbbb061287d",
+   "baseline": {
+    "correct": 865,
+    "wrong": 0,
+    "disputed": 3,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1113,
+   "previous": {
+    "correct": 865,
+    "wrong": 2,
+    "disputed": 9,
+    "new_pack_correct": {
+     "boost-msvc": 1
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x140006870",
+      "name": "??1?$_Alloc_construct_ptr@V?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEBVImpl@time_zone@cctz@time_internal@lts_20260107@absl@@@std@@PEAX@std@@@std@@@std@@QEAA@XZ",
+      "map": [
+       "??1?$_Alloc_construct_ptr@V?$allocator@U?$_List_node@U?$pair@$$CBHV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@PEAX@std@@@std@@@std@@QEAA@XZ"
+      ],
+      "libraries": [
+       "protobuf-msvc"
+      ]
+     },
+     {
+      "addr": "0x140006ee0",
+      "name": "??1IstreamInputStream@io@protobuf@google@@UEAA@XZ",
+      "map": [
+       "??1?$unordered_map@HV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@U?$hash@H@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@@2@@std@@QEAA@XZ"
+      ],
+      "libraries": [
+       "protobuf-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 865,
+    "wrong": 0,
+    "disputed": 3,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x64-mtd-od": {
+   "kind": "negative",
+   "sha256": "932efb3c1b8ff4d0edebe7dc7bde3b831d6c09726f5e6470742a53fd984d1c6f",
+   "map_sha256": "88cd9e8fbed287df9db113940bfeb0374910bc3dff63a6ae702642d96bba5912",
+   "baseline": {
+    "correct": 1128,
+    "wrong": 2,
+    "disputed": 162,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2130,
+   "previous": {
+    "correct": 1128,
+    "wrong": 5,
+    "disputed": 162,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x14009f570",
+      "name": "?dtor$0@?0???0LogMessageQuietlyFatal@log_internal@lts_20260107@absl@@QEAA@PEBDH0@Z@4HA",
+      "map": [
+       "?dtor$0@?0???$_Cmp_chrange@V?$_String_const_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@V12@U?$_Cmp_collate@V?$regex_traits@D@std@@@2@@std@@YA?AV?$_String_const_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@0@V10@000U?$_Cmp_collate@V?$regex_traits@D@std@@@0@@Z@4HA",
+       "?dtor$0@?0???$_Cmp_chrange@V?$_String_const_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@V12@U?$_Cmp_cs@V?$regex_traits@D@std@@@2@@std@@YA?AV?$_String_const_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@0@V10@000U?$_Cmp_cs@V?$regex_traits@D@std@@@0@@Z@4HA",
+       "?dtor$0@?0???$_Cmp_chrange@V?$_String_const_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@V12@U?$_Cmp_icase@V?$regex_traits@D@std@@@2@@std@@YA?AV?$_String_const_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@0@V10@000U?$_Cmp_icase@V?$regex_traits@D@std@@@0@@Z@4HA"
+      ],
+      "libraries": [
+       "protobuf-msvc"
+      ]
+     },
+     {
+      "addr": "0x14009f850",
+      "name": "?dtor$0@?0???0LogMessageQuietlyFatal@log_internal@lts_20260107@absl@@QEAA@PEBDH0@Z@4HA",
+      "map": [
+       "?dtor$1@?0???$_Copy_unchecked@V?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@std@@V12@V12@@std@@YA?AV?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@0@V10@00@Z@4HA"
+      ],
+      "libraries": [
+       "protobuf-msvc"
+      ]
+     },
+     {
+      "addr": "0x1400a0a20",
+      "name": "?dtor$0@?0??match@option_description@program_options@boost@@QEBA?AW4match_result@123@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N11@Z@4HA",
+      "map": [
+       "?dtor$1@?0??_Getcat@?$collate@D@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z@4HA"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 1128,
+    "wrong": 2,
+    "disputed": 162,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x86-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "ee5690ce4f49f4d7a12ab41fbefee1ec3dc15423a1812f9ee1a1cefab549f503",
+   "map_sha256": "1a35c20396c5b42a96de6bdee0a1b91dba521cc5a1a8ff403435fab298c5e5c6",
+   "baseline": {
+    "correct": 6365,
+    "wrong": 0,
+    "disputed": 245,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 12079,
+   "previous": {
+    "correct": 6365,
+    "wrong": 44,
+    "disputed": 245,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x55a68a",
+      "name": "__ehhandler$?exe@ext@v2@process@boost@@YA?AVpath@filesystem@4@KAAVerror_code@system@4@@Z",
+      "map": [
+       "__ehhandler$?AfxMergeMenus@@YGPAUHMENU__@@PAU1@0PAJHH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55aee0",
+      "name": "__ehhandler$?init@framework@unit_test@boost@@YAXP6APAVtest_suite@23@HQAPAD@ZH0@Z",
+      "map": [
+       "__ehhandler$?AfxCallWndProc@@YGJPAVCWnd@@PAUHWND__@@IIJ@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55b1d4",
+      "name": "__ehhandler$?load@?$xml_wiarchive_impl@Vxml_wiarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?DrawItem@CChevronOwnerDrawMenu@@UAEXPAUtagDRAWITEMSTRUCT@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55b420",
+      "name": "__ehhandler$?get_source_file_line_impl@debugging_symbols@detail@stacktrace@boost@@QBE?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@PBX@Z",
+      "map": [
+       "__ehhandler$??0CFileDialog@@QAE@HPB_W0K0PAVCWnd@@KH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55bb73",
+      "name": "__ehhandler$?format_time@?$base_num_format@_W@util@locale@boost@@ABE?AV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@V56@AAVios_base@6@_W_JABV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@6@@Z",
+      "map": [
+       "__ehhandler$?Setup@CMFCFontComboBox@@QAEHHEE@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55c4a0",
+      "name": "__ehhandler$??@c2f1cf445dfca314249d8e1825e7d374@",
+      "map": [
+       "__ehhandler$?EnumObjects@CMFCShellTreeCtrl@@MAEJPAU_TREEITEM@@PAUIShellFolder@@PAU_ITEMIDLIST@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55cc07",
+      "name": "__ehhandler$?push_directory@local@?1??recursive_directory_iterator_increment@detail@filesystem@boost@@YAXAAVrecursive_directory_iterator@45@PAVerror_code@system@5@@Z@SA?AW4push_directory_result@?1??2345@YAX01@Z@PAUrecur_dir_itr_imp@345@AAV785@@Z",
+      "map": [
+       "__ehhandler$?CopyImageToClipboard@CMFCToolBarImages@@QAEHH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55ccfd",
+      "name": "__ehhandler$?run@cmdline@detail@program_options@boost@@QAE?AV?$vector@V?$basic_option@D@program_options@boost@@V?$allocator@V?$basic_option@D@program_options@boost@@@std@@@std@@XZ",
+      "map": [
+       "__ehhandler$?Draw@CMFCToolBarImages@@QAEHPAVCDC@@HHHHHHHHE@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55cd77",
+      "name": "__ehhandler$?get_option_column_width@options_description@program_options@boost@@QBEIXZ",
+      "map": [
+       "__ehhandler$?GrayImages@CMFCToolBarImages@@QAEHH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55ce5d",
+      "name": "__ehhandler$?rotate_file@text_file_backend@sinks@v2s_mt_nt62@log@boost@@QAEXXZ",
+      "map": [
+       "__ehhandler$?MirrorBitmap@CMFCToolBarImages@@SGHAAPAUHBITMAP__@@H@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55d768",
+      "name": "__ehhandler$?_Getmfld@?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@ABE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@AAV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@0_NAAVios_base@2@AAY0M@_W@Z",
+      "map": [
+       "__ehhandler$?OnDrawTab@CMFCVisualManager@@UAEXPAVCDC@@VCRect@@HHPBVCMFCBaseTabCtrl@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55db16",
+      "name": "__ehhandler$?get_source_file_line_impl@debugging_symbols@detail@stacktrace@boost@@QBE?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@PBX@Z",
+      "map": [
+       "__ehhandler$?EnableCustomizeButton@CMFCToolBar@@QAEXHHABV?$CStringT@_WV?$StrTraitMFC@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@H@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55df8d",
+      "name": "__ehhandler$??0utf8_numpunct_from_wide@impl_std@locale@boost@@QAE@ABV2std@@I@Z",
+      "map": [
+       "__ehhandler$?SmartUpdate@CMFCToolBar@@MAEHABVCObList@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55e488",
+      "name": "__ehhandler$?rotate_file@text_file_backend@sinks@v2s_mt_nt62@log@boost@@QAEXXZ",
+      "map": [
+       "__ehhandler$?DoPaint@CMFCOutlookBarPane@@MAEXPAVCDC@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55e8e9",
+      "name": "__ehhandler$?erase@params_ref@urls@boost@@QAE?AViterator@params_base@23@V4523@@Z",
+      "map": [
+       "__ehhandler$?DrawGradientRing@CDrawingManager@@QAEHVCRect@@KKKHHK@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55ef75",
+      "name": "__ehhandler$?load@?$xml_iarchive_impl@Vxml_iarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?ActivatePopupMenu@CMFCPopupMenu@@SGHPAVCFrameWnd@@PAV1@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55f00d",
+      "name": "__ehhandler$?construct@?$basic_simple_event_log_backend@D@sinks@v2s_mt_nt62@log@boost@@AAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@00W4registration_mode@event_log@2345@@Z",
+      "map": [
+       "__ehhandler$?CreateTearOffBar@CMFCPopupMenu@@MAEPAVCPane@@PAVCFrameWnd@@IPB_W@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55f300",
+      "name": "__ehhandler$?get_recursive_members@parser@read_graphviz_detail@boost@@QAE?AV?$set@Unode_and_port@read_graphviz_detail@boost@@U?$less@Unode_and_port@read_graphviz_detail@boost@@@std@@V?$allocator@Unode_and_port@read_graphviz_detail@boost@@@5@@std@@ABUedge_endpoint@23@@Z",
+      "map": [
+       "__ehhandler$?OnChevronPushed@CFrameWnd@@IAEHIPAUtagNMHDR@@PAJ@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55f80a",
+      "name": "__ehhandler$?collation_works@impl_std@locale@boost@@YA_NABV2std@@@Z",
+      "map": [
+       "__ehhandler$?DrawNcArea@CMFCControlBarImpl@@IAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55f844",
+      "name": "__ehhandler$?construct@?$basic_simple_event_log_backend@_W@sinks@v2s_mt_nt62@log@boost@@AAEXABV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@00W4registration_mode@event_log@2345@@Z",
+      "map": [
+       "__ehhandler$?OnDrawItem@CMFCHeaderCtrl@@MAEXPAVCDC@@HVCRect@@HH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55f894",
+      "name": "__ehhandler$?format_time@?$base_num_format@_W@util@locale@boost@@ABE?AV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@V56@AAVios_base@6@_W_JABV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@6@@Z",
+      "map": [
+       "__ehhandler$?OnPaint@CMFCHeaderCtrl@@IAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x5601fc",
+      "name": "__ehhandler$?collation_works@impl_std@locale@boost@@YA_NABV2std@@@Z",
+      "map": [
+       "__ehhandler$?Cache@CMFCVisualManagerBitmapCacheItem@CMFCVisualManagerBitmapCache@@QAEXABVCSize@@AAVCMFCControlRenderer@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x56048e",
+      "name": "__ehhandler$??@c2f1cf445dfca314249d8e1825e7d374@",
+      "map": [
+       "__ehhandler$?OnDrawRibbonCaption@CMFCVisualManagerOffice2007@@UAEXPAVCDC@@PAVCMFCRibbonBar@@VCRect@@2@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x5626e3",
+      "name": "__ehhandler$??@c2f1cf445dfca314249d8e1825e7d374@",
+      "map": [
+       "__ehhandler$?Write@CSettingsStore@@UAEHPB_WABVCRect@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x56281c",
+      "name": "__ehhandler$?collation_works@impl_std@locale@boost@@YA_NABV2std@@@Z",
+      "map": [
+       "__ehhandler$?SetDockState@CMultiPaneFrameWnd@@UAEXPAVCDockingManager@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x562d77",
+      "name": "__ehhandler$?get_recursive_members@parser@read_graphviz_detail@boost@@QAE?AV?$set@Unode_and_port@read_graphviz_detail@boost@@U?$less@Unode_and_port@read_graphviz_detail@boost@@@std@@V?$allocator@Unode_and_port@read_graphviz_detail@boost@@@5@@std@@ABUedge_endpoint@23@@Z",
+      "map": [
+       "__ehhandler$?OnDraw@CMFCRibbonButton@@UAEXPAVCDC@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x562ebb",
+      "name": "__unwindfunclet$?remove_all@detail@filesystem@boost@@YA_KABVpath@23@PAVerror_code@system@3@@Z$3",
+      "map": [
+       "__unwindfunclet$?GetToolTipText@CMFCRibbonDefaultPanelButton@@UBE?AV?$CStringT@_WV?$StrTraitMFC@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@XZ$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x56302c",
+      "name": "__ehhandler$?get_source_file_line_impl@debugging_symbols@detail@stacktrace@boost@@QBE?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@PBX@Z",
+      "map": [
+       "__ehhandler$?Reposition@CMFCRibbonPanel@@MAEXPAVCDC@@ABVCRect@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x56350e",
+      "name": "__ehhandler$?load@?$xml_wiarchive_impl@Vxml_wiarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?RecalcLayout@CMFCCaptionBar@@MAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x563732",
+      "name": "__ehhandler$?lexically_relative@path@filesystem@boost@@QBE?AV123@ABV123@@Z",
+      "map": [
+       "__ehhandler$?OnDrawOnList@CMFCRibbonEdit@@UAEXPAVCDC@@V?$CStringT@_WV?$StrTraitMFC@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@HVCRect@@HH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x563ad9",
+      "name": "__ehhandler$?load@?$xml_wiarchive_impl@Vxml_wiarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?OnDraw@CMFCToolBarButton@@UAEXPAVCDC@@ABVCRect@@PAVCMFCToolBarImages@@HHHHH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x563e82",
+      "name": "__ehhandler$??0utf8_numpunct_from_wide@impl_std@locale@boost@@QAE@ABV2std@@I@Z",
+      "map": [
+       "__ehhandler$??0CMFCToolBarsCustomizeDialog@@QAE@PAVCFrameWnd@@HIPAV?$CList@PAUCRuntimeClass@@PAU1@@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x564664",
+      "name": "__ehhandler$?prg_exec_monitor_main@boost@@YAHP6AHHQAPAD@ZH0@Z",
+      "map": [
+       "__ehhandler$?DrawCaption@CDockablePane@@MAEXPAVCDC@@VCRect@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x5648fe",
+      "name": "__ehhandler$??$ellint_1@MU?$policy@V?$domain_error@$00@policies@math@boost@@V?$pole_error@$00@234@V?$overflow_error@$00@234@V?$evaluation_error@$00@234@V?$rounding_error@$00@234@Udefault_policy@234@U9234@U9234@U9234@U9234@U9234@U9234@U9234@@policies@math@boost@@@detail@math@boost@@YAMMABU?$policy@V?$domain_error@$00@policies@math@boost@@V?$pole_error@$00@234@V?$overflow_error@$00@234@V?$evaluation_error@$00@234@V?$rounding_error@$00@234@Udefault_policy@234@U9234@U9234@U9234@U9234@U9234@U9234@U9234@@policies@12@ABU?$integral_constant@_N$00@std@@@Z",
+      "map": [
+       "__ehhandler$?SaveState@CMDIClientAreaWnd@@QAEHPB_WI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x564b09",
+      "name": "__ehhandler$?load@?$xml_iarchive_impl@Vxml_iarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?CreatePopupMenu@COutlookCustomizeButton@@UAEPAVCMFCPopupMenu@@XZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x564b43",
+      "name": "__ehhandler$?put@?$time_facet@Vptime@posix_time@boost@@_WV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@date_time@boost@@QBE?AV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@V45@AAVios_base@5@_WABVptime@posix_time@3@@Z",
+      "map": [
+       "__ehhandler$?DrawTabButton@CMFCOutlookBarTabCtrl@@IAEXAAVCDC@@HH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x564ca1",
+      "name": "__ehhandler$??0?$w32_regex_traits_implementation@D@re_detail_500@boost@@QAE@K@Z",
+      "map": [
+       "__ehhandler$?RebuildToolBar@CMFCOutlookBarTabCtrl@@IAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x564d5a",
+      "name": "__ehhandler$?load@?$xml_iarchive_impl@Vxml_iarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?OnPaint@CMFCToolTipCtrl@@IAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x56517d",
+      "name": "__ehhandler$?format_what@file_parser_error@property_tree@boost@@CA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV45@0K@Z",
+      "map": [
+       "__ehhandler$?OnSysColorChange@CMFCColorDialog@@IAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x565a44",
+      "name": "__ehhandler$?rotate_file@text_file_backend@sinks@v2s_mt_nt62@log@boost@@QAEXXZ",
+      "map": [
+       "__ehhandler$?OnDrawRibbonCategoryTab@CMFCVisualManagerOffice2003@@UAEKPAVCDC@@PAVCMFCRibbonTab@@H@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x565b8e",
+      "name": "__ehhandler$?get_option_column_width@options_description@program_options@boost@@QBEIXZ",
+      "map": [
+       "__ehhandler$?OnDrawTab@CMFCVisualManagerOffice2003@@UAEXPAVCDC@@VCRect@@HHPBVCMFCBaseTabCtrl@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x566019",
+      "name": "__ehhandler$?exe@ext@v2@process@boost@@YA?AVpath@filesystem@4@PAXAAVerror_code@system@4@@Z",
+      "map": [
+       "__ehhandler$?FillList@CMFCRibbonRecentFilesList@@QAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x566c89",
+      "name": "__ehhandler$?child_pids@v2@process@boost@@YA?AV?$vector@KV?$allocator@K@std@@@std@@KAAVerror_code@system@3@@Z",
+      "map": [
+       "__ehhandler$?DrawItem@CMFCToolBarButtonsListButton@@UAEXPAUtagDRAWITEMSTRUCT@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x567b7b",
+      "name": "__ehhandler$??$ellint_1@MU?$policy@V?$domain_error@$00@policies@math@boost@@V?$pole_error@$00@234@V?$overflow_error@$00@234@V?$evaluation_error@$00@234@V?$rounding_error@$00@234@Udefault_policy@234@U9234@U9234@U9234@U9234@U9234@U9234@U9234@@policies@math@boost@@@detail@math@boost@@YAMMABU?$policy@V?$domain_error@$00@policies@math@boost@@V?$pole_error@$00@234@V?$overflow_error@$00@234@V?$evaluation_error@$00@234@V?$rounding_error@$00@234@Udefault_policy@234@U9234@U9234@U9234@U9234@U9234@U9234@U9234@@policies@12@ABU?$integral_constant@_N$00@std@@@Z",
+      "map": [
+       "__ehhandler$?SaveState@CMFCTasksPane@@UAEHPB_WHI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 6365,
+    "wrong": 0,
+    "disputed": 245,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x86-mt-o2": {
+   "kind": "negative",
+   "sha256": "d7592995282233f4326a761ca9bf40658372b54e007b68e751ea641702967aa4",
+   "map_sha256": "1f6c13b953bfc86689e40ad475badd40592386e279adb1b0fb34a778d472b148",
+   "baseline": {
+    "correct": 732,
+    "wrong": 0,
+    "disputed": 16,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1225,
+   "previous": {
+    "correct": 732,
+    "wrong": 4,
+    "disputed": 29,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x4042c0",
+      "name": "??$_Uninitialized_fill_n@V?$allocator@PAUHINSTANCE__@@@std@@@std@@YAPAPAUHINSTANCE__@@PAPAU1@IABQAU1@AAV?$allocator@PAUHINSTANCE__@@@0@@Z",
+      "map": [
+       "??$_Uninitialized_fill_n@V?$allocator@I@std@@@std@@YAPAIPAIIABIAAV?$allocator@I@0@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4074d0",
+      "name": "??_D?$basic_ostringstream@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QAEXXZ",
+      "map": [
+       "??_D?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x407900",
+      "name": "??_G?$basic_ostringstream@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@UAEPAXI@Z",
+      "map": [
+       "??_E?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAEPAXI@Z",
+       "??_G?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UAEPAXI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x4384a0",
+      "name": "__unwindfunclet$?format_what@file_parser_error@property_tree@boost@@CA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV45@0K@Z$2",
+      "map": [
+       "__unwindfunclet$?describe@?A0xb9f32c66@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@Z$3"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 732,
+    "wrong": 0,
+    "disputed": 16,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x86-mtd-od": {
+   "kind": "negative",
+   "sha256": "a5066749dc67a7f7a452064fcd3a257b2b28d3b1d62fc3ab7d692b8428d9488d",
+   "map_sha256": "91074addff673bcd6f98a5c2cdd7514f674508e369d4cccccffeb26e8ca84d7e",
+   "baseline": {
+    "correct": 1062,
+    "wrong": 6,
+    "disputed": 180,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2039,
+   "previous": {
+    "correct": 1062,
+    "wrong": 8,
+    "disputed": 181,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x47a960",
+      "name": "__unwindfunclet$??0?$basic_ofstream@DU?$char_traits@D@std@@@filesystem@boost@@QAE@XZ$0",
+      "map": [
+       "__unwindfunclet$??0?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAE@PBDHH@Z$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x47b17b",
+      "name": "__ehhandler$?rotate_file@text_file_backend@sinks@v2s_mt_nt62@log@boost@@QAEXXZ",
+      "map": [
+       "__ehhandler$?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@ABA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 1062,
+    "wrong": 6,
+    "disputed": 180,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-arm64-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "cd915123a0b6a3c6be492df738f2d2320bd73d5c402e6996e15b766268260696",
+   "map_sha256": "b563866bddf73c6085061d5e66fd16634da393c253fdc8683960bb6d13669897",
+   "baseline": {
+    "correct": 2483,
+    "wrong": 12,
+    "disputed": 279,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 9418,
+   "previous": {
+    "correct": 2483,
+    "wrong": 14,
+    "disputed": 279,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400bfda0",
+      "name": "PKCS12_mac_present",
+      "map": [
+       "?IsWindowsThemingSupported@CMFCVisualManagerOffice2003@@UEBAHXZ"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401b6a88",
+      "name": "fe_0",
+      "map": [
+       "??0PAGE_INFO@CPreviewView@@QEAA@XZ"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 2483,
+    "wrong": 12,
+    "disputed": 279,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-arm64-mt-o2": {
+   "kind": "negative",
+   "sha256": "3e4dfe167fd1698f9ddbceef8a0e1de4fd910e4f7f01dd3a753926417e296f55",
+   "map_sha256": "ca7fdcc7a07d8635d10e7399733e22858ff9574423ed5be244c0227c120a4252",
+   "baseline": {
+    "correct": 565,
+    "wrong": 0,
+    "disputed": 12,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 892,
+   "previous": {
+    "correct": 565,
+    "wrong": 0,
+    "disputed": 12,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 565,
+    "wrong": 0,
+    "disputed": 12,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-arm64-mtd-od": {
+   "kind": "negative",
+   "sha256": "41c7745647896bf35ecf9c38798c9666b5bb0db84121af86850ae95220988d18",
+   "map_sha256": "164575576f87e447e42819b548fd32a06b0a8675d7e2e101cb9292c6eee1b819",
+   "baseline": {
+    "correct": 1153,
+    "wrong": 3,
+    "disputed": 156,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1884,
+   "previous": {
+    "correct": 1153,
+    "wrong": 3,
+    "disputed": 156,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "final": {
+    "correct": 1153,
+    "wrong": 3,
+    "disputed": 156,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x64-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "6a1f47158f30083c2587a93d0baef2e0d20ea4b7853adcf01bdc6d0bec07a46b",
+   "map_sha256": "e5f9fb64d07d894856ed25305ac60f35d16cf3e827876225539e677ad3067eac",
+   "baseline": {
+    "correct": 3319,
+    "wrong": 0,
+    "disputed": 122,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 9937,
+   "previous": {
+    "correct": 3319,
+    "wrong": 1,
+    "disputed": 126,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x1401a6dac",
+      "name": "?dtor$0@?0???$parse_main@V?$scanner@V?$lex_iterator@V?$lex_token@U?$file_position@V?$flex_string@DU?$char_traits@D@std@@V?$allocator@D@2@V?$CowString@V?$AllocatorStringStorage@DV?$allocator@D@std@@@util@wave@boost@@PEAD@util@wave@boost@@@util@wave@boost@@@util@wave@boost@@@cpplexer@wave@boost@@@cpplexer@wave@boost@@U?$scanner_policies@Uiteration_policy@classic@spirit@boost@@U?$pt_match_policy@V?$lex_iterator@V?$lex_token@U?$file_position@V?$flex_string@DU?$char_traits@D@std@@V?$allocator@D@2@V?$CowString@V?$AllocatorStringStorage@DV?$allocator@D@std@@@util@wave@boost@@PEAD@util@wave@boost@@@util@wave@boost@@@util@wave@boost@@@cpplexer@wave@boost@@@cpplexer@wave@boost@@V?$node_val_data_factory@Unil_t@classic@spirit@boost@@@classic@spirit@4@Unil_t@674@@234@Uaction_policy@234@@classic@spirit@4@@classic@spirit@boost@@@?$rule_base@V?$rule@V?$scanner@V?$lex_iterator@V?$lex_token@U?$file_position@V?$flex_string@DU?$char_traits@D@std@@V?$allocator@D@2@V?$CowString@V?$AllocatorStringStorage@DV?$allocator@D@std@@@util@wave@boost@@PEAD@util@wave@boost@@@util@wave@boost@@@util@wave@boost@@@cpplexer@wave@boost@@@cpplexer@wave@boost@@U?$scanner_policies@Uiteration_policy@classic@spirit@boost@@U?$pt_match_policy@V?$lex_iterator@V?$lex_token@U?$file_position@V?$flex_string@DU?$char_traits@D@std@@V?$allocator@D@2@V?$CowString@V?$AllocatorStringStorage@DV?$allocator@D@std@@@util@wave@boost@@PEAD@util@wave@boost@@@util@wave@boost@@@util@wave@boost@@@cpplexer@wave@boost@@@cpplexer@wave@boost@@V?$node_val_data_factory@Unil_t@classic@spirit@boost@@@classic@spirit@4@Unil_t@674@@234@Uaction_policy@234@@classic@spirit@4@@classic@spirit@boost@@Vdynamic_parser_tag@234@Unil_t@234@@classic@spirit@boost@@AEBV1234@V?$scanner@V?$lex_iterator@V?$lex_token@U?$file_position@V?$flex_string@DU?$char_traits@D@std@@V?$allocator@D@2@V?$CowString@V?$AllocatorStringStorage@DV?$allocator@D@std@@@util@wave@boost@@PEAD@util@wave@boost@@@util@wave@boost@@@util@wave@boost@@@cpplexer@wave@boost@@@cpplexer@wave@boost@@U?$scanner_policies@Uiteration_policy@classic@spirit@boost@@U?$pt_match_policy@V?$lex_iterator@V?$lex_token@U?$file_position@V?$flex_string@DU?$char_traits@D@std@@V?$allocator@D@2@V?$CowString@V?$AllocatorStringStorage@DV?$allocator@D@std@@@util@wave@boost@@PEAD@util@wave@boost@@@util@wave@boost@@@util@wave@boost@@@cpplexer@wave@boost@@@cpplexer@wave@boost@@V?$node_val_data_factory@Unil_t@classic@spirit@boost@@@classic@spirit@4@Unil_t@674@@234@Uaction_policy@234@@classic@spirit@4@@234@Vdynamic_parser_tag@234@Unil_t@234@@impl@classic@spirit@boost@@QEBA?AV?$tree_match@V?$lex_iterator@V?$lex_token@U?$file_position@V?$flex_string@DU?$char_traits@D@std@@V?$allocator@D@2@V?$CowString@V?$AllocatorStringStorage@DV?$allocator@D@std@@@util@wave@boost@@PEAD@util@wave@boost@@@util@wave@boost@@@util@wave@boost@@@cpplexer@wave@boost@@@cpplexer@wave@boost@@V?$node_val_data_factory@Unil_t@classic@spirit@boost@@@classic@spirit@4@Unil_t@674@@234@AEBV?$scanner@V?$lex_iterator@V?$lex_token@U?$file_position@V?$flex_string@DU?$char_traits@D@std@@V?$allocator@D@2@V?$CowString@V?$AllocatorStringStorage@DV?$allocator@D@std@@@util@wave@boost@@PEAD@util@wave@boost@@@util@wave@boost@@@util@wave@boost@@@cpplexer@wave@boost@@@cpplexer@wave@boost@@U?$scanner_policies@Uiteration_policy@classic@spirit@boost@@U?$pt_match_policy@V?$lex_iterator@V?$lex_token@U?$file_position@V?$flex_string@DU?$char_traits@D@std@@V?$allocator@D@2@V?$CowString@V?$AllocatorStringStorage@DV?$allocator@D@std@@@util@wave@boost@@PEAD@util@wave@boost@@@util@wave@boost@@@util@wave@boost@@@cpplexer@wave@boost@@@cpplexer@wave@boost@@V?$node_val_data_factory@Unil_t@classic@spirit@boost@@@classic@spirit@4@Unil_t@674@@234@Uaction_policy@234@@classic@spirit@4@@234@@Z@4HA",
+      "map": [
+       "?dtor$0@?0??GetItemText@CListCtrl@@QEBA?AV?$CStringT@_WV?$StrTraitMFC@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@HH@Z@4HA"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 3319,
+    "wrong": 0,
+    "disputed": 122,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x64-mt-o2": {
+   "kind": "negative",
+   "sha256": "8b23ffa717679b946189458d918f33396c6496ab75ad2cd3e9366cd7aeb04697",
+   "map_sha256": "cb7b574efd5046791c1fcce62e3b15595a5f23da3e147e7c9e0d1ee5ce7f9f34",
+   "baseline": {
+    "correct": 728,
+    "wrong": 0,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1095,
+   "previous": {
+    "correct": 733,
+    "wrong": 2,
+    "disputed": 12,
+    "new_pack_correct": {
+     "boost-msvc": 1,
+     "protobuf-msvc": 5
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x140007ea0",
+      "name": "??1?$_Alloc_construct_ptr@V?$allocator@U?$_List_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEBVImpl@time_zone@cctz@time_internal@lts_20260107@absl@@@std@@PEAX@std@@@std@@@std@@QEAA@XZ",
+      "map": [
+       "??1?$_Alloc_construct_ptr@V?$allocator@U?$_List_node@U?$pair@$$CBHV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@PEAX@std@@@std@@@std@@QEAA@XZ"
+      ],
+      "libraries": [
+       "protobuf-msvc"
+      ]
+     },
+     {
+      "addr": "0x140008750",
+      "name": "??1IstreamInputStream@io@protobuf@google@@UEAA@XZ",
+      "map": [
+       "??1?$unordered_map@HV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@U?$hash@H@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@@2@@std@@QEAA@XZ"
+      ],
+      "libraries": [
+       "protobuf-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 728,
+    "wrong": 0,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x64-mtd-od": {
+   "kind": "negative",
+   "sha256": "9f5934b9a86d39e7e009cd6704229abc9a7dd148032660a3ad242a71183fba70",
+   "map_sha256": "57bf72a7a0fe7c79d3adf3e7950337b4bc99a605206a0206f52e62bdbb6355a0",
+   "baseline": {
+    "correct": 1112,
+    "wrong": 2,
+    "disputed": 165,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2134,
+   "previous": {
+    "correct": 1112,
+    "wrong": 4,
+    "disputed": 165,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400a0300",
+      "name": "?dtor$0@?0???0LogMessageQuietlyFatal@log_internal@lts_20260107@absl@@QEAA@PEBDH0@Z@4HA",
+      "map": [
+       "?dtor$1@?0???$_Copy_unchecked@V?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@std@@V12@V12@@std@@YA?AV?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@0@V10@00@Z@4HA"
+      ],
+      "libraries": [
+       "protobuf-msvc"
+      ]
+     },
+     {
+      "addr": "0x1400a12c0",
+      "name": "?dtor$0@?0??match@option_description@program_options@boost@@QEBA?AW4match_result@123@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N11@Z@4HA",
+      "map": [
+       "?dtor$1@?0??_Getcat@?$collate@D@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z@4HA"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 1112,
+    "wrong": 2,
+    "disputed": 165,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x86-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "2774d51f9cf29658dda589f1ed8c88a345d9a2ddea9421eb2e323f49d8439e2c",
+   "map_sha256": "e2cb052cdcc346e82bc3931e051602736fe46c2664f40373730e5df1be871176",
+   "baseline": {
+    "correct": 3862,
+    "wrong": 2,
+    "disputed": 279,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 12068,
+   "previous": {
+    "correct": 3862,
+    "wrong": 35,
+    "disputed": 279,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x55aea2",
+      "name": "__ehhandler$?exe@ext@v2@process@boost@@YA?AVpath@filesystem@4@KAAVerror_code@system@4@@Z",
+      "map": [
+       "__ehhandler$?AfxMergeMenus@@YGPAUHMENU__@@PAU1@0PAJHH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55b94d",
+      "name": "__ehhandler$?load@?$xml_wiarchive_impl@Vxml_wiarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?DrawItem@CChevronOwnerDrawMenu@@UAEXPAUtagDRAWITEMSTRUCT@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55bb7c",
+      "name": "__ehhandler$?_Getmfld@?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@ABE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@AAV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@0_NAAVios_base@2@AAY0M@_W@Z",
+      "map": [
+       "__ehhandler$??0CFileDialog@@QAE@HPB_W0K0PAVCWnd@@KH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55c2cf",
+      "name": "__ehhandler$?format_time@?$base_num_format@_W@util@locale@boost@@ABE?AV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@V56@AAVios_base@6@_W_JABV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@6@@Z",
+      "map": [
+       "__ehhandler$?Setup@CMFCFontComboBox@@QAEHHEE@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55cb9b",
+      "name": "__ehhandler$??@c2f1cf445dfca314249d8e1825e7d374@",
+      "map": [
+       "__ehhandler$?EnumObjects@CMFCShellTreeCtrl@@MAEJPAU_TREEITEM@@PAUIShellFolder@@PAU_ITEMIDLIST@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55d302",
+      "name": "__ehhandler$?push_directory@local@?1??recursive_directory_iterator_increment@detail@filesystem@boost@@YAXAAVrecursive_directory_iterator@45@PAVerror_code@system@5@@Z@SA?AW4push_directory_result@?1??2345@YAX01@Z@PAUrecur_dir_itr_imp@345@AAV785@@Z",
+      "map": [
+       "__ehhandler$?CopyImageToClipboard@CMFCToolBarImages@@QAEHH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55d3f8",
+      "name": "__ehhandler$?run@cmdline@detail@program_options@boost@@QAE?AV?$vector@V?$basic_option@D@program_options@boost@@V?$allocator@V?$basic_option@D@program_options@boost@@@std@@@std@@XZ",
+      "map": [
+       "__ehhandler$?Draw@CMFCToolBarImages@@QAEHPAVCDC@@HHHHHHHHE@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55d558",
+      "name": "__ehhandler$?rotate_file@text_file_backend@sinks@v2s_mt_nt62@log@boost@@QAEXXZ",
+      "map": [
+       "__ehhandler$?MirrorBitmap@CMFCToolBarImages@@SGHAAPAUHBITMAP__@@H@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55d592",
+      "name": "__ehhandler$?rotate_file@text_file_backend@sinks@v2s_mt_nt62@log@boost@@QAEXXZ",
+      "map": [
+       "__ehhandler$?MirrorBitmapVert@CMFCToolBarImages@@SGHAAPAUHBITMAP__@@H@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55e222",
+      "name": "__ehhandler$?get_option_column_width@options_description@program_options@boost@@QBEIXZ",
+      "map": [
+       "__ehhandler$?DoPaint@CMFCToolBar@@MAEXPAVCDC@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55e25c",
+      "name": "__ehhandler$?get_source_file_line_impl@debugging_symbols@detail@stacktrace@boost@@QBE?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@PBX@Z",
+      "map": [
+       "__ehhandler$?EnableCustomizeButton@CMFCToolBar@@QAEXHHABV?$CStringT@_WV?$StrTraitMFC@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@H@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55e6a6",
+      "name": "__ehhandler$??0utf8_numpunct_from_wide@impl_std@locale@boost@@QAE@ABV2std@@I@Z",
+      "map": [
+       "__ehhandler$?SmartUpdate@CMFCToolBar@@MAEHABVCObList@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55ecff",
+      "name": "__ehhandler$?run@cmdline@detail@program_options@boost@@QAE?AV?$vector@V?$basic_option@D@program_options@boost@@V?$allocator@V?$basic_option@D@program_options@boost@@@std@@@std@@XZ",
+      "map": [
+       "__ehhandler$?OnDraw@CMFCTabCtrl@@UAEXPAVCDC@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55f005",
+      "name": "__ehhandler$?erase@params_ref@urls@boost@@QAE?AViterator@params_base@23@V4523@@Z",
+      "map": [
+       "__ehhandler$?DrawGradientRing@CDrawingManager@@QAEHVCRect@@KKKHHK@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55f688",
+      "name": "__ehhandler$?load@?$xml_iarchive_impl@Vxml_iarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?ActivatePopupMenu@CMFCPopupMenu@@SGHPAVCFrameWnd@@PAV1@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55f720",
+      "name": "__ehhandler$?lexically_relative@path@filesystem@boost@@QBE?AV123@ABV123@@Z",
+      "map": [
+       "__ehhandler$?CreateTearOffBar@CMFCPopupMenu@@MAEPAVCPane@@PAVCFrameWnd@@IPB_W@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x55ff74",
+      "name": "__ehhandler$?collation_works@impl_std@locale@boost@@YA_NABV2std@@@Z",
+      "map": [
+       "__ehhandler$?DrawNcArea@CMFCControlBarImpl@@IAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x56275b",
+      "name": "__ehhandler$??$ellint_1@MU?$policy@V?$domain_error@$00@policies@math@boost@@V?$pole_error@$00@234@V?$overflow_error@$00@234@V?$evaluation_error@$00@234@V?$rounding_error@$00@234@Udefault_policy@234@U9234@U9234@U9234@U9234@U9234@U9234@U9234@@policies@math@boost@@@detail@math@boost@@YAMMABU?$policy@V?$domain_error@$00@policies@math@boost@@V?$pole_error@$00@234@V?$overflow_error@$00@234@V?$evaluation_error@$00@234@V?$rounding_error@$00@234@Udefault_policy@234@U9234@U9234@U9234@U9234@U9234@U9234@U9234@@policies@12@ABU?$integral_constant@_N$00@std@@@Z",
+      "map": [
+       "__ehhandler$?SetDockState@CDockingManager@@UAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x562fdb",
+      "name": "__ehhandler$?collation_works@impl_std@locale@boost@@YA_NABV2std@@@Z",
+      "map": [
+       "__ehhandler$?SetDockState@CMultiPaneFrameWnd@@UAEXPAVCDockingManager@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x563683",
+      "name": "__ehhandler$?directory_iterator_construct@detail@filesystem@boost@@YAXAAVdirectory_iterator@23@ABVpath@23@W4directory_options@23@PAUdirectory_iterator_params@123@PAVerror_code@system@3@@Z",
+      "map": [
+       "__ehhandler$?OnDrawPaletteMenu@CMFCRibbonPanel@@IAEXPAVCDC@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x563765",
+      "name": "__ehhandler$?_Getmfld@?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@ABE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@AAV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@0_NAAVios_base@2@AAY0M@_W@Z",
+      "map": [
+       "__ehhandler$?Reposition@CMFCRibbonPanel@@MAEXPAVCDC@@ABVCRect@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x563c4d",
+      "name": "__ehhandler$?load@?$xml_wiarchive_impl@Vxml_wiarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?RecalcLayout@CMFCCaptionBar@@MAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x563ea5",
+      "name": "__ehhandler$?lexically_relative@path@filesystem@boost@@QBE?AV123@ABV123@@Z",
+      "map": [
+       "__ehhandler$?OnDrawOnList@CMFCRibbonEdit@@UAEXPAVCDC@@V?$CStringT@_WV?$StrTraitMFC@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@HVCRect@@HH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x5645c5",
+      "name": "__ehhandler$??0utf8_numpunct_from_wide@impl_std@locale@boost@@QAE@ABV2std@@I@Z",
+      "map": [
+       "__ehhandler$??0CMFCToolBarsCustomizeDialog@@QAE@PAVCFrameWnd@@HIPAV?$CList@PAUCRuntimeClass@@PAU1@@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x565073",
+      "name": "__ehhandler$??$ellint_1@MU?$policy@V?$domain_error@$00@policies@math@boost@@V?$pole_error@$00@234@V?$overflow_error@$00@234@V?$evaluation_error@$00@234@V?$rounding_error@$00@234@Udefault_policy@234@U9234@U9234@U9234@U9234@U9234@U9234@U9234@@policies@math@boost@@@detail@math@boost@@YAMMABU?$policy@V?$domain_error@$00@policies@math@boost@@V?$pole_error@$00@234@V?$overflow_error@$00@234@V?$evaluation_error@$00@234@V?$rounding_error@$00@234@Udefault_policy@234@U9234@U9234@U9234@U9234@U9234@U9234@U9234@@policies@12@ABU?$integral_constant@_N$00@std@@@Z",
+      "map": [
+       "__ehhandler$?SaveState@CMDIClientAreaWnd@@QAEHPB_WI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x565281",
+      "name": "__ehhandler$?load@?$xml_iarchive_impl@Vxml_iarchive@archive@boost@@@archive@boost@@IAEXAAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@Z",
+      "map": [
+       "__ehhandler$?CreatePopupMenu@COutlookCustomizeButton@@UAEPAVCMFCPopupMenu@@XZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x5652bb",
+      "name": "__ehhandler$?put@?$time_facet@Vptime@posix_time@boost@@_WV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@date_time@boost@@QBE?AV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@V45@AAVios_base@5@_WABVptime@posix_time@3@@Z",
+      "map": [
+       "__ehhandler$?DrawTabButton@CMFCOutlookBarTabCtrl@@IAEXAAVCDC@@HH@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x5653ef",
+      "name": "__ehhandler$??0?$w32_regex_traits_implementation@D@re_detail_500@boost@@QAE@K@Z",
+      "map": [
+       "__ehhandler$?RebuildToolBar@CMFCOutlookBarTabCtrl@@IAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x5658cb",
+      "name": "__ehhandler$?format_what@file_parser_error@property_tree@boost@@CA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV45@0K@Z",
+      "map": [
+       "__ehhandler$?OnSysColorChange@CMFCColorDialog@@IAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x566346",
+      "name": "__ehhandler$?get_option_column_width@options_description@program_options@boost@@QBEIXZ",
+      "map": [
+       "__ehhandler$?OnDrawTab@CMFCVisualManagerOffice2003@@UAEXPAVCDC@@VCRect@@HHPBVCMFCBaseTabCtrl@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x566803",
+      "name": "__ehhandler$?exe@ext@v2@process@boost@@YA?AVpath@filesystem@4@PAXAAVerror_code@system@4@@Z",
+      "map": [
+       "__ehhandler$?FillList@CMFCRibbonRecentFilesList@@QAEXXZ"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x567002",
+      "name": "__ehhandler$??@c2f1cf445dfca314249d8e1825e7d374@",
+      "map": [
+       "__ehhandler$?Invoke@COleDispatchImpl@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x5673b7",
+      "name": "__ehhandler$?_Getmfld@?$money_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@ABE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@AAV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@0_NAAVios_base@2@AAY0M@D@Z",
+      "map": [
+       "__ehhandler$?DrawItem@CMFCToolBarButtonsListButton@@UAEXPAUtagDRAWITEMSTRUCT@@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 3862,
+    "wrong": 2,
+    "disputed": 279,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x86-mt-o2": {
+   "kind": "negative",
+   "sha256": "200f0c77fce8ba9705002fc7865020f5d46933d8b9faf591388b9373337fb83c",
+   "map_sha256": "8a14f2bb3f16ed5fb25156c166fa1ae244a20e97861215b05eb7e98719288a02",
+   "baseline": {
+    "correct": 674,
+    "wrong": 1,
+    "disputed": 14,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1208,
+   "previous": {
+    "correct": 674,
+    "wrong": 2,
+    "disputed": 23,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x43a4c0",
+      "name": "__unwindfunclet$?to_string@error_code@system@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ$0",
+      "map": [
+       "__unwindfunclet$??$transform_primary@PAD@?$_Regex_traits@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@PAD0@Z$0",
+       "__unwindfunclet$??$transform_primary@PBD@?$_Regex_traits@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@PBD0@Z$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 674,
+    "wrong": 1,
+    "disputed": 14,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x86-mtd-od": {
+   "kind": "negative",
+   "sha256": "8d115d88c9a488bbbb7a041eddffcc562a3defc01ebd7ba1f5c886d1cf49dd63",
+   "map_sha256": "924f2a748553681cd98afd86b636f96a5fdd866a9475a612942be394ea7c034a",
+   "baseline": {
+    "correct": 1045,
+    "wrong": 7,
+    "disputed": 183,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2033,
+   "previous": {
+    "correct": 1045,
+    "wrong": 10,
+    "disputed": 184,
+    "new_pack_correct": {},
+    "new_pack_wrong": [
+     {
+      "addr": "0x47a9f5",
+      "name": "__ehhandler$?set_query@url_base@urls@boost@@QAEAAV123@V?$basic_string_view@D@core@3@@Z",
+      "map": [
+       "__ehhandler$??$_Copy_vbool@V?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@std@@V12@@std@@YA?AV?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@0@V10@00@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x47b460",
+      "name": "__unwindfunclet$??0?$basic_ofstream@DU?$char_traits@D@std@@@filesystem@boost@@QAE@XZ$0",
+      "map": [
+       "__unwindfunclet$??0?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAE@PBDHH@Z$0"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x47bc0b",
+      "name": "__ehhandler$?rotate_file@text_file_backend@sinks@v2s_mt_nt62@log@boost@@QAEXXZ",
+      "map": [
+       "__ehhandler$?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@ABA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "final": {
+    "correct": 1045,
+    "wrong": 7,
+    "disputed": 183,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  }
+ },
+ "mingw_probes": {
+  "mingw-curl-x64": {
+   "new_unmapped": 0,
+   "sha256": "dbe89c6195d7e265208ed3c4f518f3e1e33a224cf0ad2e62bc0a328c1ddf21f6",
+   "map_sha256": "d3424f5d768fbe790bbad6453ff621e03c1f1e9397bd9527f7fa173b486fc51d",
+   "baseline": {
+    "truth": 1061,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 1,
+    "unmapped": 0
+   },
+   "previous": {
+    "truth": 1061,
+    "correct": 726,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 486
+   },
+   "final": {
+    "truth": 1061,
+    "correct": 587,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 432
+   }
+  },
+  "mingw-curl-x86": {
+   "new_unmapped": 0,
+   "sha256": "0d275d52705054c801bce5d127ae51c37f3186b37efc1e99bb425f73005f4435",
+   "map_sha256": "a926a3bbc22d37720d465f56f277936735f39f1e0fa96409d5be13de93b2399b",
+   "baseline": {
+    "truth": 957,
+    "correct": 0,
+    "wrong": 5,
+    "disputed": 0,
+    "unmapped": 0
+   },
+   "previous": {
+    "truth": 957,
+    "correct": 693,
+    "wrong": 5,
+    "disputed": 0,
+    "unmapped": 472
+   },
+   "final": {
+    "truth": 957,
+    "correct": 572,
+    "wrong": 5,
+    "disputed": 0,
+    "unmapped": 424
+   }
+  },
+  "mingw-hello-x64": {
+   "new_unmapped": 0,
+   "sha256": "ae7c39c7aa21bce21cfdc62e776c09f7fba27be6c2deef19ff662492fd81f4b6",
+   "map_sha256": "a3cb59c7f2af9de910709cc050e6664bcbc49d529fdc7e0d0f2e427fc30f4b56",
+   "baseline": {
+    "truth": 81,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 0
+   },
+   "previous": {
+    "truth": 81,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 0
+   },
+   "final": {
+    "truth": 81,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 0
+   }
+  },
+  "mingw-hello-x86": {
+   "new_unmapped": 0,
+   "sha256": "ad7b4049ce159602ac74bece5e4e163322e79619b5858ef55c397751e11ad35d",
+   "map_sha256": "e2a6ad916c12433f618c85a8900b23ae9dcc7d7e0274713dece91c89be16071d",
+   "baseline": {
+    "truth": 70,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 0
+   },
+   "previous": {
+    "truth": 70,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 0
+   },
+   "final": {
+    "truth": 70,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 0
+   }
+  },
+  "mingw-lua-x64": {
+   "new_unmapped": 0,
+   "sha256": "f472c151d6be96ab9cfc1de0539210cf403c64c999696e04dfcef18221edb085",
+   "map_sha256": "85628406a7d331307cb282b2736eab6feb948ff4c105ab057c84df70b395d2f6",
+   "baseline": {
+    "truth": 543,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 0
+   },
+   "previous": {
+    "truth": 543,
+    "correct": 334,
+    "wrong": 0,
+    "disputed": 12,
+    "unmapped": 335
+   },
+   "final": {
+    "truth": 543,
+    "correct": 283,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 299
+   }
+  },
+  "mingw-lua-x86": {
+   "new_unmapped": 0,
+   "sha256": "97a180edf0f4a9a9182e8d4deb04848dbcbe1935d3e8b8245369baa572163ef7",
+   "map_sha256": "e58c829496d7c367c4c0009a7bf24d7d7e0d36c8d7f2fd4049f3af0c0eb66b5e",
+   "baseline": {
+    "truth": 515,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 0
+   },
+   "previous": {
+    "truth": 515,
+    "correct": 327,
+    "wrong": 0,
+    "disputed": 12,
+    "unmapped": 330
+   },
+   "final": {
+    "truth": 515,
+    "correct": 292,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 290
+   }
+  },
+  "mingw-lua50-x64": {
+   "new_unmapped": 0,
+   "sha256": "ff54f891136a6a9b6dc9a8cedd90441a83005c43b40a1fb731893cdf8c2ad411",
+   "map_sha256": "1729b24de73787d4741fb5280a81cb58693e6c41ee17a6ad5fe6d533293598f5",
+   "baseline": {
+    "truth": 335,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 0
+   },
+   "previous": {
+    "truth": 335,
+    "correct": 211,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 103
+   },
+   "final": {
+    "truth": 335,
+    "correct": 190,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 99
+   }
+  },
+  "mingw-lua50-x86": {
+   "new_unmapped": 0,
+   "sha256": "ad5ca9dff81d77385e4f40b802894dcba7d77927c433c1d6181476d6f098b54d",
+   "map_sha256": "5768888b0c8995cde3c9a35a24dd60411a73b82d1c172d18a7c785ac9693c3b2",
+   "baseline": {
+    "truth": 314,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 0
+   },
+   "previous": {
+    "truth": 314,
+    "correct": 202,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 105
+   },
+   "final": {
+    "truth": 314,
+    "correct": 187,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 100
+   }
+  },
+  "mingw-openssl-x64": {
+   "new_unmapped": 0,
+   "sha256": "b5b142d7de33a7bb0f246dbd16a183ec71a946f0647e49f1962b8e691928cc34",
+   "map_sha256": "9a9f9257d62c65d82aa2fe36ccd7d86dc6d4f91873e5928db54f472f3de62df5",
+   "baseline": {
+    "truth": 7323,
+    "correct": 0,
+    "wrong": 0,
+    "disputed": 2,
+    "unmapped": 0
+   },
+   "previous": {
+    "truth": 7323,
+    "correct": 4794,
+    "wrong": 0,
+    "disputed": 112,
+    "unmapped": 2330
+   },
+   "final": {
+    "truth": 7323,
+    "correct": 3458,
+    "wrong": 0,
+    "disputed": 0,
+    "unmapped": 1634
+   }
+  },
+  "mingw-openssl-x86": {
+   "new_unmapped": 0,
+   "sha256": "d185b44f9a438bb74a283e6552a09ebabd274fe1f24617450dee55a29fcef1a1",
+   "map_sha256": "9eceea5d13d6720e6310ed4fa03ef2fe6b579fe9b83c73384ffeedbbe8f4db37",
+   "baseline": {
+    "truth": 7157,
+    "correct": 0,
+    "wrong": 7,
+    "disputed": 0,
+    "unmapped": 0
+   },
+   "previous": {
+    "truth": 7157,
+    "correct": 4208,
+    "wrong": 0,
+    "disputed": 99,
+    "unmapped": 2241
+   },
+   "final": {
+    "truth": 7157,
+    "correct": 3053,
+    "wrong": 0,
+    "disputed": 7,
+    "unmapped": 1577
+   }
+  }
+ },
+ "auto_selection": {
+  "openssl-x64-probe": {
+   "mingw-openssl": 6,
+   "openssl-msvc": 4795
+  },
+  "srccurl-x86-probe": {
+   "libcurl-msvc": 802
+  },
+  "srcprotobuf-x86-probe": {
+   "protobuf-msvc": 1106
+  },
+  "openssl-arm64-probe": {
+   "openssl-msvc": 4530
+  },
+  "srclua54-x64-probe": {
+   "lua-win": 568
+  }
+ },
+ "timing_samples": {
+  "openssl-x64-probe": {
+   "baseline": [
+    {
+     "wall_s": 0.24,
+     "cpu_s": 0.36,
+     "peak_rss": 633438208
+    },
+    {
+     "wall_s": 0.26,
+     "cpu_s": 0.36,
+     "peak_rss": 620085248
+    },
+    {
+     "wall_s": 0.27,
+     "cpu_s": 0.35,
+     "peak_rss": 618545152
+    },
+    {
+     "wall_s": 0.29,
+     "cpu_s": 0.36,
+     "peak_rss": 621920256
+    },
+    {
+     "wall_s": 0.34,
+     "cpu_s": 0.37,
+     "peak_rss": 618840064
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.31,
+     "cpu_s": 0.43,
+     "peak_rss": 698515456
+    },
+    {
+     "wall_s": 0.33,
+     "cpu_s": 0.44,
+     "peak_rss": 689864704
+    },
+    {
+     "wall_s": 0.29,
+     "cpu_s": 0.44,
+     "peak_rss": 687095808
+    },
+    {
+     "wall_s": 0.28,
+     "cpu_s": 0.42,
+     "peak_rss": 694665216
+    },
+    {
+     "wall_s": 0.27,
+     "cpu_s": 0.42,
+     "peak_rss": 684015616
+    }
+   ]
+  },
+  "openssl-x86-probe": {
+   "baseline": [
+    {
+     "wall_s": 0.48,
+     "cpu_s": 0.58,
+     "peak_rss": 731578368
+    },
+    {
+     "wall_s": 0.43,
+     "cpu_s": 0.59,
+     "peak_rss": 734593024
+    },
+    {
+     "wall_s": 0.42,
+     "cpu_s": 0.55,
+     "peak_rss": 732315648
+    },
+    {
+     "wall_s": 0.45,
+     "cpu_s": 0.56,
+     "peak_rss": 740835328
+    },
+    {
+     "wall_s": 0.43,
+     "cpu_s": 0.56,
+     "peak_rss": 734969856
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.55,
+     "cpu_s": 0.63,
+     "peak_rss": 794656768
+    },
+    {
+     "wall_s": 0.51,
+     "cpu_s": 0.63,
+     "peak_rss": 789495808
+    },
+    {
+     "wall_s": 0.45,
+     "cpu_s": 0.62,
+     "peak_rss": 784138240
+    },
+    {
+     "wall_s": 0.47,
+     "cpu_s": 0.61,
+     "peak_rss": 781631488
+    },
+    {
+     "wall_s": 0.5,
+     "cpu_s": 0.64,
+     "peak_rss": 795115520
+    }
+   ]
+  },
+  "openssl-arm64-probe": {
+   "baseline": [
+    {
+     "wall_s": 0.16,
+     "cpu_s": 0.2,
+     "peak_rss": 357072896
+    },
+    {
+     "wall_s": 0.21,
+     "cpu_s": 0.19,
+     "peak_rss": 352829440
+    },
+    {
+     "wall_s": 0.14,
+     "cpu_s": 0.21,
+     "peak_rss": 361218048
+    },
+    {
+     "wall_s": 0.15,
+     "cpu_s": 0.2,
+     "peak_rss": 358252544
+    },
+    {
+     "wall_s": 0.14,
+     "cpu_s": 0.19,
+     "peak_rss": 359170048
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.22,
+     "cpu_s": 0.23,
+     "peak_rss": 372178944
+    },
+    {
+     "wall_s": 0.17,
+     "cpu_s": 0.23,
+     "peak_rss": 376651776
+    },
+    {
+     "wall_s": 0.19,
+     "cpu_s": 0.23,
+     "peak_rss": 379846656
+    },
+    {
+     "wall_s": 0.19,
+     "cpu_s": 0.24,
+     "peak_rss": 377126912
+    },
+    {
+     "wall_s": 0.21,
+     "cpu_s": 0.24,
+     "peak_rss": 382418944
+    }
+   ]
+  },
+  "srcprotobuf-x86-probe": {
+   "baseline": [
+    {
+     "wall_s": 0.37,
+     "cpu_s": 0.48,
+     "peak_rss": 709361664
+    },
+    {
+     "wall_s": 0.35,
+     "cpu_s": 0.5,
+     "peak_rss": 724762624
+    },
+    {
+     "wall_s": 0.36,
+     "cpu_s": 0.48,
+     "peak_rss": 701054976
+    },
+    {
+     "wall_s": 0.36,
+     "cpu_s": 0.5,
+     "peak_rss": 704741376
+    },
+    {
+     "wall_s": 0.33,
+     "cpu_s": 0.49,
+     "peak_rss": 708935680
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.38,
+     "cpu_s": 0.51,
+     "peak_rss": 767606784
+    },
+    {
+     "wall_s": 0.36,
+     "cpu_s": 0.51,
+     "peak_rss": 776421376
+    },
+    {
+     "wall_s": 0.32,
+     "cpu_s": 0.5,
+     "peak_rss": 770605056
+    },
+    {
+     "wall_s": 0.36,
+     "cpu_s": 0.5,
+     "peak_rss": 772669440
+    },
+    {
+     "wall_s": 0.34,
+     "cpu_s": 0.52,
+     "peak_rss": 768163840
+    }
+   ]
+  },
+  "vs2022-x64-mfc-mt-o2": {
+   "baseline": [
+    {
+     "wall_s": 0.39,
+     "cpu_s": 0.43,
+     "peak_rss": 607535104
+    },
+    {
+     "wall_s": 0.42,
+     "cpu_s": 0.44,
+     "peak_rss": 610336768
+    },
+    {
+     "wall_s": 0.37,
+     "cpu_s": 0.43,
+     "peak_rss": 621035520
+    },
+    {
+     "wall_s": 0.37,
+     "cpu_s": 0.43,
+     "peak_rss": 618577920
+    },
+    {
+     "wall_s": 0.36,
+     "cpu_s": 0.42,
+     "peak_rss": 609402880
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.36,
+     "cpu_s": 0.46,
+     "peak_rss": 677232640
+    },
+    {
+     "wall_s": 0.31,
+     "cpu_s": 0.45,
+     "peak_rss": 680296448
+    },
+    {
+     "wall_s": 0.37,
+     "cpu_s": 0.44,
+     "peak_rss": 684261376
+    },
+    {
+     "wall_s": 0.35,
+     "cpu_s": 0.46,
+     "peak_rss": 689618944
+    },
+    {
+     "wall_s": 0.37,
+     "cpu_s": 0.45,
+     "peak_rss": 670941184
+    }
+   ]
+  },
+  "vs2022-x86-mfc-mt-o2": {
+   "baseline": [
+    {
+     "wall_s": 1.32,
+     "cpu_s": 1.75,
+     "peak_rss": 736018432
+    },
+    {
+     "wall_s": 1.34,
+     "cpu_s": 1.75,
+     "peak_rss": 727400448
+    },
+    {
+     "wall_s": 1.37,
+     "cpu_s": 1.75,
+     "peak_rss": 741081088
+    },
+    {
+     "wall_s": 1.18,
+     "cpu_s": 1.7,
+     "peak_rss": 740048896
+    },
+    {
+     "wall_s": 1.34,
+     "cpu_s": 1.75,
+     "peak_rss": 731643904
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 1.31,
+     "cpu_s": 1.75,
+     "peak_rss": 785907712
+    },
+    {
+     "wall_s": 1.24,
+     "cpu_s": 1.72,
+     "peak_rss": 791445504
+    },
+    {
+     "wall_s": 1.19,
+     "cpu_s": 1.69,
+     "peak_rss": 796000256
+    },
+    {
+     "wall_s": 1.21,
+     "cpu_s": 1.72,
+     "peak_rss": 790953984
+    },
+    {
+     "wall_s": 1.33,
+     "cpu_s": 1.74,
+     "peak_rss": 790331392
+    }
+   ]
+  },
+  "vs2022-arm64-mfc-mt-o2": {
+   "baseline": [
+    {
+     "wall_s": 0.22,
+     "cpu_s": 0.27,
+     "peak_rss": 354304000
+    },
+    {
+     "wall_s": 0.2,
+     "cpu_s": 0.27,
+     "peak_rss": 354222080
+    },
+    {
+     "wall_s": 0.21,
+     "cpu_s": 0.26,
+     "peak_rss": 355401728
+    },
+    {
+     "wall_s": 0.21,
+     "cpu_s": 0.27,
+     "peak_rss": 355155968
+    },
+    {
+     "wall_s": 0.22,
+     "cpu_s": 0.26,
+     "peak_rss": 360382464
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.22,
+     "cpu_s": 0.28,
+     "peak_rss": 373850112
+    },
+    {
+     "wall_s": 0.24,
+     "cpu_s": 0.27,
+     "peak_rss": 373735424
+    },
+    {
+     "wall_s": 0.22,
+     "cpu_s": 0.26,
+     "peak_rss": 371015680
+    },
+    {
+     "wall_s": 0.22,
+     "cpu_s": 0.28,
+     "peak_rss": 370671616
+    },
+    {
+     "wall_s": 0.25,
+     "cpu_s": 0.27,
+     "peak_rss": 370819072
+    }
+   ]
+  }
+ }
+}

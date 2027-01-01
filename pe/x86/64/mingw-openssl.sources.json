@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 8180,
-  "sha256": "401e2d9aaa33107c8ae3b99a9a95ff5e4e7fef5e35a2bee90f0a59e6b0d303f1",
+  "lines": 5819,
+  "sha256": "72d8476b15fb9e04904719a8de3364eff8c4981ee6309a5baf9a8da8bfc2c002",
   "sources": [
     {
       "archive_sha256": "988884386f47a370ccf67d0c68d688cfda93046d776aed65bef89b924bfa1bbc",
@@ -21,5 +21,16 @@
       "library_version": "3.0.16"
     }
   ],
-  "notes": "MinGW-w64 x86_64 build of OpenSSL 3.0.16. Dropped the 16-byte SCT_get_validation_status getter after it named lua_gethookcount."
+  "notes": "MinGW-w64 x86_64 build of OpenSSL 3.0.16. Dropped the 16-byte SCT_get_validation_status getter after it named lua_gethookcount.",
+  "filter": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "c6d8d1bd8b9af9c1b6c232c9261dd81539612448576cf8377de794b15fc693c4",
+    "min_stated_bytes": 48,
+    "kept": 5819,
+    "dropped": {
+      "few_stated_bytes": 1451,
+      "near_identical_sibling": 735,
+      "shared_in_other_version": 175
+    }
+  }
 }

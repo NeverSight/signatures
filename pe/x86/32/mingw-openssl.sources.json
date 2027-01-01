@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 7914,
-  "sha256": "986fd9a65bacf2f79dd4b10bac68544b2ce09b8d92372b3d173a7d3a04c39a16",
+  "lines": 5725,
+  "sha256": "65c5655ff832d94aa31a8fc694eb91aa0ff0fc8d39c0e9c684ade34de948ccbb",
   "sources": [
     {
       "archive_sha256": "797388cd862ff1b07d14ec9f5b39a73dbf273bd3b3964f9574877cf2f4d7752e",
@@ -21,5 +21,16 @@
       "library_version": "3.0.16"
     }
   ],
-  "notes": "MinGW-w64 i686 build of OpenSSL 3.0.16. Dropped the 48-byte _BIO_f_readbuffer getter after it named luaU_endianness."
+  "notes": "MinGW-w64 i686 build of OpenSSL 3.0.16. Dropped the 48-byte _BIO_f_readbuffer getter after it named luaU_endianness.",
+  "filter": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "c6d8d1bd8b9af9c1b6c232c9261dd81539612448576cf8377de794b15fc693c4",
+    "min_stated_bytes": 48,
+    "kept": 5725,
+    "dropped": {
+      "few_stated_bytes": 1166,
+      "near_identical_sibling": 814,
+      "shared_in_other_version": 209
+    }
+  }
 }
