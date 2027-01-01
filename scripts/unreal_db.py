@@ -110,6 +110,59 @@ def inspect(path, db, series):
         return {"file": str(path), "sha256": digest, "size": size, **result}
 
 
+def api_records(catalog, series):
+    """Yield only observations for the selected series and evidence type."""
+    if series == "UE3/UDK":
+        udk = catalog["udk"]
+        for method, group in udk["methods"].items():
+            yield {"name": udk["owner"] + "." + method, "group": group,
+                   "evidence": "udk_guide", "source": udk["source"]}
+        return
+
+    snapshot = catalog["snapshot"]
+    current = snapshot["version"].rsplit(".", 1)[0]
+    base = f'{snapshot["repository"]}/blob/{snapshot["revision"]}/'
+    for owner, entry in catalog["owners"].items():
+        page = entry["documentation"].get(series)
+        for method, fields in entry["methods"].items():
+            record = {"name": owner + "::" + method, "group": fields["group"]}
+            if series == current:
+                yield {**record, "evidence": "public_header", "module": entry["module"],
+                       "source": base + entry["header"], "version": snapshot["version"],
+                       "declarations": fields["declarations"]}
+            elif page and method in page["methods"]:
+                yield {**record, "evidence": "documented_name", "source": page["url"]}
+
+
+def api_query(catalog, name, series):
+    key = "".join(name.casefold().split())
+    if name and not key:
+        raise ValueError("empty API name")
+    aliases = catalog["aliases"]
+    alias = next((k for k in aliases if k.casefold() == key), None)
+    groups = aliases.get(alias, [])
+    if isinstance(groups, str):
+        groups = aliases[groups]
+    matches = []
+    for row in api_records(catalog, series):
+        full = row["name"].casefold()
+        short = full.split("::")[-1].split(".")[-1]
+        if not key or key in (full, short) or row["group"] in groups:
+            matches.append(row)
+    return {"series": series, "query": name, "alias": alias,
+            "status": "observed" if matches else "unverified", "matches": matches}
+
+
+def api_coverage(catalog, name):
+    inventory = json.loads((ROOT / "docs/unreal-release-inventory.json").read_text(encoding="utf-8"))
+    result = []
+    for item in inventory["release_series"]:
+        report = api_query(catalog, name, item["series"])
+        result.append({"series": item["series"], "status": report["status"],
+                       "names": [row["name"] for row in report["matches"]]})
+    return {"query": name, "coverage": result}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -119,7 +172,21 @@ def main():
     commands.add_parser("sha256", help="look up one file digest").add_argument("digest")
     commands.add_parser("file", help="inspect files independently").add_argument(
         "paths", nargs="+", type=Path)
+    api = commands.add_parser("api", help="look up public API evidence by name")
+    api.add_argument("name", nargs="?", default="", help="method, qualified name or alias")
+    modes = api.add_mutually_exclusive_group()
+    modes.add_argument("--series", help="release series, e.g. 4.27, 5.9 or UE3/UDK")
+    modes.add_argument("--coverage", action="store_true", help="show all inventoried series")
     args = parser.parse_args()
+    if args.command == "api":
+        catalog = load("public-api.json")
+        if args.coverage:
+            result = api_coverage(catalog, args.name)
+        else:
+            series = args.series or catalog["snapshot"]["version"].rsplit(".", 1)[0]
+            result = api_query(catalog, args.name, series)
+        print(json.dumps(result, indent=2))
+        return
     series = load("serialization.json")["series"]
     db = load("fingerprints.json")
     if args.command == "package":
