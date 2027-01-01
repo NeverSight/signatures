@@ -1,0 +1,19 @@
+{
+  "file": "pe/x86/64/mingw-lua50.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 396,
+  "sha256": "480405c8407e6974ec6f86ac0531395e2859a9b9a1eb9d369bd3852eabdc1d6c",
+  "sources": [
+    {
+      "archive_sha256": "69b13fdbfc85a370b5c58302f345052b7c8eb6c485f33ee34feeb2059e3ff667",
+      "asset": "liblua.a",
+      "kind": "library",
+      "library_version": "5.0.3"
+    }
+  ],
+  "notes": "Dropped length<=16 lines that named unrelated OpenSSL and curl helpers."
+}

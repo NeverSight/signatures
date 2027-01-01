@@ -1,0 +1,26 @@
+{
+  "file": "pe/x86/64/lua-win.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 1071,
+  "sha256": "af0c74183633cba710953d63388039686362e963a13765e8aab444e89e5e4163",
+  "sources": [
+    {
+      "archive_sha256": "f098794ac63ccb1dbc3a187ba59d1b04f139ca6f60613fcc67661a88f9505c22",
+      "asset": "lua_static.lib",
+      "kind": "library",
+      "library_version": "5.4.8",
+      "toolchain": "ClangCL"
+    },
+    {
+      "archive_sha256": "a9a082e8e1bababd6891e20ebe5d408308d512c7ce0b132042352949d9331ee1",
+      "asset": "lua_static.lib",
+      "kind": "library",
+      "library_version": "5.5.1",
+      "toolchain": "ClangCL"
+    }
+  ]
+}

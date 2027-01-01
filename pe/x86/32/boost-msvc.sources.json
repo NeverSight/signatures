@@ -1,0 +1,282 @@
+{
+  "file": "pe/x86/32/boost-msvc.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 9087,
+  "sha256": "f5af2c502374dc7ab9a8c0e658a6d6ec6326ba29de74912ff4129ab9aec2a403",
+  "sources": [
+    {
+      "archive_sha256": "6e7980d7ed29ee8577a506c0deb30724c27db673bcafb5946469f5834989555c",
+      "asset": "libboost_atomic-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "9c5c4b3208f749856e95ccdd8742a8cc7f2fede82b1ae86b1b3f94ae9999b63f",
+      "asset": "libboost_bzip2-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "55eb791f6a1d2a726a4cdf9fb45c4b4a8ecf4c141f5716fbc8a6625405e5e7e0",
+      "asset": "libboost_charconv-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "f203ddaef62f09889735739842e697bd24ea9725b1c77b4351220b188c0d7fdc",
+      "asset": "libboost_chrono-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "f30237bced18727de84816113cac507ab5a9717d13e6af9e2fab40a76e872874",
+      "asset": "libboost_container-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "2035b4a85a8d7f26c7bbfe934dc9b81b3bf05851705a3c4db214a16a99994fb2",
+      "asset": "libboost_context-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "9e90b879ae7930e77ffaa724715a3df134312adfac8a07e3c6f428f5520c4e42",
+      "asset": "libboost_contract-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "659928804ecade62c74c5c56e9548e0a9feddc9dee425a93ecc3ffeaaa51ca53",
+      "asset": "libboost_coroutine-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "39b768b0460fec423139f02494dbacd20d0906aabd4d555b792e2d51c15d1acf",
+      "asset": "libboost_date_time-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "12855fb656010ffa5a0ad16b384d2449a29bb6d491487816e75f063f1c7052ad",
+      "asset": "libboost_exception-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "1d164abf5f10de847bfd39fc487495402431522f293fe1f7ca6bbc0ce256e888",
+      "asset": "libboost_fiber-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "1113ccafc4174192f9fa1f12da1958ca999d5299cabac988396b033ea59c1dfe",
+      "asset": "libboost_filesystem-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "2c599f22f95d77e3c1f342b99bcc1ed3e3edbb6c7eadba2c5167d6c53d29b4bf",
+      "asset": "libboost_graph-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "47bbcd5328d9febdadf529270dfa40da27f50d1b8941ef0646184cf40fac545b",
+      "asset": "libboost_iostreams-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "e74ce0e1759185a9a5d019a8490c6d385bfd9ba7fa1ca0049fd8e6ce8a9ab9c0",
+      "asset": "libboost_json-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "26170ec58be2499f4a1ad629beeb8876781cf21ac8ed688d1c63de64c2bcf80a",
+      "asset": "libboost_locale-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "45134e778b3d58606c4fc26ca9b707c1c7929fa7dbd78e242fbbe8959c9213b8",
+      "asset": "libboost_log-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "609a63ad0aaa35c7937920a4ea06c57e7fb318e77b21bb685383a1b08a2f7eab",
+      "asset": "libboost_log_setup-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "acce98d1deb51eae0fc3ac27f7ac063bf6eba2ba2534a5c8bb99127915ac1e60",
+      "asset": "libboost_math_c99-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "56903cdd5f8c3935bfb3d5b64d074405b3aaa46fe89cfa33c3dd3525510c5c43",
+      "asset": "libboost_math_c99f-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "01f719ecd0de40a2413dc3ebab33120277c251297b768c0eafda6bd153bba922",
+      "asset": "libboost_math_c99l-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "9fb6fe94e71ae371397d7e2d661701c37c1d392c3025af4d7adce5dbde57bd23",
+      "asset": "libboost_math_tr1-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "ba54f699a1bd6d0fe998f0d7d51fd950af874d910702c960e083350cdd410298",
+      "asset": "libboost_math_tr1f-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "63161b0884093c8d7ed14cedeeba523bc191d7ad6d569004eafc8097d95a13af",
+      "asset": "libboost_math_tr1l-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "4becc63568851060627788dbb897e5f48aa917d0eba7f719c07b71b54c3416ed",
+      "asset": "libboost_nowide-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "6c6e946ae7a25232fee61d6b3a65428d9de252d30270dad779f15a719e421a20",
+      "asset": "libboost_prg_exec_monitor-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "feea5fb44c57dd6252b52e62b87135a0d40c50c365c3fb63a09b728bcfab7f15",
+      "asset": "libboost_process-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "0afc94de5810897deb07dcc7abedb3a2582c04a7ddc26e25b6d0e38f176aa63a",
+      "asset": "libboost_program_options-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "4109bfdc8b87ea66de0eee10743e43d0708d05134451ec63f419e394481d3ed8",
+      "asset": "libboost_random-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "6b6c7705a48dbe2609009c21c6ef40bcead8985938f573f70c661ddd37bcd41d",
+      "asset": "libboost_regex-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "f8caf84f6f36f2050f7bf1a79605ad77c690af2afe2a682e3556919804940c12",
+      "asset": "libboost_serialization-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "dcb0dab4d6d6080c2574d1381b7fee836ce362a40d24298269a86dfa28993000",
+      "asset": "libboost_stacktrace_from_exception-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "adb99143bc5987669d60498667521eb73723e1d2385f010ad48d708cc4859446",
+      "asset": "libboost_stacktrace_noop-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "8a078f2eed0006c7b53f288c7a9aaa763530d6703b1f9f18d2aa1a27760df453",
+      "asset": "libboost_stacktrace_windbg-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "9d22171a96e39711c8a0c4a4cf37518d33020c743f0d81b280d6bfce8916aec9",
+      "asset": "libboost_stacktrace_windbg_cached-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "f007dd9906e4da4eba2ab99f901070707ae3cbedd6d34e10a3cad27e02b0a562",
+      "asset": "libboost_system-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "884bb0fa5cbe8ceac6e8fb11a2fca33f953e8755298a8fab94ede8883ceda7d6",
+      "asset": "libboost_test_exec_monitor-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "bf8bce82012d69d033f981e59c30e9b2aa9f7b50d6658179ffe753a49cc92531",
+      "asset": "libboost_thread-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "a279621b321a63c3890bbdae866f0cf8c23d299137935f5ce1c4f602cb604f9c",
+      "asset": "libboost_timer-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "b951c59aa5240c247fece5dcffbc2339e3fc0c30c8fe46affab1b708d34c40f5",
+      "asset": "libboost_type_erasure-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "1d162dc0e66e9d6147438cd4dba361e9f798349ec6e60ce32a4dc106f2469e04",
+      "asset": "libboost_unit_test_framework-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "55acf0b9f909586c368a16ac60b4c78eaf61130fd13d33852e43481682db18b5",
+      "asset": "libboost_url-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "b952e341f0d8bd389916e7c7393209225a178bc206cb11d08042ad2afa78b93d",
+      "asset": "libboost_wave-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "44be84743fa32a03e270302c8dbf6b20535b794e3477f452cca4e751d475dc0b",
+      "asset": "libboost_wserialization-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "0f3c77d7884992a4ba1828f748b037f1bd687cc32d79c4c476e8750aee7eed17",
+      "asset": "libboost_zlib-vc143-mt-s-x32-1_87.lib",
+      "kind": "library",
+      "library_version": "1.87.0"
+    }
+  ]
+}

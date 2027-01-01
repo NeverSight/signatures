@@ -1,0 +1,24 @@
+{
+  "file": "macho/arm/64/homebrew-openssl.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 9818,
+  "sha256": "f102a8935cc184f115fb168a1e7f34683f400ba63483e76a0fa37a0c9adcd81d",
+  "sources": [
+    {
+      "archive_sha256": "0e8aad0c40ff0729b1ec09e2d587a90ddbfe35b4f375a5d3ac8320af534e4d68",
+      "asset": "libcrypto.a",
+      "kind": "library",
+      "library_version": "3.6.3"
+    },
+    {
+      "archive_sha256": "eda2827f28015c70d4a599c09670fc0c2d963f7d4b7e6167f8100005dd46d1c1",
+      "asset": "libssl.a",
+      "kind": "library",
+      "library_version": "3.6.3"
+    }
+  ]
+}

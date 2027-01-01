@@ -1,0 +1,18 @@
+{
+  "file": "pe/x86/64/mingw-lua.pat",
+  "generator": {
+    "neverd_ref": "4864284b4ab149e21afbd4989b6ff0632008b22f",
+    "release": "local-library-objects",
+    "tail": 65535
+  },
+  "lines": 679,
+  "sha256": "04754f237cd50c3e2c0c69c5f21c5d5478fece9c6c274a60154c954baec21df9",
+  "sources": [
+    {
+      "archive_sha256": "ea382577d5c44284ca30acd2c8ccc84d2532c753b9a6e253e8fb0f2df7e69766",
+      "asset": "liblua.a",
+      "kind": "library",
+      "library_version": "5.4.7"
+    }
+  ]
+}
