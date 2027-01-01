@@ -156,8 +156,9 @@ class DatabaseTests(unittest.TestCase):
             self.assertEqual(row["msvc_export_prefix"],
                              f'?{row["name"]}@{row["class"]}@@')
             owner, name = row["class"], row["name"]
+            const = "K" if row["declaration"].rstrip().endswith(" const") else ""
             self.assertEqual(row["itanium_prefix"],
-                             f"_ZN{len(owner)}{owner}{len(name)}{name}")
+                             f"_ZN{const}{len(owner)}{owner}{len(name)}{name}")
             self.assertTrue(row["api_macro"].endswith("_API"))
         overloaded = next(row for row in SYMBOLS["functions"]
                           if row["qualified_name"] == "FSceneView::DeprojectScreenToWorld")

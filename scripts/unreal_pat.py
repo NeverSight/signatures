@@ -32,7 +32,10 @@ def itanium_prefix(row):
                             for char in value):
             raise ValueError(f"cannot derive an Itanium prefix for {row['id']}")
     owner, name = row["class"], row["name"]
-    expected = f"_ZN{len(owner)}{owner}{len(name)}{name}"
+    tail = re.sub(r"\s+(?:override|final)\s*$", "", row["declaration"].rstrip())
+    tail = re.sub(r"\s+noexcept(?:\s*\([^)]*\))?\s*$", "", tail)
+    const = "K" if re.search(r"\sconst$", tail) else ""
+    expected = f"_ZN{const}{len(owner)}{owner}{len(name)}{name}"
     if row["itanium_prefix"] != expected:
         raise ValueError(f"invalid Itanium prefix for {row['id']}")
     return expected
