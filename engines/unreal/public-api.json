@@ -1,0 +1,1367 @@
+{
+  "format_version": 1,
+  "scope": "Public API reference only. No address, layout, binary match or build support is implied.",
+  "snapshot": {
+    "version": "5.9.0",
+    "repository": "https://github.com/UnrealEngine/UnrealEngine",
+    "revision": "57158df66100894d30bfab1ef1050c8ca62b4707",
+    "manifest": "Engine/Build/Build.version"
+  },
+  "owners": {
+    "UObject": {
+      "module": "CoreUObject",
+      "header": "Engine/Source/Runtime/CoreUObject/Public/UObject/Object.h",
+      "methods": {
+        "ProcessEvent": {
+          "group": "event",
+          "declarations": [
+            {
+              "line": 1505,
+              "return_type": "void",
+              "parameters": [
+                {
+                  "name": "Function",
+                  "type": "UFunction*"
+                },
+                {
+                  "name": "Parms",
+                  "type": "void*"
+                }
+              ],
+              "virtual": true
+            }
+          ]
+        }
+      },
+      "documentation": {
+        "4.27": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/UObject/UObject?application_version=4.27",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.0": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/UObject/UObject?application_version=5.0",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.1": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/UObject?application_version=5.1",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.2": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/remote-control-cplusplus-api-for-unreal-engine?application_version=5.2",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.3": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/remote-control-cplusplus-api-for-unreal-engine?application_version=5.3",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.4": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/remote-control-cplusplus-api-for-unreal-engine?application_version=5.4",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.5": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/UObject/UObject?application_version=5.5",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.6": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/UObject?application_version=5.6",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.7": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject?application_version=5.7",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.8": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject?application_version=5.8",
+          "methods": [
+            "ProcessEvent"
+          ]
+        }
+      }
+    },
+    "AActor": {
+      "module": "Engine",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/Actor.h",
+      "methods": {
+        "ProcessEvent": {
+          "group": "event",
+          "declarations": [
+            {
+              "line": 2345,
+              "return_type": "void",
+              "parameters": [
+                {
+                  "name": "Function",
+                  "type": "UFunction*"
+                },
+                {
+                  "name": "Parameters",
+                  "type": "void*"
+                }
+              ],
+              "virtual": true,
+              "override": true
+            }
+          ]
+        }
+      },
+      "documentation": {
+        "4.27": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/AActor?application_version=4.27",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.0": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor?application_version=5.0",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.1": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor?application_version=5.1",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.2": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor?application_version=5.2",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.3": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/AActor?application_version=5.3",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.5": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/AActor?application_version=5.5",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.6": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AActor?application_version=5.6",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.7": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AActor?application_version=5.7",
+          "methods": [
+            "ProcessEvent"
+          ]
+        },
+        "5.8": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AActor?application_version=5.8",
+          "methods": [
+            "ProcessEvent"
+          ]
+        }
+      }
+    },
+    "APlayerController": {
+      "module": "Engine",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/PlayerController.h",
+      "methods": {
+        "ProjectWorldLocationToScreen": {
+          "group": "player_screen",
+          "declarations": [
+            {
+              "line": 754,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "WorldLocation",
+                  "type": "FVector"
+                },
+                {
+                  "name": "ScreenLocation",
+                  "type": "FVector2D&"
+                },
+                {
+                  "name": "bPlayerViewportRelative",
+                  "type": "bool",
+                  "default": false
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "ProjectWorldLocationToScreenWithDistance": {
+          "group": "player_screen_distance",
+          "declarations": [
+            {
+              "line": 760,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "WorldLocation",
+                  "type": "FVector"
+                },
+                {
+                  "name": "ScreenLocation",
+                  "type": "FVector&"
+                },
+                {
+                  "name": "bPlayerViewportRelative",
+                  "type": "bool",
+                  "default": false
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "DeprojectScreenPositionToWorld": {
+          "group": "player_deprojection",
+          "declarations": [
+            {
+              "line": 747,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "ScreenX",
+                  "type": "float"
+                },
+                {
+                  "name": "ScreenY",
+                  "type": "float"
+                },
+                {
+                  "name": "WorldLocation",
+                  "type": "FVector&"
+                },
+                {
+                  "name": "WorldDirection",
+                  "type": "FVector&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "PostProcessWorldToScreen": {
+          "group": "player_screen_adjustment",
+          "declarations": [
+            {
+              "line": 766,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "WorldLocation",
+                  "type": "FVector"
+                },
+                {
+                  "name": "ScreenLocation",
+                  "type": "FVector2D&"
+                },
+                {
+                  "name": "bPlayerViewportRelative",
+                  "type": "bool"
+                }
+              ],
+              "virtual": true,
+              "const": true
+            }
+          ]
+        },
+        "GetViewportSize": {
+          "group": "viewport_size",
+          "declarations": [
+            {
+              "line": 1203,
+              "return_type": "void",
+              "parameters": [
+                {
+                  "name": "SizeX",
+                  "type": "int32&"
+                },
+                {
+                  "name": "SizeY",
+                  "type": "int32&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "DeprojectMousePositionToWorld": {
+          "group": "mouse_deprojection",
+          "declarations": [
+            {
+              "line": 743,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "WorldLocation",
+                  "type": "FVector&"
+                },
+                {
+                  "name": "WorldDirection",
+                  "type": "FVector&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        }
+      },
+      "documentation": {
+        "4.27": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/APlayerController?application_version=4.27",
+          "methods": [
+            "ProjectWorldLocationToScreen",
+            "ProjectWorldLocationToScreenWithDistance",
+            "DeprojectScreenPositionToWorld",
+            "PostProcessWorldToScreen",
+            "DeprojectMousePositionToWorld"
+          ]
+        },
+        "5.0": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/APlayerController?application_version=5.0",
+          "methods": [
+            "ProjectWorldLocationToScreen",
+            "ProjectWorldLocationToScreenWithDistance",
+            "DeprojectScreenPositionToWorld",
+            "DeprojectMousePositionToWorld"
+          ]
+        },
+        "5.2": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/APlayerController?application_version=5.2",
+          "methods": [
+            "ProjectWorldLocationToScreen",
+            "ProjectWorldLocationToScreenWithDistance",
+            "DeprojectScreenPositionToWorld",
+            "DeprojectMousePositionToWorld"
+          ]
+        },
+        "5.3": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/APlayerController?application_version=5.3",
+          "methods": [
+            "ProjectWorldLocationToScreen",
+            "ProjectWorldLocationToScreenWithDistance",
+            "DeprojectScreenPositionToWorld",
+            "DeprojectMousePositionToWorld"
+          ]
+        },
+        "5.4": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/APlayerController?application_version=5.4",
+          "methods": [
+            "ProjectWorldLocationToScreen",
+            "ProjectWorldLocationToScreenWithDistance",
+            "DeprojectScreenPositionToWorld",
+            "PostProcessWorldToScreen",
+            "DeprojectMousePositionToWorld"
+          ]
+        },
+        "5.5": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/APlayerController?application_version=5.5",
+          "methods": [
+            "ProjectWorldLocationToScreen",
+            "ProjectWorldLocationToScreenWithDistance",
+            "DeprojectScreenPositionToWorld",
+            "PostProcessWorldToScreen",
+            "DeprojectMousePositionToWorld"
+          ]
+        },
+        "5.6": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/APlayerController?application_version=5.6",
+          "methods": [
+            "ProjectWorldLocationToScreen",
+            "ProjectWorldLocationToScreenWithDistance",
+            "DeprojectScreenPositionToWorld",
+            "PostProcessWorldToScreen",
+            "DeprojectMousePositionToWorld"
+          ]
+        },
+        "5.7": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/APlayerController?application_version=5.7",
+          "methods": [
+            "ProjectWorldLocationToScreen",
+            "ProjectWorldLocationToScreenWithDistance",
+            "DeprojectScreenPositionToWorld",
+            "PostProcessWorldToScreen",
+            "DeprojectMousePositionToWorld"
+          ]
+        },
+        "5.8": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/APlayerController?application_version=5.8",
+          "methods": [
+            "ProjectWorldLocationToScreen",
+            "ProjectWorldLocationToScreenWithDistance",
+            "DeprojectScreenPositionToWorld",
+            "DeprojectMousePositionToWorld"
+          ]
+        }
+      }
+    },
+    "UGameplayStatics": {
+      "module": "Engine",
+      "header": "Engine/Source/Runtime/Engine/Classes/Kismet/GameplayStatics.h",
+      "methods": {
+        "ProjectWorldToScreen": {
+          "group": "player_screen",
+          "declarations": [
+            {
+              "line": 1422,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "Player",
+                  "type": "APlayerController const*"
+                },
+                {
+                  "name": "WorldPosition",
+                  "type": "const FVector&"
+                },
+                {
+                  "name": "ScreenPosition",
+                  "type": "FVector2D&"
+                },
+                {
+                  "name": "bPlayerViewportRelative",
+                  "type": "bool",
+                  "default": false
+                }
+              ],
+              "static": true
+            }
+          ]
+        },
+        "DeprojectScreenToWorld": {
+          "group": "player_deprojection",
+          "declarations": [
+            {
+              "line": 1392,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "Player",
+                  "type": "APlayerController const*"
+                },
+                {
+                  "name": "ScreenPosition",
+                  "type": "const FVector2D&"
+                },
+                {
+                  "name": "WorldPosition",
+                  "type": "FVector&"
+                },
+                {
+                  "name": "WorldDirection",
+                  "type": "FVector&"
+                }
+              ],
+              "static": true
+            }
+          ]
+        }
+      },
+      "documentation": {
+        "4.27": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Kismet/UGameplayStatics?application_version=4.27",
+          "methods": [
+            "ProjectWorldToScreen",
+            "DeprojectScreenToWorld"
+          ]
+        },
+        "5.0": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Kismet/UGameplayStatics?application_version=5.0",
+          "methods": [
+            "ProjectWorldToScreen",
+            "DeprojectScreenToWorld"
+          ]
+        },
+        "5.1": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Kismet/UGameplayStatics?application_version=5.1",
+          "methods": [
+            "ProjectWorldToScreen",
+            "DeprojectScreenToWorld"
+          ]
+        },
+        "5.2": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Kismet/UGameplayStatics?application_version=5.2",
+          "methods": [
+            "ProjectWorldToScreen",
+            "DeprojectScreenToWorld"
+          ]
+        },
+        "5.3": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Kismet/UGameplayStatics?application_version=5.3",
+          "methods": [
+            "ProjectWorldToScreen",
+            "DeprojectScreenToWorld"
+          ]
+        },
+        "5.4": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Kismet/UGameplayStatics?application_version=5.4",
+          "methods": [
+            "ProjectWorldToScreen",
+            "DeprojectScreenToWorld"
+          ]
+        },
+        "5.5": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Kismet/UGameplayStatics?application_version=5.5",
+          "methods": [
+            "ProjectWorldToScreen",
+            "DeprojectScreenToWorld"
+          ]
+        },
+        "5.8": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UGameplayStatics?application_version=5.8",
+          "methods": [
+            "ProjectWorldToScreen",
+            "DeprojectScreenToWorld"
+          ]
+        }
+      }
+    },
+    "FSceneView": {
+      "module": "Engine",
+      "header": "Engine/Source/Runtime/Engine/Public/SceneView.h",
+      "methods": {
+        "WorldToScreen": {
+          "group": "view_screen",
+          "declarations": [
+            {
+              "line": 1974,
+              "return_type": "FVector4",
+              "parameters": [
+                {
+                  "name": "WorldPoint",
+                  "type": "const FVector&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "ProjectWorldToScreen": {
+          "group": "view_projection",
+          "declarations": [
+            {
+              "line": 2036,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "WorldPosition",
+                  "type": "const FVector&"
+                },
+                {
+                  "name": "ViewRect",
+                  "type": "const FIntRect&"
+                },
+                {
+                  "name": "ViewProjectionMatrix",
+                  "type": "const FMatrix&"
+                },
+                {
+                  "name": "out_ScreenPos",
+                  "type": "FVector2D&"
+                },
+                {
+                  "name": "bShouldCalcOutsideViewPosition",
+                  "type": "bool",
+                  "default": false
+                }
+              ],
+              "static": true
+            }
+          ]
+        },
+        "ScreenToWorld": {
+          "group": "view_inverse",
+          "declarations": [
+            {
+              "line": 1977,
+              "return_type": "FVector",
+              "parameters": [
+                {
+                  "name": "ScreenPoint",
+                  "type": "const FVector4&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "ScreenToPixel": {
+          "group": "view_pixel_conversion",
+          "declarations": [
+            {
+              "line": 1980,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "ScreenPoint",
+                  "type": "const FVector4&"
+                },
+                {
+                  "name": "OutPixelLocation",
+                  "type": "FVector2D&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "Project": {
+          "group": "view_projection",
+          "declarations": [
+            {
+              "line": 1998,
+              "return_type": "FPlane",
+              "parameters": [
+                {
+                  "name": "WorldPoint",
+                  "type": "const FVector&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "Deproject": {
+          "group": "view_inverse",
+          "declarations": [
+            {
+              "line": 2004,
+              "return_type": "FVector",
+              "parameters": [
+                {
+                  "name": "ScreenPoint",
+                  "type": "const FPlane&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "DeprojectScreenToWorld": {
+          "group": "view_deprojection",
+          "declarations": [
+            {
+              "line": 2023,
+              "return_type": "void",
+              "parameters": [
+                {
+                  "name": "ScreenPos",
+                  "type": "const FVector2D&"
+                },
+                {
+                  "name": "ViewRect",
+                  "type": "const FIntRect&"
+                },
+                {
+                  "name": "InvViewMatrix",
+                  "type": "const FMatrix&"
+                },
+                {
+                  "name": "InvProjMatrix",
+                  "type": "const FMatrix&"
+                },
+                {
+                  "name": "out_WorldOrigin",
+                  "type": "FVector&"
+                },
+                {
+                  "name": "out_WorldDirection",
+                  "type": "FVector&"
+                }
+              ],
+              "static": true
+            },
+            {
+              "line": 2026,
+              "return_type": "void",
+              "parameters": [
+                {
+                  "name": "ScreenPos",
+                  "type": "const FVector2D&"
+                },
+                {
+                  "name": "ViewRect",
+                  "type": "const FIntRect&"
+                },
+                {
+                  "name": "InvViewProjMatrix",
+                  "type": "const FMatrix&"
+                },
+                {
+                  "name": "out_WorldOrigin",
+                  "type": "FVector&"
+                },
+                {
+                  "name": "out_WorldDirection",
+                  "type": "FVector&"
+                }
+              ],
+              "static": true
+            }
+          ]
+        },
+        "PixelToScreen": {
+          "group": "view_pixel_conversion",
+          "declarations": [
+            {
+              "line": 1983,
+              "return_type": "FVector4",
+              "parameters": [
+                {
+                  "name": "X",
+                  "type": "float"
+                },
+                {
+                  "name": "Y",
+                  "type": "float"
+                },
+                {
+                  "name": "Z",
+                  "type": "float"
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "WorldToPixel": {
+          "group": "view_pixels",
+          "declarations": [
+            {
+              "line": 1989,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "WorldPoint",
+                  "type": "const FVector&"
+                },
+                {
+                  "name": "OutPixelLocation",
+                  "type": "FVector2D&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "PixelToWorld": {
+          "group": "view_inverse",
+          "declarations": [
+            {
+              "line": 1992,
+              "return_type": "FVector4",
+              "parameters": [
+                {
+                  "name": "X",
+                  "type": "float"
+                },
+                {
+                  "name": "Y",
+                  "type": "float"
+                },
+                {
+                  "name": "Z",
+                  "type": "float"
+                }
+              ],
+              "const": true
+            }
+          ]
+        }
+      },
+      "documentation": {
+        "4.27": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FSceneView?application_version=4.27",
+          "methods": [
+            "WorldToScreen",
+            "ProjectWorldToScreen",
+            "ScreenToWorld",
+            "ScreenToPixel",
+            "Project",
+            "Deproject",
+            "DeprojectScreenToWorld",
+            "PixelToScreen",
+            "WorldToPixel",
+            "PixelToWorld"
+          ]
+        },
+        "5.0": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FSceneView?application_version=5.0",
+          "methods": [
+            "WorldToScreen",
+            "ProjectWorldToScreen",
+            "ScreenToWorld",
+            "ScreenToPixel",
+            "Project",
+            "Deproject",
+            "DeprojectScreenToWorld",
+            "PixelToScreen",
+            "WorldToPixel",
+            "PixelToWorld"
+          ]
+        },
+        "5.1": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FSceneView?application_version=5.1",
+          "methods": [
+            "WorldToScreen",
+            "ProjectWorldToScreen",
+            "ScreenToWorld",
+            "ScreenToPixel",
+            "Project",
+            "Deproject",
+            "DeprojectScreenToWorld",
+            "PixelToScreen",
+            "WorldToPixel",
+            "PixelToWorld"
+          ]
+        },
+        "5.2": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FSceneView?application_version=5.2",
+          "methods": [
+            "WorldToScreen",
+            "ProjectWorldToScreen",
+            "ScreenToWorld",
+            "ScreenToPixel",
+            "Project",
+            "Deproject",
+            "DeprojectScreenToWorld",
+            "PixelToScreen",
+            "WorldToPixel",
+            "PixelToWorld"
+          ]
+        },
+        "5.3": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FSceneView?application_version=5.3",
+          "methods": [
+            "WorldToScreen",
+            "ProjectWorldToScreen",
+            "ScreenToWorld",
+            "ScreenToPixel",
+            "Project",
+            "Deproject",
+            "DeprojectScreenToWorld",
+            "PixelToScreen",
+            "WorldToPixel",
+            "PixelToWorld"
+          ]
+        },
+        "5.5": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FSceneView?application_version=5.5",
+          "methods": [
+            "WorldToScreen",
+            "ProjectWorldToScreen",
+            "ScreenToWorld",
+            "ScreenToPixel",
+            "Project",
+            "Deproject",
+            "DeprojectScreenToWorld",
+            "PixelToScreen",
+            "WorldToPixel",
+            "PixelToWorld"
+          ]
+        },
+        "5.6": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FSceneView?application_version=5.6",
+          "methods": [
+            "WorldToScreen",
+            "ProjectWorldToScreen",
+            "ScreenToWorld",
+            "ScreenToPixel",
+            "Project",
+            "Deproject",
+            "DeprojectScreenToWorld",
+            "PixelToScreen",
+            "WorldToPixel",
+            "PixelToWorld"
+          ]
+        },
+        "5.7": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FSceneView?application_version=5.7",
+          "methods": [
+            "WorldToScreen",
+            "ProjectWorldToScreen",
+            "ScreenToWorld",
+            "ScreenToPixel",
+            "Project",
+            "Deproject",
+            "DeprojectScreenToWorld",
+            "PixelToScreen",
+            "WorldToPixel",
+            "PixelToWorld"
+          ]
+        },
+        "5.8": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FSceneView?application_version=5.8",
+          "methods": [
+            "WorldToScreen",
+            "ProjectWorldToScreen",
+            "ScreenToWorld",
+            "ScreenToPixel",
+            "Project",
+            "Deproject",
+            "DeprojectScreenToWorld",
+            "PixelToScreen",
+            "WorldToPixel",
+            "PixelToWorld"
+          ]
+        }
+      }
+    },
+    "UCanvas": {
+      "module": "Engine",
+      "header": "Engine/Source/Runtime/Engine/Classes/Engine/Canvas.h",
+      "methods": {
+        "Project": {
+          "group": "canvas_projection",
+          "declarations": [
+            {
+              "line": 383,
+              "return_type": "FVector",
+              "parameters": [
+                {
+                  "name": "Location",
+                  "type": "FVector"
+                },
+                {
+                  "name": "bClampToZeroPlane",
+                  "type": "bool",
+                  "default": true
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "Deproject": {
+          "group": "canvas_deprojection",
+          "declarations": [
+            {
+              "line": 392,
+              "return_type": "void",
+              "parameters": [
+                {
+                  "name": "ScreenPos",
+                  "type": "FVector2D"
+                },
+                {
+                  "name": "WorldOrigin",
+                  "type": "FVector&"
+                },
+                {
+                  "name": "WorldDirection",
+                  "type": "FVector&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "K2_Project": {
+          "group": "canvas_projection",
+          "declarations": [
+            {
+              "line": 664,
+              "return_type": "FVector",
+              "parameters": [
+                {
+                  "name": "WorldLocation",
+                  "type": "FVector"
+                }
+              ]
+            }
+          ]
+        },
+        "K2_Deproject": {
+          "group": "canvas_deprojection",
+          "declarations": [
+            {
+              "line": 674,
+              "return_type": "void",
+              "parameters": [
+                {
+                  "name": "ScreenPosition",
+                  "type": "FVector2D"
+                },
+                {
+                  "name": "WorldOrigin",
+                  "type": "FVector&"
+                },
+                {
+                  "name": "WorldDirection",
+                  "type": "FVector&"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "documentation": {
+        "4.27": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Engine/UCanvas?application_version=4.27",
+          "methods": [
+            "Project",
+            "Deproject",
+            "K2_Project",
+            "K2_Deproject"
+          ]
+        },
+        "5.0": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UCanvas?application_version=5.0",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.1": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UCanvas?application_version=5.1",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.2": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UCanvas?application_version=5.2",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.4": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UCanvas?application_version=5.4",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.5": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Engine/UCanvas?application_version=5.5",
+          "methods": [
+            "Project",
+            "Deproject",
+            "K2_Project",
+            "K2_Deproject"
+          ]
+        },
+        "5.6": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UCanvas?application_version=5.6",
+          "methods": [
+            "Project",
+            "Deproject",
+            "K2_Project",
+            "K2_Deproject"
+          ]
+        },
+        "5.7": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UCanvas?application_version=5.7",
+          "methods": [
+            "Project",
+            "Deproject",
+            "K2_Project",
+            "K2_Deproject"
+          ]
+        },
+        "5.8": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UCanvas?application_version=5.8",
+          "methods": [
+            "Project",
+            "Deproject",
+            "K2_Project",
+            "K2_Deproject"
+          ]
+        }
+      }
+    },
+    "AHUD": {
+      "module": "Engine",
+      "header": "Engine/Source/Runtime/Engine/Classes/GameFramework/HUD.h",
+      "methods": {
+        "Project": {
+          "group": "hud_projection",
+          "declarations": [
+            {
+              "line": 333,
+              "return_type": "FVector",
+              "parameters": [
+                {
+                  "name": "Location",
+                  "type": "FVector"
+                },
+                {
+                  "name": "bClampToZeroPlane",
+                  "type": "bool",
+                  "default": true
+                }
+              ],
+              "const": true
+            }
+          ]
+        },
+        "Deproject": {
+          "group": "hud_deprojection",
+          "declarations": [
+            {
+              "line": 337,
+              "return_type": "void",
+              "parameters": [
+                {
+                  "name": "ScreenX",
+                  "type": "float"
+                },
+                {
+                  "name": "ScreenY",
+                  "type": "float"
+                },
+                {
+                  "name": "WorldPosition",
+                  "type": "FVector&"
+                },
+                {
+                  "name": "WorldDirection",
+                  "type": "FVector&"
+                }
+              ],
+              "const": true
+            }
+          ]
+        }
+      },
+      "documentation": {
+        "4.27": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/AHUD?application_version=4.27",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.0": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AHUD?application_version=5.0",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.1": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AHUD?application_version=5.1",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.2": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AHUD?application_version=5.2",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.3": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AHUD?application_version=5.3",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.5": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/GameFramework/AHUD?application_version=5.5",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.6": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AHUD?application_version=5.6",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.7": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AHUD?application_version=5.7",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        },
+        "5.8": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AHUD?application_version=5.8",
+          "methods": [
+            "Project",
+            "Deproject"
+          ]
+        }
+      }
+    },
+    "UWidgetLayoutLibrary": {
+      "module": "UMG",
+      "header": "Engine/Source/Runtime/UMG/Public/Blueprint/WidgetLayoutLibrary.h",
+      "methods": {
+        "ProjectWorldLocationToWidgetPosition": {
+          "group": "widget_position",
+          "declarations": [
+            {
+              "line": 65,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "PlayerController",
+                  "type": "const APlayerController*"
+                },
+                {
+                  "name": "WorldLocation",
+                  "type": "FVector"
+                },
+                {
+                  "name": "ScreenPosition",
+                  "type": "FVector2D&"
+                },
+                {
+                  "name": "bPlayerViewportRelative",
+                  "type": "bool"
+                }
+              ],
+              "static": true
+            }
+          ]
+        },
+        "ProjectWorldLocationToWidgetPositionWithDistance": {
+          "group": "widget_position_distance",
+          "declarations": [
+            {
+              "line": 73,
+              "return_type": "bool",
+              "parameters": [
+                {
+                  "name": "PlayerController",
+                  "type": "const APlayerController*"
+                },
+                {
+                  "name": "WorldLocation",
+                  "type": "FVector"
+                },
+                {
+                  "name": "ScreenPosition",
+                  "type": "FVector&"
+                },
+                {
+                  "name": "bPlayerViewportRelative",
+                  "type": "bool"
+                }
+              ],
+              "static": true
+            }
+          ]
+        },
+        "GetViewportSize": {
+          "group": "viewport_size",
+          "declarations": [
+            {
+              "line": 90,
+              "return_type": "FVector2D",
+              "parameters": [
+                {
+                  "name": "WorldContextObject",
+                  "type": "const UObject*"
+                }
+              ],
+              "static": true
+            }
+          ]
+        }
+      },
+      "documentation": {
+        "4.27": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/UMG/Blueprint/UWidgetLayoutLibrary?application_version=4.27",
+          "methods": [
+            "ProjectWorldLocationToWidgetPosition",
+            "ProjectWorldLocationToWidgetPositionWithDistance",
+            "GetViewportSize"
+          ]
+        },
+        "5.2": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/UMG/Blueprint/UWidgetLayoutLibrary?application_version=5.2",
+          "methods": [
+            "ProjectWorldLocationToWidgetPosition",
+            "ProjectWorldLocationToWidgetPositionWithDistance",
+            "GetViewportSize"
+          ]
+        },
+        "5.3": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/UMG/Blueprint/UWidgetLayoutLibrary?application_version=5.3",
+          "methods": [
+            "ProjectWorldLocationToWidgetPosition",
+            "ProjectWorldLocationToWidgetPositionWithDistance",
+            "GetViewportSize"
+          ]
+        },
+        "5.4": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/UMG/Blueprint/UWidgetLayoutLibrary?application_version=5.4",
+          "methods": [
+            "ProjectWorldLocationToWidgetPosition",
+            "ProjectWorldLocationToWidgetPositionWithDistance",
+            "GetViewportSize"
+          ]
+        },
+        "5.5": {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/UMG/Blueprint/UWidgetLayoutLibrary?application_version=5.5",
+          "methods": [
+            "ProjectWorldLocationToWidgetPosition",
+            "ProjectWorldLocationToWidgetPositionWithDistance",
+            "GetViewportSize"
+          ]
+        },
+        "5.8": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/UMG/UWidgetLayoutLibrary?application_version=5.8",
+          "methods": [
+            "ProjectWorldLocationToWidgetPosition",
+            "ProjectWorldLocationToWidgetPositionWithDistance",
+            "GetViewportSize"
+          ]
+        }
+      }
+    }
+  },
+  "udk": {
+    "owner": "Canvas",
+    "language": "UnrealScript",
+    "source": "https://docs.unrealengine.com/udk/Three/CanvasTechnicalGuide.html",
+    "methods": {
+      "Project": "canvas_projection",
+      "DeProject": "canvas_deprojection"
+    }
+  },
+  "aliases": {
+    "World2Screen": [
+      "player_screen",
+      "player_screen_distance",
+      "view_screen",
+      "view_projection",
+      "view_pixels",
+      "canvas_projection",
+      "hud_projection",
+      "widget_position",
+      "widget_position_distance"
+    ],
+    "W2S": "World2Screen"
+  }
+}

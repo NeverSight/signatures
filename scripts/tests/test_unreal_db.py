@@ -146,5 +146,87 @@ class DatabaseTests(unittest.TestCase):
             self.assertEqual(ue.inspect(path, db, SERIES)["status"], "unknown")
 
 
+class PublicApiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = ue.load("public-api.json")
+
+    def query(self, name, version="5.9"):
+        return ue.api_query(self.catalog, name, version)["matches"]
+
+    def test_header_snapshot_and_declarations(self):
+        snapshot = self.catalog["snapshot"]
+        self.assertEqual(snapshot["repository"], "https://github.com/UnrealEngine/UnrealEngine")
+        self.assertRegex(snapshot["revision"], "^[a-f0-9]{40}$")
+        manifests = [x for x in DB["files"] if x["kind"] == "source_manifest"]
+        self.assertIn((snapshot["version"], snapshot["repository"] + "/blob/" +
+                       snapshot["revision"] + "/" + snapshot["manifest"]),
+                      [(x["version"], x["source"]) for x in manifests])
+        seen = set()
+        for item in self.query(""):
+            self.assertRegex(item["source"], PIN)
+            self.assertIn("/Runtime/" + item["module"] + "/", item["source"])
+            self.assertTrue(item["declarations"])
+            for decl in item["declarations"]:
+                key = (item["source"], decl["line"])
+                self.assertGreater(decl["line"], 0)
+                self.assertNotIn(key, seen)
+                seen.add(key)
+                self.assertTrue(decl["return_type"])
+                for param in decl["parameters"]:
+                    self.assertTrue(param["type"] and param["name"])
+        self.assertEqual(len(seen), 30)
+        overloads = self.query("FSceneView::DeprojectScreenToWorld")[0]["declarations"]
+        self.assertEqual(sorted(len(x["parameters"]) for x in overloads), [5, 6])
+
+    def test_versioned_sources(self):
+        for owner, entry in self.catalog["owners"].items():
+            for series, doc in entry["documentation"].items():
+                self.assertIn(series, SERIES)
+                self.assertTrue(doc["url"].startswith("https://dev.epicgames.com/documentation/"))
+                self.assertTrue(doc["url"].endswith("?application_version=" + series))
+                self.assertTrue(doc["methods"])
+                self.assertEqual(len(set(doc["methods"])), len(doc["methods"]))
+                for method in doc["methods"]:
+                    self.assertIn(method, entry["methods"])
+                    row, = self.query(owner + "::" + method, series)
+                    self.assertEqual(row["evidence"], "documented_name")
+                    self.assertEqual(row["source"], doc["url"])
+                    self.assertNotIn("declarations", row)
+
+    def test_qualified_methods_and_older_editions(self):
+        event = self.query("process event")
+        self.assertEqual([x["name"] for x in event], ["UObject::ProcessEvent", "AActor::ProcessEvent"])
+        self.assertTrue(event[0]["declarations"][0]["virtual"])
+        self.assertTrue(event[1]["declarations"][0]["override"])
+        self.assertEqual(self.query("AActor::ProcessEvent"), event[1:])
+        self.assertEqual(self.query("ProcessEvent", "UE3/UDK"), [])
+        self.assertEqual(self.query("ProcessEvent", "4.26"), [])
+        self.assertEqual(self.query("ProcessEvent", "6.0"), [])
+        self.assertEqual(self.query("World2Screen", "UE3/UDK")[0]["name"], "Canvas.Project")
+        self.assertEqual(self.query("UnknownOwner::Project"), [])
+        with self.assertRaises(ValueError):
+            self.query("   ")
+
+    def test_projection_alias_does_not_replace_literal_names(self):
+        results = self.query("World2Screen")
+        self.assertEqual(results, self.query("w2s"))
+        self.assertEqual(len(results), 12)
+        self.assertEqual([r["name"] for r in self.query("WorldToScreen")],
+                         ["FSceneView::WorldToScreen"])
+        self.assertEqual(len(self.query("ProjectWorldToScreen")), 2)
+        self.assertFalse(any("Deproject" in r["name"] for r in results))
+        self.assertTrue({"view_screen", "view_pixels", "player_screen", "widget_position"}
+                        <= {r["group"] for r in results})
+
+    def test_coverage_preserves_gaps(self):
+        coverage = ue.api_coverage(self.catalog, "UObject::ProcessEvent")["coverage"]
+        self.assertEqual({x["series"] for x in coverage}, set(SERIES) | {"UE3/UDK"})
+        for row in coverage:
+            self.assertEqual(row["status"], "observed" if row["names"] else "unverified")
+        self.assertEqual([x["series"] for x in coverage if x["names"]],
+                         ["4.27"] + [f"5.{minor}" for minor in range(10)])
+
+
 if __name__ == "__main__":
     unittest.main()

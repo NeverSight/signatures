@@ -23,6 +23,46 @@ dispute. The digest identifies one editor module reporting 4.27.2.0. A
 `file` query returns an array in argument order. The JSON status is the
 result. A successful query can return `unknown`.
 
+## Public API reference
+
+[public-api.json](public-api.json) is a documentation index. It can be
+queried without opening an executable. Run from the repository root.
+
+```sh
+python3 scripts/unreal_db.py api ProcessEvent
+python3 scripts/unreal_db.py api UObject::ProcessEvent --coverage
+python3 scripts/unreal_db.py api World2Screen --series 4.27
+python3 scripts/unreal_db.py api FSceneView::WorldToScreen
+python3 scripts/unreal_db.py api --series UE3/UDK
+```
+
+A bare method name includes all documented owners. A qualified name selects
+one owner. Lookup ignores case and whitespace. `World2Screen` and `W2S` are
+local search aliases for related projection operations. `WorldToScreen`
+remains a literal method lookup. View screen space, view pixels, player
+screen coordinates and widget coordinates are distinct groups. Inverse
+transforms have separate names.
+
+| Evidence | Scope |
+| --- | --- |
+| `public_header` | UE 5.9.0, the default. The pinned Epic revision supplies 30 declarations for 29 qualified names across eight types. Parameter order, names, types, explicit boolean defaults and method qualifiers are recorded as metadata. |
+| `documented_name` | UE 4.27 and 5.0–5.8. Each observation records an owner and method from the linked edition of Epic documentation. Historical declarations and overloads are left unspecified. |
+| `udk_guide` | The UDK Canvas guide documents two UnrealScript methods. The guide does not establish a native declaration. |
+
+Use `--coverage` to see every release series in the inventory, including
+gaps. `observed` means at least one matching name has a reference for that
+series. `unverified` means this collection lacks evidence. It cannot tell
+whether an API was absent. Public API coverage is partial, especially for
+UE3 and UE4 before 4.27. No ABI, implementation, address or native match is
+inferred. This index is independent of the file identification tables.
+
+For updates, verify the snapshot against the source manifest in
+`fingerprints.json`, check each public header at that revision and retain
+overloads separately. Only add a historical observation after checking the
+owner, method and version displayed on the cited Epic page. Keep the
+original version-specific link. The header paths are relative to the
+official repository root and line numbers are one-based.
+
 ## What a match means
 
 | Status | Interpretation |
