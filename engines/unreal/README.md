@@ -65,6 +65,37 @@ The match command compares one file to that record. Keep generated files
 local until the build and provenance are reviewed. The shared fingerprint
 table is unchanged.
 
+### Object-file PAT generation
+
+`scripts/unreal_pat.py` can build a local PAT file from the object files or
+machine-code archives produced by an authorized Unreal build. Select one
+intermediate build directory for one target, platform and configuration; do
+not mix configurations. Scan it first:
+
+```sh
+python3 scripts/unreal_pat.py scan /path/to/UnrealEngine/Engine/Intermediate/Build/Win64/x64/UnrealEditor/Development
+python3 scripts/unreal_pat.py generate /path/to/UnrealEngine/Engine/Intermediate/Build/Win64/x64/UnrealEditor/Development \
+  --sigmaker /path/to/neverd --output unreal-api.pat --catalog-only
+```
+
+The generator passes every object file containing a cataloged API definition
+to a trusted NeverD `sigmaker`, verifies the resulting PAT with NeverD itself
+and writes `unreal-api.sources.json` with input hashes, matched decorated
+names, coverage and missing symbols. Without `--catalog-only`, all acceptable
+functions in those containing objects are retained so direct references and
+collision evidence keep their source context. Use `--require-all` when a
+build is expected to cover the whole catalog. Missing entries commonly mean
+that the method was inlined, compiled away, built with link-time code
+generation, or belongs to a module outside the selected intermediates.
+
+A final linked DLL is not a valid PAT input even when it exports the same
+names. Its machine code no longer marks every byte the linker rewrote, and
+RIP-relative operands may need wildcards without appearing in the base
+relocation table. NeverD's wildcard placement comes from object relocations;
+inferring those bytes after linking would invent evidence. The public sample
+DLLs cataloged here are therefore fingerprint/import/export evidence only,
+not PAT sources.
+
 ## Public API reference
 
 [public-api.json](public-api.json) is a documentation index. It can be

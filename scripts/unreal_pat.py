@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Build Unreal API PAT signatures from authorized object-file build output.
+
+The input is a trusted Unreal build intermediates directory for one target,
+platform and configuration. Final linked DLLs are not accepted here: they do
+not preserve the object relocation facts that NeverD needs in order to place
+machine-code wildcards soundly.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import coff_symbols
+import unreal_db
+
+INPUT_SUFFIXES = {".obj", ".lib"}
+FULL_COVERAGE_TAIL = 65535
+PUBLIC_NAME = re.compile(r":0000\Z")
+
+
+def sha256(path):
+    value = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            value.update(block)
+    return value.hexdigest()
+
+
+def input_files(root):
+    files = []
+    for path in sorted(root.rglob("*")):
+        if (path.is_file() and not path.is_symlink()
+                and path.suffix.casefold() in INPUT_SUFFIXES):
+            files.append(path)
+    return files
+
+
+def scan(root):
+    root = root.resolve()
+    if not root.is_dir():
+        raise ValueError(f"not an object build directory: {root}")
+    rows = unreal_db.load("symbols.json")["functions"]
+    files = input_files(root)
+    if not files:
+        raise ValueError("no .obj or .lib files below the selected directory")
+    inputs = []
+    symbols = []
+    for row in rows:
+        symbols.append({"id": row["id"], "qualified_name": row["qualified_name"],
+                        "msvc_export_prefix": row["msvc_export_prefix"],
+                        "definitions": []})
+    by_prefix = {row["msvc_export_prefix"]: index
+                 for index, row in enumerate(rows)}
+    for path in files:
+        try:
+            names = coff_symbols.code_symbols(path)
+        except ValueError as exc:
+            raise ValueError(f"{path}: {exc}") from exc
+        matched = {}
+        for prefix, index in by_prefix.items():
+            found = sorted(name for name in names if name.startswith(prefix))
+            if found:
+                matched[prefix] = found
+        if not matched:
+            continue
+        relative = path.relative_to(root).as_posix()
+        record = {"path": relative, "size": path.stat().st_size,
+                  "sha256": sha256(path), "symbols": {}}
+        for prefix, found in sorted(matched.items()):
+            index = by_prefix[prefix]
+            row = rows[index]
+            record["symbols"][row["id"]] = found
+            symbols[index]["definitions"].append({"input": relative, "names": found})
+        inputs.append(record)
+    for row in symbols:
+        row["status"] = "definitions_present" if row["definitions"] else "missing"
+    return {"format_version": 1, "kind": "unreal_object_scan",
+            "root": str(root), "candidate_files": len(files),
+            "inputs": inputs, "symbols": symbols}
+
+
+def scan_inputs(result, root):
+    return [root / row["path"] for row in result["inputs"]]
+
+
+def public_names(line):
+    fields = line.split()
+    return [fields[index + 1] for index, field in enumerate(fields[:-1])
+            if PUBLIC_NAME.fullmatch(field)]
+
+
+def coverage(lines, symbols):
+    covered = {row["id"]: set() for row in symbols}
+    for line in lines:
+        for name in public_names(line):
+            for row in symbols:
+                if name.startswith(row["msvc_export_prefix"]):
+                    covered[row["id"]].add(name)
+    return covered
+
+
+def catalog_lines(lines, symbols):
+    return [line for line in lines
+            if any(name.startswith(row["msvc_export_prefix"])
+                   for name in public_names(line) for row in symbols)]
+
+
+def run_sigmaker(sigmaker, inputs, machine, tail, output):
+    command = [str(sigmaker), "sigmaker", *map(str, inputs),
+               "-o", str(output), "--machine", machine,
+               "--tail", str(tail), "--references"]
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode:
+        detail = (result.stderr or result.stdout).strip()
+        raise ValueError(f"neverd sigmaker failed ({result.returncode}): {detail}")
+    return result.stdout.strip()
+
+
+def verify(sigmaker, output):
+    result = subprocess.run([str(sigmaker), "sigmaker", "--verify", str(output)],
+                            capture_output=True, text=True)
+    if result.returncode:
+        detail = (result.stderr or result.stdout).strip()
+        raise ValueError(f"generated PAT does not verify: {detail}")
+
+
+def generate(root, sigmaker, output, machine, tail, catalog_only, require_all):
+    root = root.resolve()
+    sigmaker = sigmaker.resolve()
+    output = output.resolve()
+    if not sigmaker.is_file():
+        raise ValueError(f"not a neverd executable: {sigmaker}")
+    if not output.parent.is_dir():
+        raise ValueError(f"output directory does not exist: {output.parent}")
+    result = scan(root)
+    inputs = scan_inputs(result, root)
+    if not inputs:
+        raise ValueError("no cataloged Unreal API definitions found in object input")
+    rows = unreal_db.load("symbols.json")["functions"]
+    summary = run_sigmaker(sigmaker, inputs, machine, tail, output)
+    lines = [line.rstrip("\n") for line in output.read_text(encoding="utf-8").splitlines()
+             if line.strip()]
+    if catalog_only:
+        lines = catalog_lines(lines, rows)
+        if not lines:
+            raise ValueError("sigmaker wrote no lines for cataloged Unreal API symbols")
+        output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    verify(sigmaker, output)
+    found = coverage(lines, rows)
+    covered = sorted(row["id"] for row in rows if found[row["id"]])
+    missing = sorted(row["id"] for row in rows if not found[row["id"]])
+    if require_all and missing:
+        raise ValueError("cataloged Unreal API symbols missing PAT coverage: " + ", ".join(missing))
+    record = {"format_version": 1, "kind": "unreal_api_pat_sources",
+              "machine": machine, "tail": tail, "catalog_only": catalog_only,
+              "root": str(root), "sigmaker_sha256": sha256(sigmaker),
+              "sigmaker_summary": summary, "output_lines": len(lines),
+              "inputs": result["inputs"], "scan_symbols": result["symbols"],
+              "covered_symbols": covered, "missing_symbols": missing,
+              "covered_names": {key: sorted(value) for key, value in sorted(found.items()) if value}}
+    manifest = output.with_suffix(".sources.json")
+    manifest.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    return {"status": "generated", "output": str(output),
+            "manifest": str(manifest), "inputs": len(inputs),
+            "lines": len(lines), "covered": len(covered),
+            "missing_symbols": missing}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_subparsers(dest="mode", required=True)
+    scan_cmd = modes.add_parser("scan", help="inventory matching object definitions")
+    scan_cmd.add_argument("root", type=Path)
+    gen = modes.add_parser("generate", help="build and verify a PAT file")
+    gen.add_argument("root", type=Path)
+    gen.add_argument("--sigmaker", type=Path, required=True,
+                     help="trusted neverd executable; its sigmaker subcommand is used")
+    gen.add_argument("--output", type=Path, required=True)
+    gen.add_argument("--machine", default="x64")
+    gen.add_argument("--tail", type=int, default=FULL_COVERAGE_TAIL)
+    gen.add_argument("--catalog-only", action="store_true",
+                     help="keep only lines whose public names are in the Unreal API catalog")
+    gen.add_argument("--require-all", action="store_true",
+                     help="fail unless every cataloged API has at least one emitted public name")
+    args = parser.parse_args()
+    if args.mode == "scan":
+        result = scan(args.root)
+    else:
+        result = generate(args.root, args.sigmaker, args.output, args.machine,
+                          args.tail, args.catalog_only, args.require_all)
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError) as exc:
+        sys.exit(str(exc))
