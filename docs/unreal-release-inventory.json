@@ -1,0 +1,343 @@
+{
+  "format_version": 1,
+  "purpose": "Public release inventory for compatibility QA; not a signature pack or runtime detection rule.",
+  "as_of_utc": "2027-01-01",
+  "latest_confirmed_stable_series": "5.9",
+  "latest_confirmed_stable_release_date": "2026-12-10",
+  "scope": "UE3 family, all UE4 and UE5 minor release series; individual hotfixes, UDK historical builds, platform/architecture verification, and actual product tests remain pending.",
+  "candidate_platforms": [
+    "Windows",
+    "Linux",
+    "macOS",
+    "Android",
+    "iOS"
+  ],
+  "platform_note": "Candidate QA dimensions, not a claim of engine support for every combination.",
+  "release_series": [
+    {
+      "series": "UE3/UDK",
+      "release_evidence": "official_family_documentation",
+      "source": "https://www.unrealengine.com/previous-versions/udk-licensing-resources",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.0",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/welcome-to-unreal-engine-4/",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.1",
+      "release_evidence": "official_release_announcement",
+      "source": "https://forums.unrealengine.com/t/update-4-1-is-live/3172",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.2",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-42-release",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.3",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-43-release",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.4",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-44-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.5",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-45-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.6",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-46-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.7",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-47-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.8",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-48-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.9",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-49-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.10",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-10-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.11",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-11-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.12",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-12-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.13",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-13-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.14",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-14-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.15",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-15-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.16",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-16-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.17",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-17-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.18",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-18-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.19",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-19-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.20",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-20-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.21",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-21-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.22",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-22-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.23",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-23-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.24",
+      "release_evidence": "official_release_announcement",
+      "source": "https://forums.unrealengine.com/t/unreal-engine-4-24-released/134698",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.25",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-25-released?lang=en",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.26",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-26-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "4.27",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-4-27-released",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "5.0",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-5-is-now-available?lang=en",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "5.1",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-5-1-is-now-available?lang=en-US",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "5.2",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-5-2-is-now-available/",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "5.3",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-5-3-is-now-available",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "5.4",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-5-4-is-now-available",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "5.5",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/blog/unreal-engine-5-5-is-now-available",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "5.6",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/news/unreal-engine-5-6-is-now-available",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "5.7",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/news/unreal-engine-5-7-is-now-available",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "5.8",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    },
+    {
+      "series": "5.9",
+      "release_evidence": "official_release_announcement",
+      "source": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available",
+      "product_validation": "not_run",
+      "patch_inventory": "pending",
+      "platform_validation": "not_run"
+    }
+  ],
+  "known_documented_hotfix_examples": [
+    {
+      "version": "4.0.2",
+      "source": "https://forums.unrealengine.com/t/update-4-0-2-is-live/1261",
+      "product_validation": "not_run"
+    }
+  ],
+  "sources": {
+    "source_access": "https://www.unrealengine.com/ue-on-github",
+    "ue6_roadmap": "https://www.unrealengine.com/news/state-of-unreal-2026-top-news-from-the-show",
+    "release_notes_5_9": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9"
+  },
+  "validation_note": "No actual engine or NeverD product was built or executed. No game binaries, engine internals, offsets, function-location patterns, or proprietary source are included."
+}
