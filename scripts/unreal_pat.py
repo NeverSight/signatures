@@ -32,7 +32,10 @@ def itanium_prefix(row):
                             for char in value):
             raise ValueError(f"cannot derive an Itanium prefix for {row['id']}")
     owner, name = row["class"], row["name"]
-    return f"_ZN{len(owner)}{owner}{len(name)}{name}"
+    expected = f"_ZN{len(owner)}{owner}{len(name)}{name}"
+    if row["itanium_prefix"] != expected:
+        raise ValueError(f"invalid Itanium prefix for {row['id']}")
+    return expected
 
 
 def object_prefixes(row):
