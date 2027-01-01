@@ -13,7 +13,7 @@ def _read(stream, offset, size):
     return data
 
 
-def _resource(stream):
+def _image(stream):
     pe, = struct.unpack("<I", _read(stream, 60, 4))
     header = _read(stream, pe, 24)
     count, = struct.unpack_from("<H", header, 6)
@@ -23,27 +23,47 @@ def _resource(stream):
     optional = _read(stream, pe + 24, length)
     magic, = struct.unpack_from("<H", optional)
     directories = {0x10B: 96, 0x20B: 112}.get(magic)
-    if not directories or struct.unpack_from("<I", optional, directories - 4)[0] < 3:
+    if not directories or len(optional) < directories:
+        return None
+    sections = _read(stream, pe + 24 + length, 40 * count)
+    return optional, directories, sections
+
+
+def _raw(stream, sections, rva, size):
+    offsets = []
+    for pos in range(0, len(sections), 40):
+        address, available, start = struct.unpack_from("<III", sections, pos + 12)
+        if address <= rva and rva + size <= address + available:
+            offsets.append(start + rva - address)
+    if len(offsets) != 1:
+        raise ValueError("unmapped or ambiguous RVA")
+    return _read(stream, offsets[0], size)
+
+
+def _raw_available(stream, sections, rva, limit):
+    for pos in range(0, len(sections), 40):
+        address, available, start = struct.unpack_from("<III", sections, pos + 12)
+        if address <= rva < address + available:
+            size = min(limit, address + available - rva)
+            return _read(stream, start + rva - address, size)
+    raise ValueError("unmapped RVA")
+
+
+def _resource(stream):
+    image = _image(stream)
+    if not image:
+        return None
+    optional, directories, sections = image
+    if struct.unpack_from("<I", optional, directories - 4)[0] < 3:
         return None
     root, span = struct.unpack_from("<II", optional, directories + 16)
     if not root or not 16 <= span <= 0xFFFFFFFF - root:
         return None
-    sections = _read(stream, pe + 24 + length, 40 * count)
-
-    def raw(rva, size):
-        offsets = []
-        for pos in range(0, len(sections), 40):
-            address, available, start = struct.unpack_from("<III", sections, pos + 12)
-            if address <= rva and rva + size <= address + available:
-                offsets.append(start + rva - address)
-        if len(offsets) != 1:
-            raise ValueError("unmapped or ambiguous RVA")
-        return _read(stream, offsets[0], size)
 
     def relative(offset, size):
         if offset + size > span:
             raise ValueError("outside resource directory")
-        return raw(root + offset, size)
+        return _raw(stream, sections, root + offset, size)
 
     offset = 0
     # Accept one version resource and one language. Never pick a first
@@ -61,7 +81,7 @@ def _resource(stream):
     rva, size = struct.unpack_from("<II", relative(offset, 16))
     if not 92 <= size <= 65535 or not root <= rva <= root + span - size:
         return None
-    return raw(rva, size)
+    return _raw(stream, sections, rva, size)
 
 
 def _blocks(data, start, stop):
@@ -105,6 +125,46 @@ def fields(stream):
     try:
         data = _resource(stream)
         return _fields(data) if data else None
+    except (ValueError, struct.error, OverflowError):
+        return None
+
+
+def _exports(stream):
+    image = _image(stream)
+    if not image:
+        return set()
+    optional, directories, sections = image
+    if struct.unpack_from("<I", optional, directories - 4)[0] < 1:
+        return set()
+    root, span = struct.unpack_from("<II", optional, directories)
+    if not root or not 40 <= span <= 0xFFFFFFFF - root:
+        return set()
+    directory = _raw(stream, sections, root, 40)
+    _, _, _, _, _, _, functions, names, _, name_rvas, _ = struct.unpack(
+        "<IIHHIIIIIII", directory)
+    if not 0 <= functions <= 1000000 or not 0 <= names <= 1000000:
+        raise ValueError("invalid export count")
+    if not names:
+        return set()
+    table = _raw(stream, sections, name_rvas, 4 * names)
+    found = set()
+    for rva, in struct.iter_unpack("<I", table):
+        if not rva:
+            raise ValueError("empty export name RVA")
+        data = _raw_available(stream, sections, rva, 512)
+        end = data.find(b"\0")
+        if end < 0:
+            raise ValueError("unterminated export name")
+        name = data[:end]
+        if not name or any(byte < 0x20 or byte > 0x7E for byte in name):
+            raise ValueError("invalid export name")
+        found.add(name.decode("ascii"))
+    return found
+
+
+def exports(stream):
+    try:
+        return _exports(stream)
     except (ValueError, struct.error, OverflowError):
         return None
 

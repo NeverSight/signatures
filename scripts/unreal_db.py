@@ -88,7 +88,30 @@ def lookup(db, digest):
     return {"status": "unknown"}
 
 
-def inspect(path, db, series):
+def symbol_query(db, text):
+    needle = text.casefold()
+    return [row for row in db["functions"]
+            if any(needle in str(row[key]).casefold()
+                   for key in ("id", "feature", "name", "qualified_name"))]
+
+
+def symbol_evidence(db, exports):
+    if exports is None:
+        return {"status": "unknown"}
+    matches = []
+    for row in db["functions"]:
+        prefix = row["msvc_export_prefix"]
+        names = sorted(name for name in exports if name.startswith(prefix))
+        if names:
+            matches.append({"id": row["id"],
+                            "qualified_name": row["qualified_name"],
+                            "feature": row["feature"],
+                            "exports": names})
+    return {"status": "export_prefix" if matches else "unknown",
+            "matches": matches}
+
+
+def inspect(path, db, series, symbols=None):
     if not path.is_file():
         raise ValueError(f"expected a regular file: {path}")
     with path.open("rb") as stream:
@@ -107,6 +130,10 @@ def inspect(path, db, series):
                 result = unreal_pe.classify(unreal_pe.fields(stream), series)
             elif path.name.lower() == "build.version" and size == len(head):
                 result = manifest(head, series)
+        if symbols is not None and head.startswith(b"MZ"):
+            evidence = symbol_evidence(symbols, unreal_pe.exports(stream))
+            if evidence["status"] != "unknown" or evidence.get("matches"):
+                result["unreal_symbols"] = evidence
         return {"file": str(path), "sha256": digest, "size": size, **result}
 
 
@@ -117,19 +144,23 @@ def main():
     query.add_argument("generation", type=int, choices=[4, 5])
     query.add_argument("value", type=int)
     commands.add_parser("sha256", help="look up one file digest").add_argument("digest")
+    commands.add_parser("symbol", help="query official API metadata").add_argument("query")
     commands.add_parser("file", help="inspect files independently").add_argument(
         "paths", nargs="+", type=Path)
     args = parser.parse_args()
     series = load("serialization.json")["series"]
     db = load("fingerprints.json")
+    symbols = load("symbols.json")
     if args.command == "package":
         result = serialization(series, args.generation, args.value)
     elif args.command == "sha256":
         if not re.fullmatch("[a-fA-F0-9]{64}", args.digest):
             parser.error("expected a SHA-256 digest of 64 hexadecimal digits")
         result = lookup(db, args.digest.lower())
+    elif args.command == "symbol":
+        result = symbol_query(symbols, args.query)
     else:
-        result = [inspect(path, db, series) for path in args.paths]
+        result = [inspect(path, db, series, symbols) for path in args.paths]
     print(json.dumps(result, indent=2))
 
 
