@@ -7,6 +7,10 @@ Supplemental legacy PE coverage is documented in
 `supplemental-*.pat` packs add missing symbols with duplicate, collision
 and native-probe validation.
 
+The [Unreal Engine database](engines/unreal/README.md) provides offline file
+fingerprints and version evidence for UE3/UDK through UE5. See its query
+examples for distinguishing module, asset and source versions.
+
 ## Layout
 
 ```

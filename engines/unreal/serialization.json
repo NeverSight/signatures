@@ -1,0 +1,194 @@
+{
+  "format_version": 1,
+  "sources": {
+    "uassetapi": "https://github.com/atenfyr/UAssetAPI/blob/24e82f81cb1c37c422390f3ecc946b741a5d20dc/UAssetAPI/UnrealTypes/UE4VersionToObjectVersion.cs",
+    "ueviewer": "https://github.com/gildor2/UEViewer/blob/a0bfb468d42be831b126632fd8a0ae6b3614f981/Unreal/UE4Version.h",
+    "cue4parse": "https://github.com/FabianFG/CUE4Parse/blob/ac8482f23c91523823581990b7c150f9830c8301/CUE4Parse/UE4/Versions/EGame.cs",
+    "cue4parse_enum": "https://github.com/FabianFG/CUE4Parse/blob/ac8482f23c91523823581990b7c150f9830c8301/CUE4Parse/UE4/Versions/ObjectVersion.cs",
+    "epic_enum": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Public/UObject/ObjectVersion.h",
+    "epic_summary": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Private/UObject/PackageFileSummary.cpp",
+    "udk_test": "https://github.com/EliotVU/Unreal-Library/blob/a3aafa9968ce3d41a3e6845f13c53238273de9b1/Test/upk/Builds/PackageTests.UDK.cs"
+  },
+  "series": {
+    "4.0": {
+      "uassetapi": 342,
+      "cue4parse": 342,
+      "ueviewer": 342
+    },
+    "4.1": {
+      "uassetapi": 352,
+      "cue4parse": 352,
+      "ueviewer": 352
+    },
+    "4.2": {
+      "uassetapi": 363,
+      "cue4parse": 363,
+      "ueviewer": 363
+    },
+    "4.3": {
+      "uassetapi": 382,
+      "cue4parse": 382,
+      "ueviewer": 382
+    },
+    "4.4": {
+      "uassetapi": 385,
+      "cue4parse": 385,
+      "ueviewer": 385
+    },
+    "4.5": {
+      "uassetapi": 401,
+      "cue4parse": 401,
+      "ueviewer": 401
+    },
+    "4.6": {
+      "uassetapi": 413,
+      "cue4parse": 413,
+      "ueviewer": 413
+    },
+    "4.7": {
+      "uassetapi": 434,
+      "cue4parse": 434,
+      "ueviewer": 434
+    },
+    "4.8": {
+      "uassetapi": 451,
+      "cue4parse": 451,
+      "ueviewer": 451
+    },
+    "4.9": {
+      "uassetapi": 482,
+      "cue4parse": 482,
+      "ueviewer": 482
+    },
+    "4.10": {
+      "uassetapi": 482,
+      "cue4parse": 482,
+      "ueviewer": 482
+    },
+    "4.11": {
+      "uassetapi": 498,
+      "cue4parse": 498,
+      "ueviewer": 498
+    },
+    "4.12": {
+      "uassetapi": 504,
+      "cue4parse": 504,
+      "ueviewer": 504
+    },
+    "4.13": {
+      "uassetapi": 505,
+      "cue4parse": 505,
+      "ueviewer": 505
+    },
+    "4.14": {
+      "uassetapi": 508,
+      "cue4parse": 508,
+      "ueviewer": 508
+    },
+    "4.15": {
+      "uassetapi": 510,
+      "cue4parse": 510,
+      "ueviewer": 510
+    },
+    "4.16": {
+      "uassetapi": 513,
+      "cue4parse": 513,
+      "ueviewer": 513
+    },
+    "4.17": {
+      "uassetapi": 513,
+      "cue4parse": 513,
+      "ueviewer": 513
+    },
+    "4.18": {
+      "uassetapi": 514,
+      "cue4parse": 514,
+      "ueviewer": 514
+    },
+    "4.19": {
+      "uassetapi": 516,
+      "cue4parse": 516,
+      "ueviewer": 516
+    },
+    "4.20": {
+      "uassetapi": 516,
+      "cue4parse": 516,
+      "ueviewer": 516
+    },
+    "4.21": {
+      "uassetapi": 517,
+      "cue4parse": 517,
+      "ueviewer": 517
+    },
+    "4.22": {
+      "uassetapi": 517,
+      "cue4parse": 517,
+      "ueviewer": 517
+    },
+    "4.23": {
+      "uassetapi": 517,
+      "cue4parse": 517,
+      "ueviewer": 517
+    },
+    "4.24": {
+      "uassetapi": 518,
+      "cue4parse": 518,
+      "ueviewer": 518
+    },
+    "4.25": {
+      "uassetapi": 518,
+      "cue4parse": 518,
+      "ueviewer": 518
+    },
+    "4.26": {
+      "uassetapi": 519,
+      "cue4parse": 522,
+      "ueviewer": 522
+    },
+    "4.27": {
+      "uassetapi": 522,
+      "cue4parse": 522,
+      "ueviewer": 522
+    },
+    "5.0": {
+      "uassetapi": 1004,
+      "cue4parse": 1004
+    },
+    "5.1": {
+      "uassetapi": 1008,
+      "cue4parse": 1008
+    },
+    "5.2": {
+      "uassetapi": 1009,
+      "cue4parse": 1009
+    },
+    "5.3": {
+      "uassetapi": 1009,
+      "cue4parse": 1009
+    },
+    "5.4": {
+      "uassetapi": 1012,
+      "cue4parse": 1012
+    },
+    "5.5": {
+      "uassetapi": 1013,
+      "cue4parse": 1013
+    },
+    "5.6": {
+      "uassetapi": 1017,
+      "cue4parse": 1017
+    },
+    "5.7": {
+      "uassetapi": 1018,
+      "cue4parse": 1018
+    },
+    "5.8": {
+      "uassetapi": 1018,
+      "cue4parse": 1018
+    },
+    "5.9": {
+      "uassetapi": 1018,
+      "cue4parse": 1018
+    }
+  }
+}

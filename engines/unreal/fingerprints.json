@@ -1,0 +1,225 @@
+{
+  "format_version": 1,
+  "files": [
+    {
+      "sha256": "4945a49d9870a7dd85c9d46569baf1b99b627a0462d35fa8f47ebc00d86a395c",
+      "size": 41259,
+      "source": "https://github.com/EliotVU/Unreal-Library/blob/a3aafa9968ce3d41a3e6845f13c53238273de9b1/Test/upk/TestUC3/TestUC3.u",
+      "git_blob": "f2e3fd336664e6295bbd289b0357b79896ef819b",
+      "kind": "legacy_package",
+      "series": "UE3/UDK",
+      "package_version": 868,
+      "licensee_version": 0
+    },
+    {
+      "sha256": "f87b9ee146c1a387a33000be492acba39876242671687f04c2a6b5767850ee2b",
+      "size": 481,
+      "source": "https://github.com/TomLooman/EpicSurvivalGame/blob/23159c1c856054278119c6694093930abf9ebdfc/SurvivalGame/Content/AnimStarterPack/AimOffsets/Aim_Offset_Down_2.uasset",
+      "git_blob": "9beda0f9c49183331498b051a84c39324db9013d",
+      "kind": "asset",
+      "legacy": -5,
+      "ue4": 434,
+      "ue5": null,
+      "licensee": 0
+    },
+    {
+      "sha256": "cb438a35c2d5713c6db7b1483e3fc06c3d67f8a974df459691ddfc8595b39e61",
+      "size": 3762,
+      "source": "https://github.com/TomLooman/EpicSurvivalGame/blob/23159c1c856054278119c6694093930abf9ebdfc/SurvivalGame/Content/Sound/Fire_Sparks_Cue.uasset",
+      "git_blob": "e602ff9b11f85c329a722039d70d2e89267b88c4",
+      "kind": "asset",
+      "legacy": -5,
+      "ue4": 434,
+      "ue5": null,
+      "licensee": 0
+    },
+    {
+      "sha256": "3ca522ec122ed78d9d1cf2a8a29a7e2a795104d7ae80a09ca8dac09f9cea0526",
+      "size": 18850,
+      "source": "https://github.com/TomLooman/EpicSurvivalGame/blob/23159c1c856054278119c6694093930abf9ebdfc/SurvivalGame/Content/Effects/Textures/Energy/T_EFX_Beam_Electricity_02.uasset",
+      "git_blob": "119541e0e435e77423f5ef243d011a9463ca3606",
+      "kind": "asset",
+      "legacy": -2,
+      "ue4": 228,
+      "ue5": null,
+      "licensee": 0
+    },
+    {
+      "sha256": "79a86a23372b8e746d270e2b14507669bd73b4cdee1bcccd6d5825bc513c7dc2",
+      "size": 2578,
+      "source": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Content/FPWeapon/Mesh/SK_FPGun_Skeleton.uasset",
+      "git_blob": "ff77fd46abb0742ce9377431a20ba98e086bc7cb",
+      "kind": "asset",
+      "legacy": -5,
+      "ue4": 451,
+      "ue5": null,
+      "licensee": 0
+    },
+    {
+      "sha256": "3633829c58b277d5fe832220490ef6f2d71c6c9d81ac8e1ab61b8368744eec0f",
+      "size": 10478,
+      "source": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Content/GASDocumentation/Characters/Hero/Abilities/Meteor/GE_MeteorCost.uasset",
+      "git_blob": "44d8583428e9b36da5e0ed982a8fb91e0d70ae64",
+      "kind": "asset",
+      "legacy": -7,
+      "ue4": 517,
+      "ue5": null,
+      "licensee": 0,
+      "version_records": [
+        {
+          "version": "4.22.3",
+          "changelist": 7053642
+        },
+        {
+          "version": "4.22.0",
+          "changelist": 5660361
+        }
+      ]
+    },
+    {
+      "sha256": "bd3bfe11e2c514018be63125f871aa79c9ffe58dfeac0edf247559cd69848faa",
+      "size": 18381,
+      "source": "https://github.com/tranek/GASDocumentation/blob/8f76c5780bdea69e0ea2cc161ab2f435f04182eb/Content/GASDocumentation/Blueprints/BP_GDGameMode.uasset",
+      "git_blob": "aeffca31cd5dc102d264ffad0c23ce7d37622d16",
+      "kind": "asset",
+      "legacy": -7,
+      "ue4": 517,
+      "ue5": null,
+      "licensee": 0,
+      "version_records": [
+        {
+          "version": "4.22.3",
+          "changelist": 7053642
+        },
+        {
+          "version": "4.22.0",
+          "changelist": 5660361
+        }
+      ]
+    },
+    {
+      "sha256": "16177309f091d9eb3ec233719aa95f17363bed59b811e5e3e9c6a2a46f17007c",
+      "size": 1122,
+      "source": "https://github.com/tomlooman/ActionRoguelike/blob/42a9f05f678373fddc86346b1470e3147d14ace9/Content/ExampleContent/Meshes/MI_Cave_Rock_Large02_002.uasset",
+      "git_blob": "1d24d4134cefa245574ebc855fb881a5ec0226b8",
+      "kind": "asset",
+      "legacy": -7,
+      "ue4": 522,
+      "ue5": null,
+      "licensee": 0,
+      "version_records": [
+        {
+          "version": "4.26.2",
+          "changelist": 15973114
+        },
+        {
+          "version": "4.26.0",
+          "changelist": 14830424
+        }
+      ]
+    },
+    {
+      "sha256": "d6918c5fca6944df07d301b69e1f8d774bb586baef32e2370df0638004c09b13",
+      "size": 6273,
+      "source": "https://github.com/tomlooman/ActionRoguelike/blob/42a9f05f678373fddc86346b1470e3147d14ace9/Content/ActionRoguelike/Actions/Effect_StunFromDamage.uasset",
+      "git_blob": "11a309c6b2c2424cc5d59c32350cd43014cdcd19",
+      "kind": "asset",
+      "legacy": -9,
+      "ue4": 522,
+      "ue5": 1017,
+      "licensee": 0,
+      "version_records": [
+        {
+          "version": "5.6.1",
+          "changelist": 44394996
+        },
+        {
+          "version": "5.6.0",
+          "changelist": 43139311
+        }
+      ]
+    },
+    {
+      "sha256": "c0eeb5d0ffc60460cc5f0ae43cff80e33155599acc40584869d855e8d6adf083",
+      "size": 18883,
+      "source": "https://github.com/tomlooman/ActionRoguelike/blob/42a9f05f678373fddc86346b1470e3147d14ace9/Content/SanderAudio/Sources/DefaultEnemy/Locomotion/S_EnemyLocomotion_FootstepGravel-021.uasset",
+      "git_blob": "d7d9c51bd73b665602430833d42bfa06bbd4beb7",
+      "kind": "asset",
+      "legacy": -9,
+      "ue4": 522,
+      "ue5": 1017,
+      "licensee": 0,
+      "version_records": [
+        {
+          "version": "5.6.0",
+          "changelist": 43139311
+        },
+        {
+          "version": "5.6.0",
+          "changelist": 43139311
+        }
+      ]
+    },
+    {
+      "sha256": "b1b0b588015bb9bd8010ae14d337e21f51462017ab7065d2a0e58e23d2dfbeb2",
+      "size": 752128,
+      "source": "https://github.com/TomLooman/EpicSurvivalGame/blob/23159c1c856054278119c6694093930abf9ebdfc/SurvivalGame/Binaries/Win64/UE4Editor-SurvivalGame.dll",
+      "git_blob": "a45337695409ba090079ff0457d3e9edef0d04c2",
+      "kind": "editor_module",
+      "target": "pe-x86_64",
+      "file_version": "4.27.2.0",
+      "product_version": "++UE4+Release-4.27-CL-18319896"
+    },
+    {
+      "sha256": "fb73115095eb8cc62edae46e661e075d777e5d8212532f452468929d6cc1ab81",
+      "size": 869376,
+      "source": "https://github.com/TomLooman/EpicSurvivalGame/blob/23159c1c856054278119c6694093930abf9ebdfc/SurvivalGame/Binaries/Win64/UnrealEditor-SurvivalGame.dll",
+      "git_blob": "e36a25759e0ca333b7de350c59199043f4125f15",
+      "kind": "editor_module",
+      "target": "pe-x86_64",
+      "file_version": "5.2.1.0",
+      "product_version": "++UE5+Release-5.2-CL-26001984"
+    },
+    {
+      "sha256": "dc4a6ef75508bf2546c7013c479fe494d5eea7fe58343fae5afa4c9593ef8c9f",
+      "size": 1575424,
+      "source": "https://github.com/tomlooman/ActionRoguelike/blob/42a9f05f678373fddc86346b1470e3147d14ace9/Binaries/Win64/UnrealEditor-ActionRoguelike.dll",
+      "git_blob": "644cc5e74e86c92a90eff091f37cc9b2367b27b3",
+      "kind": "editor_module",
+      "target": "pe-x86_64",
+      "file_version": "5.8.4.0",
+      "product_version": "5.8.4"
+    },
+    {
+      "sha256": "6356cdf48c7e2aed685fbff175dd0cb96e97ddaa2a43d3bb75f5f31b951d3c06",
+      "size": 180,
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Build/Build.version",
+      "git_blob": "a4840eac46e0e5283c282378de44f92ec2d85cc6",
+      "kind": "source_manifest",
+      "version": "5.9.0",
+      "changelist": 0
+    }
+  ],
+  "controls": [
+    {
+      "sha256": "a09531d7fd454da9151c10a2c153aba74bc3c910314114f2cd8fce28907e2fbf",
+      "size": 14468,
+      "source": "https://github.com/EliotVU/Unreal-Library/blob/a3aafa9968ce3d41a3e6845f13c53238273de9b1/Test/upk/TestUC1/TestUC1.u",
+      "git_blob": "8289f2065f085136595a69d4456107137ac663f4",
+      "kind": "legacy_package",
+      "series": "UE1",
+      "package_version": 69,
+      "licensee_version": 0
+    },
+    {
+      "sha256": "e80b000f542caeb6e85a18c5f67d5f4841637ed843dad3945512002198230e82",
+      "size": 22546,
+      "source": "https://github.com/EliotVU/Unreal-Library/blob/a3aafa9968ce3d41a3e6845f13c53238273de9b1/Test/upk/TestUC2/TestUC2.u",
+      "git_blob": "360395d44872cd2ea614968a70d34faa0fb75605",
+      "kind": "legacy_package",
+      "series": "UE2",
+      "package_version": 128,
+      "licensee_version": 29
+    }
+  ]
+}
