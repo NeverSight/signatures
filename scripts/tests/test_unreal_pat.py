@@ -43,9 +43,52 @@ def coff_object(names) -> bytes:
     return header + body + b"".join(records) + struct.pack("<I", 4 + len(strings)) + bytes(strings)
 
 
-def line(*names):
+def line(*names, body="40534883EC20"):
     public = " ".join(":0000 " + name for name in names)
-    return "40534883EC20 00 0000 0020 " + public
+    return body + " 00 0000 0020 " + public
+
+
+def write_fake_neverd(root, lines):
+    checkout = root / "neverd-source"
+    builder = checkout / "scripts/signatures/build_msvc_signatures.py"
+    builder.parent.mkdir(parents=True)
+    builder.write_text(
+        "from dataclasses import dataclass\n"
+        "class BuildError(RuntimeError): pass\n"
+        "@dataclass\n"
+        "class Result:\n"
+        "    texts: list\n"
+        "    duplicates: int = 0\n"
+        "    merged_aliases: int = 0\n"
+        "    conflicting_groups: int = 0\n"
+        "    conflicting_lines: int = 0\n"
+        "    distinguished_lines: int = 0\n"
+        "    dropped_across_files: int = 0\n"
+        "    dropped_covered: int = 0\n"
+        "def fold(lines):\n"
+        "    groups = {}\n"
+        "    for text in lines:\n"
+        "        groups.setdefault(text.split()[0], []).append(text)\n"
+        "    return Result([group[0] for group in groups.values() if len(group) == 1])\n"
+        "def settle_directory(results):\n"
+        "    pass\n",
+        encoding="utf-8")
+    fake = checkout / "build/bin/neverd"
+    fake.parent.mkdir(parents=True)
+    fake.write_text(
+        "#!/bin/sh\n"
+        "out=\n"
+        "while [ $# -gt 0 ]; do\n"
+        "  if [ \"$1\" = -o ]; then out=$2; fi\n"
+        "  shift\n"
+        "done\n"
+        "if [ -n \"$out\" ]; then\n"
+        "  printf '%s\n' " + " ".join("'" + text + "'" for text in lines) + " > \"$out\"\n"
+        "fi\n"
+        "exit 0\n",
+        encoding="utf-8")
+    fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+    return fake
 
 
 class UnrealPatTests(unittest.TestCase):
@@ -83,20 +126,8 @@ class UnrealPatTests(unittest.TestCase):
             root = Path(scratch) / "objects"
             root.mkdir()
             (root / "GameplayStatics.obj").write_bytes(coff_object([PROJECT]))
-            fake = Path(scratch) / "neverd"
-            fake.write_text(
-                "#!/bin/sh\n"
-                "out=\n"
-                "while [ $# -gt 0 ]; do\n"
-                "  if [ \"$1\" = -o ]; then out=$2; fi\n"
-                "  shift\n"
-                "done\n"
-                "if [ -n \"$out\" ]; then\n"
-                "  printf '%s\\n' '" + line(PROJECT) + "' '" + line("?Unrelated@@YAXXZ") + "' > \"$out\"\n"
-                "fi\n"
-                "exit 0\n",
-                encoding="utf-8")
-            fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+            fake = write_fake_neverd(Path(scratch), [
+                line(PROJECT), line("?Unrelated@@YAXXZ", body="48895C2408")])
             output = Path(scratch) / "unreal-api.pat"
             result = unreal_pat.generate(root, fake, output, "x64", 65535, True, False)
             self.assertEqual(result["lines"], 1)
@@ -105,11 +136,26 @@ class UnrealPatTests(unittest.TestCase):
             self.assertEqual(output.read_text(encoding="utf-8"), line(PROJECT) + "\n")
             manifest = json.loads((Path(scratch) / "unreal-api.sources.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["kind"], "unreal_api_pat_sources")
+            self.assertEqual(manifest["generated_lines"], 2)
             self.assertEqual(manifest["output_lines"], 1)
+            self.assertEqual(manifest["settlement"]["conflicting_lines"], 0)
+            self.assertIn("collision_settler_sha256", manifest)
             self.assertEqual(manifest["covered_names"]["ugameplaystatics_project_world_to_screen"], [PROJECT])
             self.assertEqual(len(manifest["inputs"]), 1)
             self.assertNotIn("root", manifest)
             self.assertNotIn(str(output), manifest["sigmaker_summary"])
+
+    def test_generate_requires_a_collision_settler(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch) / "objects"
+            root.mkdir()
+            (root / "UObject.obj").write_bytes(coff_object([PROCESS_EVENT]))
+            fake = Path(scratch) / "neverd"
+            fake.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+            fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+            with self.assertRaisesRegex(ValueError, "collision settling requires"):
+                unreal_pat.generate(root, fake, Path(scratch) / "x.pat",
+                                    "x64", 65535, True, False)
 
 
 if __name__ == "__main__":
