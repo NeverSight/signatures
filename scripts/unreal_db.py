@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -137,6 +138,11 @@ def inspect(path, db, series, symbols=None):
         return {"file": str(path), "sha256": digest, "size": size, **result}
 
 
+@lru_cache(maxsize=1)
+def api_history():
+    return load("public-api-history.json")
+
+
 def api_records(catalog, series):
     """Yield only observations for the selected series and evidence type."""
     if series == "UE3/UDK":
@@ -149,6 +155,10 @@ def api_records(catalog, series):
     snapshot = catalog["snapshot"]
     current = snapshot["version"].rsplit(".", 1)[0]
     base = f'{snapshot["repository"]}/blob/{snapshot["revision"]}/'
+    history = api_history()
+    previous = history["snapshots"].get(series)
+    if previous:
+        prefix = f'{snapshot["repository"]}/blob/{previous["revision"]}/'
     for owner, entry in catalog["owners"].items():
         page = entry["documentation"].get(series)
         for method, fields in entry["methods"].items():
@@ -157,8 +167,24 @@ def api_records(catalog, series):
                 yield {**record, "evidence": "public_header", "module": entry["module"],
                        "source": base + entry["header"], "version": snapshot["version"],
                        "declarations": fields["declarations"]}
-            elif page and method in page["methods"]:
+                continue
+            historical = None
+            if previous:
+                variants = history["methods"].get(record["name"], [])
+                declarations = [{**v["declaration"], "line": v["lines"][series]}
+                                for v in variants if series in v["lines"]]
+                if declarations:
+                    header = previous.get("headers", {}).get(owner, entry["header"])
+                    historical = {"evidence": "development_header", "module": entry["module"],
+                                  "version": previous["version"], "source": prefix + header,
+                                  "version_source": prefix + history["version_header"],
+                                  "declarations": sorted(declarations, key=lambda d: d["line"])}
+            if page and method in page["methods"]:
+                if historical:
+                    record["development_snapshot"] = historical
                 yield {**record, "evidence": "documented_name", "source": page["url"]}
+            elif historical:
+                yield {**record, **historical}
 
 
 def api_query(catalog, name, series):

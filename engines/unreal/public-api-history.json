@@ -1,0 +1,2242 @@
+{
+  "format_version": 1,
+  "scope": "Development snapshots. A version macro is not evidence of a shipped build.",
+  "version_header": "Engine/Source/Runtime/Launch/Resources/Version.h",
+  "snapshots": {
+    "4.0": {
+      "revision": "324683ce78dc07f6bcea067e13fa1200dbf90ed0",
+      "date": "2014-03-14",
+      "version": "4.0.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h",
+        "FSceneView": "Engine/Source/Runtime/Engine/Public/SceneManagement.h"
+      }
+    },
+    "4.1": {
+      "revision": "db494a6e69484ea95f54fd6c848161efb6391740",
+      "date": "2014-04-02",
+      "version": "4.1.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h",
+        "FSceneView": "Engine/Source/Runtime/Engine/Public/SceneManagement.h"
+      }
+    },
+    "4.2": {
+      "revision": "5fe2e51a0cf5701dc3532a1ce9e070ac131f1ebe",
+      "date": "2014-04-30",
+      "version": "4.2.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h",
+        "FSceneView": "Engine/Source/Runtime/Engine/Public/SceneManagement.h"
+      }
+    },
+    "4.3": {
+      "revision": "7af3bfb548fc87e61768e9b8114dcc21a1e476c0",
+      "date": "2014-06-05",
+      "version": "4.3.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h",
+        "FSceneView": "Engine/Source/Runtime/Engine/Public/SceneManagement.h"
+      }
+    },
+    "4.4": {
+      "revision": "888a4272e81b47352571ec50866fececbc5f1042",
+      "date": "2014-06-30",
+      "version": "4.4.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.5": {
+      "revision": "1ae0e639f3ef7a7e8f087015760d79c0be3ab1ec",
+      "date": "2014-08-04",
+      "version": "4.5.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.6": {
+      "revision": "fdd4cb94618ed56e482080c4ffa74e561e3b5200",
+      "date": "2014-09-24",
+      "version": "4.6.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.7": {
+      "revision": "da002f4e457a48539713c80bf4f859786d4da7b3",
+      "date": "2014-11-03",
+      "version": "4.7.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.8": {
+      "revision": "2612798e97bde6d882d3e0776953cd6c83684854",
+      "date": "2014-12-15",
+      "version": "4.8.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.9": {
+      "revision": "216978a1dd72a6e7f7020a441672988e9e74e448",
+      "date": "2015-04-27",
+      "version": "4.9.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.10": {
+      "revision": "8b697724902dd66ffa2db1404e5f5fd3f6839e69",
+      "date": "2015-07-20",
+      "version": "4.10.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.11": {
+      "revision": "c8656515de19e1198dda7158fb68e769dab9ca7e",
+      "date": "2015-09-11",
+      "version": "4.11.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.12": {
+      "revision": "53d8f25128e362232650650f2e6121f5c49a3280",
+      "date": "2015-12-12",
+      "version": "4.12.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.13": {
+      "revision": "256f168eb505f80e9216142a13bdfbcf95bc8cbb",
+      "date": "2016-04-18",
+      "version": "4.13.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.14": {
+      "revision": "f2fed4a8ada804a1c4be0c8ac12ba799ef3a9552",
+      "date": "2016-07-26",
+      "version": "4.14.0",
+      "headers": {
+        "UObject": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObject.h"
+      }
+    },
+    "4.15": {
+      "revision": "c58af60601b2c626adee503c8118741b563e821d",
+      "date": "2016-10-11",
+      "version": "4.15.0"
+    },
+    "4.16": {
+      "revision": "723f393d216347f74451910b836d9a4152b01e7d",
+      "date": "2016-12-20",
+      "version": "4.16.0"
+    },
+    "4.17": {
+      "revision": "96bd71478cba6500da916aef40d392a04b24302f",
+      "date": "2017-04-12",
+      "version": "4.17.0"
+    },
+    "4.18": {
+      "revision": "8c89f930c37716002eacc0435f829fcaefce21e1",
+      "date": "2017-06-29",
+      "version": "4.18.0"
+    },
+    "4.19": {
+      "revision": "348a1e2390366974bc0ab6d5ef09422646a23487",
+      "date": "2017-09-14",
+      "version": "4.19.0"
+    },
+    "4.20": {
+      "revision": "72fa97d5328411cbdd63b72c97e0ca5429829ca8",
+      "date": "2017-12-19",
+      "version": "4.20.0"
+    },
+    "4.21": {
+      "revision": "22a10992c61b633deaa433dda83fe403cba8dfcd",
+      "date": "2018-05-26",
+      "version": "4.21.0"
+    },
+    "4.22": {
+      "revision": "a5f288fe4c49da79e5c27d82f9c7c5e3fe8f74fb",
+      "date": "2018-09-26",
+      "version": "4.22.0"
+    },
+    "4.23": {
+      "revision": "103b8763251c9857db179a94a2ed77b84acc9538",
+      "date": "2019-02-01",
+      "version": "4.23.0"
+    },
+    "4.24": {
+      "revision": "587ed366e56b45c8ace409480eab1757439c2ed7",
+      "date": "2019-06-12",
+      "version": "4.24.0"
+    },
+    "4.25": {
+      "revision": "dc48a4c5e4de613d8071c40ce296e5e32c52c40e",
+      "date": "2019-10-11",
+      "version": "4.25.0"
+    },
+    "4.26": {
+      "revision": "e42614a551ed71459e0ed0513016c8d2feef6e19",
+      "date": "2020-02-12",
+      "version": "4.26.0"
+    },
+    "5.0": {
+      "revision": "5cfab73af8596b4d81ff23859bf51b019ba94946",
+      "date": "2020-05-06",
+      "version": "5.0.0"
+    },
+    "5.1": {
+      "revision": "5d1835bde5ed7d0592e6fd7ec292241b5d76f025",
+      "date": "2021-09-23",
+      "version": "5.1.0"
+    },
+    "5.2": {
+      "revision": "e72fc72d39aa1ce21b517471e3c773c6c9b46cec",
+      "date": "2022-09-07",
+      "version": "5.2.0"
+    },
+    "5.3": {
+      "revision": "17cde5f3e0664605e02ba23eaa44a9adaf4c8fa8",
+      "date": "2023-01-25",
+      "version": "5.3.0"
+    },
+    "5.4": {
+      "revision": "e5655910115c4ae5d3467112b9ec5247cb4aead0",
+      "date": "2023-06-20",
+      "version": "5.4.0"
+    },
+    "5.5": {
+      "revision": "a1b9077dc55da607a181c09d964336f6ee50df0f",
+      "date": "2024-01-29",
+      "version": "5.5.0"
+    },
+    "5.6": {
+      "revision": "59d0dcfe52c52a1d7e4e021b5a76a581483448f5",
+      "date": "2024-09-10",
+      "version": "5.6.0"
+    },
+    "5.7": {
+      "revision": "e154ab4d03aeed7a436a66a0f2b6bdc6a5c65d6f",
+      "date": "2025-04-23",
+      "version": "5.7.0"
+    },
+    "5.8": {
+      "revision": "b126aaf8f72cd6d561fc70c5d4a05caa72b1572b",
+      "date": "2025-09-04",
+      "version": "5.8.0"
+    }
+  },
+  "methods": {
+    "AActor::ProcessEvent": [
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "Function",
+              "type": "UFunction*"
+            },
+            {
+              "name": "Parameters",
+              "type": "void*"
+            }
+          ],
+          "virtual": true,
+          "override": true
+        },
+        "lines": {
+          "4.0": 993,
+          "4.1": 1002,
+          "4.2": 1010,
+          "4.3": 1036,
+          "4.4": 1056,
+          "4.5": 950,
+          "4.6": 1047,
+          "4.7": 1103,
+          "4.8": 1106,
+          "4.9": 1200,
+          "4.10": 1308,
+          "4.11": 1330,
+          "4.12": 1360,
+          "4.13": 1476,
+          "4.14": 1488,
+          "4.15": 1498,
+          "4.16": 1520,
+          "4.17": 1529,
+          "4.18": 1540,
+          "4.19": 1546,
+          "4.20": 1455,
+          "4.21": 1490,
+          "4.22": 1496,
+          "4.23": 1519,
+          "4.24": 1498,
+          "4.25": 1597,
+          "4.26": 1607,
+          "5.0": 1648,
+          "5.1": 1875,
+          "5.2": 1999,
+          "5.3": 2055,
+          "5.4": 2131,
+          "5.5": 2154,
+          "5.6": 2271,
+          "5.7": 2331,
+          "5.8": 2346
+        }
+      }
+    ],
+    "AHUD::Deproject": [
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "ScreenX",
+              "type": "float"
+            },
+            {
+              "name": "ScreenY",
+              "type": "float"
+            },
+            {
+              "name": "WorldPosition",
+              "type": "FVector&"
+            },
+            {
+              "name": "WorldDirection",
+              "type": "FVector&"
+            }
+          ]
+        },
+        "lines": {
+          "4.2": 401,
+          "4.3": 402,
+          "4.4": 401,
+          "4.5": 407
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "ScreenX",
+              "type": "float"
+            },
+            {
+              "name": "ScreenY",
+              "type": "float"
+            },
+            {
+              "name": "WorldPosition",
+              "type": "FVector&"
+            },
+            {
+              "name": "WorldDirection",
+              "type": "FVector&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.6": 402,
+          "4.7": 294,
+          "4.8": 294,
+          "4.9": 322,
+          "4.10": 323,
+          "4.11": 323,
+          "4.12": 327,
+          "4.13": 331,
+          "4.14": 330,
+          "4.15": 330,
+          "4.16": 336,
+          "4.17": 336,
+          "4.18": 336,
+          "4.19": 336,
+          "4.20": 340,
+          "4.21": 341,
+          "4.22": 341,
+          "4.23": 341,
+          "4.24": 341,
+          "4.25": 341,
+          "4.26": 341,
+          "5.0": 342,
+          "5.1": 336,
+          "5.2": 336,
+          "5.3": 336,
+          "5.4": 336,
+          "5.5": 336,
+          "5.6": 336,
+          "5.7": 336,
+          "5.8": 336
+        }
+      }
+    ],
+    "AHUD::Project": [
+      {
+        "declaration": {
+          "return_type": "FVector",
+          "parameters": [
+            {
+              "name": "Location",
+              "type": "FVector"
+            }
+          ]
+        },
+        "lines": {
+          "4.0": 388,
+          "4.1": 388,
+          "4.2": 398,
+          "4.3": 398,
+          "4.4": 397,
+          "4.5": 403
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "FVector",
+          "parameters": [
+            {
+              "name": "Location",
+              "type": "FVector"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.6": 398,
+          "4.7": 290,
+          "4.8": 290,
+          "4.9": 318,
+          "4.10": 319,
+          "4.11": 319,
+          "4.12": 323,
+          "4.13": 327,
+          "4.14": 326,
+          "4.15": 326,
+          "4.16": 332,
+          "4.17": 332,
+          "4.18": 332,
+          "4.19": 332,
+          "4.20": 336,
+          "4.21": 337,
+          "4.22": 337,
+          "4.23": 337,
+          "4.24": 337,
+          "4.25": 337,
+          "4.26": 337,
+          "5.0": 338
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "FVector",
+          "parameters": [
+            {
+              "name": "Location",
+              "type": "FVector"
+            },
+            {
+              "name": "bClampToZeroPlane",
+              "type": "bool",
+              "default": true
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "5.1": 332,
+          "5.2": 332,
+          "5.3": 332,
+          "5.4": 332,
+          "5.5": 332,
+          "5.6": 332,
+          "5.7": 332,
+          "5.8": 332
+        }
+      }
+    ],
+    "APlayerController::DeprojectMousePositionToWorld": [
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "WorldLocation",
+              "type": "FVector&"
+            },
+            {
+              "name": "WorldDirection",
+              "type": "FVector&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.0": 319,
+          "4.1": 319,
+          "4.2": 320,
+          "4.3": 321,
+          "4.4": 321,
+          "4.5": 365
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "WorldLocation",
+              "type": "FVector&"
+            },
+            {
+              "name": "WorldDirection",
+              "type": "FVector&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.6": 381,
+          "4.7": 442,
+          "4.8": 442,
+          "4.9": 462,
+          "4.10": 470,
+          "4.11": 470,
+          "4.12": 477,
+          "4.13": 462,
+          "4.14": 470,
+          "4.15": 490,
+          "4.16": 510,
+          "4.17": 510,
+          "4.18": 523,
+          "4.19": 523,
+          "4.20": 592,
+          "4.21": 627,
+          "4.22": 627,
+          "4.23": 627,
+          "4.24": 627,
+          "4.25": 663,
+          "4.26": 667,
+          "5.0": 667,
+          "5.1": 670,
+          "5.2": 711,
+          "5.3": 732,
+          "5.4": 757,
+          "5.5": 757,
+          "5.6": 732,
+          "5.7": 731,
+          "5.8": 731
+        }
+      }
+    ],
+    "APlayerController::DeprojectScreenPositionToWorld": [
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "ScreenX",
+              "type": "float"
+            },
+            {
+              "name": "ScreenY",
+              "type": "float"
+            },
+            {
+              "name": "WorldLocation",
+              "type": "FVector&"
+            },
+            {
+              "name": "WorldDirection",
+              "type": "FVector&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.2": 324,
+          "4.3": 325,
+          "4.4": 325,
+          "4.5": 369
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "ScreenX",
+              "type": "float"
+            },
+            {
+              "name": "ScreenY",
+              "type": "float"
+            },
+            {
+              "name": "WorldLocation",
+              "type": "FVector&"
+            },
+            {
+              "name": "WorldDirection",
+              "type": "FVector&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.6": 385,
+          "4.7": 446,
+          "4.8": 446,
+          "4.9": 466,
+          "4.10": 474,
+          "4.11": 474,
+          "4.12": 481,
+          "4.13": 466,
+          "4.14": 474,
+          "4.15": 494,
+          "4.16": 514,
+          "4.17": 514,
+          "4.18": 527,
+          "4.19": 527,
+          "4.20": 596,
+          "4.21": 631,
+          "4.22": 631,
+          "4.23": 631,
+          "4.24": 631,
+          "4.25": 667,
+          "4.26": 671,
+          "5.0": 671,
+          "5.1": 674,
+          "5.2": 715,
+          "5.3": 736,
+          "5.4": 761,
+          "5.5": 761,
+          "5.6": 736,
+          "5.7": 735,
+          "5.8": 735
+        }
+      }
+    ],
+    "APlayerController::GetViewportSize": [
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "SizeX",
+              "type": "int32&"
+            },
+            {
+              "name": "SizeY",
+              "type": "int32&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.0": 636,
+          "4.1": 636,
+          "4.2": 641,
+          "4.3": 642,
+          "4.4": 645,
+          "4.5": 696,
+          "4.6": 715,
+          "4.7": 780,
+          "4.8": 776,
+          "4.9": 793,
+          "4.10": 807,
+          "4.11": 807,
+          "4.12": 814,
+          "4.13": 799,
+          "4.14": 807,
+          "4.15": 836,
+          "4.16": 856,
+          "4.17": 856,
+          "4.18": 869,
+          "4.19": 869,
+          "4.20": 957,
+          "4.21": 992,
+          "4.22": 992,
+          "4.23": 992,
+          "4.24": 992,
+          "4.25": 1028,
+          "4.26": 1040,
+          "5.0": 1041,
+          "5.1": 1072,
+          "5.2": 1149,
+          "5.3": 1206,
+          "5.4": 1217,
+          "5.5": 1217,
+          "5.6": 1192,
+          "5.7": 1191,
+          "5.8": 1191
+        }
+      }
+    ],
+    "APlayerController::PostProcessWorldToScreen": [
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenLocation",
+              "type": "FVector2D&"
+            },
+            {
+              "name": "bPlayerViewportRelative",
+              "type": "bool"
+            }
+          ],
+          "virtual": true,
+          "const": true
+        },
+        "lines": {
+          "4.20": 615,
+          "4.21": 650,
+          "4.22": 650,
+          "4.23": 650,
+          "4.24": 650,
+          "4.25": 686,
+          "4.26": 690,
+          "5.0": 690,
+          "5.1": 693,
+          "5.2": 734,
+          "5.3": 755,
+          "5.4": 780,
+          "5.5": 780,
+          "5.6": 755,
+          "5.7": 754,
+          "5.8": 754
+        }
+      }
+    ],
+    "APlayerController::ProjectWorldLocationToScreen": [
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenLocation",
+              "type": "FVector2D&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.5": 376,
+          "4.6": 392,
+          "4.7": 453,
+          "4.8": 453,
+          "4.9": 473,
+          "4.10": 481,
+          "4.11": 481,
+          "4.12": 488,
+          "4.13": 473,
+          "4.14": 481
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenLocation",
+              "type": "FVector2D&"
+            },
+            {
+              "name": "bPlayerViewportRelative",
+              "type": "bool",
+              "default": false
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.15": 501,
+          "4.16": 521,
+          "4.17": 521,
+          "4.18": 534,
+          "4.19": 534,
+          "4.20": 603,
+          "4.21": 638,
+          "4.22": 638,
+          "4.23": 638,
+          "4.24": 638,
+          "4.25": 674,
+          "4.26": 678,
+          "5.0": 678,
+          "5.1": 681,
+          "5.2": 722,
+          "5.3": 743,
+          "5.4": 768,
+          "5.5": 768,
+          "5.6": 743,
+          "5.7": 742,
+          "5.8": 742
+        }
+      }
+    ],
+    "APlayerController::ProjectWorldLocationToScreenWithDistance": [
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenLocation",
+              "type": "FVector&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.10": 487,
+          "4.11": 487,
+          "4.12": 494,
+          "4.13": 479,
+          "4.14": 487
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenLocation",
+              "type": "FVector&"
+            },
+            {
+              "name": "bPlayerViewportRelative",
+              "type": "bool",
+              "default": false
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.15": 507,
+          "4.16": 527,
+          "4.17": 527,
+          "4.18": 540,
+          "4.19": 540,
+          "4.20": 609,
+          "4.21": 644,
+          "4.22": 644,
+          "4.23": 644,
+          "4.24": 644,
+          "4.25": 680,
+          "4.26": 684,
+          "5.0": 684,
+          "5.1": 687,
+          "5.2": 728,
+          "5.3": 749,
+          "5.4": 774,
+          "5.5": 774,
+          "5.6": 749,
+          "5.7": 748,
+          "5.8": 748
+        }
+      }
+    ],
+    "FSceneView::Deproject": [
+      {
+        "declaration": {
+          "return_type": "FVector",
+          "parameters": [
+            {
+              "name": "ScreenPoint",
+              "type": "const FPlane&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.0": 2713,
+          "4.1": 2713,
+          "4.2": 2720,
+          "4.3": 2731,
+          "4.4": 401,
+          "4.5": 408,
+          "4.6": 409,
+          "4.7": 406,
+          "4.8": 523,
+          "4.9": 592,
+          "4.10": 678,
+          "4.11": 684,
+          "4.12": 784,
+          "4.13": 828,
+          "4.14": 798,
+          "4.15": 924,
+          "4.16": 994,
+          "4.17": 1028,
+          "4.18": 1031,
+          "4.19": 1063,
+          "4.20": 1104,
+          "4.21": 1125,
+          "4.22": 1124,
+          "4.23": 1082,
+          "4.24": 1094,
+          "4.25": 1126,
+          "4.26": 1163,
+          "5.0": 1175,
+          "5.1": 1234,
+          "5.2": 1337,
+          "5.3": 1481,
+          "5.4": 1563,
+          "5.5": 1659,
+          "5.6": 1744,
+          "5.7": 1845,
+          "5.8": 1898
+        }
+      }
+    ],
+    "FSceneView::DeprojectScreenToWorld": [
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "ScreenPos",
+              "type": "const FVector2D&"
+            },
+            {
+              "name": "ViewRect",
+              "type": "const FIntRect&"
+            },
+            {
+              "name": "InvViewMatrix",
+              "type": "const FMatrix&"
+            },
+            {
+              "name": "InvProjMatrix",
+              "type": "const FMatrix&"
+            },
+            {
+              "name": "out_WorldOrigin",
+              "type": "FVector&"
+            },
+            {
+              "name": "out_WorldDirection",
+              "type": "FVector&"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.0": 2730,
+          "4.1": 2730,
+          "4.2": 2737,
+          "4.3": 2748,
+          "4.4": 418,
+          "4.5": 425,
+          "4.6": 426,
+          "4.7": 423,
+          "4.8": 540,
+          "4.9": 609,
+          "4.10": 697,
+          "4.11": 703,
+          "4.12": 803,
+          "4.13": 847,
+          "4.14": 817,
+          "4.15": 943,
+          "4.16": 1013,
+          "4.17": 1047,
+          "4.18": 1050,
+          "4.19": 1082,
+          "4.20": 1123,
+          "4.21": 1144,
+          "4.22": 1143,
+          "4.23": 1101,
+          "4.24": 1113,
+          "4.25": 1145,
+          "4.26": 1182,
+          "5.0": 1194,
+          "5.1": 1253,
+          "5.2": 1356,
+          "5.3": 1500,
+          "5.4": 1582,
+          "5.5": 1678,
+          "5.6": 1763,
+          "5.7": 1864,
+          "5.8": 1917
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "ScreenPos",
+              "type": "const FVector2D&"
+            },
+            {
+              "name": "ViewRect",
+              "type": "const FIntRect&"
+            },
+            {
+              "name": "InvViewProjMatrix",
+              "type": "const FMatrix&"
+            },
+            {
+              "name": "out_WorldOrigin",
+              "type": "FVector&"
+            },
+            {
+              "name": "out_WorldDirection",
+              "type": "FVector&"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.10": 700,
+          "4.11": 706,
+          "4.12": 806,
+          "4.13": 850,
+          "4.14": 820,
+          "4.15": 946,
+          "4.16": 1016,
+          "4.17": 1050,
+          "4.18": 1053,
+          "4.19": 1085,
+          "4.20": 1126,
+          "4.21": 1147,
+          "4.22": 1146,
+          "4.23": 1104,
+          "4.24": 1116,
+          "4.25": 1148,
+          "4.26": 1185,
+          "5.0": 1197,
+          "5.1": 1256,
+          "5.2": 1359,
+          "5.3": 1503,
+          "5.4": 1585,
+          "5.5": 1681,
+          "5.6": 1766,
+          "5.7": 1867,
+          "5.8": 1920
+        }
+      }
+    ],
+    "FSceneView::PixelToScreen": [
+      {
+        "declaration": {
+          "return_type": "FVector4",
+          "parameters": [
+            {
+              "name": "X",
+              "type": "float"
+            },
+            {
+              "name": "Y",
+              "type": "float"
+            },
+            {
+              "name": "Z",
+              "type": "float"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.0": 2695,
+          "4.1": 2695,
+          "4.2": 2702,
+          "4.3": 2713,
+          "4.4": 383,
+          "4.5": 390,
+          "4.6": 391,
+          "4.7": 388,
+          "4.8": 505,
+          "4.9": 574,
+          "4.10": 660,
+          "4.11": 666,
+          "4.12": 766,
+          "4.13": 810,
+          "4.14": 780,
+          "4.15": 906,
+          "4.16": 976,
+          "4.17": 1010,
+          "4.18": 1013,
+          "4.19": 1045,
+          "4.20": 1086,
+          "4.21": 1107,
+          "4.22": 1106,
+          "4.23": 1064,
+          "4.24": 1076,
+          "4.25": 1108,
+          "4.26": 1145,
+          "5.0": 1157,
+          "5.1": 1216,
+          "5.2": 1316,
+          "5.3": 1460,
+          "5.4": 1542,
+          "5.5": 1638,
+          "5.6": 1723,
+          "5.7": 1824,
+          "5.8": 1877
+        }
+      }
+    ],
+    "FSceneView::PixelToWorld": [
+      {
+        "declaration": {
+          "return_type": "FVector4",
+          "parameters": [
+            {
+              "name": "X",
+              "type": "float"
+            },
+            {
+              "name": "Y",
+              "type": "float"
+            },
+            {
+              "name": "Z",
+              "type": "float"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.0": 2701,
+          "4.1": 2701,
+          "4.2": 2708,
+          "4.3": 2719,
+          "4.4": 389,
+          "4.5": 396,
+          "4.6": 397,
+          "4.7": 394,
+          "4.8": 511,
+          "4.9": 580,
+          "4.10": 666,
+          "4.11": 672,
+          "4.12": 772,
+          "4.13": 816,
+          "4.14": 786,
+          "4.15": 912,
+          "4.16": 982,
+          "4.17": 1016,
+          "4.18": 1019,
+          "4.19": 1051,
+          "4.20": 1092,
+          "4.21": 1113,
+          "4.22": 1112,
+          "4.23": 1070,
+          "4.24": 1082,
+          "4.25": 1114,
+          "4.26": 1151,
+          "5.0": 1163,
+          "5.1": 1222,
+          "5.2": 1325,
+          "5.3": 1469,
+          "5.4": 1551,
+          "5.5": 1647,
+          "5.6": 1732,
+          "5.7": 1833,
+          "5.8": 1886
+        }
+      }
+    ],
+    "FSceneView::Project": [
+      {
+        "declaration": {
+          "return_type": "FPlane",
+          "parameters": [
+            {
+              "name": "WorldPoint",
+              "type": "const FVector&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.0": 2707,
+          "4.1": 2707,
+          "4.2": 2714,
+          "4.3": 2725,
+          "4.4": 395,
+          "4.5": 402,
+          "4.6": 403,
+          "4.7": 400,
+          "4.8": 517,
+          "4.9": 586,
+          "4.10": 672,
+          "4.11": 678,
+          "4.12": 778,
+          "4.13": 822,
+          "4.14": 792,
+          "4.15": 918,
+          "4.16": 988,
+          "4.17": 1022,
+          "4.18": 1025,
+          "4.19": 1057,
+          "4.20": 1098,
+          "4.21": 1119,
+          "4.22": 1118,
+          "4.23": 1076,
+          "4.24": 1088,
+          "4.25": 1120,
+          "4.26": 1157,
+          "5.0": 1169,
+          "5.1": 1228,
+          "5.2": 1331,
+          "5.3": 1475,
+          "5.4": 1557,
+          "5.5": 1653,
+          "5.6": 1738,
+          "5.7": 1839,
+          "5.8": 1892
+        }
+      }
+    ],
+    "FSceneView::ProjectWorldToScreen": [
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "WorldPosition",
+              "type": "const FVector&"
+            },
+            {
+              "name": "ViewRect",
+              "type": "const FIntRect&"
+            },
+            {
+              "name": "ViewProjectionMatrix",
+              "type": "const FMatrix&"
+            },
+            {
+              "name": "out_ScreenPos",
+              "type": "FVector2D&"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.10": 709,
+          "4.11": 715,
+          "4.12": 815,
+          "4.13": 859,
+          "4.14": 829,
+          "4.15": 955,
+          "4.16": 1025,
+          "4.17": 1059,
+          "4.18": 1062,
+          "4.19": 1094,
+          "4.20": 1135,
+          "4.21": 1156,
+          "4.22": 1155,
+          "4.23": 1113,
+          "4.24": 1125,
+          "4.25": 1157,
+          "4.26": 1194,
+          "5.0": 1206,
+          "5.1": 1265,
+          "5.2": 1368,
+          "5.3": 1512,
+          "5.4": 1594
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "WorldPosition",
+              "type": "const FVector&"
+            },
+            {
+              "name": "ViewRect",
+              "type": "const FIntRect&"
+            },
+            {
+              "name": "ViewProjectionMatrix",
+              "type": "const FMatrix&"
+            },
+            {
+              "name": "out_ScreenPos",
+              "type": "FVector2D&"
+            },
+            {
+              "name": "bShouldCalcOutsideViewPosition",
+              "type": "bool",
+              "default": false
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "5.5": 1691,
+          "5.6": 1776,
+          "5.7": 1877,
+          "5.8": 1930
+        }
+      }
+    ],
+    "FSceneView::ScreenToPixel": [
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "ScreenPoint",
+              "type": "const FVector4&"
+            },
+            {
+              "name": "OutPixelLocation",
+              "type": "FVector2D&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.0": 2692,
+          "4.1": 2692,
+          "4.2": 2699,
+          "4.3": 2710,
+          "4.4": 380,
+          "4.5": 387,
+          "4.6": 388,
+          "4.7": 385,
+          "4.8": 502,
+          "4.9": 571,
+          "4.10": 657,
+          "4.11": 663,
+          "4.12": 763,
+          "4.13": 807,
+          "4.14": 777,
+          "4.15": 903,
+          "4.16": 973,
+          "4.17": 1007,
+          "4.18": 1010,
+          "4.19": 1042,
+          "4.20": 1083,
+          "4.21": 1104,
+          "4.22": 1103,
+          "4.23": 1061,
+          "4.24": 1073,
+          "4.25": 1105,
+          "4.26": 1142,
+          "5.0": 1154,
+          "5.1": 1213,
+          "5.2": 1313,
+          "5.3": 1457,
+          "5.4": 1539,
+          "5.5": 1635,
+          "5.6": 1720,
+          "5.7": 1821,
+          "5.8": 1874
+        }
+      }
+    ],
+    "FSceneView::ScreenToWorld": [
+      {
+        "declaration": {
+          "return_type": "FVector",
+          "parameters": [
+            {
+              "name": "ScreenPoint",
+              "type": "const FVector4&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.0": 2689,
+          "4.1": 2689,
+          "4.2": 2696,
+          "4.3": 2707,
+          "4.4": 377,
+          "4.5": 384,
+          "4.6": 385,
+          "4.7": 382,
+          "4.8": 499,
+          "4.9": 568,
+          "4.10": 654,
+          "4.11": 660,
+          "4.12": 760,
+          "4.13": 804,
+          "4.14": 774,
+          "4.15": 900,
+          "4.16": 970,
+          "4.17": 1004,
+          "4.18": 1007,
+          "4.19": 1039,
+          "4.20": 1080,
+          "4.21": 1101,
+          "4.22": 1100,
+          "4.23": 1058,
+          "4.24": 1070,
+          "4.25": 1102,
+          "4.26": 1139,
+          "5.0": 1151,
+          "5.1": 1210,
+          "5.2": 1310,
+          "5.3": 1454,
+          "5.4": 1536,
+          "5.5": 1632,
+          "5.6": 1717,
+          "5.7": 1818,
+          "5.8": 1871
+        }
+      }
+    ],
+    "FSceneView::WorldToPixel": [
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "WorldPoint",
+              "type": "const FVector&"
+            },
+            {
+              "name": "OutPixelLocation",
+              "type": "FVector2D&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.0": 2698,
+          "4.1": 2698,
+          "4.2": 2705,
+          "4.3": 2716,
+          "4.4": 386,
+          "4.5": 393,
+          "4.6": 394,
+          "4.7": 391,
+          "4.8": 508,
+          "4.9": 577,
+          "4.10": 663,
+          "4.11": 669,
+          "4.12": 769,
+          "4.13": 813,
+          "4.14": 783,
+          "4.15": 909,
+          "4.16": 979,
+          "4.17": 1013,
+          "4.18": 1016,
+          "4.19": 1048,
+          "4.20": 1089,
+          "4.21": 1110,
+          "4.22": 1109,
+          "4.23": 1067,
+          "4.24": 1079,
+          "4.25": 1111,
+          "4.26": 1148,
+          "5.0": 1160,
+          "5.1": 1219,
+          "5.2": 1322,
+          "5.3": 1466,
+          "5.4": 1548,
+          "5.5": 1644,
+          "5.6": 1729,
+          "5.7": 1830,
+          "5.8": 1883
+        }
+      }
+    ],
+    "FSceneView::WorldToScreen": [
+      {
+        "declaration": {
+          "return_type": "FVector4",
+          "parameters": [
+            {
+              "name": "WorldPoint",
+              "type": "const FVector&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.0": 2686,
+          "4.1": 2686,
+          "4.2": 2693,
+          "4.3": 2704,
+          "4.4": 374,
+          "4.5": 381,
+          "4.6": 382,
+          "4.7": 379,
+          "4.8": 496,
+          "4.9": 565,
+          "4.10": 651,
+          "4.11": 657,
+          "4.12": 757,
+          "4.13": 801,
+          "4.14": 771,
+          "4.15": 897,
+          "4.16": 967,
+          "4.17": 1001,
+          "4.18": 1004,
+          "4.19": 1036,
+          "4.20": 1077,
+          "4.21": 1098,
+          "4.22": 1097,
+          "4.23": 1055,
+          "4.24": 1067,
+          "4.25": 1099,
+          "4.26": 1136,
+          "5.0": 1148,
+          "5.1": 1207,
+          "5.2": 1307,
+          "5.3": 1451,
+          "5.4": 1533,
+          "5.5": 1629,
+          "5.6": 1714,
+          "5.7": 1815,
+          "5.8": 1868
+        }
+      }
+    ],
+    "UCanvas::Deproject": [
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "ScreenPos",
+              "type": "FVector2D"
+            },
+            {
+              "name": "WorldOrigin",
+              "type": "FVector&"
+            },
+            {
+              "name": "WorldDirection",
+              "type": "FVector&"
+            }
+          ]
+        },
+        "lines": {
+          "4.0": 490,
+          "4.1": 490,
+          "4.2": 491,
+          "4.3": 491,
+          "4.4": 498,
+          "4.5": 360
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "ScreenPos",
+              "type": "FVector2D"
+            },
+            {
+              "name": "WorldOrigin",
+              "type": "FVector&"
+            },
+            {
+              "name": "WorldDirection",
+              "type": "FVector&"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.6": 359,
+          "4.7": 360,
+          "4.8": 267,
+          "4.9": 275,
+          "4.10": 278,
+          "4.11": 278,
+          "4.12": 373,
+          "4.13": 375,
+          "4.14": 375,
+          "4.15": 375,
+          "4.16": 381,
+          "4.17": 381,
+          "4.18": 381,
+          "4.19": 381,
+          "4.20": 383,
+          "4.21": 383,
+          "4.22": 380,
+          "4.23": 380,
+          "4.24": 380,
+          "4.25": 380,
+          "4.26": 380,
+          "5.0": 380,
+          "5.1": 381,
+          "5.2": 381,
+          "5.3": 382,
+          "5.4": 382,
+          "5.5": 382,
+          "5.6": 389,
+          "5.7": 389,
+          "5.8": 391
+        }
+      }
+    ],
+    "UCanvas::K2_Deproject": [
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "ScreenPosition",
+              "type": "FVector2D"
+            },
+            {
+              "name": "WorldOrigin",
+              "type": "FVector&"
+            },
+            {
+              "name": "WorldDirection",
+              "type": "FVector&"
+            }
+          ]
+        },
+        "lines": {
+          "4.3": 712,
+          "4.4": 722,
+          "4.5": 584,
+          "4.6": 583,
+          "4.7": 584,
+          "4.8": 491,
+          "4.9": 509,
+          "4.10": 512,
+          "4.11": 512,
+          "4.12": 607,
+          "4.13": 609,
+          "4.14": 609,
+          "4.15": 609,
+          "4.16": 615,
+          "4.17": 615,
+          "4.18": 615,
+          "4.19": 615,
+          "4.20": 617,
+          "4.21": 617,
+          "4.22": 618,
+          "4.23": 618,
+          "4.24": 618,
+          "4.25": 618,
+          "4.26": 618,
+          "5.0": 618,
+          "5.1": 631,
+          "5.2": 635,
+          "5.3": 636,
+          "5.4": 636,
+          "5.5": 636,
+          "5.6": 671,
+          "5.7": 671,
+          "5.8": 673
+        }
+      }
+    ],
+    "UCanvas::K2_Project": [
+      {
+        "declaration": {
+          "return_type": "FVector",
+          "parameters": [
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            }
+          ]
+        },
+        "lines": {
+          "4.3": 702,
+          "4.4": 712,
+          "4.5": 574,
+          "4.6": 573,
+          "4.7": 574,
+          "4.8": 481,
+          "4.9": 499,
+          "4.10": 502,
+          "4.11": 502,
+          "4.12": 597,
+          "4.13": 599,
+          "4.14": 599,
+          "4.15": 599,
+          "4.16": 605,
+          "4.17": 605,
+          "4.18": 605,
+          "4.19": 605,
+          "4.20": 607,
+          "4.21": 607,
+          "4.22": 608,
+          "4.23": 608,
+          "4.24": 608,
+          "4.25": 608,
+          "4.26": 608,
+          "5.0": 608,
+          "5.1": 621,
+          "5.2": 625,
+          "5.3": 626,
+          "5.4": 626,
+          "5.5": 626,
+          "5.6": 661,
+          "5.7": 661,
+          "5.8": 663
+        }
+      }
+    ],
+    "UCanvas::Project": [
+      {
+        "declaration": {
+          "return_type": "FVector",
+          "parameters": [
+            {
+              "name": "Location",
+              "type": "FVector"
+            }
+          ]
+        },
+        "lines": {
+          "4.0": 482,
+          "4.1": 482,
+          "4.2": 483,
+          "4.3": 483,
+          "4.4": 490,
+          "4.5": 352
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "FVector",
+          "parameters": [
+            {
+              "name": "Location",
+              "type": "FVector"
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "4.6": 351,
+          "4.7": 352,
+          "4.8": 259,
+          "4.9": 266,
+          "4.10": 269,
+          "4.11": 269,
+          "4.12": 364,
+          "4.13": 366,
+          "4.14": 366,
+          "4.15": 366,
+          "4.16": 372,
+          "4.17": 372,
+          "4.18": 372,
+          "4.19": 372,
+          "4.20": 374,
+          "4.21": 374,
+          "4.22": 371,
+          "4.23": 371,
+          "4.24": 371,
+          "4.25": 371,
+          "4.26": 371,
+          "5.0": 371
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "FVector",
+          "parameters": [
+            {
+              "name": "Location",
+              "type": "FVector"
+            },
+            {
+              "name": "bClampToZeroPlane",
+              "type": "bool",
+              "default": true
+            }
+          ],
+          "const": true
+        },
+        "lines": {
+          "5.1": 372,
+          "5.2": 372,
+          "5.3": 373,
+          "5.4": 373,
+          "5.5": 373,
+          "5.6": 380,
+          "5.7": 380,
+          "5.8": 382
+        }
+      }
+    ],
+    "UGameplayStatics::DeprojectScreenToWorld": [
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "Player",
+              "type": "APlayerController const*"
+            },
+            {
+              "name": "ScreenPosition",
+              "type": "const FVector2D&"
+            },
+            {
+              "name": "WorldPosition",
+              "type": "FVector&"
+            },
+            {
+              "name": "WorldDirection",
+              "type": "FVector&"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.10": 696,
+          "4.11": 708,
+          "4.12": 734,
+          "4.13": 810,
+          "4.14": 881,
+          "4.15": 899,
+          "4.16": 989,
+          "4.17": 1001,
+          "4.18": 1016,
+          "4.19": 1020,
+          "4.20": 1020,
+          "4.21": 1035,
+          "4.22": 1048,
+          "4.23": 1068,
+          "4.24": 1143,
+          "4.25": 1164,
+          "4.26": 1190,
+          "5.0": 1190,
+          "5.1": 1333,
+          "5.2": 1383,
+          "5.3": 1383,
+          "5.4": 1406,
+          "5.5": 1406,
+          "5.6": 1436,
+          "5.7": 1436,
+          "5.8": 1433
+        }
+      }
+    ],
+    "UGameplayStatics::ProjectWorldToScreen": [
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "Player",
+              "type": "APlayerController const*"
+            },
+            {
+              "name": "WorldPosition",
+              "type": "const FVector&"
+            },
+            {
+              "name": "ScreenPosition",
+              "type": "FVector2D&"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.10": 705,
+          "4.11": 717,
+          "4.12": 743,
+          "4.13": 819,
+          "4.14": 890
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "Player",
+              "type": "APlayerController const*"
+            },
+            {
+              "name": "WorldPosition",
+              "type": "const FVector&"
+            },
+            {
+              "name": "ScreenPosition",
+              "type": "FVector2D&"
+            },
+            {
+              "name": "bPlayerViewportRelative",
+              "type": "bool",
+              "default": false
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.15": 909,
+          "4.16": 999,
+          "4.17": 1011,
+          "4.18": 1026,
+          "4.19": 1030,
+          "4.20": 1030,
+          "4.21": 1045,
+          "4.22": 1058,
+          "4.23": 1078,
+          "4.24": 1153,
+          "4.25": 1174,
+          "4.26": 1200,
+          "5.0": 1200,
+          "5.1": 1343,
+          "5.2": 1403,
+          "5.3": 1403,
+          "5.4": 1426,
+          "5.5": 1426,
+          "5.6": 1466,
+          "5.7": 1466,
+          "5.8": 1463
+        }
+      }
+    ],
+    "UObject::ProcessEvent": [
+      {
+        "declaration": {
+          "return_type": "void",
+          "parameters": [
+            {
+              "name": "Function",
+              "type": "UFunction*"
+            },
+            {
+              "name": "Parms",
+              "type": "void*"
+            }
+          ],
+          "virtual": true
+        },
+        "lines": {
+          "4.0": 689,
+          "4.1": 689,
+          "4.2": 714,
+          "4.3": 737,
+          "4.4": 737,
+          "4.5": 737,
+          "4.6": 742,
+          "4.7": 744,
+          "4.8": 818,
+          "4.9": 923,
+          "4.10": 907,
+          "4.11": 910,
+          "4.12": 910,
+          "4.13": 910,
+          "4.14": 900,
+          "4.15": 938,
+          "4.16": 966,
+          "4.17": 988,
+          "4.18": 1027,
+          "4.19": 1027,
+          "4.20": 1020,
+          "4.21": 1036,
+          "4.22": 1052,
+          "4.23": 1059,
+          "4.24": 1150,
+          "4.25": 1166,
+          "4.26": 1164,
+          "5.0": 1170,
+          "5.1": 1254,
+          "5.2": 1373,
+          "5.3": 1388,
+          "5.4": 1389,
+          "5.5": 1417,
+          "5.6": 1463,
+          "5.7": 1473,
+          "5.8": 1484
+        }
+      }
+    ],
+    "UWidgetLayoutLibrary::GetViewportSize": [
+      {
+        "declaration": {
+          "return_type": "FVector2D",
+          "parameters": [
+            {
+              "name": "WorldContextObject",
+              "type": "UObject*"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.6": 18,
+          "4.7": 18,
+          "4.8": 24,
+          "4.9": 35,
+          "4.10": 43,
+          "4.11": 43,
+          "4.12": 43,
+          "4.13": 43,
+          "4.14": 43,
+          "4.15": 43,
+          "4.16": 60,
+          "4.17": 60,
+          "4.18": 61,
+          "4.19": 61,
+          "4.20": 61,
+          "4.21": 61,
+          "4.22": 61,
+          "4.23": 61,
+          "4.24": 62,
+          "4.25": 67,
+          "4.26": 68,
+          "5.0": 68,
+          "5.1": 68,
+          "5.2": 68,
+          "5.3": 69,
+          "5.4": 69,
+          "5.5": 69,
+          "5.6": 69,
+          "5.7": 70
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "FVector2D",
+          "parameters": [
+            {
+              "name": "WorldContextObject",
+              "type": "const UObject*"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "5.8": 70
+        }
+      }
+    ],
+    "UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPosition": [
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "PlayerController",
+              "type": "APlayerController*"
+            },
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenPosition",
+              "type": "FVector2D&"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.9": 23,
+          "4.10": 23,
+          "4.11": 23,
+          "4.12": 23,
+          "4.13": 23,
+          "4.14": 23,
+          "4.15": 23,
+          "4.16": 35,
+          "4.17": 35,
+          "4.18": 36,
+          "4.19": 36,
+          "4.20": 36,
+          "4.21": 36,
+          "4.22": 36,
+          "4.23": 36,
+          "4.24": 37,
+          "4.25": 42
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "PlayerController",
+              "type": "APlayerController*"
+            },
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenPosition",
+              "type": "FVector2D&"
+            },
+            {
+              "name": "bPlayerViewportRelative",
+              "type": "bool"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.26": 43,
+          "5.0": 43,
+          "5.1": 43,
+          "5.2": 43,
+          "5.3": 44,
+          "5.4": 44,
+          "5.5": 44,
+          "5.6": 44,
+          "5.7": 45
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "PlayerController",
+              "type": "const APlayerController*"
+            },
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenPosition",
+              "type": "FVector2D&"
+            },
+            {
+              "name": "bPlayerViewportRelative",
+              "type": "bool"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "5.8": 45
+        }
+      }
+    ],
+    "UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPositionWithDistance": [
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "PlayerController",
+              "type": "APlayerController*"
+            },
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenPosition",
+              "type": "FVector&"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.10": 31,
+          "4.11": 31,
+          "4.12": 31,
+          "4.13": 31,
+          "4.14": 31,
+          "4.15": 31,
+          "4.16": 43,
+          "4.17": 43,
+          "4.18": 44,
+          "4.19": 44,
+          "4.20": 44,
+          "4.21": 44,
+          "4.22": 44,
+          "4.23": 44,
+          "4.24": 45,
+          "4.25": 50
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "PlayerController",
+              "type": "APlayerController*"
+            },
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenPosition",
+              "type": "FVector&"
+            },
+            {
+              "name": "bPlayerViewportRelative",
+              "type": "bool"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "4.26": 51,
+          "5.0": 51,
+          "5.1": 51,
+          "5.2": 51,
+          "5.3": 52,
+          "5.4": 52,
+          "5.5": 52,
+          "5.6": 52,
+          "5.7": 53
+        }
+      },
+      {
+        "declaration": {
+          "return_type": "bool",
+          "parameters": [
+            {
+              "name": "PlayerController",
+              "type": "const APlayerController*"
+            },
+            {
+              "name": "WorldLocation",
+              "type": "FVector"
+            },
+            {
+              "name": "ScreenPosition",
+              "type": "FVector&"
+            },
+            {
+              "name": "bPlayerViewportRelative",
+              "type": "bool"
+            }
+          ],
+          "static": true
+        },
+        "lines": {
+          "5.8": 53
+        }
+      }
+    ]
+  }
+}

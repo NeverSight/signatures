@@ -264,7 +264,7 @@ class PublicApiTests(unittest.TestCase):
         self.assertTrue(event[1]["declarations"][0]["override"])
         self.assertEqual(self.query("AActor::ProcessEvent"), event[1:])
         self.assertEqual(self.query("ProcessEvent", "UE3/UDK"), [])
-        self.assertEqual(self.query("ProcessEvent", "4.26"), [])
+        self.assertEqual(len(self.query("ProcessEvent", "4.26")), 2)
         self.assertEqual(self.query("ProcessEvent", "6.0"), [])
         self.assertEqual(self.query("World2Screen", "UE3/UDK")[0]["name"], "Canvas.Project")
         self.assertEqual(self.query("UnknownOwner::Project"), [])
@@ -282,13 +282,45 @@ class PublicApiTests(unittest.TestCase):
         self.assertTrue({"view_screen", "view_pixels", "player_screen", "widget_position"}
                         <= {r["group"] for r in results})
 
+    def test_historical_headers(self):
+        history = ue.api_history()
+        self.assertEqual(set(history["snapshots"]), set(SERIES) - {"4.27", "5.9"})
+        seen = set()
+        for series, snap in history["snapshots"].items():
+            self.assertRegex(snap["revision"], "^[a-f0-9]{40}$")
+            self.assertEqual(snap["version"].rsplit(".", 1)[0], series)
+            for item in self.query("", series):
+                row = item.get("development_snapshot", item)
+                if row["evidence"] == "documented_name":
+                    continue
+                self.assertEqual(row["evidence"], "development_header")
+                for key in ("source", "version_source"):
+                    self.assertRegex(row[key], PIN)
+                    self.assertIn("/" + snap["revision"] + "/", row[key])
+                for d in row["declarations"]:
+                    loc = (row["source"], d["line"])
+                    self.assertNotIn(loc, seen)
+                    seen.add(loc)
+                    self.assertGreater(d["line"], 0)
+                    self.assertTrue(d["return_type"] and d["parameters"])
+        self.assertEqual(len(seen), 970)
+        self.assertTrue(self.query("UObject::ProcessEvent", "4.0")[0]["source"].endswith("/UObject.h"))
+        self.assertTrue(self.query("WorldToScreen", "4.0")[0]["source"].endswith("/SceneManagement.h"))
+        self.assertEqual(self.query("DeprojectMousePositionToWorld", "4.0")[0]
+                         ["declarations"][0]["return_type"], "void")
+        self.assertEqual(self.query("DeprojectMousePositionToWorld", "4.26")[0]
+                         ["declarations"][0]["return_type"], "bool")
+        self.assertNotIn("development_snapshot", self.query("ProcessEvent", "4.27")[0])
+        self.assertIn("development_snapshot", self.query("UObject::ProcessEvent", "5.8")[0])
+        self.assertFalse(self.query("UWidgetLayoutLibrary::GetViewportSize", "4.0"))
+
     def test_coverage_preserves_gaps(self):
         coverage = ue.api_coverage(self.catalog, "UObject::ProcessEvent")["coverage"]
         self.assertEqual({x["series"] for x in coverage}, set(SERIES) | {"UE3/UDK"})
         for row in coverage:
             self.assertEqual(row["status"], "observed" if row["names"] else "unverified")
         self.assertEqual([x["series"] for x in coverage if x["names"]],
-                         ["4.27"] + [f"5.{minor}" for minor in range(10)])
+                         [f"4.{minor}" for minor in range(28)] + [f"5.{minor}" for minor in range(10)])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,147 @@
+{
+  "format_version": 1,
+  "scope": "Epic project descriptors and target rules only. These hashes identify source inputs, not compiled artifacts.",
+  "repository": "https://github.com/UnrealEngine/UnrealEngine",
+  "samples": [
+    {
+      "series": "4.26",
+      "revision": "e42614a551ed71459e0ed0513016c8d2feef6e19",
+      "project": "TP_ThirdPerson",
+      "target": "TP_ThirdPerson",
+      "files": [
+        {
+          "path": "Templates/TP_ThirdPerson/TP_ThirdPerson.uproject",
+          "git_blob": "ed9455ba48db3eafa6162ad548200aad39b7651b",
+          "size": 190,
+          "sha256": "15d40cfdb9a0b853814616b8d49c2bcce55433c5c53b8010152ed8012b0dcce6"
+        },
+        {
+          "path": "Templates/TP_ThirdPerson/Source/TP_ThirdPerson.Target.cs",
+          "git_blob": "c2553248dfc51eef8df9879f5e358ca64b4a15c3",
+          "size": 353,
+          "sha256": "e47336c3dfa38ad6e2580a9682657d7c85aac73806748072dd5e9201f0e73c44"
+        }
+      ]
+    },
+    {
+      "series": "5.4",
+      "revision": "e5655910115c4ae5d3467112b9ec5247cb4aead0",
+      "project": "Lyra",
+      "target": "LyraGame",
+      "files": [
+        {
+          "path": "Samples/Games/Lyra/Lyra.uproject",
+          "git_blob": "e46ed8c3e0bc18bbf663e30906370104d60e25c8",
+          "size": 4919,
+          "sha256": "3da66727555baf4bc14c902ee1b2c13d739c598f4d2cd04b4cd0ccd5cd3f03d3"
+        },
+        {
+          "path": "Samples/Games/Lyra/Source/LyraGame.Target.cs",
+          "git_blob": "405d77df801feaf1eb8cb97ce2a1973987e0360c",
+          "size": 11057,
+          "sha256": "9bec537fef6829fd481974d52b16882dbd20c77451b388508ad9308d58ca59ef"
+        }
+      ]
+    },
+    {
+      "series": "5.5",
+      "revision": "a1b9077dc55da607a181c09d964336f6ee50df0f",
+      "project": "Lyra",
+      "target": "LyraGame",
+      "files": [
+        {
+          "path": "Samples/Games/Lyra/Lyra.uproject",
+          "git_blob": "e46ed8c3e0bc18bbf663e30906370104d60e25c8",
+          "size": 4919,
+          "sha256": "3da66727555baf4bc14c902ee1b2c13d739c598f4d2cd04b4cd0ccd5cd3f03d3"
+        },
+        {
+          "path": "Samples/Games/Lyra/Source/LyraGame.Target.cs",
+          "git_blob": "6369844a2306cce67eefdd3ae7961cf8e4fa7df2",
+          "size": 11048,
+          "sha256": "417eb301dce31c4e0031eeb1e8df70c6de88d938c6d45188b9534dfe6aeab632"
+        }
+      ]
+    },
+    {
+      "series": "5.6",
+      "revision": "59d0dcfe52c52a1d7e4e021b5a76a581483448f5",
+      "project": "Lyra",
+      "target": "LyraGame",
+      "files": [
+        {
+          "path": "Samples/Games/Lyra/Lyra.uproject",
+          "git_blob": "c6a098fbb5b4af839f170de4e221486f463baa63",
+          "size": 5170,
+          "sha256": "e1d295471eec104fdb337ebfec93b2aa075a6c13459f65d5a79148041ae7675b"
+        },
+        {
+          "path": "Samples/Games/Lyra/Source/LyraGame.Target.cs",
+          "git_blob": "20388b295b5d0a073405b180332c378920778307",
+          "size": 11234,
+          "sha256": "69dfb872c047a9cb986b4ba6cf782cea61935647da33a6ca8ac6f229e0d7130f"
+        }
+      ]
+    },
+    {
+      "series": "5.7",
+      "revision": "e154ab4d03aeed7a436a66a0f2b6bdc6a5c65d6f",
+      "project": "Lyra",
+      "target": "LyraGame",
+      "files": [
+        {
+          "path": "Samples/Games/Lyra/Lyra.uproject",
+          "git_blob": "5441849f8a5e8e3452e6a93f8db729533cb65014",
+          "size": 5513,
+          "sha256": "f221b4cc4465cf89027c05b0fdfdc6303cd2e50a255349ebb8d03a237a41164f"
+        },
+        {
+          "path": "Samples/Games/Lyra/Source/LyraGame.Target.cs",
+          "git_blob": "9004da8a3607279432eaa57b33c4887d7cd9b751",
+          "size": 11307,
+          "sha256": "a044c58600c32105ff7c74af30c72433008aa40274dbe78fb071c21036cbddcd"
+        }
+      ]
+    },
+    {
+      "series": "5.8",
+      "revision": "b126aaf8f72cd6d561fc70c5d4a05caa72b1572b",
+      "project": "Lyra",
+      "target": "LyraGame",
+      "files": [
+        {
+          "path": "Samples/Games/Lyra/Lyra.uproject",
+          "git_blob": "fa407eade64214adaec9c186522c9eabbdf487e0",
+          "size": 5057,
+          "sha256": "6272a9dc2e3101cb7818feca0094df8b18b16896e84957a6661a89c2c4b8a8e5"
+        },
+        {
+          "path": "Samples/Games/Lyra/Source/LyraGame.Target.cs",
+          "git_blob": "b7e80f9af456ad9edf5b675af4fbe6266fd0762d",
+          "size": 11375,
+          "sha256": "c86e614e12968a887474fec502700190f31492874cc5207044a5231ccb65e305"
+        }
+      ]
+    },
+    {
+      "series": "5.9",
+      "revision": "57158df66100894d30bfab1ef1050c8ca62b4707",
+      "project": "Lyra",
+      "target": "LyraGame",
+      "files": [
+        {
+          "path": "Samples/Games/Lyra/Lyra.uproject",
+          "git_blob": "d23335ec9534e6bbb4cad76b7131cbf11050dc55",
+          "size": 5838,
+          "sha256": "b985ca14ccb10b41405bbee785079d547bfdb9050d432f34dc2663ba4fffd011"
+        },
+        {
+          "path": "Samples/Games/Lyra/Source/LyraGame.Target.cs",
+          "git_blob": "a95baa20b90b66403739cd80c22f59800bad6d4d",
+          "size": 11749,
+          "sha256": "809dc931f6cca27b9813ec4148940f371946eb6723046b1629c1e5ea9761fb36"
+        }
+      ]
+    }
+  ]
+}
