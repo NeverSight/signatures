@@ -72,7 +72,8 @@ machine-code archives produced by an authorized Unreal build. It accepts MSVC
 COFF `.obj`/`.lib` input and ELF `.o`/`.a` input. COFF input is matched by the
 catalogued MSVC decorated-name prefixes; ELF input is matched by the
 corresponding Itanium member-name prefixes for the same catalogued global
-classes. Select one intermediate build directory for one target, platform and
+classes, including the `K` qualifier of const member functions. Select one
+intermediate build directory for one target, platform and
 configuration; do not mix configurations. Scan it first:
 
 ```sh
