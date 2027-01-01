@@ -20,9 +20,26 @@ import sys
 import coff_symbols
 import unreal_db
 
-INPUT_SUFFIXES = {".obj", ".lib"}
+INPUT_SUFFIXES = {".obj", ".lib", ".o", ".a"}
 FULL_COVERAGE_TAIL = 65535
 PUBLIC_NAME = re.compile(r":0000\Z")
+
+
+def itanium_prefix(row):
+    for key in ("class", "name"):
+        value = row[key]
+        if not value or any(not (char.isascii() and (char.isalnum() or char == "_"))
+                            for char in value):
+            raise ValueError(f"cannot derive an Itanium prefix for {row['id']}")
+    owner, name = row["class"], row["name"]
+    expected = f"_ZN{len(owner)}{owner}{len(name)}{name}"
+    if row["itanium_prefix"] != expected:
+        raise ValueError(f"invalid Itanium prefix for {row['id']}")
+    return expected
+
+
+def object_prefixes(row):
+    return (row["msvc_export_prefix"], itanium_prefix(row))
 
 
 def sha256(path):
@@ -49,15 +66,20 @@ def scan(root):
     rows = unreal_db.load("symbols.json")["functions"]
     files = input_files(root)
     if not files:
-        raise ValueError("no .obj or .lib files below the selected directory")
+        raise ValueError("no object files or machine-code archives below the selected directory")
     inputs = []
     symbols = []
     for row in rows:
         symbols.append({"id": row["id"], "qualified_name": row["qualified_name"],
                         "msvc_export_prefix": row["msvc_export_prefix"],
+                        "itanium_prefix": itanium_prefix(row),
                         "definitions": []})
-    by_prefix = {row["msvc_export_prefix"]: index
-                 for index, row in enumerate(rows)}
+    by_prefix = {}
+    for index, row in enumerate(rows):
+        for prefix in object_prefixes(row):
+            if prefix in by_prefix:
+                raise ValueError(f"duplicate Unreal object symbol prefix: {prefix}")
+            by_prefix[prefix] = index
     for path in files:
         try:
             names = coff_symbols.code_symbols(path)
@@ -101,15 +123,16 @@ def coverage(lines, symbols):
     for line in lines:
         for name in public_names(line):
             for row in symbols:
-                if name.startswith(row["msvc_export_prefix"]):
+                if any(name.startswith(prefix) for prefix in object_prefixes(row)):
                     covered[row["id"]].add(name)
     return covered
 
 
 def catalog_lines(lines, symbols):
     return [line for line in lines
-            if any(name.startswith(row["msvc_export_prefix"])
-                   for name in public_names(line) for row in symbols)]
+            if any(name.startswith(prefix)
+                   for name in public_names(line) for row in symbols
+                   for prefix in object_prefixes(row))]
 
 
 def run_sigmaker(sigmaker, inputs, machine, tail, output):

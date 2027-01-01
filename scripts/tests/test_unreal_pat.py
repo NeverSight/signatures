@@ -19,6 +19,7 @@ CODE = 0x60000020
 DATA = 0xC0000040
 PROCESS_EVENT = "?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z"
 PROJECT = "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBVFVector@@AEAV?$TVector2@N@@_N@Z"
+ITANIUM_PROCESS_EVENT = "_ZN7UObject12ProcessEventEP9UFunctionPv"
 
 
 def symbol(name: bytes, section: int, storage: int, strings: bytearray) -> bytes:
@@ -41,6 +42,47 @@ def coff_object(names) -> bytes:
         for name, flags in sections
     )
     return header + body + b"".join(records) + struct.pack("<I", 4 + len(strings)) + bytes(strings)
+
+
+def elf_object(names) -> bytes:
+    def aligned(value, alignment):
+        return (value + alignment - 1) & ~(alignment - 1)
+
+    text = b"\xc3"
+    strtab = b"\x00" + b"".join(name.encode("ascii") + b"\x00" for name in names)
+    shstrtab = b"\x00.text\x00.symtab\x00.strtab\x00.shstrtab\x00"
+    text_offset = 64
+    symtab_offset = aligned(text_offset + len(text), 8)
+    symbols = [b"\x00" * 24]
+    cursor = 1
+    for name in names:
+        symbols.append(struct.pack("<IBBHQQ", cursor, 0x12, 0, 1, 0, len(text)))
+        cursor += len(name.encode("ascii")) + 1
+    symtab = b"".join(symbols)
+    strtab_offset = symtab_offset + len(symtab)
+    shstrtab_offset = strtab_offset + len(strtab)
+    shoff = aligned(shstrtab_offset + len(shstrtab), 8)
+    image = bytearray(shoff + 5 * 64)
+    image[:16] = b"\x7fELF" + bytes([2, 1, 1]) + b"\x00" * 9
+    struct.pack_into("<HHIQQQIHHHHHH", image, 16, 1, 62, 1, 0, 0, shoff, 0,
+                     64, 0, 0, 64, 5, 4)
+    image[text_offset:text_offset + len(text)] = text
+    image[symtab_offset:symtab_offset + len(symtab)] = symtab
+    image[strtab_offset:strtab_offset + len(strtab)] = strtab
+    image[shstrtab_offset:shstrtab_offset + len(shstrtab)] = shstrtab
+
+    def section(index, name, kind, flags, offset, size, link=0, info=0,
+                alignment=1, entsize=0):
+        struct.pack_into("<IIQQQQIIQQ", image, shoff + index * 64,
+                         shstrtab.index(name), kind, flags, 0, offset, size,
+                         link, info, alignment, entsize)
+
+    section(1, b".text\x00", 1, 0x6, text_offset, len(text))
+    section(2, b".symtab\x00", 2, 0, symtab_offset, len(symtab),
+            link=3, info=1, alignment=8, entsize=24)
+    section(3, b".strtab\x00", 3, 0, strtab_offset, len(strtab))
+    section(4, b".shstrtab\x00", 3, 0, shstrtab_offset, len(shstrtab))
+    return bytes(image)
 
 
 def line(*names, body="40534883EC20"):
@@ -111,14 +153,30 @@ class UnrealPatTests(unittest.TestCase):
                            if row["id"] == "ugameplaystatics_project_world_to_screen")
             self.assertEqual(missing["status"], "missing")
 
+    def test_scan_finds_cataloged_linux_definitions(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "UObject.o").write_bytes(elf_object([ITANIUM_PROCESS_EVENT]))
+            (root / "Other.o").write_bytes(elf_object(["_Z5Otherv"]))
+            result = unreal_pat.scan(root)
+            self.assertEqual(result["candidate_files"], 2)
+            self.assertEqual(len(result["inputs"]), 1)
+            row = next(row for row in result["symbols"]
+                       if row["id"] == "uobject_process_event")
+            self.assertEqual(row["itanium_prefix"], "_ZN7UObject12ProcessEvent")
+            self.assertEqual(row["status"], "definitions_present")
+            self.assertEqual(row["definitions"][0]["names"], [ITANIUM_PROCESS_EVENT])
+
     def test_public_names_and_catalog_lines(self):
         lines = [line(PROCESS_EVENT), line("?Unrelated@@YAXXZ"),
-                 line(PROJECT, "?Alias@@YAXXZ") + " ^0008 ?Callee@@YAXXZ"]
+                 line(PROJECT, "?Alias@@YAXXZ") + " ^0008 ?Callee@@YAXXZ",
+                 line(ITANIUM_PROCESS_EVENT)]
         self.assertEqual(unreal_pat.public_names(lines[0]), [PROCESS_EVENT])
         rows = unreal_pat.unreal_db.load("symbols.json")["functions"]
-        self.assertEqual(unreal_pat.catalog_lines(lines, rows), [lines[0], lines[2]])
+        self.assertEqual(unreal_pat.catalog_lines(lines, rows), [lines[0], lines[2], lines[3]])
         found = unreal_pat.coverage(lines, rows)
-        self.assertEqual(found["uobject_process_event"], {PROCESS_EVENT})
+        self.assertEqual(found["uobject_process_event"],
+                         {PROCESS_EVENT, ITANIUM_PROCESS_EVENT})
         self.assertEqual(found["ugameplaystatics_project_world_to_screen"], {PROJECT})
 
     def test_generate_verifies_and_writes_manifest(self):

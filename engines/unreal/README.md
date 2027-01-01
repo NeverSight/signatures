@@ -68,13 +68,17 @@ table is unchanged.
 ### Object-file PAT generation
 
 `scripts/unreal_pat.py` can build a local PAT file from the object files or
-machine-code archives produced by an authorized Unreal build. Select one
-intermediate build directory for one target, platform and configuration; do
-not mix configurations. Scan it first:
+machine-code archives produced by an authorized Unreal build. It accepts MSVC
+COFF `.obj`/`.lib` input and ELF `.o`/`.a` input. COFF input is matched by the
+catalogued MSVC decorated-name prefixes; ELF input is matched by the
+corresponding Itanium member-name prefixes for the same catalogued global
+classes. Select one intermediate build directory for one target, platform and
+configuration; do not mix configurations. Scan it first:
 
 ```sh
 python3 scripts/unreal_pat.py scan /path/to/UnrealEngine/Engine/Intermediate/Build/Win64/x64/UnrealEditor/Development
-python3 scripts/unreal_pat.py generate /path/to/UnrealEngine/Engine/Intermediate/Build/Win64/x64/UnrealEditor/Development \
+python3 scripts/unreal_pat.py scan /path/to/UnrealEngine/Engine/Intermediate/Build/Linux/x64/UnrealGame/Development
+python3 scripts/unreal_pat.py generate /path/to/UnrealEngine/Engine/Intermediate/Build/Linux/x64/UnrealGame/Development \
   --sigmaker /path/to/neverd --output unreal-api.pat --catalog-only \
   --neverd-source /path/to/NeverD
 ```
