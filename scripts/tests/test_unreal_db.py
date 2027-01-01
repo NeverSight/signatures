@@ -1,0 +1,150 @@
+"""Offline checks for Unreal provenance, collisions and component boundaries."""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+from pathlib import Path
+import struct
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import unreal_db as ue
+import unreal_pe
+
+SERIES = ue.load("serialization.json")["series"]
+DB = ue.load("fingerprints.json")
+PIN = r"^https://github\.com/[^/]+/[^/]+/blob/[a-f0-9]{40}/.+$"
+
+
+def prefix(*values):
+    return (ue.TAG + struct.pack("<" + "i" * len(values), *values)).ljust(32, b"\0")
+
+
+def version_pe(product):
+    # One synthetic x64 resource section. No executable code.
+    def block(name, value=b"", child=b"", text=True):
+        name = (name + "\0").encode("utf-16le")
+        tail = name + bytes(-(6 + len(name)) % 4) + value + child
+        units = len(value) // 2 if text else len(value)
+        return struct.pack("<HHH", 6 + len(tail), units, int(text)) + tail
+
+    field = block("ProductVersion", (product + "\0").encode("utf-16le"))
+    table = block("040904b0", child=field)
+    fixed = struct.pack("<IIHHHH", 0xFEEF04BD, 0x10000, 2, 5, 0, 1).ljust(52, b"\0")
+    resource = block("VS_VERSION_INFO", fixed, block("StringFileInfo", child=table), False)
+    image = bytearray(0x400)
+    image[:2] = b"MZ"
+    struct.pack_into("<I", image, 60, 64)
+    struct.pack_into("<4sHH12xH", image, 64, b"PE\0\0", 0x8664, 1, 240)
+    struct.pack_into("<H", image, 88, 0x20B)
+    struct.pack_into("<I16xII", image, 88 + 108, 16, 0x1000, 512)
+    struct.pack_into("<III", image, 328 + 12, 0x1000, 512, 512)
+    for pos, key, ptr in [(0, 16, 0x80000018), (24, 1, 0x80000030), (48, 1033, 72)]:
+        struct.pack_into("<HII", image, 512 + pos + 14, 1, key, ptr)
+    struct.pack_into("<II", image, 512 + 72, 0x1060, len(resource))
+    image[608:608 + len(resource)] = resource
+    return image
+
+
+class DatabaseTests(unittest.TestCase):
+    def test_inventory_and_sources(self):
+        inventory = ue.ROOT / "docs/unreal-release-inventory.json"
+        labels = {r["series"] for r in json.loads(inventory.read_text(encoding="utf-8"))["release_series"]}
+        self.assertEqual(labels, set(SERIES) | {"UE3/UDK"})
+        for url in ue.load("serialization.json")["sources"].values():
+            self.assertRegex(url, PIN)
+        for label, row in SERIES.items():
+            expected = {"uassetapi", "cue4parse"}
+            if label.startswith("4."):
+                expected.add("ueviewer")
+            self.assertEqual(set(row), expected)
+            for value in row.values():
+                self.assertIs(type(value), int)
+                self.assertTrue(0 < value < 1000 if label[0] == "4" else value >= 1000)
+                self.assertIn(label, ue.serialization(SERIES, int(label[0]), value)["candidates"])
+
+    def test_unique_pinned_files(self):
+        seen = set()
+        for group, status in (("files", "exact_file"), ("controls", "out_of_scope")):
+            for row in DB[group]:
+                self.assertRegex(row["source"], PIN)
+                self.assertRegex(row["git_blob"], r"^[a-f0-9]{40}$")
+                digest = row["sha256"]
+                self.assertRegex(digest, r"^[a-f0-9]{64}$")
+                self.assertGreater(row["size"], 0)
+                self.assertNotIn(digest, seen)
+                seen.add(digest)
+                self.assertEqual(ue.lookup(DB, digest), {"status": status, "record": row})
+        self.assertEqual(ue.lookup(DB, "0" * 64)["status"], "unknown")
+
+    def test_shared_and_disputed_versions(self):
+        for gen, value, labels in [(4, 517, ["4.21", "4.22", "4.23"]),
+                                   (4, 522, ["4.26", "4.27"]),
+                                   (5, 1009, ["5.2", "5.3"]),
+                                   (5, 1018, ["5.7", "5.8", "5.9"])]:
+            result = ue.serialization(SERIES, gen, value)
+            self.assertEqual(result["status"], "ambiguous")
+            self.assertEqual(result["candidates"], labels)
+        disputed = ue.serialization(SERIES, 4, 519)
+        self.assertEqual(disputed["status"], "ambiguous")
+        self.assertEqual(disputed["disputed"], ["4.26"])
+        self.assertEqual(disputed["support"]["4.26"], ["uassetapi"])
+        self.assertEqual(ue.serialization(SERIES, 5, 1111)["status"], "unknown")
+
+    def test_headers(self):
+        for row in DB["files"]:
+            if row["kind"] == "asset":
+                values = [row["legacy"], 864, row["ue4"]]
+                if row["ue5"] is not None:
+                    values.append(row["ue5"])
+                result = ue.package(prefix(*values, row["licensee"]), SERIES)
+                self.assertEqual(result["package"], {k: row[k] for k in result["package"]})
+        self.assertEqual(ue.package(prefix(-4, 434, 0), SERIES)["candidates"], ["4.7"])
+        self.assertEqual(ue.package(prefix(-9, 864, 522, 1017, 0), SERIES)["candidates"], ["5.6"])
+
+    def test_unknown_headers(self):
+        for data in [prefix(868), prefix(69), prefix(128), prefix(-9, 864, 522, 0, 0),
+                     prefix(-8, 864, 522, 1018, 1), prefix(-10, 864, 522, 1017),
+                     prefix(-7, 864, 0), prefix(-7, 864, 522)[:31], b"X" * 128]:
+            self.assertEqual(ue.package(data, SERIES)["status"], "unknown")
+
+    def test_manifest(self):
+        obj = dict(MajorVersion=5, MinorVersion=9, PatchVersion=0, Changelist=0, BranchName="UE5")
+        result = ue.manifest(json.dumps(obj).encode(), SERIES)
+        self.assertEqual(result["version"], "5.9.0")
+        self.assertIsNone(result["changelist"])
+        for patch in [dict(MajorVersion=6), dict(Changelist=True), dict(PatchVersion=-1)]:
+            self.assertEqual(ue.manifest(json.dumps({**obj, **patch}).encode(), SERIES)["status"],
+                             "unknown")
+
+    def test_pe_declarations(self):
+        for product, status in [("++UE5+Release-5.2-CL-26001984", "module_declaration"),
+                                ("++UE5+Release-5.1-CL-12", "conflict"),
+                                ("5.2.1", "unknown")]:
+            image = version_pe(product)
+            fields = unreal_pe.fields(io.BytesIO(image))
+            self.assertEqual(fields["file_version"], "5.2.1.0")
+            self.assertEqual(unreal_pe.classify(fields, SERIES)["status"], status)
+            self.assertIsNone(unreal_pe.fields(io.BytesIO(image[:650])))
+            struct.pack_into("<I", image, 512 + 20, 0x80004000)
+            self.assertIsNone(unreal_pe.fields(io.BytesIO(image)))
+
+    def test_no_filename_or_neighbor_inheritance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "UnrealEditor-SurvivalGame.dll"
+            image = version_pe("++UE5+Release-5.2-CL-26001984")
+            path.write_bytes(image)
+            record = {"sha256": hashlib.sha256(image).hexdigest(), "size": len(image)}
+            db = {"files": [record], "controls": []}
+            self.assertEqual(ue.inspect(path, db, SERIES)["status"], "exact_file")
+            path.write_bytes(image + b"changed")
+            self.assertEqual(ue.inspect(path, db, SERIES)["status"], "module_declaration")
+            path.write_bytes(b"++UE5+Release-5.2-CL-26001984")
+            self.assertEqual(ue.inspect(path, db, SERIES)["status"], "unknown")
+
+
+if __name__ == "__main__":
+    unittest.main()
