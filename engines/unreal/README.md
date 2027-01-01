@@ -17,13 +17,53 @@ python3 scripts/unreal_db.py sha256 b1b0b588015bb9bd8010ae14d337e21f51462017ab70
 python3 scripts/unreal_db.py symbol ProcessEvent
 python3 scripts/unreal_db.py symbol world_to_screen
 python3 scripts/unreal_db.py file /path/to/Build.version /path/to/module.dll /path/to/example.uasset
-python3 -m unittest discover -s scripts/tests -p 'test_unreal_db.py' -v
+python3 -m unittest discover -s scripts/tests -p 'test_unreal*.py' -v
 ```
 
 The first query returns 5.7, 5.8 and 5.9. The second returns 4.26 with a
 dispute. The digest identifies one editor module reporting 4.27.2.0. A
 `file` query returns an array in argument order. The JSON status is the
 result. A successful query can return `unknown`.
+
+## Epic sample builds
+
+[sample-inputs.json](sample-inputs.json) pins two source inputs per snapshot.
+The UE 4.26 fixture is the C++ Third Person template. The UE 5.4–5.9 fixtures
+use [Lyra](https://dev.epicgames.com/documentation/en-us/unreal-engine/lyra-sample-game-in-unreal-engine).
+These are project descriptors and game target rules. The same descriptor
+occurs in 5.4 and 5.5, so a descriptor alone cannot establish a version.
+
+Use a trusted, prepared source checkout of [Unreal Engine](https://github.com/UnrealEngine/UnrealEngine)
+with the corresponding sample at the paths listed in the input catalog.
+Follow Epic's setup steps for that checkout, including the host SDK and
+engine dependencies. The input reference is a commit for the two sample
+files. It does not identify all files in a local checkout. The check reads
+the engine series from `Engine/Build/Build.version` and compares both sample
+files after normalizing CRLF. It does not validate the full toolchain.
+
+```sh
+python3 scripts/unreal_sample.py check /path/to/UnrealEngine --series 5.9
+python3 scripts/unreal_sample.py build /path/to/UnrealEngine --series 5.9 --configuration Development --output lyra-dev.json
+python3 scripts/unreal_sample.py match lyra-dev.json /path/to/built/game
+```
+
+The build command runs the checkout's own build script and target rules on
+Linux or Windows. Run it only on trusted inputs. It requests a game target
+in Development or Shipping configuration. It does not cook assets, launch
+the game or produce a playable package. Lyra's playable content is a
+separate download via Fab. Template builds may require project setup for
+the selected revision. This workflow has been tested with synthetic
+receipts. No real build is claimed by this catalog.
+
+Use a clean build directory and a new output filename. The collector checks
+the target, type, platform and configuration in the UBT receipt and requires
+one changed executable listed as its launch product in the project output
+folder. An up-to-date build with no changed output produces no record.
+Successful builds produce a local JSON record with the exact file size,
+SHA-256, architecture from the receipt, input hashes and receipt hash.
+The match command compares one file to that record. Keep generated files
+local until the build and provenance are reviewed. The shared fingerprint
+table is unchanged.
 
 ## Public API reference
 
@@ -32,6 +72,7 @@ queried without opening an executable. Run from the repository root.
 
 ```sh
 python3 scripts/unreal_db.py api ProcessEvent
+python3 scripts/unreal_db.py api ProcessEvent --series 4.0
 python3 scripts/unreal_db.py api UObject::ProcessEvent --coverage
 python3 scripts/unreal_db.py api World2Screen --series 4.27
 python3 scripts/unreal_db.py api FSceneView::WorldToScreen
@@ -48,14 +89,23 @@ transforms have separate names.
 | Evidence | Scope |
 | --- | --- |
 | `public_header` | UE 5.9.0, the default. The pinned Epic revision supplies 30 declarations for 29 qualified names across eight types. Parameter order, names, types, explicit boolean defaults and method qualifiers are recorded as metadata. |
-| `documented_name` | UE 4.27 and 5.0–5.8. Each observation records an owner and method from the linked edition of Epic documentation. Historical declarations and overloads are left unspecified. |
+| `documented_name` | UE 4.27 and 5.0–5.8. Each observation records an owner and method from the linked edition of Epic documentation. Where available, a separate `development_snapshot` links to source metadata. |
+| `development_header` | UE 4.0–4.26 and 5.0–5.8. The declaration is specific to a development commit with matching version macros. It makes no claim about a retail release or hotfix. |
 | `udk_guide` | The UDK Canvas guide documents two UnrealScript methods. The guide does not establish a native declaration. |
+
+[public-api-history.json](public-api-history.json) indexes 970 declaration
+observations across 36 development revisions. For each observation the
+`lines` map keys the one-based line by series. Each series pins its own
+`Version.h` and header revision. The default path comes from the current
+owner entry, with snapshot overrides for renamed headers. For example, the
+4.0 snapshot uses `SceneManagement.h` for FSceneView. UE 4.27 has only
+documentation here. Never substitute the declaration from a nearby series.
 
 Use `--coverage` to see every release series in the inventory, including
 gaps. `observed` means at least one matching name has a reference for that
 series. `unverified` means this collection lacks evidence. It cannot tell
 whether an API was absent. Public API coverage is partial, especially for
-UE3 and UE4 before 4.27. No ABI, implementation, address or native match is
+UE3 and shipped patch versions. No ABI, implementation, address or native match is
 inferred. This index is independent of the file identification tables.
 
 For updates, verify the snapshot against the source manifest in
