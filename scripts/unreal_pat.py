@@ -24,6 +24,7 @@ INPUT_SUFFIXES = {".obj", ".lib", ".o", ".a"}
 FULL_COVERAGE_TAIL = 65535
 PUBLIC_NAME = re.compile(r":0000\Z")
 DATA_NAME = re.compile(r"&[0-9A-F]{4}\Z")
+LOCAL_DATA_NAME = re.compile(r"%[0-9A-F]{4}\Z")
 
 
 def itanium_prefix(row):
@@ -53,6 +54,19 @@ def global_spellings(row):
                  if row.get(key))
 
 
+def accessor_match(name, accessor):
+    return name.startswith("?" + accessor["name"] + "@@")
+
+
+def internal_accessors(rows):
+    accessors = []
+    for row in rows:
+        for accessor in row.get("accessors", []):
+            accessors.append({"data_id": row["id"], "name": accessor["name"],
+                              "occurrences": []})
+    return accessors
+
+
 def sha256(path):
     value = hashlib.sha256()
     with path.open("rb") as stream:
@@ -77,6 +91,7 @@ def scan(root):
     catalog = unreal_db.load("symbols.json")
     rows = catalog["functions"]
     global_rows = catalog.get("globals", [])
+    internal_rows = catalog.get("internal_data", [])
     files = input_files(root)
     if not files:
         raise ValueError("no object files or machine-code archives below the selected directory")
@@ -94,6 +109,7 @@ def scan(root):
                              "itanium_symbol": row["itanium_symbol"],
                              "macho_symbol": row["macho_symbol"],
                              "occurrences": []})
+    accessors_seen = internal_accessors(internal_rows)
     by_prefix = {}
     for index, row in enumerate(rows):
         for prefix in object_prefixes(row):
@@ -122,7 +138,13 @@ def scan(root):
         for spelling, index in global_spell.items():
             if spelling in all_names:
                 global_found.setdefault(global_rows[index]["id"], []).append(spelling)
-        if not matched and not global_found:
+        accessor_found = {}
+        for index, accessor in enumerate(accessors_seen):
+            found = sorted(name for name in all_names
+                           if accessor_match(name, accessor))
+            if found:
+                accessor_found[index] = found
+        if not matched and not global_found and not accessor_found:
             continue
         relative = path.relative_to(root).as_posix()
         record = {"path": relative, "size": path.stat().st_size,
@@ -136,18 +158,29 @@ def scan(root):
             inputs.append(record)
         if global_found:
             record["globals"] = {key: sorted(value) for key, value in sorted(global_found.items())}
-            global_inputs.append(record)
             for global_id, found in global_found.items():
                 index = next(i for i, row in enumerate(global_rows) if row["id"] == global_id)
                 globals_seen[index]["occurrences"].append({"input": relative, "names": sorted(found)})
+        if accessor_found:
+            record["internal_accessors"] = {
+                accessors_seen[index]["name"]: found
+                for index, found in sorted(accessor_found.items())}
+            for index, found in accessor_found.items():
+                accessors_seen[index]["occurrences"].append({"input": relative,
+                                                             "names": sorted(found)})
+        if global_found or accessor_found:
+            global_inputs.append(record)
     for row in symbols:
         row["status"] = "definitions_present" if row["definitions"] else "missing"
     for row in globals_seen:
         row["status"] = "symbols_present" if row["occurrences"] else "missing"
+    for row in accessors_seen:
+        row["status"] = "symbols_present" if row["occurrences"] else "missing"
     return {"format_version": 1, "kind": "unreal_object_scan",
             "root": str(root), "candidate_files": len(files),
             "inputs": inputs, "global_inputs": global_inputs,
-            "symbols": symbols, "globals": globals_seen}
+            "symbols": symbols, "globals": globals_seen,
+            "internal_accessors": accessors_seen}
 
 
 def scan_inputs(result, root):
@@ -187,10 +220,39 @@ def data_names(line):
             if DATA_NAME.fullmatch(field)]
 
 
+def local_data_names(line):
+    fields = line.split()
+    return [fields[index + 1] for index, field in enumerate(fields[:-1])
+            if LOCAL_DATA_NAME.fullmatch(field)]
+
+
+def internal_anchor_names(scan_result):
+    names = []
+    for row in scan_result.get("internal_accessors", []):
+        for occurrence in row.get("occurrences", []):
+            for name in occurrence["names"]:
+                if name not in names:
+                    names.append(name)
+    return names
+
+
 def global_lines(lines, symbols):
     return [line for line in lines
-            if any(name in global_spellings(row)
+            if local_data_names(line)
+            or any(name in global_spellings(row)
                    for name in data_names(line) for row in symbols)]
+
+
+def internal_coverage(lines, rows):
+    accessors = internal_accessors(rows)
+    covered = {row["id"]: set() for row in rows}
+    for line in lines:
+        for relation in local_data_names(line):
+            anchor = relation.split(":", 1)[-1]
+            for accessor in accessors:
+                if accessor_match(anchor, accessor):
+                    covered[accessor["data_id"]].add(accessor["name"])
+    return covered
 
 
 def global_coverage(lines, symbols):
@@ -203,12 +265,15 @@ def global_coverage(lines, symbols):
     return covered
 
 
-def run_sigmaker(sigmaker, inputs, machine, tail, output, data_references=False):
+def run_sigmaker(sigmaker, inputs, machine, tail, output, data_references=False,
+                 local_data_anchors=()):
     command = [str(sigmaker), "sigmaker", *map(str, inputs),
                "-o", str(output), "--machine", machine,
                "--tail", str(tail)]
     if data_references:
         command += ["--contextual", "--data-references"]
+        for anchor in local_data_anchors:
+            command += ["--local-data-anchor", anchor]
     else:
         command.append("--references")
     result = subprocess.run(command, capture_output=True, text=True)
@@ -329,12 +394,15 @@ def generate_globals(root, sigmaker, output, machine, tail, require_all,
     inputs = scan_global_inputs(result, root)
     if not inputs:
         raise ValueError("no cataloged Unreal global symbols found in object input")
-    rows = unreal_db.load("symbols.json").get("globals", [])
+    catalog = unreal_db.load("symbols.json")
+    rows = catalog.get("globals", [])
+    internal_rows = catalog.get("internal_data", [])
     if not rows:
         raise ValueError("Unreal symbols catalog has no globals")
     builder, builder_script = load_settler(sigmaker, neverd_source)
+    anchors = internal_anchor_names(result)
     summary = run_sigmaker(sigmaker, inputs, machine, tail, output,
-                           data_references=True)
+                           data_references=True, local_data_anchors=anchors)
     summary = summary.replace(str(output), output.name)
     generated_lines = [line.rstrip("\n")
                        for line in output.read_text(encoding="utf-8").splitlines()
@@ -342,10 +410,11 @@ def generate_globals(root, sigmaker, output, machine, tail, require_all,
     lines, settlement = settle_lines(generated_lines, builder)
     lines = global_lines(lines, rows)
     if not lines:
-        raise ValueError("sigmaker wrote no data-reference lines for cataloged Unreal globals")
+        raise ValueError("sigmaker wrote no data-reference lines for cataloged Unreal globals or accessors")
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
     verify(sigmaker, output)
     found = global_coverage(lines, rows)
+    internal_found = internal_coverage(lines, internal_rows)
     covered = sorted(row["id"] for row in rows if found[row["id"]])
     missing = sorted(row["id"] for row in rows if not found[row["id"]])
     if require_all and missing:
@@ -358,13 +427,17 @@ def generate_globals(root, sigmaker, output, machine, tail, require_all,
               "sigmaker_summary": summary, "generated_lines": len(generated_lines),
               "settlement": settlement, "output_lines": len(lines),
               "inputs": result["global_inputs"], "scan_globals": result["globals"],
+              "scan_internal_accessors": result.get("internal_accessors", []),
+              "local_data_anchors": anchors,
               "covered_globals": covered, "missing_globals": missing,
-              "covered_names": {key: sorted(value) for key, value in sorted(found.items()) if value}}
+              "covered_names": {key: sorted(value) for key, value in sorted(found.items()) if value},
+              "covered_internal_data": {key: sorted(value) for key, value in sorted(internal_found.items()) if value}}
     manifest = output.with_suffix(".sources.json")
     manifest.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return {"status": "generated", "output": str(output),
             "manifest": str(manifest), "inputs": len(inputs),
             "lines": len(lines), "covered": len(covered),
+            "covered_internal_accessors": sum(map(len, internal_found.values())),
             "missing_globals": missing}
 
 
