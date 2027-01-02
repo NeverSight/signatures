@@ -10,13 +10,13 @@
   "sources": [
     {
       "archive_sha256": "0e8aad0c40ff0729b1ec09e2d587a90ddbfe35b4f375a5d3ac8320af534e4d68",
-      "asset": "libcrypto.a",
+      "library_file": "libcrypto.a",
       "kind": "library",
       "library_version": "3.6.3"
     },
     {
       "archive_sha256": "eda2827f28015c70d4a599c09670fc0c2d963f7d4b7e6167f8100005dd46d1c1",
-      "asset": "libssl.a",
+      "library_file": "libssl.a",
       "kind": "library",
       "library_version": "3.6.3"
     }

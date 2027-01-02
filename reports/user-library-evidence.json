@@ -10,41 +10,41 @@
  "directory_bytes": {
   "pe/x86/32": {
    "baseline": 496019830,
-   "final": 541350442
+   "final": 541349969
   },
   "pe/x86/64": {
    "baseline": 469643682,
-   "final": 525476357
+   "final": 525386023
   },
   "pe/arm/64": {
    "baseline": 246598797,
-   "final": 259882809
+   "final": 259865927
   }
  },
  "packs": {
   "pe/arm/64/openssl-msvc.pat": {
-   "sha256": "b82679427d3bfe1a20942dfb2cd861bc7c0f3863a1019682c04b5bc07169ace0",
-   "bytes": 13284012,
+   "sha256": "74664c2e4f530918a2dcc2da01c4693ac58db76d0ee6276131d3d0eeab965372",
+   "bytes": 13267130,
    "min_stated_bytes": 48,
-   "kept": 14263,
+   "kept": 14238,
    "dropped": {
-    "c_runtime": 16,
-    "few_stated_bytes": 2608,
+    "c_runtime": 42,
+    "few_stated_bytes": 2607,
     "near_identical_sibling": 2891,
     "shared_in_other_version": 557
    }
   },
   "pe/x86/32/boost-msvc.pat": {
-   "sha256": "ca97231ec0274dd7661fe40bde866bbc79084a97b29e3d182ef646854b2341f8",
-   "bytes": 8330881,
+   "sha256": "77f2fe45383181eb20a95899030569d931e1dbb9ea22c0961316a58be5493579",
+   "bytes": 8330510,
    "min_stated_bytes": 64,
-   "kept": 3881,
+   "kept": 3879,
    "dropped": {
-    "c_runtime": 2,
+    "c_runtime": 4,
     "exception_funclet": 613,
-    "few_stated_bytes": 1792,
+    "few_stated_bytes": 1791,
     "near_identical_sibling": 313,
-    "opaque_name": 124,
+    "opaque_name": 125,
     "shared_in_other_version": 1181,
     "standard_library": 1181
    }
@@ -73,14 +73,14 @@
    }
   },
   "pe/x86/32/mingw-libcurl.pat": {
-   "sha256": "67ca7cac10170c952f9f4266430f2356acd144e1104155ccc5aba06c1dac9811",
-   "bytes": 1067407,
+   "sha256": "ba0efa275c6823111dc6af64eb77f40c404532bfdbd22c71b65b1f22d28ac840",
+   "bytes": 1067634,
    "min_stated_bytes": 48,
-   "kept": 1061,
+   "kept": 1062,
    "dropped": {
     "few_stated_bytes": 144,
     "near_identical_sibling": 34,
-    "shared_in_other_version": 3
+    "shared_in_other_version": 2
    }
   },
   "pe/x86/32/mingw-lua.pat": {
@@ -106,25 +106,25 @@
    }
   },
   "pe/x86/32/mingw-openssl.pat": {
-   "sha256": "65c5655ff832d94aa31a8fc694eb91aa0ff0fc8d39c0e9c684ade34de948ccbb",
-   "bytes": 6642354,
+   "sha256": "3ca2f9863afe7ca820bf0b1a2532a6915281fca2d97d02d784d995709af2a784",
+   "bytes": 6642471,
    "min_stated_bytes": 48,
-   "kept": 5725,
+   "kept": 5726,
    "dropped": {
     "few_stated_bytes": 1166,
     "near_identical_sibling": 814,
-    "shared_in_other_version": 209
+    "shared_in_other_version": 208
    }
   },
   "pe/x86/32/openssl-msvc.pat": {
-   "sha256": "7af1a4852632bfe69222ea907c15aae5f939b8c9a5df010208920154afc4d1f9",
-   "bytes": 21231705,
+   "sha256": "ac35f7d5bce47ca45d2060ec1da40affb9f1f417aea4a362337d4bfbc0531d08",
+   "bytes": 21231259,
    "min_stated_bytes": 48,
-   "kept": 20328,
+   "kept": 20324,
    "dropped": {
-    "c_runtime": 9,
+    "c_runtime": 15,
     "few_stated_bytes": 5162,
-    "near_identical_sibling": 1529,
+    "near_identical_sibling": 1527,
     "shared_in_other_version": 792
    }
   },
@@ -168,14 +168,13 @@
    }
   },
   "pe/x86/64/mingw-libcurl.pat": {
-   "sha256": "7179889563b4581caed786fa52a2251e8c2c142e26599709ceacaa5d0dc63f94",
-   "bytes": 1032951,
+   "sha256": "b66870bbdded2910096ac5967defc7f754452754fee5b7ed11cd297b48acb621",
+   "bytes": 1033168,
    "min_stated_bytes": 48,
-   "kept": 1028,
+   "kept": 1029,
    "dropped": {
     "few_stated_bytes": 168,
-    "near_identical_sibling": 28,
-    "shared_in_other_version": 1
+    "near_identical_sibling": 28
    }
   },
   "pe/x86/64/mingw-lua.pat": {
@@ -201,39 +200,39 @@
    }
   },
   "pe/x86/64/mingw-openssl.pat": {
-   "sha256": "72d8476b15fb9e04904719a8de3364eff8c4981ee6309a5baf9a8da8bfc2c002",
-   "bytes": 6735096,
+   "sha256": "30db2cc4d56c98d000dd3a836961aa7386b3831e73ba18153839465d16b20987",
+   "bytes": 6735211,
    "min_stated_bytes": 48,
-   "kept": 5819,
+   "kept": 5820,
    "dropped": {
     "few_stated_bytes": 1451,
     "near_identical_sibling": 735,
-    "shared_in_other_version": 175
+    "shared_in_other_version": 174
    }
   },
   "pe/x86/64/openssl-msvc.pat": {
-   "sha256": "cfae0bcaacab173209dac1a26373048ddee571c82b2bf16936dde20300a896f5",
-   "bytes": 27054698,
+   "sha256": "e83c2595fad4caf89c8721ac3364245b13b2e42f9bc6b938a53b82138b8c9715",
+   "bytes": 27016406,
    "min_stated_bytes": 48,
-   "kept": 25743,
+   "kept": 25701,
    "dropped": {
-    "c_runtime": 22,
-    "few_stated_bytes": 4547,
-    "near_identical_sibling": 2384,
+    "c_runtime": 69,
+    "few_stated_bytes": 4544,
+    "near_identical_sibling": 2382,
     "shared_in_other_version": 1563
    }
   },
   "pe/x86/64/protobuf-msvc.pat": {
-   "sha256": "448821bceea039db645992c418303e84b30603b0093fb761d3c82db137dc564c",
-   "bytes": 8627163,
+   "sha256": "bce8ef58924e4c3f1701dcfb3aaa8bf89c620e7ff223b42def2e75880b93366c",
+   "bytes": 8574789,
    "min_stated_bytes": 64,
-   "kept": 5749,
+   "kept": 5692,
    "dropped": {
-    "c_runtime": 10,
+    "c_runtime": 12,
     "exception_funclet": 385,
-    "few_stated_bytes": 2979,
-    "near_identical_sibling": 323,
-    "opaque_name": 502,
+    "few_stated_bytes": 2941,
+    "near_identical_sibling": 321,
+    "opaque_name": 597,
     "shared_in_other_version": 896,
     "standard_library": 1814
    }
@@ -244,13 +243,13 @@
    "min_stated_bytes": 64,
    "kept": 2498,
    "dropped": {
-    "c_runtime": 2,
+    "c_runtime": 11,
     "exception_funclet": 291,
-    "few_stated_bytes": 1494,
+    "few_stated_bytes": 1483,
     "near_identical_sibling": 242,
     "opaque_name": 61,
     "shared_in_other_version": 357,
-    "standard_library": 1555
+    "standard_library": 1557
    }
   }
  },
@@ -304,11 +303,11 @@
     "new_pack_wrong": []
    },
    "final": {
-    "correct": 5042,
+    "correct": 5035,
     "wrong": 13,
     "disputed": 19,
     "new_pack_correct": {
-     "openssl-msvc": 4524
+     "openssl-msvc": 4517
     },
     "new_pack_wrong": []
    }
@@ -461,12 +460,12 @@
     "new_pack_wrong": []
    },
    "final": {
-    "correct": 5522,
+    "correct": 5514,
     "wrong": 6,
     "disputed": 6,
     "new_pack_correct": {
      "mingw-openssl": 6,
-     "openssl-msvc": 4787
+     "openssl-msvc": 4780
     },
     "new_pack_wrong": []
    }
@@ -1147,12 +1146,12 @@
     ]
    },
    "final": {
-    "correct": 1311,
+    "correct": 1309,
     "wrong": 6,
     "disputed": 5,
     "new_pack_correct": {
      "mingw-openssl": 6,
-     "openssl-msvc": 583
+     "openssl-msvc": 581
     },
     "new_pack_wrong": [
      {
@@ -3925,7 +3924,7 @@
    },
    "final": {
     "truth": 1061,
-    "correct": 587,
+    "correct": 588,
     "wrong": 0,
     "disputed": 0,
     "unmapped": 432
@@ -3951,7 +3950,7 @@
    },
    "final": {
     "truth": 957,
-    "correct": 572,
+    "correct": 573,
     "wrong": 5,
     "disputed": 0,
     "unmapped": 424
@@ -4136,7 +4135,7 @@
     "correct": 3458,
     "wrong": 0,
     "disputed": 0,
-    "unmapped": 1634
+    "unmapped": 1635
    }
   },
   "mingw-openssl-x86": {
@@ -4162,14 +4161,14 @@
     "correct": 3053,
     "wrong": 0,
     "disputed": 7,
-    "unmapped": 1577
+    "unmapped": 1578
    }
   }
  },
  "auto_selection": {
   "openssl-x64-probe": {
    "mingw-openssl": 6,
-   "openssl-msvc": 4795
+   "openssl-msvc": 4788
   },
   "srccurl-x86-probe": {
    "libcurl-msvc": 802
@@ -4178,7 +4177,7 @@
    "protobuf-msvc": 1106
   },
   "openssl-arm64-probe": {
-   "openssl-msvc": 4530
+   "openssl-msvc": 4523
   },
   "srclua54-x64-probe": {
    "lua-win": 568

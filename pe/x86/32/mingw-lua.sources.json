@@ -10,7 +10,7 @@
   "sources": [
     {
       "archive_sha256": "12619c1b296d0c055c7d09614ff832a1b0c039213619651620c1c58c8c7d5fb5",
-      "asset": "liblua.a",
+      "library_file": "liblua.a",
       "kind": "library",
       "library_version": "5.4.7"
     }

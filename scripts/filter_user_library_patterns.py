@@ -6,8 +6,8 @@ instantiates, and short accessors that unrelated routines compile to the same
 bytes. This filter removes whole classes of such lines:
 
 - compiler-generated exception funclets, hashed names and lambda bodies;
-- functions owned by namespace `std`, and C runtime functions that the
-  headers inline into every object;
+- functions owned by namespace `std`, and C runtime or Windows SDK functions
+  that the headers inline into every object;
 - lines that state fewer than `--min-stated` bytes exactly;
 - with `--evidence`, routines whose bytes another routine shares exactly in
   some source version, and short routines that differ from another routine
@@ -26,13 +26,25 @@ from pathlib import Path
 
 FUNCLET = re.compile(r"^(?:__ehhandler\$|__unwindfunclet\$|__catch(?:sym|block)?\$|"
                      r"\?(?:dtor|catch|fin|filt)\$)")
-OPAQUE = re.compile(r"^\?\?@[0-9a-f]{32}@$|^\$|^\?(?:\?[0-9A-Z])?<lambda_")
+OPAQUE = re.compile(r"^\?\?@[0-9a-f]{32}@$|^\$|^\?(?:\?[0-9A-Z])?<lambda_|^\?\?__[EF]\$S\d+@")
+MATH = ("abs|fabs|acos|asin|atan|atan2|acosh|asinh|atanh|cbrt|ceil|copysign|cos|cosh|erf|erfc|"
+        "exp|exp2|expm1|fdim|floor|fma|fmax|fmin|fmod|fpclassify|frexp|hypot|ilogb|isfinite|"
+        "isgreater|isgreaterequal|isinf|isless|islessequal|islessgreater|isnan|isnormal|"
+        "isunordered|ldexp|lgamma|llrint|llround|log|log10|log1p|log2|logb|lrint|lround|modf|"
+        "nearbyint|nextafter|nexttoward|pow|remainder|remquo|rint|round|scalbln|scalbn|signbit|"
+        "sin|sinh|sqrt|tan|tanh|tgamma|trunc")
 CRT = re.compile(
-    r"^_*(?:(?:local_stdio_\w+_options)|"
-    r"(?:v?(?:f|s|sn|sc|w|fw|sw|snw|scw)?(?:printf|scanf)(?:_s)?(?:_l)?)|"
-    r"(?:w?mem(?:cmp|chr|cpy|move|set))|(?:str|wcs)(?:len|cmp|chr|cpy|cat))$")
+    r"^_*(?:(?:local_stdio_\w+_options|InlineInterlocked\w+|Wspiapi\w+|Atomic_\w+)|"
+    r"(?:v?c?(?:f|s|sn|sc)?w?(?:printf|scanf)(?:_[sp])?(?:_l)?)|"
+    r"(?:w?mem(?:cmp|chr|cpy|move|set))|(?:str|wcs)(?:len|cmp|chr|cpy|cat)|"
+    rf"(?:{MATH})[fl]?)$")
+# Global overloads and classes that the C++ runtime headers inline.
+GLOBAL_RUNTIME = re.compile(rf"^(?:(?:{MATH}|div|ldiv|lldiv|imaxabs|imaxdiv|_?w?(?:s?open|execl\w*|spawnl\w*))"
+                            r"|type_info::.*)$")
 ANON = re.compile(r"\?A0x[0-9a-fA-F]+")
 STD_OWNER = re.compile(r"^(?:std|stdext)::")
+DYNAMIC = re.compile(r"^void __cdecl `dynamic (?:initializer|atexit destructor) for ['`]")
+HELPER = re.compile(r"^\?\?_[FHINOP]@")  # closure and vector iterator helpers
 CALLCONV = re.compile(r"__(?:cdecl|stdcall|thiscall|fastcall|vectorcall)\s+")
 NEAR_LIMIT = 256
 NEAR_BYTES = 4
@@ -61,29 +73,61 @@ def stated_bytes(lead: str, crc_len: int, total: int, tail: str) -> int:
     return fixed(lead[:2 * total]) + crc + fixed(tail[:2 * (room - crc)])
 
 
-def qualified_name(demangled: str) -> str:
-    """The function's own qualified name, without templates or signature."""
+def flatten(demangled: str) -> str:
+    """Remove template arguments and quoted scopes, keeping lambda owners."""
     flat, depth, quoted = [], 0, 0
-    for ch in demangled:
+    i = 0
+    while i < len(demangled):
+        ch = demangled[i]
         if ch == "`":
             quoted += 1
-            continue
-        if ch == "'" and quoted:
+        elif ch == "'" and quoted:
             quoted -= 1
+        elif quoted:
+            pass
+        elif not depth and demangled.startswith("operator", i) and \
+                (i == 0 or not (demangled[i - 1].isalnum() or demangled[i - 1] == "_")):
+            flat.append("operator")
+            i += len("operator")
+            if demangled.startswith("()", i):
+                i += 2
+            while i < len(demangled) and demangled[i] in "<>=!+-*/%^&|~[],":
+                i += 1
             continue
-        if quoted:
-            continue
-        if ch == "<":
+        elif ch == "<":
+            if not depth and demangled.startswith("<lambda_", i):
+                flat.append("lambda_")
             depth += 1
         elif ch == ">" and depth:
             depth -= 1
         elif not depth:
             flat.append(ch)
-    text = "".join(flat)
+        i += 1
+    return "".join(flat)
+
+
+def qualified_name(demangled: str) -> str:
+    """The function's own qualified name, without templates or signature."""
+    dynamic = DYNAMIC.match(demangled)
+    if dynamic:
+        inner = demangled[dynamic.end():].removesuffix("''(void)")
+        text = flatten(inner)
+        if CALLCONV.search(text):
+            return qualified_name(inner)
+        # A plain variable: `<type> <qualified name>`.
+        return text.strip().rsplit(" ", 1)[-1]
+    text = flatten(demangled)
     match = CALLCONV.search(text)
     if match:
         text = text[match.end():]
-    return text.split("(")[0].lstrip("*& ")
+        # A returned function pointer wraps the name: `(__cdecl * __cdecl f(...))`.
+        while text[:1] in ("*", "&", "("):
+            text = text.lstrip("*&( ")
+            text = re.sub(r"^(?:__ptr64|__restrict|const|volatile)\s+", "", text)
+            match = CALLCONV.match(text)
+            if match:
+                text = text[match.end():]
+    return text.split("(")[0].lstrip("*& ").strip()
 
 
 def demangle(tool: str, names: list[str]) -> dict[str, str]:
@@ -101,6 +145,18 @@ def demangle(tool: str, names: list[str]) -> dict[str, str]:
 
 def is_std(name: str, table: dict[str, str]) -> bool:
     return name in table and bool(STD_OWNER.match(qualified_name(table[name])))
+
+
+def is_lambda(name: str, table: dict[str, str]) -> bool:
+    return name in table and qualified_name(table[name]).startswith("lambda_")
+
+
+def is_runtime(name: str, table: dict[str, str]) -> bool:
+    if HELPER.match(name):
+        return True
+    if name in table:
+        return bool(GLOBAL_RUNTIME.match(qualified_name(table[name])))
+    return bool(CRT.match(name))
 
 
 def identity(name: str) -> str:
@@ -125,14 +181,18 @@ def differences(a: str, b: str, limit: int) -> int:
 
 def rivals(evidence: list[str]) -> tuple[set[str], set[tuple]]:
     """Names sharing bytes with another routine, and near-identical bodies."""
+    # Names stated together on one line are aliases of one routine.
     bodies: dict[tuple, set[str]] = defaultdict(set)
+    claims: dict[tuple, set[frozenset[str]]] = defaultdict(set)
     for text in evidence:
         parts = split(text)
-        bodies[body_key(parts)].update(identity(n) for n in parts[5])
+        key, names = body_key(parts), frozenset(identity(n) for n in parts[5])
+        bodies[key] |= names
+        claims[key].add(names)
     shared: set[str] = set()
     groups: dict[tuple, list[tuple]] = defaultdict(list)
     for key, names in bodies.items():
-        if len(names) > 1:
+        if not frozenset.intersection(*claims[key]):
             shared |= names
         if key[3] <= NEAR_LIMIT:
             groups[(key[3], key[0][:16])].append(key)
@@ -162,9 +222,9 @@ def reason(text: str, table: dict[str, str], min_stated: int,
     lead, crc_len, _, total, tail, names = parts
     if any(FUNCLET.match(n) for n in names):
         return "exception_funclet"
-    if any(OPAQUE.match(n) for n in names):
+    if any(OPAQUE.match(n) or is_lambda(n, table) for n in names):
         return "opaque_name"
-    if any(CRT.match(n) for n in names):
+    if any(is_runtime(n, table) for n in names):
         return "c_runtime"
     if any(is_std(n, table) for n in names):
         return "standard_library"
@@ -192,6 +252,11 @@ def main(argv=None) -> int:
     parser.add_argument("--undname", default="llvm-undname")
     args = parser.parse_args(argv)
     lines = read(args.input)
+    for line in lines:
+        tokens = line.split()
+        if len(tokens) < 6 or not tokens[4].startswith(":"):
+            print(f"{args.input}: not an ordinary pattern line: {line[:120]}", file=sys.stderr)
+            return 1
     mangled = sorted({n for line in lines for n in split(line)[5]
                       if n.startswith("?") and not FUNCLET.match(n)})
     table = demangle(args.undname, mangled)
@@ -206,7 +271,7 @@ def main(argv=None) -> int:
     if not kept:
         print(f"{args.input}: no lines left", file=sys.stderr)
         return 1
-    args.output.write_text("\n".join(kept) + "\n---\n")
+    args.output.write_bytes(("\n".join(kept) + "\n---\n").encode())
     print(json.dumps({"min_stated_bytes": args.min_stated, "kept": len(kept),
                       "dropped": dict(sorted(dropped.items()))}))
     return 0

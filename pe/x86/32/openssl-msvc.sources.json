@@ -5,90 +5,90 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 20328,
-  "sha256": "7af1a4852632bfe69222ea907c15aae5f939b8c9a5df010208920154afc4d1f9",
+  "lines": 20324,
+  "sha256": "ac35f7d5bce47ca45d2060ec1da40affb9f1f417aea4a362337d4bfbc0531d08",
   "sources": [
     {
       "archive_sha256": "caa57f854ad601fb8d22760ee6b63941e6c898792f161147d1feef7e8e38e079",
-      "asset": "libcrypto_static.lib",
+      "library_file": "libcrypto_static.lib",
       "kind": "library",
       "library_version": "1.1.0"
     },
     {
       "archive_sha256": "ead4c11f9fcb981635df39b415bc6aefce475fb450a906a1fc81f7bf6b5ce665",
-      "asset": "libssl_static.lib",
+      "library_file": "libssl_static.lib",
       "kind": "library",
       "library_version": "1.1.0"
     },
     {
       "archive_sha256": "3b2c50e46649a18bbaf3c84f45391aa718995a071fa2329f3a1ef1cede292747",
-      "asset": "libcrypto_static_v141.lib",
+      "library_file": "libcrypto_static_v141.lib",
       "kind": "library",
       "library_version": "3.0.16"
     },
     {
       "archive_sha256": "44f1b58a3d13d33ab51ad145bb05e95d41c8e05a606e997444619a166457241b",
-      "asset": "libcrypto_static_v142.lib",
+      "library_file": "libcrypto_static_v142.lib",
       "kind": "library",
       "library_version": "3.0.16"
     },
     {
       "archive_sha256": "5ed9bec8dda12f82934b71889993a1eae174dcb865c6e9e44a8753e255e7d7f0",
-      "asset": "libcrypto_static_v143.lib",
+      "library_file": "libcrypto_static_v143.lib",
       "kind": "library",
       "library_version": "3.0.16"
     },
     {
       "archive_sha256": "fddc8cf4330de81d1a9f04848ce68b952ae89c818f7377c855d31b61e0a6aee9",
-      "asset": "libssl_static_v141.lib",
+      "library_file": "libssl_static_v141.lib",
       "kind": "library",
       "library_version": "3.0.16"
     },
     {
       "archive_sha256": "6537bd50e70ed8b222aafab76fcc24450a5cf12085870592c9bd7a9fbe9a7906",
-      "asset": "libssl_static_v142.lib",
+      "library_file": "libssl_static_v142.lib",
       "kind": "library",
       "library_version": "3.0.16"
     },
     {
       "archive_sha256": "d0c4e993ff8be7d314e52760f099bcfb3d2773eb6097378fedce859d196cf4d9",
-      "asset": "libssl_static_v143.lib",
+      "library_file": "libssl_static_v143.lib",
       "kind": "library",
       "library_version": "3.0.16"
     },
     {
       "archive_sha256": "a614366e534fa3a7a59e33f937f5af5ce70234cb3621b56f161e0fdb6dda62ff",
-      "asset": "libcrypto_static_v141.lib",
+      "library_file": "libcrypto_static_v141.lib",
       "kind": "library",
       "library_version": "3.5.9"
     },
     {
       "archive_sha256": "718166d29aa136ad813001fe629a3104770e7bbad47511861227f7298d9a5d96",
-      "asset": "libcrypto_static_v142.lib",
+      "library_file": "libcrypto_static_v142.lib",
       "kind": "library",
       "library_version": "3.5.9"
     },
     {
       "archive_sha256": "f65647278f9aba6d517e5e9d9ba35a2c88b5276af61d05231fa4b1da5d505a0c",
-      "asset": "libcrypto_static_v143.lib",
+      "library_file": "libcrypto_static_v143.lib",
       "kind": "library",
       "library_version": "3.5.9"
     },
     {
       "archive_sha256": "d2dba45cb57f5c5ba5f5b7e90e29c5cf5c79718ffcc9c005d6c7d9f80a0ae0bb",
-      "asset": "libssl_static_v141.lib",
+      "library_file": "libssl_static_v141.lib",
       "kind": "library",
       "library_version": "3.5.9"
     },
     {
       "archive_sha256": "3b385a9ba494924c225f14b247487b0fcde4f7be01ba84e4be24da75c8fdc8dd",
-      "asset": "libssl_static_v142.lib",
+      "library_file": "libssl_static_v142.lib",
       "kind": "library",
       "library_version": "3.5.9"
     },
     {
       "archive_sha256": "529e72a1c3206934fc5e4834c758802e26860c29e571799136cab0eabfc9dd5b",
-      "asset": "libssl_static_v143.lib",
+      "library_file": "libssl_static_v143.lib",
       "kind": "library",
       "library_version": "3.5.9"
     }
@@ -97,11 +97,11 @@
     "script": "scripts/filter_user_library_patterns.py",
     "engine_sha256": "c6d8d1bd8b9af9c1b6c232c9261dd81539612448576cf8377de794b15fc693c4",
     "min_stated_bytes": 48,
-    "kept": 20328,
+    "kept": 20324,
     "dropped": {
-      "c_runtime": 9,
+      "c_runtime": 15,
       "few_stated_bytes": 5162,
-      "near_identical_sibling": 1529,
+      "near_identical_sibling": 1527,
       "shared_in_other_version": 792
     }
   }
