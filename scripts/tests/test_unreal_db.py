@@ -182,6 +182,13 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(SYMBOLS["internal_data"][0]["name"], "NamePoolData")
         self.assertIn("does not export a GNames variable",
                       SYMBOLS["internal_data"][0]["note"])
+        anchors = SYMBOLS["internal_data"][0]["anchor_functions"]
+        self.assertIn("FNameDebugVisualizer::GetBlocks",
+                      {row["name"] for row in anchors})
+        for row in anchors:
+            self.assertTrue(row["msvc_prefix"].startswith("?"))
+            self.assertTrue(row["msvc_prefix"].endswith("@@"))
+            self.assertRegex(row["source"], PIN)
 
     def test_pe_exports(self):
         names = ["?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z",

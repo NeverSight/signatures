@@ -115,10 +115,11 @@ the mutable global's initial bytes into a signature. UE5.9 has no exported
 `GNames` variable: its FName pool is file-local `NamePoolData` behind
 `GetNamePool()`/`GetNamePoolPostInit()`, so it is cataloged as internal data
 and is not claimed as an exported-symbol match. When an object symbol table
-contains one of those accessors, the generator passes its exact decorated name
-as a NeverD `--local-data-anchor`; retained `%offset relation` lines identify
-the accessor's object-local data operand without inventing a cross-object
-`GNames` spelling.
+contains one of those accessors or a cataloged exported FName anchor such as
+`FNameDebugVisualizer::GetBlocks()` (which directly reads `NamePoolData`), the
+generator passes its exact decorated name as a NeverD `--local-data-anchor`;
+retained `%offset relation` lines identify the anchor's object-local data
+operand without inventing a cross-object `GNames` spelling.
 
 A final linked DLL is not a valid PAT input even when it exports the same
 names. Its machine code no longer marks every byte the linker rewrote, and

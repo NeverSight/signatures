@@ -55,15 +55,18 @@ def global_spellings(row):
 
 
 def accessor_match(name, accessor):
-    return name.startswith("?" + accessor["name"] + "@@")
+    return name.startswith(accessor.get("msvc_prefix")
+                           or "?" + accessor["name"] + "@@")
 
 
 def internal_accessors(rows):
     accessors = []
     for row in rows:
-        for accessor in row.get("accessors", []):
-            accessors.append({"data_id": row["id"], "name": accessor["name"],
-                              "occurrences": []})
+        for key in ("accessors", "anchor_functions"):
+            for accessor in row.get(key, []):
+                accessors.append({"data_id": row["id"], "name": accessor["name"],
+                                  "msvc_prefix": accessor.get("msvc_prefix"),
+                                  "kind": key, "occurrences": []})
     return accessors
 
 
