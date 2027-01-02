@@ -650,18 +650,82 @@
         {
           "name": "GetNamePool",
           "declaration": "static FNamePool& GetNamePool()",
-          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2237"
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2237",
+          "msvc_prefix": "?GetNamePool@@"
         },
         {
           "name": "GetNamePoolPostInit",
           "declaration": "static FNamePool& GetNamePoolPostInit()",
-          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2257"
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2257",
+          "msvc_prefix": "?GetNamePoolPostInit@@"
         }
       ],
       "verified_series": [
         "5.9"
       ],
-      "note": "UE5.9 does not export a GNames variable; the FName pool is file-local storage reached through these internal accessors."
+      "note": "UE5.9 does not export a GNames variable; the FName pool is file-local storage reached through internal accessors or exported FName anchor functions.",
+      "anchor_functions": [
+        {
+          "name": "FName::Reserve",
+          "declaration": "CORE_API static void Reserve(uint32 NumBytes, uint32 NumNames)",
+          "msvc_prefix": "?Reserve@FName@@",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2663"
+        },
+        {
+          "name": "FName::GetNameEntryMemorySize",
+          "declaration": "CORE_API static int64 GetNameEntryMemorySize()",
+          "msvc_prefix": "?GetNameEntryMemorySize@FName@@",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2669"
+        },
+        {
+          "name": "FName::GetNameTableMemorySize",
+          "declaration": "CORE_API static int64 GetNameTableMemorySize()",
+          "msvc_prefix": "?GetNameTableMemorySize@FName@@",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2680"
+        },
+        {
+          "name": "FName::GetNumAnsiNames",
+          "declaration": "CORE_API static int32 GetNumAnsiNames()",
+          "msvc_prefix": "?GetNumAnsiNames@FName@@",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2685"
+        },
+        {
+          "name": "FName::GetNumWideNames",
+          "declaration": "CORE_API static int32 GetNumWideNames()",
+          "msvc_prefix": "?GetNumWideNames@FName@@",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2690"
+        },
+        {
+          "name": "FName::DebugDump",
+          "declaration": "CORE_API static TArray<const FNameEntry*> DebugDump()",
+          "msvc_prefix": "?DebugDump@FName@@",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2702"
+        },
+        {
+          "name": "FName::GetEntry",
+          "declaration": "CORE_API static const FNameEntry* GetEntry(EName Ename)",
+          "msvc_prefix": "?GetEntry@FName@@",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2707"
+        },
+        {
+          "name": "FName::ToEName",
+          "declaration": "CORE_API const EName* ToEName() const",
+          "msvc_prefix": "?ToEName@FName@@",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2916"
+        },
+        {
+          "name": "FName::IsWithinBounds",
+          "declaration": "CORE_API static bool IsWithinBounds(FNameEntryId Id)",
+          "msvc_prefix": "?IsWithinBounds@FName@@",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2921"
+        },
+        {
+          "name": "FNameDebugVisualizer::GetBlocks",
+          "declaration": "CORE_API uint8** GetBlocks()",
+          "msvc_prefix": "?GetBlocks@FNameDebugVisualizer@@",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L5824"
+        }
+      ]
     }
   ]
 }

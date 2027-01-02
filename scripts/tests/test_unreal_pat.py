@@ -28,6 +28,7 @@ GENGINE = "?GEngine@@3PEAVUEngine@@EA"
 GUOBJECT_ARRAY = "?GUObjectArray@@3VFUObjectArray@@A"
 GET_NAME_POOL = "?GetNamePool@@YAAEAVFNamePool@@XZ"
 GET_NAME_POOL_POST_INIT = "?GetNamePoolPostInit@@YAAEAVFNamePool@@XZ"
+GET_BLOCKS = "?GetBlocks@FNameDebugVisualizer@@QEAAPEAPEAEXZ"
 
 
 def symbol(name: bytes, section: int, storage: int, strings: bytearray) -> bytes:
@@ -220,6 +221,18 @@ class UnrealPatTests(unittest.TestCase):
                              [GET_NAME_POOL_POST_INIT])
             self.assertEqual(unreal_pat.internal_anchor_names(result),
                              [GET_NAME_POOL, GET_NAME_POOL_POST_INIT])
+
+    def test_scan_finds_exported_name_pool_anchor(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "Core.obj").write_bytes(coff_object([(GET_BLOCKS, 1)]))
+            result = unreal_pat.scan(root)
+            rows = {row["name"]: row for row in result["internal_accessors"]}
+            row = rows["FNameDebugVisualizer::GetBlocks"]
+            self.assertEqual(row["kind"], "anchor_functions")
+            self.assertEqual(row["status"], "symbols_present")
+            self.assertEqual(row["occurrences"][0]["names"], [GET_BLOCKS])
+            self.assertEqual(unreal_pat.internal_anchor_names(result), [GET_BLOCKS])
 
     def test_scan_finds_cataloged_macho_definitions(self):
         with tempfile.TemporaryDirectory() as scratch:
