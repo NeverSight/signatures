@@ -11,7 +11,14 @@ Boost and protobuf coverage is documented in
 
 The [Unreal Engine database](engines/unreal/README.md) provides offline file
 fingerprints and version evidence for UE3/UDK through UE5. See its query
-examples for distinguishing module, asset and source versions.
+examples for distinguishing module, asset and source versions. The format
+trees also carry UE5.9 Development API PATs for Win64, Linux x64 and macOS
+arm64/x64, plus Win64 data-reference PATs for code addressing `GEngine`,
+`GWorld`, `GUObjectArray` and `GUObjectClusters`. Those files are generated
+from official Unreal Engine object output at commit
+`57158df66100894d30bfab1ef1050c8ca62b4707`; they contain compiler-generated
+byte patterns derived from Epic's engine. Epic retains its engine copyright
+and license terms, and no Epic approval or endorsement is implied.
 
 ## Layout
 

@@ -1,0 +1,2152 @@
+{
+  "format_version": 1,
+  "kind": "unreal_globals_pat_sources",
+  "machine": "x64",
+  "tail": 65535,
+  "sigmaker_sha256": "f339456b6900f439b12cc56c2f6cf4bbc219cd065bbc9b7402c3614542cedc93",
+  "collision_settler": "neverd/scripts/signatures/build_msvc_signatures.py",
+  "collision_settler_sha256": "4e1b3fa2225c926214054617b9ec965102a234fcd77cfa1d79bd054408e2e375",
+  "sigmaker_summary": "Generated 165451 signatures \u00e2\u2020\u2019 unreal-globals-win64.pat (80 objects, 19406 functions below --min-size, 21473 functions stating too few exact bytes)",
+  "generated_lines": 165451,
+  "settlement": {
+    "duplicates": 33296,
+    "merged_aliases": 0,
+    "conflicting_groups": 3565,
+    "conflicting_lines": 44115,
+    "distinguished_lines": 31198,
+    "dropped_across_files": 0,
+    "dropped_covered": 0
+  },
+  "output_lines": 1954,
+  "inputs": [
+    {
+      "path": "CoreUObject/Module.CoreUObject.1.cpp.obj",
+      "size": 13458635,
+      "sha256": "7eb546ff77dbe583a4dbbd65f5988d7add7b823c632570155ee79f76fb5070b9",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.10.cpp.obj",
+      "size": 10365719,
+      "sha256": "82d18755f849d796a6dc1e39367c13965ec39f49ab3c35bd5e44b9f2812df3fe",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.11.cpp.obj",
+      "size": 4587311,
+      "sha256": "1db453cbd21d75d2ec3688cc2f851cdf8f6db3c4d880a87bb9c81debadea5058",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.12.cpp.obj",
+      "size": 8193475,
+      "sha256": "76e5085e2f694c9fe33d0f958290cd6ce60ce5975ce3062994296499274ab7be",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.13.cpp.obj",
+      "size": 8457505,
+      "sha256": "abda4af2cbc7b594885804253830a83b3ec901c18a0b665beb8a2994ef0a70da",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.14.cpp.obj",
+      "size": 9297317,
+      "sha256": "4045a78d226027ae062bef6111bbcc04a3692fe54c2f2e1012552d621d50cc6d",
+      "symbols": {
+        "uobject_process_event": [
+          "?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z"
+        ]
+      },
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.15.cpp.obj",
+      "size": 11538400,
+      "sha256": "aa352b6d9625866961de3b569df33cd8e50f6604df4e30a60e4937b5de5396cd",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "guobjectclusters": [
+          "?GUObjectClusters@@3VFUObjectClusterContainer@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.16.cpp.obj",
+      "size": 4560727,
+      "sha256": "e446dd600bf174a51bd1e78892c819166b857088891d72cde6442187588f3e06",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.19.cpp.obj",
+      "size": 5475891,
+      "sha256": "f7ac03fe35bf7753a8a3a8cc07f46201e075c66ec07f286c5bef91038d0611c3",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.2.cpp.obj",
+      "size": 6043894,
+      "sha256": "2ac977f169c0c9fcdaf4273a4bb752907a954fbee504346b358e2726b3eceea7",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.20.cpp.obj",
+      "size": 8724698,
+      "sha256": "52b8db0d0fd47a55b87005142c28aa43d4ebd89585d6a69d2cc21411632ceb34",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.3.cpp.obj",
+      "size": 6564541,
+      "sha256": "cbce02287962c431a365ec3ecb0b7ba76112c181c00b83465b7f76f20aa46816",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.4.cpp.obj",
+      "size": 8630435,
+      "sha256": "5acac19cbc7c8aa69e0fcde36e64f7f1792496769934d462f6c0e459fbadf507",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.5.cpp.obj",
+      "size": 6395900,
+      "sha256": "9faf7f752cde79467913ac2f3e997f1abd80c1d93b819054907e2443d0aeaf18",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.6.cpp.obj",
+      "size": 5241645,
+      "sha256": "3a38628a400cfca0f9dc03617c2d097b51f9fb264c471be41fb6940cae5dbcaa",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.7.cpp.obj",
+      "size": 8377511,
+      "sha256": "74e45733d3610a683db506e56948feb0d1a1f10d9f6c77a9acfe04e9be47cab7",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "guobjectclusters": [
+          "?GUObjectClusters@@3VFUObjectClusterContainer@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.8.cpp.obj",
+      "size": 6802154,
+      "sha256": "d46ae206d551eba07fa02c996e7777dfb4716271e51a45b1a9b07a5232b3aa0c",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.9.cpp.obj",
+      "size": 9538432,
+      "sha256": "3315e4d2894b79d685e39c1a0a6367b8baff21c0dd12d1888bac398e589c6a01",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.1.cpp.obj",
+      "size": 15719182,
+      "sha256": "8b36e1561dce442a22f15814a5f4d50a49a1277bd7c3d08d931e6a036d0b8112",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.10.cpp.obj",
+      "size": 20295733,
+      "sha256": "5c3f3d3f7626190ecb847b99d8440420983feac202ae51811ed1030ae10e3c64",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.11.cpp.obj",
+      "size": 14243727,
+      "sha256": "26b505be624503437518b3d5fd5421424dcc5c848161a7cfa5d83c3672b77cf8",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.12.cpp.obj",
+      "size": 12078119,
+      "sha256": "8ded6871cc883930b7c195481c7f33d705247a1c558aafab25f7c333e57ef7dc",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "gworld": [
+          "?GWorld@@3VUWorldProxy@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.13.cpp.obj",
+      "size": 16343179,
+      "sha256": "5f2db1b09a9a33652f603ee5cb73d61326876e6cdaae54cb65808b9fc29c2953",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.14.cpp.obj",
+      "size": 44986567,
+      "sha256": "c3771473d05772d877cf38cf22155f90f7800ced6c6ef9365649a20281d4b430",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.15.cpp.obj",
+      "size": 15244951,
+      "sha256": "7860b13bdcf644a573324ba648aa380afcc62a129e12ca7152d928e463be829e",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.16.cpp.obj",
+      "size": 32384227,
+      "sha256": "733b910f54c44b166a9bdb9b764cac6609745b1f40e3a56e2b920c66ea43273f",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.17.cpp.obj",
+      "size": 21086282,
+      "sha256": "0943a6df9240ba5494cced45e9efc9023f091279f31f9a9fd3013f972b216609",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "guobjectclusters": [
+          "?GUObjectClusters@@3VFUObjectClusterContainer@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.18.cpp.obj",
+      "size": 18534641,
+      "sha256": "4905ac98008f118dbe82544fadc6fc7129a461f75bca3106a23057def7d24d09",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.19.cpp.obj",
+      "size": 20610105,
+      "sha256": "d597da6293558ce5ead4efde87609eec5dceb1f7f45fa951b1fb91953a919846",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.20.cpp.obj",
+      "size": 17660296,
+      "sha256": "0b7ce6deffec5cf071861cca885118a1ce539f3784b247a685c3e619e8ea68fe",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.21.cpp.obj",
+      "size": 13314013,
+      "sha256": "35e13157dba4a49cbc8b9c46098781ae8adf7c8c8029cccf9114e8918a374339",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.22.cpp.obj",
+      "size": 26005316,
+      "sha256": "8545b7a880ca2703b29911f3871d97b0c3a0c553b6f22e943dfc539eda80024f",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "gworld": [
+          "?GWorld@@3VUWorldProxy@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.23.cpp.obj",
+      "size": 26887489,
+      "sha256": "57372ccb8e27e422ee12ed399302efa7dbf6e0a3fc06013c749bc40f52580b6f",
+      "symbols": {
+        "ugameplaystatics_deproject_screen_to_world": [
+          "?DeprojectScreenToWorld@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBU?$TVector2@N@Math@UE@@AEAU?$TVector@N@45@2@Z"
+        ],
+        "ugameplaystatics_project_world_to_screen": [
+          "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBU?$TVector@N@Math@UE@@AEAU?$TVector2@N@45@_N@Z"
+        ]
+      },
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.24.cpp.obj",
+      "size": 16614008,
+      "sha256": "2c9da20bc564f27590f8fd6f36da4da6b8c9c2d62df8348fef393ffe2ca6bb22",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "gworld": [
+          "?GWorld@@3VUWorldProxy@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.25.cpp.obj",
+      "size": 17788699,
+      "sha256": "9ca13f0ec4d92918ccbfaf541681b8298d55fe9affa4ed41adf12893e6d2be87",
+      "symbols": {
+        "ahud_deproject": [
+          "?Deproject@AHUD@@QEBAXMMAEAU?$TVector@N@Math@UE@@0@Z"
+        ],
+        "ahud_project": [
+          "?Project@AHUD@@QEBA?AU?$TVector@N@Math@UE@@U234@_N@Z"
+        ]
+      },
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.26.cpp.obj",
+      "size": 35275015,
+      "sha256": "83556d32a13ff220e3e63dbef47880a1197c107e77d9f2c09cbe8eadf4b615e0",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.27.cpp.obj",
+      "size": 14378281,
+      "sha256": "d74fbc3b64fbde80050de2ff30bc37945e85b437dde5f8f59c6e73636f3c01d5",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "guobjectclusters": [
+          "?GUObjectClusters@@3VFUObjectClusterContainer@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.28.cpp.obj",
+      "size": 18255611,
+      "sha256": "acd02aaca695f6e577e785d548ea5c633cea0bc60d71ce8350d362a31529a8df",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.29.cpp.obj",
+      "size": 4085445,
+      "sha256": "0690dc4bb6fafa7253a0e629f43f5d8507605776c58f5745a8764cb0faa8a61d",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.30.cpp.obj",
+      "size": 14420664,
+      "sha256": "aeae899d8b14e49ae08f832a17294843eba8c7c06fdf2857228d7b7d05299263",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.33.cpp.obj",
+      "size": 10678090,
+      "sha256": "44f9aebd6baaa6a710ddb236ffa86d51fffb49375236543dab9f2b4d1f6a4dc5",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.34.cpp.obj",
+      "size": 17948854,
+      "sha256": "69436938f92f3d71e4e1fd4081db8e97eee88fa7a082c433aa15331dc1dd0a76",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.35.cpp.obj",
+      "size": 22412551,
+      "sha256": "32c3f9fe163572a24b9dac619ac8be151a1ce221c8ced5cd554b353b642bacfa",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.36.cpp.obj",
+      "size": 26294847,
+      "sha256": "495cbfdfb49479b621df7f7f9cfeeb1acc8cecb18d4849467513a7196deaf15a",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.37.cpp.obj",
+      "size": 27463838,
+      "sha256": "3f6de61a7b73f834c1b27e346eb286855a1527540a8427a06b7d2aef2a589773",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "gworld": [
+          "?GWorld@@3VUWorldProxy@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.38.cpp.obj",
+      "size": 21451462,
+      "sha256": "1ee5c81f27b6e673a891b808ccfd79c3c07924647b27b76c85e387efc5884e0b",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.39.cpp.obj",
+      "size": 28795492,
+      "sha256": "41e9618a543de1af6af6bc2e0b20f69fe4e0aa2dbe2d6387050585b32d1b904f",
+      "symbols": {
+        "aplayercontroller_deproject_mouse_position_to_world": [
+          "?DeprojectMousePositionToWorld@APlayerController@@QEBA_NAEAU?$TVector@N@Math@UE@@0@Z"
+        ],
+        "aplayercontroller_deproject_screen_position_to_world": [
+          "?DeprojectScreenPositionToWorld@APlayerController@@QEBA_NMMAEAU?$TVector@N@Math@UE@@0@Z"
+        ],
+        "aplayercontroller_get_viewport_size": [
+          "?GetViewportSize@APlayerController@@QEBAXAEAH0@Z"
+        ],
+        "aplayercontroller_post_process_world_to_screen": [
+          "?PostProcessWorldToScreen@APlayerController@@UEBA_NU?$TVector@N@Math@UE@@AEAU?$TVector2@N@34@_N@Z"
+        ],
+        "aplayercontroller_project_world_location_to_screen": [
+          "?ProjectWorldLocationToScreen@APlayerController@@QEBA_NU?$TVector@N@Math@UE@@AEAU?$TVector2@N@34@_N@Z"
+        ],
+        "aplayercontroller_project_world_location_to_screen_with_distance": [
+          "?ProjectWorldLocationToScreenWithDistance@APlayerController@@QEBA_NU?$TVector@N@Math@UE@@AEAU234@_N@Z"
+        ]
+      },
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.4.cpp.obj",
+      "size": 15122121,
+      "sha256": "dafc8277ace87fe75fcca1ed8df7192b74740794613eee60741349c068542456",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.40.cpp.obj",
+      "size": 21182079,
+      "sha256": "e33bfa5a12ef9947f97212717f039ca7054e1039f4a1f3e87461175c335bbac0",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "gworld": [
+          "?GWorld@@3VUWorldProxy@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.41.cpp.obj",
+      "size": 18325592,
+      "sha256": "e676d1c11680dd971f3dbfc0d7538f50d64f2355669e04a68155561754235a80",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.42.cpp.obj",
+      "size": 18151302,
+      "sha256": "5a793bbb3c4ddb17e9122f3a7f32df683bb04b9a5ae1999cc9910b203dd1f8bf",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.43.cpp.obj",
+      "size": 15611786,
+      "sha256": "fcf963486e39737c994220e56f18093d9b539c89909daae9615bb72c807cd627",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.44.cpp.obj",
+      "size": 12187837,
+      "sha256": "0ba04cd1198afccd395f263e2eee7a00b8a827ff60b0cfd02877015d717d92dd",
+      "symbols": {
+        "fsceneview_deproject": [
+          "?Deproject@FSceneView@@QEBA?AU?$TVector@N@Math@UE@@AEBU?$TPlane@N@34@@Z"
+        ],
+        "fsceneview_deproject_screen_to_world": [
+          "?DeprojectScreenToWorld@FSceneView@@SAXAEBU?$TVector2@N@Math@UE@@AEBU?$TIntRect@H@34@AEBU?$TMatrix@N@34@2AEAU?$TVector@N@34@3@Z",
+          "?DeprojectScreenToWorld@FSceneView@@SAXAEBU?$TVector2@N@Math@UE@@AEBU?$TIntRect@H@34@AEBU?$TMatrix@N@34@AEAU?$TVector@N@34@3@Z"
+        ],
+        "fsceneview_pixel_to_screen": [
+          "?PixelToScreen@FSceneView@@QEBA?AU?$TVector4@N@Math@UE@@MMM@Z"
+        ],
+        "fsceneview_pixel_to_world": [
+          "?PixelToWorld@FSceneView@@QEBA?AU?$TVector4@N@Math@UE@@MMM@Z"
+        ],
+        "fsceneview_project": [
+          "?Project@FSceneView@@QEBA?AU?$TPlane@N@Math@UE@@AEBU?$TVector@N@34@@Z"
+        ],
+        "fsceneview_project_world_to_screen": [
+          "?ProjectWorldToScreen@FSceneView@@SA_NAEBU?$TVector@N@Math@UE@@AEBU?$TIntRect@H@34@AEBU?$TMatrix@N@34@AEAU?$TVector2@N@34@_N@Z"
+        ],
+        "fsceneview_screen_to_pixel": [
+          "?ScreenToPixel@FSceneView@@QEBA_NAEBU?$TVector4@N@Math@UE@@AEAU?$TVector2@N@34@@Z"
+        ],
+        "fsceneview_screen_to_world": [
+          "?ScreenToWorld@FSceneView@@QEBA?AU?$TVector@N@Math@UE@@AEBU?$TVector4@N@34@@Z"
+        ],
+        "fsceneview_world_to_pixel": [
+          "?WorldToPixel@FSceneView@@QEBA_NAEBU?$TVector@N@Math@UE@@AEAU?$TVector2@N@34@@Z"
+        ],
+        "fsceneview_world_to_screen": [
+          "?WorldToScreen@FSceneView@@QEBA?AU?$TVector4@N@Math@UE@@AEBU?$TVector@N@34@@Z"
+        ]
+      },
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.45.cpp.obj",
+      "size": 8332335,
+      "sha256": "9ca6e3e5f7137f2493600412211017557697ab929c4c97f5695510839c7df21f",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.46.cpp.obj",
+      "size": 14637218,
+      "sha256": "19da4cb93e40d4e3ac04878c99a5733dfaa115cfd67020375031154cc83ed2c2",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.47.cpp.obj",
+      "size": 17239048,
+      "sha256": "073bd1545124e90467c9ea151b3506e2643d8d5cf90e68931bdb51c63720bea1",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.48.cpp.obj",
+      "size": 12973158,
+      "sha256": "d3b9fdfc343758b598519bd1c237a5e83f61bb62c582afb0221662a8740fcc80",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.49.cpp.obj",
+      "size": 15192965,
+      "sha256": "fa8421f88d4106ca8f06da3f04a26f4b257c5bd5428e2b0594fb81bbc221a520",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.5.cpp.obj",
+      "size": 19752314,
+      "sha256": "ab2e88a92eacddab581cb0c98c969cd1b49b9a49b474ea18a444eac38a001114",
+      "symbols": {
+        "aactor_process_event": [
+          "?ProcessEvent@AActor@@UEAAXPEAVUFunction@@PEAX@Z"
+        ]
+      },
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.50.cpp.obj",
+      "size": 15886628,
+      "sha256": "09c31208bef72d42f5f0db91be1b17e84cf9b9f5195daa90718168b4beba8aca",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.51.cpp.obj",
+      "size": 14421417,
+      "sha256": "01ae482390c17c0405e42d486ef74a9ea00fc4b59573631518bb94179287f7b8",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.52.cpp.obj",
+      "size": 28801681,
+      "sha256": "e51b215642caf8be5376f033971a0928697090c879ed6b8a27372edaa0c71987",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.53.cpp.obj",
+      "size": 17655475,
+      "sha256": "a688ed515abc40fada1e22f74d49e343565170af99c264736dfc012576a854af",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.54.cpp.obj",
+      "size": 5186489,
+      "sha256": "2f8fe86021331eecb73b92efbbf4c36e7f89d3a19e3f5a5f801dc664d15a1043",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.55.cpp.obj",
+      "size": 17046734,
+      "sha256": "8e84206cb5871957604da823d3541ca25e8e543d9d46a0c17ac1058989187081",
+      "symbols": {
+        "ucanvas_deproject": [
+          "?Deproject@UCanvas@@QEBAXU?$TVector2@N@Math@UE@@AEAU?$TVector@N@34@1@Z"
+        ],
+        "ucanvas_k2_deproject": [
+          "?K2_Deproject@UCanvas@@QEAAXU?$TVector2@N@Math@UE@@AEAU?$TVector@N@34@1@Z"
+        ],
+        "ucanvas_k2_project": [
+          "?K2_Project@UCanvas@@QEAA?AU?$TVector@N@Math@UE@@U234@@Z"
+        ],
+        "ucanvas_project": [
+          "?Project@UCanvas@@QEBA?AU?$TVector@N@Math@UE@@U234@_N@Z"
+        ]
+      },
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.56.cpp.obj",
+      "size": 20738955,
+      "sha256": "56f64846f1bb53c77c47788d0250f95f70d4461f23b7a5c42d3cff7ce31478bd",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "gworld": [
+          "?GWorld@@3VUWorldProxy@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.57.cpp.obj",
+      "size": 23743256,
+      "sha256": "6288c820bb9ed4bf3993c21a7c2907267380a66824803a65726491853e9a6013",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "gworld": [
+          "?GWorld@@3VUWorldProxy@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.58.cpp.obj",
+      "size": 11601746,
+      "sha256": "1cfd3f839c73cf137df146fcd87d88de160d6e7bd98d3975acdd4ca6e866c485",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.59.cpp.obj",
+      "size": 12880365,
+      "sha256": "c1238048587f0e21f2a763dd1023e2a392896a0eb473859113ee2e9d0098fff4",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.6.cpp.obj",
+      "size": 11354089,
+      "sha256": "c0829cb17d638076da740382df0c2722f57f4d4da4fb28d209abf7f58cea15c4",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.60.cpp.obj",
+      "size": 12304608,
+      "sha256": "0c9c58e4f669f406d9500e3751d4400aebd856eb49d15864cda32c472a96188c",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.61.cpp.obj",
+      "size": 8803963,
+      "sha256": "37570243f2198c22e5d00c6282414573e71013c65ebced90396017204f04e955",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.63.cpp.obj",
+      "size": 4055663,
+      "sha256": "12ebf6917f98b9f5e50e97a4c1fc9cd317addf91a8dac83fdff6c0233176eee2",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.64.cpp.obj",
+      "size": 27235046,
+      "sha256": "909edb856efdfa4d56e479b8559527e219b2e62380430a5b8ca07a14db83dd76",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "gworld": [
+          "?GWorld@@3VUWorldProxy@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.7.cpp.obj",
+      "size": 12714166,
+      "sha256": "c175da61ba1442a7faf3b4000685b996ee8ab4973b0de126f5ec4dd23054742b",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.8.cpp.obj",
+      "size": 13694539,
+      "sha256": "05c6088d1030b4332ba20988387d26af409dde1e8a8bc920275bb85f54af01f0",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.9.cpp.obj",
+      "size": 17435470,
+      "sha256": "c39b483228d95fc4906795b2b67f3cd044788031d5a9d42208f4c1c9f37983d1",
+      "symbols": {},
+      "globals": {
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "UMG/Module.UMG.1.cpp.obj",
+      "size": 30907293,
+      "sha256": "fbba6befcaa5e6407c79ab02d7175d50dbf249ba5e3508f793bc780f22a5edd8",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    },
+    {
+      "path": "UMG/Module.UMG.2.cpp.obj",
+      "size": 26513125,
+      "sha256": "40a77370421cc6c96dccdd7fa303ae46bf25cb8c3a5b985e4026818a3b7a1814",
+      "symbols": {},
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ],
+        "gworld": [
+          "?GWorld@@3VUWorldProxy@@A"
+        ]
+      }
+    },
+    {
+      "path": "UMG/Module.UMG.3.cpp.obj",
+      "size": 16861938,
+      "sha256": "198795adc4494ec7564a00092c55c2585d9bd04a77df1a8985657d7fc76b036b",
+      "symbols": {
+        "uwidgetlayoutlibrary_get_viewport_size": [
+          "?GetViewportSize@UWidgetLayoutLibrary@@SA?AU?$TVector2@N@Math@UE@@PEBVUObject@@@Z"
+        ],
+        "uwidgetlayoutlibrary_project_world_location_to_widget_position": [
+          "?ProjectWorldLocationToWidgetPosition@UWidgetLayoutLibrary@@SA_NPEBVAPlayerController@@U?$TVector@N@Math@UE@@AEAU?$TVector2@N@45@_N@Z"
+        ],
+        "uwidgetlayoutlibrary_project_world_location_to_widget_position_with_distance": [
+          "?ProjectWorldLocationToWidgetPositionWithDistance@UWidgetLayoutLibrary@@SA_NPEBVAPlayerController@@U?$TVector@N@Math@UE@@AEAU345@_N@Z"
+        ]
+      },
+      "globals": {
+        "gengine": [
+          "?GEngine@@3PEAVUEngine@@EA"
+        ],
+        "guobjectarray": [
+          "?GUObjectArray@@3VFUObjectArray@@A"
+        ]
+      }
+    }
+  ],
+  "scan_globals": [
+    {
+      "id": "gengine",
+      "qualified_name": "GEngine",
+      "msvc_symbol": "?GEngine@@3PEAVUEngine@@EA",
+      "itanium_symbol": "GEngine",
+      "macho_symbol": "_GEngine",
+      "occurrences": [
+        {
+          "input": "Engine/Module.Engine.10.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.11.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.12.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.13.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.14.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.15.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.16.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.17.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.18.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.19.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.20.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.21.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.22.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.23.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.24.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.26.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.27.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.28.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.30.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.33.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.34.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.35.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.36.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.37.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.38.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.39.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.4.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.40.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.41.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.42.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.43.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.44.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.46.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.47.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.48.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.49.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.5.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.50.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.51.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.52.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.53.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.54.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.55.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.56.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.57.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.58.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.59.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.6.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.60.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.61.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.64.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.7.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "UMG/Module.UMG.1.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "UMG/Module.UMG.2.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        },
+        {
+          "input": "UMG/Module.UMG.3.cpp.obj",
+          "names": [
+            "?GEngine@@3PEAVUEngine@@EA"
+          ]
+        }
+      ],
+      "status": "symbols_present"
+    },
+    {
+      "id": "gworld",
+      "qualified_name": "GWorld",
+      "msvc_symbol": "?GWorld@@3VUWorldProxy@@A",
+      "itanium_symbol": "GWorld",
+      "macho_symbol": "_GWorld",
+      "occurrences": [
+        {
+          "input": "Engine/Module.Engine.12.cpp.obj",
+          "names": [
+            "?GWorld@@3VUWorldProxy@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.22.cpp.obj",
+          "names": [
+            "?GWorld@@3VUWorldProxy@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.24.cpp.obj",
+          "names": [
+            "?GWorld@@3VUWorldProxy@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.37.cpp.obj",
+          "names": [
+            "?GWorld@@3VUWorldProxy@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.40.cpp.obj",
+          "names": [
+            "?GWorld@@3VUWorldProxy@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.56.cpp.obj",
+          "names": [
+            "?GWorld@@3VUWorldProxy@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.57.cpp.obj",
+          "names": [
+            "?GWorld@@3VUWorldProxy@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.64.cpp.obj",
+          "names": [
+            "?GWorld@@3VUWorldProxy@@A"
+          ]
+        },
+        {
+          "input": "UMG/Module.UMG.2.cpp.obj",
+          "names": [
+            "?GWorld@@3VUWorldProxy@@A"
+          ]
+        }
+      ],
+      "status": "symbols_present"
+    },
+    {
+      "id": "guobjectarray",
+      "qualified_name": "GUObjectArray",
+      "msvc_symbol": "?GUObjectArray@@3VFUObjectArray@@A",
+      "itanium_symbol": "GUObjectArray",
+      "macho_symbol": "_GUObjectArray",
+      "occurrences": [
+        {
+          "input": "CoreUObject/Module.CoreUObject.1.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.10.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.11.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.12.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.13.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.14.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.15.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.16.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.19.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.2.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.20.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.3.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.4.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.5.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.6.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.7.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.8.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.9.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.1.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.10.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.11.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.12.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.13.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.14.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.15.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.16.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.17.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.18.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.19.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.20.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.21.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.22.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.23.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.24.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.25.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.26.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.27.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.28.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.29.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.33.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.34.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.35.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.36.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.37.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.38.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.39.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.4.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.40.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.41.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.42.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.43.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.44.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.45.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.46.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.47.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.48.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.49.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.5.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.50.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.51.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.52.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.53.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.55.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.56.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.57.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.58.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.59.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.6.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.60.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.61.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.63.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.64.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.7.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.8.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.9.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "UMG/Module.UMG.1.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "UMG/Module.UMG.2.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        },
+        {
+          "input": "UMG/Module.UMG.3.cpp.obj",
+          "names": [
+            "?GUObjectArray@@3VFUObjectArray@@A"
+          ]
+        }
+      ],
+      "status": "symbols_present"
+    },
+    {
+      "id": "guobjectclusters",
+      "qualified_name": "GUObjectClusters",
+      "msvc_symbol": "?GUObjectClusters@@3VFUObjectClusterContainer@@A",
+      "itanium_symbol": "GUObjectClusters",
+      "macho_symbol": "_GUObjectClusters",
+      "occurrences": [
+        {
+          "input": "CoreUObject/Module.CoreUObject.15.cpp.obj",
+          "names": [
+            "?GUObjectClusters@@3VFUObjectClusterContainer@@A"
+          ]
+        },
+        {
+          "input": "CoreUObject/Module.CoreUObject.7.cpp.obj",
+          "names": [
+            "?GUObjectClusters@@3VFUObjectClusterContainer@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.17.cpp.obj",
+          "names": [
+            "?GUObjectClusters@@3VFUObjectClusterContainer@@A"
+          ]
+        },
+        {
+          "input": "Engine/Module.Engine.27.cpp.obj",
+          "names": [
+            "?GUObjectClusters@@3VFUObjectClusterContainer@@A"
+          ]
+        }
+      ],
+      "status": "symbols_present"
+    }
+  ],
+  "scan_internal_accessors": [
+    {
+      "data_id": "fname_name_pool",
+      "name": "GetNamePool",
+      "occurrences": [],
+      "status": "missing"
+    },
+    {
+      "data_id": "fname_name_pool",
+      "name": "GetNamePoolPostInit",
+      "occurrences": [],
+      "status": "missing"
+    }
+  ],
+  "local_data_anchors": [],
+  "covered_globals": [
+    "gengine",
+    "guobjectarray",
+    "guobjectclusters",
+    "gworld"
+  ],
+  "missing_globals": [],
+  "covered_names": {
+    "gengine": [
+      "?GEngine@@3PEAVUEngine@@EA"
+    ],
+    "guobjectarray": [
+      "?GUObjectArray@@3VFUObjectArray@@A"
+    ],
+    "guobjectclusters": [
+      "?GUObjectClusters@@3VFUObjectClusterContainer@@A"
+    ],
+    "gworld": [
+      "?GWorld@@3VUWorldProxy@@A"
+    ]
+  },
+  "covered_internal_data": {}
+}
