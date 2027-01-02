@@ -107,14 +107,18 @@ intermediates.
 `generate-globals` uses COFF objects whose symbol tables define or reference
 the catalogued globals `GEngine`, `GWorld`, `GUObjectArray` and
 `GUObjectClusters`. It runs `sigmaker --contextual --data-references`, keeps
-only lines carrying a `&offset name` reference to one of those exact symbols,
+lines carrying a `&offset name` reference to one of those exact symbols,
 settles collisions, verifies the result and writes matching source metadata.
 This produces signatures for functions that address the global; the wildcarded
 operand remains the location to resolve in a matched binary. It does not turn
 the mutable global's initial bytes into a signature. UE5.9 has no exported
 `GNames` variable: its FName pool is file-local `NamePoolData` behind
 `GetNamePool()`/`GetNamePoolPostInit()`, so it is cataloged as internal data
-but is not claimed as an exported-symbol match.
+and is not claimed as an exported-symbol match. When an object symbol table
+contains one of those accessors, the generator passes its exact decorated name
+as a NeverD `--local-data-anchor`; retained `%offset relation` lines identify
+the accessor's object-local data operand without inventing a cross-object
+`GNames` spelling.
 
 A final linked DLL is not a valid PAT input even when it exports the same
 names. Its machine code no longer marks every byte the linker rewrote, and

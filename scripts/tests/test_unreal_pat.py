@@ -26,6 +26,8 @@ ITANIUM_PROJECT_CONST = ("_ZNK17APlayerController28ProjectWorldLocationToScreen"
                          "EN2UE4Math7TVectorIdEERNS1_8TVector2IdEEb")
 GENGINE = "?GEngine@@3PEAVUEngine@@EA"
 GUOBJECT_ARRAY = "?GUObjectArray@@3VFUObjectArray@@A"
+GET_NAME_POOL = "?GetNamePool@@YAAEAVFNamePool@@XZ"
+GET_NAME_POOL_POST_INIT = "?GetNamePoolPostInit@@YAAEAVFNamePool@@XZ"
 
 
 def symbol(name: bytes, section: int, storage: int, strings: bytearray) -> bytes:
@@ -202,6 +204,23 @@ class UnrealPatTests(unittest.TestCase):
                              [GUOBJECT_ARRAY])
             self.assertEqual(rows["gworld"]["status"], "missing")
 
+    def test_scan_finds_name_pool_accessors(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "Core.obj").write_bytes(
+                coff_object([(GET_NAME_POOL, 1), (GET_NAME_POOL_POST_INIT, 1)]))
+            result = unreal_pat.scan(root)
+            self.assertEqual([row["path"] for row in result["global_inputs"]],
+                             ["Core.obj"])
+            rows = {row["name"]: row for row in result["internal_accessors"]}
+            self.assertEqual(rows["GetNamePool"]["status"], "symbols_present")
+            self.assertEqual(rows["GetNamePool"]["occurrences"][0]["names"],
+                             [GET_NAME_POOL])
+            self.assertEqual(rows["GetNamePoolPostInit"]["occurrences"][0]["names"],
+                             [GET_NAME_POOL_POST_INIT])
+            self.assertEqual(unreal_pat.internal_anchor_names(result),
+                             [GET_NAME_POOL, GET_NAME_POOL_POST_INIT])
+
     def test_scan_finds_cataloged_macho_definitions(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)
@@ -263,6 +282,18 @@ class UnrealPatTests(unittest.TestCase):
         self.assertEqual(found["gengine"], {GENGINE})
         self.assertEqual(found["guobjectarray"], set())
 
+    def test_local_accessor_lines_and_coverage(self):
+        rows = unreal_pat.unreal_db.load("symbols.json")["globals"]
+        internal_rows = unreal_pat.unreal_db.load("symbols.json")["internal_data"]
+        relation = "00000003:" + GET_NAME_POOL
+        accessor_line = line(GET_NAME_POOL) + \
+            " !refs :0000 " + GET_NAME_POOL + " %0007 " + relation
+        self.assertEqual(unreal_pat.local_data_names(accessor_line), [relation])
+        self.assertEqual(unreal_pat.global_lines([accessor_line], rows),
+                         [accessor_line])
+        found = unreal_pat.internal_coverage([accessor_line], internal_rows)
+        self.assertEqual(found["fname_name_pool"], {"GetNamePool"})
+
     def test_generate_globals_verifies_and_writes_manifest(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch) / "objects"
@@ -287,6 +318,26 @@ class UnrealPatTests(unittest.TestCase):
             self.assertEqual(manifest["covered_globals"], ["gengine"])
             self.assertEqual(manifest["covered_names"]["gengine"], [GENGINE])
             self.assertEqual(len(manifest["inputs"]), 1)
+
+    def test_generate_globals_keeps_local_accessor_references(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch) / "objects"
+            root.mkdir()
+            (root / "Core.obj").write_bytes(coff_object([(GET_NAME_POOL, 1)]))
+            output = Path(scratch) / "unreal-globals.pat"
+            relation = "00000003:" + GET_NAME_POOL
+            accessor_line = line(GET_NAME_POOL) + \
+                " !refs :0000 " + GET_NAME_POOL + " %0007 " + relation
+            fake = write_fake_neverd(Path(scratch), [accessor_line])
+            result = unreal_pat.generate_globals(root, fake, output, "x64", 65535, False)
+            self.assertEqual(result["lines"], 1)
+            self.assertEqual(result["covered"], 0)
+            self.assertEqual(result["covered_internal_accessors"], 1)
+            self.assertEqual(output.read_text(encoding="utf-8"), accessor_line + "\n")
+            manifest = json.loads((Path(scratch) / "unreal-globals.sources.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["local_data_anchors"], [GET_NAME_POOL])
+            self.assertEqual(manifest["covered_internal_data"],
+                             {"fname_name_pool": ["GetNamePool"]})
 
     def test_generate_requires_a_collision_settler(self):
         with tempfile.TemporaryDirectory() as scratch:
