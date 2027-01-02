@@ -5,30 +5,30 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 14263,
-  "sha256": "b82679427d3bfe1a20942dfb2cd861bc7c0f3863a1019682c04b5bc07169ace0",
+  "lines": 14238,
+  "sha256": "74664c2e4f530918a2dcc2da01c4693ac58db76d0ee6276131d3d0eeab965372",
   "sources": [
     {
       "archive_sha256": "4266740e1f0b13ca8d319d2bf821d9407e08cf53a11dc9f89a04a44866d55ebc",
-      "asset": "libcrypto_static_v142.lib",
+      "library_file": "libcrypto_static_v142.lib",
       "kind": "library",
       "library_version": "3.5.9"
     },
     {
       "archive_sha256": "2aee3e2fa3ce4feba76db95cd7744e89e399da2546ef538109fff1df5c2e7695",
-      "asset": "libcrypto_static_v143.lib",
+      "library_file": "libcrypto_static_v143.lib",
       "kind": "library",
       "library_version": "3.5.9"
     },
     {
       "archive_sha256": "c7df95d2b85732369fc0bc44a65c8ab187fb25b55a53d500267729affa9a848b",
-      "asset": "libssl_static_v142.lib",
+      "library_file": "libssl_static_v142.lib",
       "kind": "library",
       "library_version": "3.5.9"
     },
     {
       "archive_sha256": "5a91ae91ab33e3723bb7065a968a47f9201749e229693531d25d9baa7c9b2788",
-      "asset": "libssl_static_v143.lib",
+      "library_file": "libssl_static_v143.lib",
       "kind": "library",
       "library_version": "3.5.9"
     }
@@ -37,10 +37,10 @@
     "script": "scripts/filter_user_library_patterns.py",
     "engine_sha256": "c6d8d1bd8b9af9c1b6c232c9261dd81539612448576cf8377de794b15fc693c4",
     "min_stated_bytes": 48,
-    "kept": 14263,
+    "kept": 14238,
     "dropped": {
-      "c_runtime": 16,
-      "few_stated_bytes": 2608,
+      "c_runtime": 42,
+      "few_stated_bytes": 2607,
       "near_identical_sibling": 2891,
       "shared_in_other_version": 557
     }

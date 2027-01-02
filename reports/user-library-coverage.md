@@ -4,31 +4,33 @@ These packs were generated from library objects with `neverd sigmaker`, folded
 and settled against the existing signature directories, filtered, then read
 back with `neverd sigmaker --verify`. Existing packs, including
 `supplemental-bdsboost`, were kept. Each `<name>.sources.json` records the
-source archive hashes and the lines each filter rule removed.
+source archive hashes and the lines each filter rule removed. Each source
+names its archive in `library_file`, because `asset` is reserved for collected
+release assets that `scripts/collect_signature_updates.py` requires.
 
 ## Packs
 
 | Pack | Lines | Filtered out | Source |
 | --- | ---: | ---: | --- |
-| `pe/arm/64/openssl-msvc.pat` | 14263 | 6072 | OpenSSL 3.5.9 MSVC |
-| `pe/x86/32/boost-msvc.pat` | 3881 | 5206 | Boost 1.87.0 MSVC v143 |
+| `pe/arm/64/openssl-msvc.pat` | 14238 | 6097 | OpenSSL 3.5.9 MSVC |
+| `pe/x86/32/boost-msvc.pat` | 3879 | 5208 | Boost 1.87.0 MSVC v143 |
 | `pe/x86/32/libcurl-msvc.pat` | 1929 | 613 | curl 7.53.0 and 8.11.1 (Schannel) MSVC |
 | `pe/x86/32/lua-win.pat` | 2117 | 553 | Lua 5.4.8, 5.5.1 ClangCL; 5.0.3, 5.4.7 MSVC |
-| `pe/x86/32/mingw-libcurl.pat` | 1061 | 181 | curl 8.11.1 MinGW-w64 |
+| `pe/x86/32/mingw-libcurl.pat` | 1062 | 180 | curl 8.11.1 MinGW-w64 |
 | `pe/x86/32/mingw-lua.pat` | 592 | 85 | Lua 5.4.7 MinGW-w64 |
 | `pe/x86/32/mingw-lua50.pat` | 368 | 28 | Lua 5.0.3 MinGW-w64 |
-| `pe/x86/32/mingw-openssl.pat` | 5725 | 2189 | OpenSSL 3.0.16 MinGW-w64 |
-| `pe/x86/32/openssl-msvc.pat` | 20328 | 7492 | OpenSSL 1.1.0, 3.0.16, 3.5.9 MSVC |
+| `pe/x86/32/mingw-openssl.pat` | 5726 | 2188 | OpenSSL 3.0.16 MinGW-w64 |
+| `pe/x86/32/openssl-msvc.pat` | 20324 | 7496 | OpenSSL 1.1.0, 3.0.16, 3.5.9 MSVC |
 | `pe/x86/32/protobuf-msvc.pat` | 2498 | 4002 | protobuf 3.21.12 MSVC |
 | `pe/x86/64/boost-msvc.pat` | 3968 | 5218 | Boost 1.87.0 MSVC v143 |
 | `pe/x86/64/libcurl-msvc.pat` | 1990 | 466 | curl 7.53.0 and 8.11.1 (Schannel) MSVC |
 | `pe/x86/64/lua-win.pat` | 2213 | 415 | Lua 5.4.8, 5.5.1 ClangCL; 5.0.3, 5.4.7 MSVC |
-| `pe/x86/64/mingw-libcurl.pat` | 1028 | 197 | curl 8.11.1 MinGW-w64 |
+| `pe/x86/64/mingw-libcurl.pat` | 1029 | 196 | curl 8.11.1 MinGW-w64 |
 | `pe/x86/64/mingw-lua.pat` | 580 | 99 | Lua 5.4.7 MinGW-w64 |
 | `pe/x86/64/mingw-lua50.pat` | 358 | 38 | Lua 5.0.3 MinGW-w64 |
-| `pe/x86/64/mingw-openssl.pat` | 5819 | 2361 | OpenSSL 3.0.16 MinGW-w64 |
-| `pe/x86/64/openssl-msvc.pat` | 25743 | 8516 | OpenSSL 1.1.0, 3.0.16, 3.5.9 MSVC |
-| `pe/x86/64/protobuf-msvc.pat` | 5749 | 6909 | protobuf 6.33.4.2 MSVC |
+| `pe/x86/64/mingw-openssl.pat` | 5820 | 2360 | OpenSSL 3.0.16 MinGW-w64 |
+| `pe/x86/64/openssl-msvc.pat` | 25701 | 8558 | OpenSSL 1.1.0, 3.0.16, 3.5.9 MSVC |
+| `pe/x86/64/protobuf-msvc.pat` | 5692 | 6966 | protobuf 6.33.4.2 MSVC |
 
 The Mach-O packs are unchanged by this revision:
 
@@ -49,10 +51,11 @@ The first revision of these packs named unrelated CRT, STL and MFC routines.
 every PE pack:
 
 - exception funclets, hashed names and lambda bodies;
-- functions owned by `std`, and C runtime functions inlined from headers;
+- functions owned by `std`, and C/C++ runtime and Windows SDK functions
+  inlined from headers;
 - lines stating fewer than 48 bytes exactly (64 for Boost and protobuf);
 - routines that share identical bytes with another routine in any source
-  version of the same pack;
+  version of the same pack (aliases stated on one line are one routine);
 - routines up to 256 bytes that differ from another routine of the same length
   in at most four bytes, such as accessors that differ only by a field offset.
   A differing checksum span of up to 16 bytes counts as one difference.
@@ -84,7 +87,7 @@ timing sample.
 | Boost 1.86.0 | x86 | 2023 | 861 / 906 | 45% | 1 / 1 | 0 | 123 |
 | Lua 5.4.9 ClangCL | x64 | 719 | 42 / 516 | 72% | 0 / 0 | 0 | 0 |
 | Lua 5.4.9 ClangCL | x86 | 751 | 27 / 490 | 65% | 0 / 0 | 0 | 0 |
-| OpenSSL 3.5.5 | x64 | 10255 | 720 / 1311 | 13% | 4 / 6 | 2 | 5 |
+| OpenSSL 3.5.5 | x64 | 10255 | 720 / 1309 | 13% | 4 / 6 | 2 | 5 |
 | OpenSSL 3.5.5 | x86 | 10337 | 678 / 2843 | 28% | 14 / 7 | 3 | 45 |
 | curl 8.11.0 | x64 | 2030 | 708 / 1527 | 75% | 2 / 2 | 1 | 2 |
 | curl 8.11.0 | x86 | 2298 | 666 / 1456 | 63% | 1 / 2 | 1 | 19 |
@@ -121,8 +124,8 @@ less than on x86.
 | curl 7.53.0 + OpenSSL 1.1.0 | x86 | 6203 | 706 / 3436 | 55% | 12 / 1 | 0 | 35 |
 | Lua 5.5.1 ClangCL | x64 | 759 | 42 / 571 | 75% | 0 / 0 | 0 | 0 |
 | Lua 5.5.1 ClangCL | x86 | 791 | 27 / 539 | 68% | 0 / 0 | 0 | 0 |
-| OpenSSL 3.5.9 | arm64 | 9603 | 518 / 5042 | 53% | 14 / 13 | 0 | 19 |
-| OpenSSL 3.5.9 | x64 | 10233 | 722 / 5522 | 54% | 29 / 6 | 0 | 6 |
+| OpenSSL 3.5.9 | arm64 | 9603 | 518 / 5035 | 52% | 14 / 13 | 0 | 19 |
+| OpenSSL 3.5.9 | x64 | 10233 | 722 / 5514 | 54% | 29 / 6 | 0 | 6 |
 | OpenSSL 3.5.9 | x86 | 10361 | 678 / 5074 | 49% | 14 / 3 | 0 | 36 |
 | protobuf 6.33.4.2 | x64 | 217 | 60 / 116 | 53% | 0 / 0 | 0 | 1 |
 | curl 8.11.1 | x64 | 2032 | 708 / 1538 | 76% | 2 / 1 | 0 | 2 |
@@ -165,14 +168,14 @@ these packs fell from 101 in the previous revision to 0.
 
 ### MinGW and Mach-O
 
-GNU maps list public symbols only. Candidates at unmapped addresses are a
-subset of those checked earlier against the source archives. These are
+GNU maps list public symbols only. Candidates at unmapped addresses were
+checked earlier against the source archives. These are
 same-library compatibility tests; the Mach-O rows are from the first revision.
 
 | Probe | Map/nm addresses | Correct candidates | Wrong candidates | Disputed |
 | --- | ---: | ---: | ---: | ---: |
-| mingw-curl-x64 | 1061 | 587 | 0 | 0 |
-| mingw-curl-x86 | 957 | 572 | 5 | 0 |
+| mingw-curl-x64 | 1061 | 588 | 0 | 0 |
+| mingw-curl-x86 | 957 | 573 | 5 | 0 |
 | mingw-hello-x64 | 81 | 0 | 0 | 0 |
 | mingw-hello-x86 | 70 | 0 | 0 | 0 |
 | mingw-lua-x64 | 543 | 283 | 0 | 0 |
@@ -193,6 +196,7 @@ The five wrong names on the MinGW curl x86 probe come from the existing
 Median of five alternating runs per side after one warmup, in separate
 processes with a warm signature cache on a shared macOS arm64 host. Loaded
 pattern bytes: x86 496 to 541 MB, x64 470 to 525 MB, arm64 247 to 260 MB.
+These samples were taken before a filter correction that changed 134 lines.
 
 | Probe | Wall s before / after | CPU s before / after | Peak RSS MiB before / after |
 | --- | ---: | ---: | ---: |

@@ -5,18 +5,18 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 5819,
-  "sha256": "72d8476b15fb9e04904719a8de3364eff8c4981ee6309a5baf9a8da8bfc2c002",
+  "lines": 5820,
+  "sha256": "30db2cc4d56c98d000dd3a836961aa7386b3831e73ba18153839465d16b20987",
   "sources": [
     {
       "archive_sha256": "988884386f47a370ccf67d0c68d688cfda93046d776aed65bef89b924bfa1bbc",
-      "asset": "libcrypto.a",
+      "library_file": "libcrypto.a",
       "kind": "library",
       "library_version": "3.0.16"
     },
     {
       "archive_sha256": "e7220be30c6a55ce56c7a84465fb3bd90427dfd46c0dea88d31e4ea2d55a6af9",
-      "asset": "libssl.a",
+      "library_file": "libssl.a",
       "kind": "library",
       "library_version": "3.0.16"
     }
@@ -26,11 +26,11 @@
     "script": "scripts/filter_user_library_patterns.py",
     "engine_sha256": "c6d8d1bd8b9af9c1b6c232c9261dd81539612448576cf8377de794b15fc693c4",
     "min_stated_bytes": 48,
-    "kept": 5819,
+    "kept": 5820,
     "dropped": {
       "few_stated_bytes": 1451,
       "near_identical_sibling": 735,
-      "shared_in_other_version": 175
+      "shared_in_other_version": 174
     }
   }
 }

@@ -10,7 +10,7 @@
   "sources": [
     {
       "archive_sha256": "0ff76bdd929f6d9ada62fee4def6e62a58b9162120fb4fe3d12de417f35d65d1",
-      "asset": "srcprotobuf.lib",
+      "library_file": "srcprotobuf.lib",
       "kind": "library",
       "library_version": "3.21.12",
       "toolchain": "MSVC v143",
@@ -25,13 +25,13 @@
     "min_stated_bytes": 64,
     "kept": 2498,
     "dropped": {
-      "c_runtime": 2,
+      "c_runtime": 11,
       "exception_funclet": 291,
-      "few_stated_bytes": 1494,
+      "few_stated_bytes": 1483,
       "near_identical_sibling": 242,
       "opaque_name": 61,
       "shared_in_other_version": 357,
-      "standard_library": 1555
+      "standard_library": 1557
     }
   }
 }

@@ -10,13 +10,13 @@
   "sources": [
     {
       "archive_sha256": "6b3c160a6905e069353839cea371d52890ce08da37d1cbbca83e970e12bd1f59",
-      "asset": "libcurl.lib",
+      "library_file": "libcurl.lib",
       "kind": "library",
       "library_version": "7.53.0"
     },
     {
       "archive_sha256": "c9365a6ee2361915a06ed7cf8d475f714bd7825721a757a3723bfcde5be33f07",
-      "asset": "srccurl.lib",
+      "library_file": "srccurl.lib",
       "kind": "library",
       "library_version": "8.11.1",
       "toolchain": "MSVC v143",

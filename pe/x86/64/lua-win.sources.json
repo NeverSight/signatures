@@ -10,21 +10,21 @@
   "sources": [
     {
       "archive_sha256": "f098794ac63ccb1dbc3a187ba59d1b04f139ca6f60613fcc67661a88f9505c22",
-      "asset": "lua_static.lib",
+      "library_file": "lua_static.lib",
       "kind": "library",
       "library_version": "5.4.8",
       "toolchain": "ClangCL"
     },
     {
       "archive_sha256": "a9a082e8e1bababd6891e20ebe5d408308d512c7ce0b132042352949d9331ee1",
-      "asset": "lua_static.lib",
+      "library_file": "lua_static.lib",
       "kind": "library",
       "library_version": "5.5.1",
       "toolchain": "ClangCL"
     },
     {
       "archive_sha256": "35cc009ec2289f45eaf0f492499eaf98a6ea34f5f30ca6f1fdb166f2ce82cad1",
-      "asset": "srclua50.lib",
+      "library_file": "srclua50.lib",
       "kind": "library",
       "library_version": "5.0.3",
       "toolchain": "MSVC v143",
@@ -34,7 +34,7 @@
     },
     {
       "archive_sha256": "6858ca3d8c15bf7dda5c7b9ad72af48b93979330970aade7c6aa3a220c3e42a5",
-      "asset": "srclua54.lib",
+      "library_file": "srclua54.lib",
       "kind": "library",
       "library_version": "5.4.7",
       "toolchain": "MSVC v143",
