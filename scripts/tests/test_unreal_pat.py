@@ -234,6 +234,16 @@ class UnrealPatTests(unittest.TestCase):
             self.assertEqual(row["occurrences"][0]["names"], [GET_BLOCKS])
             self.assertEqual(unreal_pat.internal_anchor_names(result), [GET_BLOCKS])
 
+    def test_scan_rejects_undefined_name_pool_anchor_references(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "Reference.obj").write_bytes(coff_object([(GET_BLOCKS, 0)]))
+            result = unreal_pat.scan(root)
+            rows = {row["name"]: row for row in result["internal_accessors"]}
+            self.assertEqual(rows["FNameDebugVisualizer::GetBlocks"]["status"], "missing")
+            self.assertEqual(result["global_inputs"], [])
+            self.assertEqual(unreal_pat.internal_anchor_names(result), [])
+
     def test_scan_finds_cataloged_macho_definitions(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)

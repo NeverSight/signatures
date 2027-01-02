@@ -143,7 +143,7 @@ def scan(root):
                 global_found.setdefault(global_rows[index]["id"], []).append(spelling)
         accessor_found = {}
         for index, accessor in enumerate(accessors_seen):
-            found = sorted(name for name in all_names
+            found = sorted(name for name in names
                            if accessor_match(name, accessor))
             if found:
                 accessor_found[index] = found
