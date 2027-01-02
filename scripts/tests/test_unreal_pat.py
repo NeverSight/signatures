@@ -371,12 +371,14 @@ class UnrealPatTests(unittest.TestCase):
             output = Path(scratch) / "unreal-module.pat"
             lines = [line(PROJECT), line("?Unrelated@@YAXXZ", body="48895C2408")]
             fake = write_fake_neverd(Path(scratch), lines)
-            result = unreal_pat.generate_module(root, fake, output, "x64", 65535)
+            result = unreal_pat.generate_module(root, fake, output, "x64", 0, compact=True)
             self.assertEqual(result["inputs"], 2)
             self.assertEqual(result["lines"], 2)
             self.assertEqual(output.read_text(encoding="utf-8"), "\n".join(lines) + "\n")
             manifest = json.loads((Path(scratch) / "unreal-module.sources.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["kind"], "unreal_module_pat_sources")
+            self.assertEqual(manifest["compact"], True)
+            self.assertEqual(manifest["tail"], 0)
             self.assertEqual(manifest["candidate_files"], 2)
             self.assertEqual(manifest["generated_lines"], 2)
             self.assertEqual(manifest["output_lines"], 2)

@@ -113,8 +113,11 @@ or `.a` below the selected single-configuration intermediate directory to
 intended for engine-module signature packs such as the preserved Core,
 CoreUObject, Engine and UMG unity objects. The output can be large and should
 be split with the repository's `<name>.partN.pat` convention when it exceeds
-GitHub's recommended file-size limit. Its source manifest records every input
-object hash so the pack remains tied to one authorized build.
+GitHub's recommended file-size limit. Use `--compact` with `--tail 0` for
+broad multi-version coverage when reference annotations would make the pack
+too large; curated API and global packs retain their stronger reference
+evidence. Its source manifest records every input object hash so the pack
+remains tied to one authorized build.
 
 `generate-globals` uses COFF objects whose symbol tables define or reference
 the catalogued globals `GEngine`, `GWorld`, `GUObjectArray` and

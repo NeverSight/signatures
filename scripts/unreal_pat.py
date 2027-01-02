@@ -275,7 +275,7 @@ def global_coverage(lines, symbols):
 
 
 def run_sigmaker(sigmaker, inputs, machine, tail, output, data_references=False,
-                 local_data_anchors=()):
+                 local_data_anchors=(), references=True):
     command = [str(sigmaker), "sigmaker", *map(str, inputs),
                "-o", str(output), "--machine", machine,
                "--tail", str(tail)]
@@ -283,7 +283,7 @@ def run_sigmaker(sigmaker, inputs, machine, tail, output, data_references=False,
         command += ["--contextual", "--data-references"]
         for anchor in local_data_anchors:
             command += ["--local-data-anchor", anchor]
-    else:
+    elif references:
         command.append("--references")
     result = subprocess.run(command, capture_output=True, text=True)
     if result.returncode:
@@ -390,7 +390,8 @@ def generate(root, sigmaker, output, machine, tail, catalog_only, require_all,
             "missing_symbols": missing}
 
 
-def generate_module(root, sigmaker, output, machine, tail, neverd_source=None):
+def generate_module(root, sigmaker, output, machine, tail, neverd_source=None,
+                  compact=False):
     root = root.resolve()
     sigmaker = sigmaker.resolve()
     output = output.resolve()
@@ -402,7 +403,8 @@ def generate_module(root, sigmaker, output, machine, tail, neverd_source=None):
     if not inputs:
         raise ValueError("no object files or machine-code archives below the selected directory")
     builder, builder_script = load_settler(sigmaker, neverd_source)
-    summary = run_sigmaker(sigmaker, inputs, machine, tail, output)
+    summary = run_sigmaker(sigmaker, inputs, machine, tail, output,
+                           references=not compact)
     summary = summary.replace(str(output), output.name)
     generated_lines = [line.rstrip("\n")
                        for line in output.read_text(encoding="utf-8").splitlines()
@@ -413,7 +415,7 @@ def generate_module(root, sigmaker, output, machine, tail, neverd_source=None):
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
     verify(sigmaker, output)
     record = {"format_version": 1, "kind": "unreal_module_pat_sources",
-              "machine": machine, "tail": tail,
+              "machine": machine, "tail": tail, "compact": compact,
               "sigmaker_sha256": sha256(sigmaker),
               "collision_settler": "neverd/scripts/signatures/build_msvc_signatures.py",
               "collision_settler_sha256": sha256(builder_script),
@@ -514,6 +516,8 @@ def main():
     module_gen.add_argument("--output", type=Path, required=True)
     module_gen.add_argument("--machine", default="x64")
     module_gen.add_argument("--tail", type=int, default=FULL_COVERAGE_TAIL)
+    module_gen.add_argument("--compact", action="store_true",
+                            help="omit reference annotations for a smaller broad-coverage pack")
     module_gen.add_argument("--neverd-source", type=Path,
                             help="NeverD source checkout containing scripts/signatures/build_msvc_signatures.py")
     globals_gen = modes.add_parser("generate-globals",
@@ -537,7 +541,8 @@ def main():
                           args.neverd_source)
     elif args.mode == "generate-module":
         result = generate_module(args.root, args.sigmaker, args.output,
-                                 args.machine, args.tail, args.neverd_source)
+                                 args.machine, args.tail, args.neverd_source,
+                                 args.compact)
     else:
         result = generate_globals(args.root, args.sigmaker, args.output,
                                   args.machine, args.tail, args.require_all,
