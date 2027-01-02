@@ -766,5 +766,23 @@
       "size": 16861938,
       "sha256": "104917038b954f9cd68b5bf8cdb399042e84eb03d368a72d2f6a4d9ac98fb0a4"
     }
+  ],
+  "output_sha256": "d055843327fbb8a1f7984ab3f895dc6c8934d48c88645f8c593073ecf24eb47b",
+  "split_parts": [
+    {
+      "path": "unreal-ue5.9-module.pat",
+      "size": 52427312,
+      "sha256": "973193f62cb25fd531e955d6d679a8d6f63705c86ec66c60c241c41bd08f9a46"
+    },
+    {
+      "path": "unreal-ue5.9-module.part2.pat",
+      "size": 52413832,
+      "sha256": "708df6acf6ec069cadf7d1e935f420fc2f90efb390d16972ba1f94d38b152156"
+    },
+    {
+      "path": "unreal-ue5.9-module.part3.pat",
+      "size": 38374422,
+      "sha256": "17a361537d9c0a62da6ba74d2c67983554f363ad77bce16ebae1f6b7e6674dab"
+    }
   ]
 }
