@@ -194,6 +194,12 @@ def scan_global_inputs(result, root):
     return [root / row["path"] for row in result.get("global_inputs", [])]
 
 
+def module_input_records(files, root):
+    return [{"path": path.relative_to(root).as_posix(),
+             "size": path.stat().st_size, "sha256": sha256(path)}
+            for path in files]
+
+
 def public_names(line):
     fields = line.split()
     return [fields[index + 1] for index, field in enumerate(fields[:-1])
@@ -384,6 +390,44 @@ def generate(root, sigmaker, output, machine, tail, catalog_only, require_all,
             "missing_symbols": missing}
 
 
+def generate_module(root, sigmaker, output, machine, tail, neverd_source=None):
+    root = root.resolve()
+    sigmaker = sigmaker.resolve()
+    output = output.resolve()
+    if not sigmaker.is_file():
+        raise ValueError(f"not a neverd executable: {sigmaker}")
+    if not output.parent.is_dir():
+        raise ValueError(f"output directory does not exist: {output.parent}")
+    inputs = input_files(root)
+    if not inputs:
+        raise ValueError("no object files or machine-code archives below the selected directory")
+    builder, builder_script = load_settler(sigmaker, neverd_source)
+    summary = run_sigmaker(sigmaker, inputs, machine, tail, output)
+    summary = summary.replace(str(output), output.name)
+    generated_lines = [line.rstrip("\n")
+                       for line in output.read_text(encoding="utf-8").splitlines()
+                       if line.strip()]
+    lines, settlement = settle_lines(generated_lines, builder)
+    if not lines:
+        raise ValueError("sigmaker wrote no collision-safe lines for the Unreal module objects")
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    verify(sigmaker, output)
+    record = {"format_version": 1, "kind": "unreal_module_pat_sources",
+              "machine": machine, "tail": tail,
+              "sigmaker_sha256": sha256(sigmaker),
+              "collision_settler": "neverd/scripts/signatures/build_msvc_signatures.py",
+              "collision_settler_sha256": sha256(builder_script),
+              "sigmaker_summary": summary, "generated_lines": len(generated_lines),
+              "settlement": settlement, "output_lines": len(lines),
+              "candidate_files": len(inputs),
+              "inputs": module_input_records(inputs, root)}
+    manifest = output.with_suffix(".sources.json")
+    manifest.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    return {"status": "generated", "output": str(output),
+            "manifest": str(manifest), "inputs": len(inputs),
+            "lines": len(lines)}
+
+
 def generate_globals(root, sigmaker, output, machine, tail, require_all,
                      neverd_source=None):
     root = root.resolve()
@@ -462,6 +506,16 @@ def main():
                      help="fail unless every cataloged API has at least one emitted public name")
     gen.add_argument("--neverd-source", type=Path,
                      help="NeverD source checkout containing scripts/signatures/build_msvc_signatures.py")
+    module_gen = modes.add_parser("generate-module",
+                                  help="build and verify signatures for every preserved module object")
+    module_gen.add_argument("root", type=Path)
+    module_gen.add_argument("--sigmaker", type=Path, required=True,
+                            help="trusted neverd executable; its sigmaker subcommand is used")
+    module_gen.add_argument("--output", type=Path, required=True)
+    module_gen.add_argument("--machine", default="x64")
+    module_gen.add_argument("--tail", type=int, default=FULL_COVERAGE_TAIL)
+    module_gen.add_argument("--neverd-source", type=Path,
+                            help="NeverD source checkout containing scripts/signatures/build_msvc_signatures.py")
     globals_gen = modes.add_parser("generate-globals",
                                    help="build and verify global data-reference signatures")
     globals_gen.add_argument("root", type=Path)
@@ -481,6 +535,9 @@ def main():
         result = generate(args.root, args.sigmaker, args.output, args.machine,
                           args.tail, args.catalog_only, args.require_all,
                           args.neverd_source)
+    elif args.mode == "generate-module":
+        result = generate_module(args.root, args.sigmaker, args.output,
+                                 args.machine, args.tail, args.neverd_source)
     else:
         result = generate_globals(args.root, args.sigmaker, args.output,
                                   args.machine, args.tail, args.require_all,
