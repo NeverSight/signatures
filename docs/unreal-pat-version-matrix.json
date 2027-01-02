@@ -1,0 +1,362 @@
+{
+  "format_version": 1,
+  "scope": "Unreal Engine minor-series PAT coverage plan; hotfix-level coverage requires separately identified official commits",
+  "generated_from": [
+    "engines/unreal/public-api-history.json",
+    "UnrealEngine release first-parent metadata"
+  ],
+  "series": [
+    {
+      "series": "UE3/UDK",
+      "representative_revision": null,
+      "evidence": "blocked",
+      "win64": "blocked",
+      "linux": "not_applicable",
+      "macos": "not_applicable",
+      "note": "No official public native engine object files or authorized UE3 source snapshot are currently available in the project evidence set. Do not use leaked source; requires user-supplied licensed objects/source or another lawful Epic artifact."
+    },
+    {
+      "series": "4.0",
+      "representative_revision": "324683ce78dc07f6bcea067e13fa1200dbf90ed0",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.1",
+      "representative_revision": "db494a6e69484ea95f54fd6c848161efb6391740",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.2",
+      "representative_revision": "5fe2e51a0cf5701dc3532a1ce9e070ac131f1ebe",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.3",
+      "representative_revision": "7af3bfb548fc87e61768e9b8114dcc21a1e476c0",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.4",
+      "representative_revision": "888a4272e81b47352571ec50866fececbc5f1042",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.5",
+      "representative_revision": "1ae0e639f3ef7a7e8f087015760d79c0be3ab1ec",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.6",
+      "representative_revision": "fdd4cb94618ed56e482080c4ffa74e561e3b5200",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.7",
+      "representative_revision": "da002f4e457a48539713c80bf4f859786d4da7b3",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.8",
+      "representative_revision": "2612798e97bde6d882d3e0776953cd6c83684854",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.9",
+      "representative_revision": "216978a1dd72a6e7f7020a441672988e9e74e448",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.10",
+      "representative_revision": "8b697724902dd66ffa2db1404e5f5fd3f6839e69",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.11",
+      "representative_revision": "c8656515de19e1198dda7158fb68e769dab9ca7e",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.12",
+      "representative_revision": "53d8f25128e362232650650f2e6121f5c49a3280",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.13",
+      "representative_revision": "256f168eb505f80e9216142a13bdfbcf95bc8cbb",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.14",
+      "representative_revision": "f2fed4a8ada804a1c4be0c8ac12ba799ef3a9552",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.15",
+      "representative_revision": "c58af60601b2c626adee503c8118741b563e821d",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.16",
+      "representative_revision": "723f393d216347f74451910b836d9a4152b01e7d",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.17",
+      "representative_revision": "96bd71478cba6500da916aef40d392a04b24302f",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.18",
+      "representative_revision": "8c89f930c37716002eacc0435f829fcaefce21e1",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.19",
+      "representative_revision": "348a1e2390366974bc0ab6d5ef09422646a23487",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.20",
+      "representative_revision": "72fa97d5328411cbdd63b72c97e0ca5429829ca8",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.21",
+      "representative_revision": "22a10992c61b633deaa433dda83fe403cba8dfcd",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.22",
+      "representative_revision": "a5f288fe4c49da79e5c27d82f9c7c5e3fe8f74fb",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.23",
+      "representative_revision": "103b8763251c9857db179a94a2ed77b84acc9538",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.24",
+      "representative_revision": "587ed366e56b45c8ace409480eab1757439c2ed7",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.25",
+      "representative_revision": "dc48a4c5e4de613d8071c40ce296e5e32c52c40e",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.26",
+      "representative_revision": "e42614a551ed71459e0ed0513016c8d2feef6e19",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "4.27",
+      "representative_revision": null,
+      "evidence": "blocked",
+      "win64": "blocked",
+      "linux": "blocked",
+      "macos": "blocked",
+      "note": "No official source commit for the 4.27 series is currently identified in the public release history or project metadata. The release branch does not appear to carry a Version.h bump commit for 4.27."
+    },
+    {
+      "series": "5.0",
+      "representative_revision": "5cfab73af8596b4d81ff23859bf51b019ba94946",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "5.1",
+      "representative_revision": "5d1835bde5ed7d0592e6fd7ec292241b5d76f025",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "5.2",
+      "representative_revision": "e72fc72d39aa1ce21b517471e3c773c6c9b46cec",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "5.3",
+      "representative_revision": "17cde5f3e0664605e02ba23eaa44a9adaf4c8fa8",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "5.4",
+      "representative_revision": "e5655910115c4ae5d3467112b9ec5247cb4aead0",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "5.5",
+      "representative_revision": "a1b9077dc55da607a181c09d964336f6ee50df0f",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "5.6",
+      "representative_revision": "59d0dcfe52c52a1d7e4e021b5a76a581483448f5",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "5.7",
+      "representative_revision": "e154ab4d03aeed7a436a66a0f2b6bdc6a5c65d6f",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "5.8",
+      "representative_revision": "b126aaf8f72cd6d561fc70c5d4a05caa72b1572b",
+      "evidence": "source_snapshot",
+      "win64": "pending_toolchain_probe",
+      "linux": "pending_toolchain_probe",
+      "macos": "pending_toolchain_probe",
+      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+    },
+    {
+      "series": "5.9",
+      "representative_revision": "57158df66100894d30bfab1ef1050c8ca62b4707",
+      "evidence": "source_release",
+      "win64": "in_progress",
+      "linux": "pending",
+      "macos_arm64": "pending",
+      "macos_x64": "pending",
+      "note": "Exact official release-head commit already used for curated API/global PATs; broad module pipeline is active."
+    }
+  ]
+}
