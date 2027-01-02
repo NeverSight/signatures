@@ -1,362 +1,401 @@
 {
-  "format_version": 1,
-  "scope": "Unreal Engine minor-series PAT coverage plan; hotfix-level coverage requires separately identified official commits",
+  "format_version": 2,
+  "scope": "Unreal Engine final-patch minor-series PAT coverage matrix. Win64 UE5.0-5.9 exact-release module/API/global artifacts are generated and merged; per-series Linux/macOS coverage is separate.",
   "generated_from": [
-    "engines/unreal/public-api-history.json",
-    "UnrealEngine release first-parent metadata"
+    "EpicGames/UnrealEngine official release tags",
+    "official updated Commit.gitdeps.xml manifests where available",
+    "verified NeverD sigmaker artifacts"
   ],
   "series": [
     {
       "series": "UE3/UDK",
+      "tag": null,
       "representative_revision": null,
       "evidence": "blocked",
       "win64": "blocked",
       "linux": "not_applicable",
       "macos": "not_applicable",
-      "note": "No official public native engine object files or authorized UE3 source snapshot are currently available in the project evidence set. Do not use leaked source; requires user-supplied licensed objects/source or another lawful Epic artifact."
+      "note": "No lawful official native engine object files or authorized UE3/UDK source snapshot have been identified. Do not use leaked source; requires user-supplied licensed objects/source or another lawful Epic artifact."
     },
     {
       "series": "4.0",
-      "representative_revision": "324683ce78dc07f6bcea067e13fa1200dbf90ed0",
-      "evidence": "source_snapshot",
+      "tag": "4.0.2-release",
+      "representative_revision": "488f3e727e5c02bbca9ba351ad26c39c5a5f150a",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.1",
-      "representative_revision": "db494a6e69484ea95f54fd6c848161efb6391740",
-      "evidence": "source_snapshot",
+      "tag": "4.1.1-release",
+      "representative_revision": "e0b4b20ae3e94b36f8b37d2fc5a7bb7c43ca2ff6",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.2",
-      "representative_revision": "5fe2e51a0cf5701dc3532a1ce9e070ac131f1ebe",
-      "evidence": "source_snapshot",
+      "tag": "4.2.1-release",
+      "representative_revision": "a2a5e2711ea27d0ecaaca2527f39243c8aba6115",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.3",
-      "representative_revision": "7af3bfb548fc87e61768e9b8114dcc21a1e476c0",
-      "evidence": "source_snapshot",
+      "tag": "4.3.1-release",
+      "representative_revision": "98a5131cc7c8cb4c10e9d9cbb14b2d04b9c76c27",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.4",
-      "representative_revision": "888a4272e81b47352571ec50866fececbc5f1042",
-      "evidence": "source_snapshot",
+      "tag": "4.4.3-release",
+      "representative_revision": "0a12a71bad53db4947370c278f372cb4b407ed55",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.5",
-      "representative_revision": "1ae0e639f3ef7a7e8f087015760d79c0be3ab1ec",
-      "evidence": "source_snapshot",
+      "tag": "4.5.1-release",
+      "representative_revision": "890cefeee330dec714271af1cd07969f0a60848e",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.6",
-      "representative_revision": "fdd4cb94618ed56e482080c4ffa74e561e3b5200",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "4.6.1-release",
+      "representative_revision": "a56889f061d0d897f4bc3f1736afb27a0bf10358",
+      "evidence": "official_release",
+      "win64": "toolchain_probe_running",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is running. Modern MSVC output is not guaranteed byte-identical to era-correct compiler output."
     },
     {
       "series": "4.7",
-      "representative_revision": "da002f4e457a48539713c80bf4f859786d4da7b3",
-      "evidence": "source_snapshot",
+      "tag": "4.7.6-release",
+      "representative_revision": "e607ba4d978c08a26e8e8e629dec0884bb161770",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.8",
-      "representative_revision": "2612798e97bde6d882d3e0776953cd6c83684854",
-      "evidence": "source_snapshot",
+      "tag": "4.8.3-release",
+      "representative_revision": "d049f041989d62f6d6d4840d58e084a52f0558a9",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.9",
-      "representative_revision": "216978a1dd72a6e7f7020a441672988e9e74e448",
-      "evidence": "source_snapshot",
+      "tag": "4.9.2-release",
+      "representative_revision": "a27ad66f0a075f3b74ef8f68a4b2b0da4882425e",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.10",
-      "representative_revision": "8b697724902dd66ffa2db1404e5f5fd3f6839e69",
-      "evidence": "source_snapshot",
+      "tag": "4.10.4-release",
+      "representative_revision": "82c6eea538307a7e5059086b9340a8f785e787d0",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.11",
-      "representative_revision": "c8656515de19e1198dda7158fb68e769dab9ca7e",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "4.11.2-release",
+      "representative_revision": "c07c63dcdedb7e8ced9a81dfb864505d5db5afa3",
+      "evidence": "official_release",
+      "win64": "toolchain_probe_running",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is running. Modern MSVC output is not guaranteed byte-identical to era-correct compiler output."
     },
     {
       "series": "4.12",
-      "representative_revision": "53d8f25128e362232650650f2e6121f5c49a3280",
-      "evidence": "source_snapshot",
+      "tag": "4.12.5-release",
+      "representative_revision": "a208e88e79be953f00b034ed4554276d5df70e95",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.13",
-      "representative_revision": "256f168eb505f80e9216142a13bdfbcf95bc8cbb",
-      "evidence": "source_snapshot",
+      "tag": "4.13.2-release",
+      "representative_revision": "b0ab09624e14c9dcf58bb6c63ae4d880361403e7",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.14",
-      "representative_revision": "f2fed4a8ada804a1c4be0c8ac12ba799ef3a9552",
-      "evidence": "source_snapshot",
+      "tag": "4.14.3-release",
+      "representative_revision": "0f251f67cbcda3832e640de58582e0ee915969cd",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.15",
-      "representative_revision": "c58af60601b2c626adee503c8118741b563e821d",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "4.15.3-release",
+      "representative_revision": "1af04ab337a53d1c734bca4698f3a7b39fdc303f",
+      "evidence": "official_release",
+      "win64": "toolchain_probe_running",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is running. Modern MSVC output is not guaranteed byte-identical to era-correct compiler output."
     },
     {
       "series": "4.16",
-      "representative_revision": "723f393d216347f74451910b836d9a4152b01e7d",
-      "evidence": "source_snapshot",
+      "tag": "4.16.3-release",
+      "representative_revision": "534456f5a4f2898aeb8059118ee1c1a9fbe691eb",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.17",
-      "representative_revision": "96bd71478cba6500da916aef40d392a04b24302f",
-      "evidence": "source_snapshot",
+      "tag": "4.17.2-release",
+      "representative_revision": "8c46d0805b8efa845cc693b76030b7cab2796c0a",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.18",
-      "representative_revision": "8c89f930c37716002eacc0435f829fcaefce21e1",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "4.18.3-release",
+      "representative_revision": "0a14a8d537a31ecc77488ced41dbaa0166612ef8",
+      "evidence": "official_release",
+      "win64": "toolchain_probe_running",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is running. Modern MSVC output is not guaranteed byte-identical to era-correct compiler output."
     },
     {
       "series": "4.19",
-      "representative_revision": "348a1e2390366974bc0ab6d5ef09422646a23487",
-      "evidence": "source_snapshot",
+      "tag": "4.19.2-release",
+      "representative_revision": "b243bb66ce6eef74caac71282b566f1b39661e87",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.20",
-      "representative_revision": "72fa97d5328411cbdd63b72c97e0ca5429829ca8",
-      "evidence": "source_snapshot",
+      "tag": "4.20.3-release",
+      "representative_revision": "5e997dc7b5a4efb7f1be22fa8c4875c9c0034394",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.21",
-      "representative_revision": "22a10992c61b633deaa433dda83fe403cba8dfcd",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "4.21.2-release",
+      "representative_revision": "811c1ce579564fa92ecc22d9b70cbe9c8a8e4b9a",
+      "evidence": "official_release",
+      "win64": "toolchain_probe_running",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is running. Modern MSVC output is not guaranteed byte-identical to era-correct compiler output."
     },
     {
       "series": "4.22",
-      "representative_revision": "a5f288fe4c49da79e5c27d82f9c7c5e3fe8f74fb",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "4.22.3-release",
+      "representative_revision": "375ba9730e72bf85b383c07a5e4a7ba98774bcb9",
+      "evidence": "official_release",
+      "win64": "toolchain_probe_running",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is running. Modern MSVC output is not guaranteed byte-identical to era-correct compiler output."
     },
     {
       "series": "4.23",
-      "representative_revision": "103b8763251c9857db179a94a2ed77b84acc9538",
-      "evidence": "source_snapshot",
+      "tag": "4.23.1-release",
+      "representative_revision": "5677c544747daa1efc3b5ede31642176644518a6",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.24",
-      "representative_revision": "587ed366e56b45c8ace409480eab1757439c2ed7",
-      "evidence": "source_snapshot",
+      "tag": "4.24.3-release",
+      "representative_revision": "feeb3c7469e8e881cd4fb67dbcd830d6f94e5e8b",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.25",
-      "representative_revision": "dc48a4c5e4de613d8071c40ce296e5e32c52c40e",
-      "evidence": "source_snapshot",
+      "tag": "4.25.4-release",
+      "representative_revision": "2671f219561dbcebf9777275e5ff62c7f84668a8",
+      "evidence": "official_release",
       "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is pending validation from the pilot series."
     },
     {
       "series": "4.26",
-      "representative_revision": "e42614a551ed71459e0ed0513016c8d2feef6e19",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "4.26.2-release",
+      "representative_revision": "c3caf7b6bf12ae4c8e09b606f10a09776b4d1f38",
+      "evidence": "official_release",
+      "win64": "toolchain_probe_running",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch release is pinned; hosted Windows toolchain probe is running. Modern MSVC output is not guaranteed byte-identical to era-correct compiler output."
     },
     {
       "series": "4.27",
-      "representative_revision": null,
-      "evidence": "blocked",
-      "win64": "blocked",
-      "linux": "blocked",
-      "macos": "blocked",
-      "note": "No official source commit for the 4.27 series is currently identified in the public release history or project metadata. The release branch does not appear to carry a Version.h bump commit for 4.27."
+      "tag": "4.27.2-release",
+      "representative_revision": "d94b38ae3446da52224bedd2568c078f828b4039",
+      "evidence": "official_release",
+      "win64": "win64_exact_generated",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated and verified; not yet merged into a cross-version pack."
     },
     {
       "series": "5.0",
-      "representative_revision": "5cfab73af8596b4d81ff23859bf51b019ba94946",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "5.0.3-release",
+      "representative_revision": "d9d435c9c280b99a6c679b517adedd3f4b02cfd7",
+      "evidence": "official_release",
+      "win64": "win64_exact_merged",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated, verified, and merged into unreal-ue5-exact packs. Linux/macOS generation for this series has not started."
     },
     {
       "series": "5.1",
-      "representative_revision": "5d1835bde5ed7d0592e6fd7ec292241b5d76f025",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "5.1.1-release",
+      "representative_revision": "5ca9da84c694c6eee288c30a547fcaa1a40aed9b",
+      "evidence": "official_release",
+      "win64": "win64_exact_merged",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated, verified, and merged into unreal-ue5-exact packs. Linux/macOS generation for this series has not started."
     },
     {
       "series": "5.2",
-      "representative_revision": "e72fc72d39aa1ce21b517471e3c773c6c9b46cec",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "5.2.1-release",
+      "representative_revision": "463443057fb97f1af0d2951705324ce8818d2a55",
+      "evidence": "official_release",
+      "win64": "win64_exact_merged",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated, verified, and merged into unreal-ue5-exact packs. Linux/macOS generation for this series has not started."
     },
     {
       "series": "5.3",
-      "representative_revision": "17cde5f3e0664605e02ba23eaa44a9adaf4c8fa8",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "5.3.2-release",
+      "representative_revision": "072300df18a94f18077ca20a14224b5d99fee872",
+      "evidence": "official_release",
+      "win64": "win64_exact_merged",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated, verified, and merged into unreal-ue5-exact packs. Linux/macOS generation for this series has not started."
     },
     {
       "series": "5.4",
-      "representative_revision": "e5655910115c4ae5d3467112b9ec5247cb4aead0",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "5.4.4-release",
+      "representative_revision": "40eea367040d50aadd9f030ed5909fc890c159c2",
+      "evidence": "official_release",
+      "win64": "win64_exact_merged",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated, verified, and merged into unreal-ue5-exact packs. Linux/macOS generation for this series has not started."
     },
     {
       "series": "5.5",
-      "representative_revision": "a1b9077dc55da607a181c09d964336f6ee50df0f",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "5.5.4-release",
+      "representative_revision": "2d53fcab0066b1f16dd956b227720841cad0f6f7",
+      "evidence": "official_release",
+      "win64": "win64_exact_merged",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated, verified, and merged into unreal-ue5-exact packs. Linux/macOS generation for this series has not started."
     },
     {
       "series": "5.6",
-      "representative_revision": "59d0dcfe52c52a1d7e4e021b5a76a581483448f5",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "5.6.1-release",
+      "representative_revision": "6978b63c8951e57d97048d8424a0bebd637dde1d",
+      "evidence": "official_release",
+      "win64": "win64_exact_merged",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated, verified, and merged into unreal-ue5-exact packs. Linux/macOS generation for this series has not started."
     },
     {
       "series": "5.7",
-      "representative_revision": "e154ab4d03aeed7a436a66a0f2b6bdc6a5c65d6f",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "5.7.4-release",
+      "representative_revision": "260bb2e1c5610b31c63a36206eedd289409c5f11",
+      "evidence": "official_release",
+      "win64": "win64_exact_merged",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated, verified, and merged into unreal-ue5-exact packs. Linux/macOS generation for this series has not started."
     },
     {
       "series": "5.8",
-      "representative_revision": "b126aaf8f72cd6d561fc70c5d4a05caa72b1572b",
-      "evidence": "source_snapshot",
-      "win64": "pending_toolchain_probe",
-      "linux": "pending_toolchain_probe",
-      "macos": "pending_toolchain_probe",
-      "note": "Representative version-bump development snapshot pinned in public-api-history.json; final shipping/hotfix commit is not currently identified."
+      "tag": "5.8.4-release",
+      "representative_revision": "f45729c0b6f097038e72b52d366a62baeca3275b",
+      "evidence": "official_release",
+      "win64": "win64_exact_merged",
+      "linux": "pending",
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated, verified, and merged into unreal-ue5-exact packs. Linux/macOS generation for this series has not started."
     },
     {
       "series": "5.9",
-      "representative_revision": "57158df66100894d30bfab1ef1050c8ca62b4707",
-      "evidence": "source_release",
-      "win64": "in_progress",
+      "tag": "5.9.0-release",
+      "representative_revision": "3eff67728f3af055923319b71972e86b39cc77bd",
+      "evidence": "official_release",
+      "win64": "win64_exact_merged",
       "linux": "pending",
-      "macos_arm64": "pending",
-      "macos_x64": "pending",
-      "note": "Exact official release-head commit already used for curated API/global PATs; broad module pipeline is active."
+      "macos": "pending",
+      "note": "Exact final-patch Win64 module/API/global PATs generated, verified, and merged into unreal-ue5-exact packs. Linux/macOS generation for this series has not started."
     }
   ]
 }
