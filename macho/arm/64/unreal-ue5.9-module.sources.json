@@ -4,23 +4,115 @@
   "machine": "arm64",
   "tail": 0,
   "compact": true,
+  "dropped_unrepresentable_lines": 21,
   "sigmaker_sha256": "319226ab24703941714e32995a985dc5ad372d410a3d4c1414af34945d7efc01",
   "collision_settler": "neverd/scripts/signatures/build_msvc_signatures.py",
   "collision_settler_sha256": "4e1b3fa2225c926214054617b9ec965102a234fcd77cfa1d79bd054408e2e375",
-  "sigmaker_summary": "Generated 149288 signatures \u2192 unreal-module-macos-arm64.pat (84 objects, 89888 functions stating too few exact bytes, 4612 compiler-synthesized routines left unnamed)",
-  "generated_lines": 149288,
+  "sigmaker_summary": "Generated 172804 signatures \u2192 unreal-module-macos-arm64.pat (102 objects, 103063 functions stating too few exact bytes, 5734 compiler-synthesized routines left unnamed)",
+  "generated_lines": 172804,
+  "representable_lines": 172783,
   "settlement": {
-    "duplicates": 30201,
+    "duplicates": 34540,
     "merged_aliases": 0,
-    "conflicting_groups": 10089,
-    "conflicting_lines": 71868,
+    "conflicting_groups": 12067,
+    "conflicting_lines": 81509,
     "distinguished_lines": 0,
     "dropped_across_files": 0,
-    "dropped_covered": 4810
+    "dropped_covered": 5945
   },
-  "output_lines": 42409,
-  "candidate_files": 84,
+  "output_lines": 50789,
+  "candidate_files": 102,
   "inputs": [
+    {
+      "path": "Core/MiMalloc.c.o",
+      "size": 659192,
+      "sha256": "5ed90d4eb2eb6b574b0f91264a9605ce47eec2960561d8cfb0cab722d5d33d5b"
+    },
+    {
+      "path": "Core/Module.Core.1.cpp.o",
+      "size": 9360616,
+      "sha256": "cef49cc6f2137a53cafc3949d08a6e3101d17c63c13813246fd9985612c6b9b0"
+    },
+    {
+      "path": "Core/Module.Core.10.cpp.o",
+      "size": 15253712,
+      "sha256": "586e881334569fb2382e4547b666472889bc5413e39600323ff41c6ceec011c0"
+    },
+    {
+      "path": "Core/Module.Core.11.cpp.o",
+      "size": 13642208,
+      "sha256": "6e286ca0ee95d2a01e7b5c6d3f2efb0723c7ec893b2a107430e532b5b7be01b6"
+    },
+    {
+      "path": "Core/Module.Core.12.cpp.o",
+      "size": 11962088,
+      "sha256": "27db56fc25cdcaac7b234511b2f1a9a102db60a4b8e9b0a9c5788116d1d4d7dc"
+    },
+    {
+      "path": "Core/Module.Core.13.cpp.o",
+      "size": 14380712,
+      "sha256": "9cdf546f85e6d6eed71f3b56ebd0bf12f0fad5df5bbc95ae13bcfb7832f1f9cc"
+    },
+    {
+      "path": "Core/Module.Core.14.cpp.o",
+      "size": 6784136,
+      "sha256": "c37765af954aa905ff3b5593469dddea954d070958495e235d20d32aacd5cb54"
+    },
+    {
+      "path": "Core/Module.Core.15.cpp.o",
+      "size": 14295944,
+      "sha256": "174d9c407968dccd4ef3290587958e4f7b7072867402248816d0472a96bd79e0"
+    },
+    {
+      "path": "Core/Module.Core.16.cpp.o",
+      "size": 12398048,
+      "sha256": "5cdcedd4839051271b650e5b8f4fe824c7d05561ecb6856b1e19d890df11089f"
+    },
+    {
+      "path": "Core/Module.Core.17.cpp.o",
+      "size": 1701048,
+      "sha256": "015e73962a0c682fd70260b0dfeebe691b53fb05c1c2a9f7495b65e87d4465ef"
+    },
+    {
+      "path": "Core/Module.Core.2.cpp.o",
+      "size": 21449192,
+      "sha256": "2e45dc30ac213bdaf4b3d25585cbccba2e12825f37ba868882911877adb83e06"
+    },
+    {
+      "path": "Core/Module.Core.3.cpp.o",
+      "size": 8962840,
+      "sha256": "a0b9ae1de9015f76b46fded8efd9be0ede41002b6170fa7ff965b5a83075faa1"
+    },
+    {
+      "path": "Core/Module.Core.4.cpp.o",
+      "size": 13437336,
+      "sha256": "c9c774e859762670ab4e3a38916eece9337d4a84d081b680dfafa4f40edb4fcd"
+    },
+    {
+      "path": "Core/Module.Core.5.cpp.o",
+      "size": 12537880,
+      "sha256": "fddf10fd078948454b0f992e4e7f3808875f26100eda6dcd0f0158b2825cb43c"
+    },
+    {
+      "path": "Core/Module.Core.6.cpp.o",
+      "size": 9841456,
+      "sha256": "eb52e8e117bead41e9294849e65d0c99aba1fcbc6940ef489f55d7880614007c"
+    },
+    {
+      "path": "Core/Module.Core.7.cpp.o",
+      "size": 14286632,
+      "sha256": "b774ea9a9904f1323ec1a5606fc9881c770895d7cbd9a9b81821e85772e4c8ab"
+    },
+    {
+      "path": "Core/Module.Core.8.cpp.o",
+      "size": 12827792,
+      "sha256": "f5464fb3f3ed166b88aa5bcbcf532543087f510953b9c8960949f2d8c8a9c4e2"
+    },
+    {
+      "path": "Core/Module.Core.9.cpp.o",
+      "size": 7441632,
+      "sha256": "7ebbc141c9d746d4a9f6b26c8ca310c2039e1bfc2fcd7dd75e17a1216d5a4d84"
+    },
     {
       "path": "CoreUObject/Module.CoreUObject.1.cpp.o",
       "size": 16122872,
@@ -440,14 +532,6 @@
       "path": "UMG/Module.UMG.3.cpp.o",
       "size": 34849336,
       "sha256": "52d3ca7e3bdd45a0671fe534ea411aab43bf19223f6d72ff3c0e83b1dab68425"
-    }
-  ],
-  "output_sha256": "f1c4d5ac3be44263c2df20205d961b383ddc3f30e05e7da204be75ae99181c77",
-  "split_parts": [
-    {
-      "path": "unreal-ue5.9-module.pat",
-      "size": 6972588,
-      "sha256": "f1c4d5ac3be44263c2df20205d961b383ddc3f30e05e7da204be75ae99181c77"
     }
   ]
 }
