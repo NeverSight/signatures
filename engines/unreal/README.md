@@ -119,6 +119,12 @@ too large; curated API and global packs retain their stronger reference
 evidence. Its source manifest records every input object hash so the pack
 remains tied to one authorized build.
 
+`merge-modules` accepts module PATs generated for separate engine versions
+and runs the same collision settler across their union. Exact byte claims that
+name different routines in different versions are dropped instead of becoming
+ambiguous when the packs are loaded together. This merged pack is the intended
+multi-version artifact; keep the per-version manifests as provenance inputs.
+
 `generate-globals` uses COFF objects whose symbol tables define or reference
 the catalogued globals `GEngine`, `GWorld`, `GUObjectArray` and
 `GUObjectClusters`. It runs `sigmaker --contextual --data-references`, keeps

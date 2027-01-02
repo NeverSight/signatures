@@ -386,6 +386,29 @@ class UnrealPatTests(unittest.TestCase):
                              ["GameplayStatics.obj", "Unrelated.obj"])
             self.assertNotIn("root", manifest)
 
+    def test_merge_modules_drops_cross_pack_byte_conflicts(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            shared_a = line("?VersionA@@YAXXZ")
+            shared_b = line("?VersionB@@YAXXZ")
+            unique_a = line("?OnlyA@@YAXXZ", body="48895C2408")
+            unique_b = line("?OnlyB@@YAXXZ", body="4889742408")
+            first = root / "ue5.8-module.pat"
+            second = root / "ue5.9-module.pat"
+            first.write_text(shared_a + "\n" + unique_a + "\n", encoding="utf-8")
+            second.write_text(shared_b + "\n" + unique_b + "\n", encoding="utf-8")
+            fake = write_fake_neverd(root, [])
+            output = root / "unreal-modules-merged.pat"
+            result = unreal_pat.merge_modules([first, second], fake, output)
+            self.assertEqual(result["inputs"], 2)
+            self.assertEqual(result["lines"], 2)
+            self.assertEqual(output.read_text(encoding="utf-8"), unique_a + "\n" + unique_b + "\n")
+            manifest = json.loads((root / "unreal-modules-merged.sources.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["kind"], "unreal_module_pat_merge")
+            self.assertEqual(manifest["generated_lines"], 4)
+            self.assertEqual(manifest["output_lines"], 2)
+            self.assertEqual([row["lines"] for row in manifest["inputs"]], [2, 2])
+
     def test_generate_requires_a_collision_settler(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch) / "objects"
