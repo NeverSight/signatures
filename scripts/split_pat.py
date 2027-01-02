@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import math
 from pathlib import Path
 import sys
 
@@ -26,23 +25,18 @@ def split_lines(path, limit=DEFAULT_LIMIT):
     lines = data.splitlines(keepends=True)
     if any(len(line) > limit for line in lines):
         raise ValueError(f"{path} contains a single PAT line larger than {limit} bytes")
-    count = math.ceil(len(data) / limit)
-    while True:
-        target = math.ceil(len(data) / count)
-        parts = []
-        current = bytearray()
-        for line in lines:
-            if current and len(current) + len(line) > target:
-                parts.append(bytes(current))
-                current = bytearray()
-            current += line
-        if current:
-            parts.append(bytes(current))
-        if len(parts) <= count and all(len(part) <= limit for part in parts):
-            break
-        if len(parts) == count:
-            raise ValueError(f"cannot split {path} into parts below {limit} bytes")
-        count = len(parts)
+    parts = []
+    current = []
+    current_size = 0
+    for line in lines:
+        if current and current_size + len(line) > limit:
+            parts.append(b"".join(current))
+            current = []
+            current_size = 0
+        current.append(line)
+        current_size += len(line)
+    if current:
+        parts.append(b"".join(current))
     paths = [part_path(path, index) for index in range(1, len(parts) + 1)]
     for part, part_data in zip(paths, parts):
         part.write_bytes(part_data)
