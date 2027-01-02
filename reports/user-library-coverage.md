@@ -20,8 +20,8 @@ release assets that `scripts/collect_signature_updates.py` requires.
 | `pe/x86/32/mingw-lua.pat` | 591 | 85 | 1 | Lua 5.4.7 MinGW-w64 |
 | `pe/x86/32/mingw-lua50.pat` | 368 | 28 | 0 | Lua 5.0.3 MinGW-w64 |
 | `pe/x86/32/mingw-openssl.pat` | 5726 | 2188 | 0 | OpenSSL 3.0.16 MinGW-w64 |
-| `pe/x86/32/openssl-msvc.pat` | 27789 | 13688 | 11 | OpenSSL 1.1.1s, 3.0.8, 3.0.16, 3.5.5, 3.5.9 MSVC |
-| `pe/x86/32/protobuf-msvc.pat` | 2498 | 4002 | 0 | protobuf 3.21.12 MSVC |
+| `pe/x86/32/openssl-msvc.pat` | 31766 | 15806 | 16 | OpenSSL 1.1.0g, 1.1.0l, 1.1.1s, 3.0.8, 3.0.16, 3.5.5, 3.5.9 MSVC |
+| `pe/x86/32/protobuf-msvc.pat` | 4485 | 7599 | 8 | protobuf 2.6.1, 3.21.12 MSVC |
 | `pe/x86/64/boost-msvc.pat` | 9772 | 25390 | 75 | Boost 1.62.0, 1.70.0 v140; 1.72.0 v142; 1.87.0 v143 |
 | `pe/x86/64/libcurl-msvc.pat` | 3392 | 846 | 9 | curl 7.53.0, 7.65.1, 7.88.1, 8.11.1 MSVC |
 | `pe/x86/64/lua-win.pat` | 4186 | 987 | 12 | Lua 5.4.8, 5.5.1 ClangCL; 5.0.3, 5.1.5, 5.3.6, 5.4.7 MSVC |
@@ -29,10 +29,10 @@ release assets that `scripts/collect_signature_updates.py` requires.
 | `pe/x86/64/mingw-lua.pat` | 579 | 99 | 1 | Lua 5.4.7 MinGW-w64 |
 | `pe/x86/64/mingw-lua50.pat` | 357 | 38 | 1 | Lua 5.0.3 MinGW-w64 |
 | `pe/x86/64/mingw-openssl.pat` | 5820 | 2360 | 0 | OpenSSL 3.0.16 MinGW-w64 |
-| `pe/x86/64/openssl-msvc.pat` | 39474 | 16154 | 25 | OpenSSL 1.1.1s, 3.0.8, 3.0.16, 3.5.5, 3.5.9 MSVC |
-| `pe/x86/64/protobuf-msvc.pat` | 8121 | 10460 | 7 | protobuf 3.21.12, 6.33.4.2 MSVC |
+| `pe/x86/64/openssl-msvc.pat` | 44610 | 19079 | 31 | OpenSSL 1.1.0g, 1.1.0l, 1.1.1s, 3.0.8, 3.0.16, 3.5.5, 3.5.9 MSVC |
+| `pe/x86/64/protobuf-msvc.pat` | 10154 | 13723 | 17 | protobuf 2.6.1, 3.21.12, 6.33.4.2 MSVC |
 
-The Mach-O packs are unchanged by this revision:
+The Mach-O packs are unchanged:
 
 | Pack | Lines | Source |
 | --- | ---: | --- |
@@ -46,11 +46,17 @@ protobuf 3.21.12 were built from hash-pinned release archives with MSVC v143,
 Schannel and SSPI with no optional dependencies. The older Boost releases and
 OpenSSL 3.0.8 and 3.5.5 come from NuGet static libraries.
 `scripts/build_user_library_probes.py` rebuilds the sources and probes added
-in this revision.
+in the later revisions; `--legacy` selects the OpenSSL 1.1.0,
+protobuf 2.6 and Boost 1.63 set.
 
 Earlier revisions labeled the OpenSSL 1.1.1s libraries "1.1.0", which is the
-version of the `openssl-native` NuGet package that ships them. OpenSSL 1.1.0
-itself is not covered.
+version of the `openssl-native` NuGet package that ships them.
+
+OpenSSL 1.1.0g comes from the `OpenSSL110g_Static_vc140_MD` NuGet package,
+whose objects were built with Visual Studio 2013 (v120) despite its name.
+OpenSSL 1.1.0l and protobuf 2.6.1 (`libprotobuf` and `libprotoc`) were built
+from source with MSVC v143. The `protobuf-vc140` NuGet package adds a v140
+`/MD` build of `libprotobuf` 2.6.1.
 
 ## Filtering
 
@@ -72,14 +78,90 @@ The last two rules read the unfolded `sigmaker` output of the same sources,
 including the sources of earlier revisions. Settlement protects published
 lines, so `--withdraw-conflicts` removes a published line of the same pack
 when a newly added source gives its exact bytes another name. The same rule
-applies between `mingw-lua` and `mingw-lua50`. The `extension` record of each
-manifest counts these lines.
+applies between `mingw-lua` and `mingw-lua50`. The `extension` and
+`legacy_extension` records of each manifest count these lines.
 
-The probes of the previous revision informed the choice of classes and
-thresholds. This revision adds no threshold. Withdrawing conflicts between the
+The probes before the first extension informed the choice of classes and
+thresholds. Later revisions add no threshold. Withdrawing conflicts between the
 two MinGW Lua packs was prompted by the held-out MinGW Lua 5.4.4 probe.
 
-## Probe measurements
+## OpenSSL 1.1.0 and protobuf 2.6
+
+Measured as described under [earlier measurements](#earlier-measurements).
+"Before" is revision `4d92798`. `--sig-base` selected these packs on the
+four probes checked. [user-library-legacy-evidence.json](user-library-legacy-evidence.json)
+holds hashes, per-probe counts and timing samples.
+
+### Held-out builds
+
+Correct candidates rose from 5623 to 9168 and mismatches from these packs
+fell from 7 to 0. Boost 1.63.0 checks the unchanged Boost 1.62.0
+coverage; `boost-msvc` names 92 functions on x64 and 92 on x86.
+
+| Probe | Arch | Library addresses | Correct before / after | Coverage | Wrong before / after | From these packs before / after | Disputed |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Boost 1.63.0 v140 | x64 | 3030 | 1124 / 1124 | 37% | 12 / 12 | 0 / 0 | 23 |
+| Boost 1.63.0 v140 | x86 | 3915 | 902 / 902 | 23% | 3 / 3 | 0 / 0 | 129 |
+| protobuf 2.6.0 | x64 | 2498 | 672 / 1226 | 49% | 21 / 18 | 2 / 0 | 3 |
+| protobuf 2.6.0 | x86 | 3702 | 553 / 1066 | 29% | 23 / 21 | 1 / 0 | 17 |
+| OpenSSL 1.1.0k | x64 | 4604 | 1156 / 2480 | 54% | 3 / 1 | 2 / 0 | 5 |
+| OpenSSL 1.1.0k | x86 | 4678 | 1216 / 2370 | 51% | 9 / 1 | 2 / 0 | 32 |
+
+### Same-library compatibility
+
+| Probe | Arch | Library addresses | Correct before / after | Coverage | Wrong before / after | From these packs before / after | Disputed |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| protobuf 2.6.1 v143 | x64 | 2501 | 672 / 1233 | 49% | 21 / 18 | 2 / 0 | 3 |
+| protobuf 2.6.1 v143 | x86 | 3705 | 553 / 1070 | 29% | 23 / 21 | 1 / 0 | 17 |
+| protobuf 2.6.1 v140 | x64 | 2519 | 55 / 623 | 25% | 28 / 26 | 0 / 0 | 13 |
+| protobuf 2.6.1 v140 | x86 | 2885 | 31 / 623 | 22% | 13 / 9 | 0 / 0 | 0 |
+| OpenSSL 1.1.0g v120 | x64 | 4790 | 788 / 2703 | 56% | 2 / 1 | 1 / 0 | 5 |
+| OpenSSL 1.1.0g v120 | x86 | 4902 | 925 / 2594 | 53% | 9 / 1 | 2 / 0 | 32 |
+| OpenSSL 1.1.0l | x64 | 4608 | 1161 / 2544 | 55% | 3 / 1 | 2 / 0 | 5 |
+| OpenSSL 1.1.0l | x86 | 4682 | 1222 / 2425 | 52% | 9 / 1 | 2 / 0 | 32 |
+
+### Earlier and unrelated probes
+
+On the 66 earlier x86 and x64 library probes, correct candidates went from
+111444 to 111430 and mismatches from these packs from 15 to 15. The
+18 unrelated x86 and x64 programs kept 31399 correct candidates and
+0 mismatches from these packs.
+
+### Time and memory
+
+Same method as below. Loaded pattern bytes: x86 567 to 575 MB, x64 573 to 583 MB.
+
+| Probe | Wall s before / after | CPU s before / after | Peak RSS MiB before / after |
+| --- | ---: | ---: | ---: |
+| heldssl110k-x64 | 0.25 / 0.28 | 0.44 / 0.44 | 690 / 698 |
+| heldssl110k-x86 | 0.37 / 0.39 | 0.60 / 0.61 | 767 / 770 |
+| heldpb260-x64 | 0.24 / 0.24 | 0.39 / 0.39 | 673 / 684 |
+| heldpb260-x86 | 0.31 / 0.31 | 0.50 / 0.54 | 755 / 764 |
+| vs2022-x64-mfc-mt-o2 | 0.42 / 0.42 | 0.58 / 0.57 | 696 / 719 |
+| vs2022-x86-mfc-mt-o2 | 1.54 / 1.55 | 2.09 / 2.12 | 779 / 788 |
+
+## Homebrew bottles on macOS arm64
+
+The unchanged Mach-O packs, measured against other releases of the same
+Homebrew bottles. Mismatch columns count only these packs.
+
+| Probe | Symbol addresses | Correct candidates | Mismatched candidates | Correct automatic | Mismatched automatic |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| OpenSSL 3.6.1 bottle | 14621 | 7948 | 1 | 4833 | 0 |
+| OpenSSL 3.6.4 bottle | 14645 | 8190 | 0 | 5046 | 0 |
+| OpenSSL 3.6.3 bottle (same library) | 14639 | 8699 | 0 | 5302 | 0 |
+| OpenSSL 3.6.2 local `no-shared` build | 14200 | 2859 | 47 | 2062 | 0 |
+| Boost 1.87.0 bottle | 1044 | 333 | 0 | 26 | 0 |
+| Boost 1.88.0 bottle (same library) | 1044 | 333 | 0 | 26 | 0 |
+
+The one mismatch on a bottle is a renumbered `.cold` fragment. The lower
+coverage and most mismatches of the local build come from its different build
+configuration. Dropping `.cold` fragments, lines under 20 to 36 stated bytes,
+or routines that share bytes each cost hundreds of correct candidates on the
+bottles, so the packs stay unfiltered.
+
+## Earlier measurements
+
 
 Matching used `neverd sigs --json --no-debug --no-symtab --no-map` over the
 whole architecture directory. "Before" is revision `3fdfb37`, which already
@@ -95,7 +177,7 @@ checked.
 [user-library-extension-evidence.json](user-library-extension-evidence.json)
 holds input, map and pack hashes, per-pack counts and every timing sample.
 
-### Held-out builds
+#### Held-out builds
 
 Across 34 probes, correct candidates rose from 44597 to 54567 and
 mismatches from these packs fell from 73 to 15. OpenSSL 3.5.5 and Lua
@@ -158,7 +240,7 @@ between releases of the same library; they are still counted as wrong.
 - heldssl353-x64: `curve448_scalar_halve` for `ossl_curve448_scalar_halve`
 - heldssl353-x86: `_gf_mul` for `_ossl_gf_mul`
 
-### Same-library compatibility
+#### Same-library compatibility
 
 | Probe | Arch | Library addresses | Correct before / after | Coverage | Wrong before / after | From these packs before / after | Disputed |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -197,7 +279,7 @@ between releases of the same library; they are still counted as wrong.
 | OpenSSL 3.5.5 | x64 | 10255 | 1309 / 5313 | 52% | 6 / 4 | 2 / 0 | 5 |
 | OpenSSL 3.5.5 | x86 | 10336 | 2843 / 5035 | 49% | 7 / 3 | 3 / 0 | 36 |
 
-### Unrelated programs
+#### Unrelated programs
 
 27 programs without these libraries, built with
 `scripts/Build-ValidationProbes.ps1` or as an empty `main`. The VS 2019 (v142)
@@ -234,7 +316,7 @@ probes omit MFC, which that toolset installation lacked. These packs produced
 | vs2026 mt-o2 | x86 | 1208 | 674 / 674 | 56% | 1 / 1 | 0 / 0 | 14 |
 | vs2026 mtd-od | x86 | 2033 | 1045 / 1045 | 51% | 7 / 7 | 0 / 0 | 183 |
 
-### Held-out MinGW and Mach-O builds
+#### Held-out MinGW and Mach-O builds
 
 These probes keep their symbol tables, which serve as truth and are ignored
 during matching. The macOS OpenSSL probe was built locally, so its build
@@ -261,7 +343,7 @@ packs are unfiltered. Applying the PE filter to `homebrew-openssl` in a trial
 cut its mismatches from 47 to 11 but also cut correct candidates from 2859 to
 1033, so the pack was left unchanged.
 
-## Time and memory
+### Time and memory
 
 Median of five alternating runs per side after one warmup, in separate
 processes with a warm signature cache on a shared macOS arm64 host. Loaded
@@ -277,12 +359,12 @@ pattern bytes: x86 541 to 567 MB, x64 525 to 562 MB, arm64 260 to 271 MB.
 | vs2022-x86-mfc-mt-o2 | 1.38 / 1.40 | 1.95 / 2.00 | 752 / 782 |
 | vs2022-arm64-mfc-mt-o2 | 0.22 / 0.22 | 0.30 / 0.30 | 354 / 366 |
 
-## Previous revision
+### Previous revision
 
 These measurements compare the previous revision with the tree before these
 packs existed.
 
-### Measurements
+#### Measurements
 
 
 Matching used `neverd sigs --json --no-debug --no-symtab --no-map` over the
@@ -298,7 +380,7 @@ on the five probes checked.
 pack hashes, per-pack counts, the results of the previous revision and every
 timing sample.
 
-#### Held-out builds
+##### Held-out builds
 
 | Probe | Arch | Library addresses | Correct before / after | Coverage | Wrong before / after | From these packs | Disputed |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -333,7 +415,7 @@ less than on x86.
 - heldsrclua54-x86: `_tryfuncTM` for `_luaD_tryfuncTM`
 - heldsrclua54-x86: `_codeAsBx` for `_luaK_codeAsBx`
 
-#### Same-library compatibility
+##### Same-library compatibility
 
 | Probe | Arch | Library addresses | Correct before / after | Coverage | Wrong before / after | From these packs | Disputed |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -355,7 +437,7 @@ less than on x86.
 | Lua 5.4.7 | x86 | 2081 | 793 / 1354 | 65% | 0 / 0 | 0 | 16 |
 | protobuf 3.21.12 | x86 | 6701 | 641 / 1747 | 26% | 28 / 26 | 0 | 19 |
 
-#### Unrelated programs
+##### Unrelated programs
 
 21 programs without these libraries, built with
 `scripts/Build-ValidationProbes.ps1` or as an empty `main`. Mismatches from
@@ -385,7 +467,7 @@ these packs fell from 101 in the previous revision to 0.
 | vs2026 mt-o2 | x86 | 1208 | 674 / 674 | 56% | 1 / 1 | 0 | 14 |
 | vs2026 mtd-od | x86 | 2033 | 1045 / 1045 | 51% | 7 / 7 | 0 | 183 |
 
-#### MinGW and Mach-O
+##### MinGW and Mach-O
 
 GNU maps list public symbols only. Candidates at unmapped addresses were
 checked earlier against the source archives. These are
@@ -410,7 +492,7 @@ same-library compatibility tests; the Mach-O rows are from the first revision.
 The five wrong names on the MinGW curl x86 probe come from the existing
 `supplemental-iclmat` and `supplemental-mccor` packs.
 
-### Time and memory
+#### Time and memory
 
 Median of five alternating runs per side after one warmup, in separate
 processes with a warm signature cache on a shared macOS arm64 host. Loaded
@@ -430,12 +512,12 @@ These samples were taken before a filter correction that changed 134 lines.
 ## Not measured
 
 Per-stage timings, cold-cache runs and Windows or Linux hosts. Held-out builds
-for Boost 1.62.0 and Mach-O Boost.
-Same-byte wrapper, changed-constant and missing-dependency fixtures specific
-to these packs.
+for OpenSSL 1.1.0 with v120 and protobuf 2.6 with v140. Same-byte wrapper,
+changed-constant and missing-dependency fixtures specific to these packs.
 
 ## Remaining gaps
 
 D3DX and Intel libm packs were not generated: the available import libraries
-and DLLs produced no `sigmaker` lines. No prebuilt MSVC static libraries for
-OpenSSL 1.1.0 were available.
+and DLLs produced no `sigmaker` lines. The `openssl-vc140-static-32_64` 1.1.0
+package was left out because its x64 library is an OpenSSL 1.1.1 development
+snapshot.

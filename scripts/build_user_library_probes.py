@@ -7,12 +7,14 @@ Run from a Visual Studio developer prompt for the target architecture:
 
 Training builds leave `<name>.lib` beside `<name>-<arch>-probe.{exe,map}`.
 Builds named `held*` are evaluation only and leave just the probe.
+`--legacy` builds OpenSSL from source and needs Perl and NASM on PATH.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +26,14 @@ from pathlib import Path
 PROBES = Path(__file__).resolve().parents[1] / "validation" / "user-library"
 
 SOURCES = {
+    "openssl-1.1.0k": ("https://github.com/openssl/openssl/releases/download/OpenSSL_1_1_0k/openssl-1.1.0k.tar.gz",
+                       "efa4965f4f773574d6cbda1cf874dbbe455ab1c0d4f906115f867d30444470b1"),
+    "openssl-1.1.0l": ("https://github.com/openssl/openssl/releases/download/OpenSSL_1_1_0l/openssl-1.1.0l.tar.gz",
+                       "74a2f756c64fd7386a29184dc0344f4831192d61dc2481a93a4c5dd727f41148"),
+    "protobuf-2.6.0": ("https://github.com/protocolbuffers/protobuf/releases/download/v2.6.0/protobuf-2.6.0.tar.gz",
+                       "cd087148a8651aaaf49e6e47df9491f3cd4cc58d3add0ac7d7b834ad808f4f13"),
+    "protobuf-2.6.1": ("https://github.com/protocolbuffers/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz",
+                       "dbbd7bdd2381633995404de65a945ff1a7610b0da14593051b4738c90c6dd164"),
     "lua-5.0.3": ("https://www.lua.org/ftp/lua-5.0.3.tar.gz",
                   "1193a61b0e08acaa6eee0eecf29709179ee49c71baebc59b682a25c3b5a45671"),
     "lua-5.4.7": ("https://www.lua.org/ftp/lua-5.4.7.tar.gz",
@@ -65,6 +75,10 @@ CURL_OPTIONS = ["-DBUILD_SHARED_LIBS=OFF", "-DBUILD_CURL_EXE=OFF", "-DBUILD_TEST
                 "-DCURL_USE_LIBPSL=OFF", "-DCMAKE_USE_LIBSSH2=OFF", "-DCURL_USE_LIBSSH2=OFF"]
 CURL_LIBS = ["ws2_32.lib", "wldap32.lib", "crypt32.lib", "normaliz.lib", "advapi32.lib",
              "bcrypt.lib", "secur32.lib", "iphlpapi.lib"]
+SSL_LIBS = ["crypt32.lib", "ws2_32.lib", "advapi32.lib", "user32.lib", "gdi32.lib"]
+PROTOBUF2_FLAGS = ["/EHsc", "/DWIN32", "/D_CRT_SECURE_NO_WARNINGS",
+                   "/D_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS",
+                   "/D_HAS_AUTO_PTR_ETC=1", "/D_HAS_TR1_NAMESPACE=1"]
 BOOST_PARTS = ("filesystem", "program_options", "regex", "date_time", "system")
 
 # name, kind, version, optimization
@@ -88,9 +102,9 @@ HELD_OUT = [
 ]
 
 
-def run(*cmd):
+def run(*cmd, cwd=None):
     print("+", " ".join(map(str, cmd)), flush=True)
-    subprocess.run([str(c) for c in cmd], check=True, timeout=1500)
+    subprocess.run([str(c) for c in cmd], check=True, timeout=1500, cwd=cwd)
 
 
 def fetch(url: str, dest: Path) -> Path:
@@ -128,9 +142,9 @@ class Builder:
             z.extractall(dest)
         return dest
 
-    def probe(self, name, src, includes, libs, flags=(), link=()):
+    def probe(self, name, src, includes, libs, flags=(), link=(), runtime="/MT"):
         stem = self.out / f"{name}-{self.arch}-probe"
-        run("cl", "/nologo", "/O2", "/DNDEBUG", "/MT", f"/Fe:{stem}.exe",
+        run("cl", "/nologo", "/O2", "/DNDEBUG", runtime, f"/Fe:{stem}.exe",
             f"/Fo:{self.work / name}.obj", *flags, PROBES / src,
             *[f"/I{i}" for i in includes], "/link", f"/MAP:{stem}.map", *link, *libs)
 
@@ -198,9 +212,67 @@ class Builder:
         libs = []
         for part in BOOST_PARTS:
             package = self.nuget(f"boost_{part}-{toolset}", version)
+            if int(tag.split("_")[1]) < 66:  # older packages keep the width in the path
+                model = "64" if self.arch == "x64" else "32"
+                libs.append(package / f"lib/native/address-model-{model}/lib/"
+                            f"libboost_{part}-{toolset}-mt-s-{tag}.lib")
+                continue
             libs.append(next(package.rglob(f"libboost_{part}-{toolset}-mt-s-{width}-{tag}.lib")))
         self.probe(name, "boost7_probe.cpp", [includes], libs,
                    flags=["/EHsc", "/DBOOST_ALL_NO_LIB"])
+
+
+    def openssl110(self, name):
+        package = self.nuget("openssl110g_static_vc140_md", "1.1.0") / f"build/native/{self.arch}"
+        width = "64" if self.arch == "x64" else "32"
+        libs = [package / f"lib/lib{part}{width}MT.lib" for part in ("ssl", "crypto")]
+        # Despite the package name, its objects come from Visual Studio 2013.
+        self.probe(name, "openssl110_probe.c", [package / "include"],
+                   [*libs, *SSL_LIBS, "legacy_stdio_definitions.lib"])
+
+    def openssl_source(self, name, version):
+        root = self.source(f"openssl-{version}")
+        target = "VC-WIN64A" if self.arch == "x64" else "VC-WIN32"
+        run("perl", "Configure", target, "no-shared", cwd=root)
+        run("nmake", "/nologo", "build_generated", cwd=root)
+        run("nmake", "/nologo", "build_libs_nodep", cwd=root)
+        libs = [self.place(root / f"lib{part}.lib", f"{name}-{part}") for part in ("ssl", "crypto")]
+        self.probe(name, "openssl_probe.c", [root / "include"], [*libs, *SSL_LIBS])
+
+    def protobuf2_nuget(self, name):
+        includes = self.nuget("protobuf", "2.6.1.1") / "build/native/include"
+        platform = "x64" if self.arch == "x64" else "Win32"
+        lib = self.nuget("protobuf-vc140", "2.6.1.1") / f"build/native/lib/{platform}/v140/Release/libprotobuf.lib"
+        # This package has no libprotoc, so the probe links the runtime part only.
+        self.probe(name, "protobuf2rt_probe.cpp", [includes], [lib], flags=PROTOBUF2_FLAGS,
+                   runtime="/MD")
+
+    def protobuf2(self, name, version):
+        root = self.source(f"protobuf-{version}")
+        includes = [root / "src", root / "vsprojects"]
+        libs = []
+        for part in ("libprotoc", "libprotobuf"):
+            project = (root / f"vsprojects/{part}.vcproj").read_text()
+            files = [root / "vsprojects" / f.replace("\\", "/")
+                     for f in re.findall(r'RelativePath="([^"]+\.cc)"', project)]
+            obj = self.work / f"obj-{name}-{part}"
+            obj.mkdir(exist_ok=True)
+            run("cl", "/nologo", "/c", "/MP", "/O2", "/Gy", "/MT", "/DNDEBUG", *PROTOBUF2_FLAGS,
+                *[f"/I{i}" for i in includes], f"/Fo{obj}/", *files)
+            lib = obj / f"{part}.lib"
+            run("lib", "/nologo", f"/OUT:{lib}", *sorted(obj.glob("*.obj")))
+            libs.append(self.place(lib, f"{name}-{part}"))
+        self.probe(name, "protobuf2_probe.cpp", includes, libs, flags=PROTOBUF2_FLAGS)
+
+
+def legacy_tasks(b: Builder):
+    return [lambda: b.openssl110("ssl110g"),
+            lambda: b.protobuf2_nuget("pb261v140"),
+            lambda: b.protobuf2("pb261", "2.6.1"),
+            lambda: b.protobuf2("heldpb260", "2.6.0"),
+            lambda: b.boost("heldboost163", "vc140", "1.63.0"),
+            lambda: b.openssl_source("ssl110l", "1.1.0l"),
+            lambda: b.openssl_source("heldssl110k", "1.1.0k")]
 
 
 def tasks(b: Builder):
@@ -226,10 +298,14 @@ def main(argv=None) -> int:
     parser.add_argument("arch", choices=("x86", "x64", "arm64"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--legacy", action="store_true",
+                        help="build the OpenSSL 1.1.0, protobuf 2.6 and Boost 1.63 set instead")
     args = parser.parse_args(argv)
+    if args.legacy and args.arch == "arm64":
+        parser.error("--legacy supports x86 and x64 only")
     builder = Builder(args.arch, args.output, args.work)
     failed = []
-    for task in tasks(builder):
+    for task in (legacy_tasks if args.legacy else tasks)(builder):
         try:
             task()
         except (OSError, RuntimeError, StopIteration, IndexError, subprocess.SubprocessError,

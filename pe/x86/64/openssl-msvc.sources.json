@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 39474,
-  "sha256": "e51904d9f8618b2d2b9f772c0cc1935ea17e5b0f3021e8fd000a342f193d0a08",
+  "lines": 44610,
+  "sha256": "fdc6d3957e91bcaceceaaa82f237aa4c77d40f98611a06c8ce9e23cc033150c5",
   "sources": [
     {
       "archive_sha256": "0fa0e06113674989bb98133d1ac17d924f182cbd9e691bbb69eb7385d884fe24",
@@ -149,6 +149,44 @@
       "kind": "library",
       "library_version": "3.5.5",
       "nuget_package": "openssl-native 3.5.5"
+    },
+    {
+      "archive_sha256": "5842aa310b6e0dde189c80c1319047e2d8f3184637bddf6925f7465d978e97ce",
+      "library_file": "libcrypto64MT.lib",
+      "kind": "library",
+      "library_version": "1.1.0g",
+      "toolchain": "MSVC v120",
+      "build": "/MT",
+      "nuget_package": "OpenSSL110g_Static_vc140_MD 1.1.0"
+    },
+    {
+      "archive_sha256": "47704a5deec65216b508e6fcccc850613188e8c6c5491a9f2878db9a6db53abe",
+      "library_file": "libssl64MT.lib",
+      "kind": "library",
+      "library_version": "1.1.0g",
+      "toolchain": "MSVC v120",
+      "build": "/MT",
+      "nuget_package": "OpenSSL110g_Static_vc140_MD 1.1.0"
+    },
+    {
+      "archive_sha256": "5653c96f9be67eaf5433ea79096f25120a0a4762abbce4dd5741946de63296e1",
+      "library_file": "ssl110l-crypto.lib",
+      "kind": "library",
+      "library_version": "1.1.0l",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /MT, no-shared, NASM",
+      "source_url": "https://github.com/openssl/openssl/releases/download/OpenSSL_1_1_0l/openssl-1.1.0l.tar.gz",
+      "source_sha256": "74a2f756c64fd7386a29184dc0344f4831192d61dc2481a93a4c5dd727f41148"
+    },
+    {
+      "archive_sha256": "5e17c08f06e78269d59f125189098ce011dbf3435c4b2e3206be9814c1820edc",
+      "library_file": "ssl110l-ssl.lib",
+      "kind": "library",
+      "library_version": "1.1.0l",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /MT, no-shared, NASM",
+      "source_url": "https://github.com/openssl/openssl/releases/download/OpenSSL_1_1_0l/openssl-1.1.0l.tar.gz",
+      "source_sha256": "74a2f756c64fd7386a29184dc0344f4831192d61dc2481a93a4c5dd727f41148"
     }
   ],
   "filter": {
@@ -174,6 +212,19 @@
       "few_stated_bytes": 3682,
       "near_identical_sibling": 2710,
       "shared_in_other_version": 1162
+    }
+  },
+  "legacy_extension": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+    "withdrawn": 6,
+    "min_stated_bytes": 48,
+    "kept": 5142,
+    "dropped": {
+      "c_runtime": 10,
+      "few_stated_bytes": 1587,
+      "near_identical_sibling": 702,
+      "shared_in_other_version": 626
     }
   }
 }
