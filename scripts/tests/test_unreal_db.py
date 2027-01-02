@@ -148,6 +148,8 @@ class DatabaseTests(unittest.TestCase):
                      for method in entry["methods"]}
         self.assertEqual({row["qualified_name"] for row in SYMBOLS["functions"]}, cataloged)
         self.assertEqual(len(SYMBOLS["functions"]), 29)
+        self.assertEqual(len(SYMBOLS["globals"]), 4)
+        self.assertEqual(len(SYMBOLS["internal_data"]), 1)
         for row in SYMBOLS["functions"]:
             self.assertNotIn(row["id"], seen)
             seen.add(row["id"])
@@ -166,23 +168,46 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(len(ue.symbol_query(SYMBOLS, "world_to_screen")), 5)
         self.assertEqual(ue.symbol_query(SYMBOLS, "processEvent")[0]["id"],
                          "uobject_process_event")
+        self.assertEqual({row["id"] for row in SYMBOLS["globals"]},
+                         {"gengine", "gworld", "guobjectarray", "guobjectclusters"})
+        for row in SYMBOLS["globals"]:
+            self.assertRegex(row["source"], PIN)
+            self.assertRegex(row["definition_source"], PIN)
+            self.assertEqual(row["verified_series"], ["5.9"])
+            self.assertTrue(row["msvc_symbol"].startswith("?"))
+            self.assertTrue(row["api_macro"].endswith("_API"))
+            self.assertEqual(row["macho_symbol"], "_" + row["itanium_symbol"])
+        self.assertEqual(ue.symbol_query(SYMBOLS, "GEngine")[0]["id"], "gengine")
+        self.assertEqual(ue.symbol_query(SYMBOLS, "GEngine")[0]["symbol_kind"], "global")
+        self.assertEqual(SYMBOLS["internal_data"][0]["name"], "NamePoolData")
+        self.assertIn("does not export a GNames variable",
+                      SYMBOLS["internal_data"][0]["note"])
 
     def test_pe_exports(self):
         names = ["?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z",
-                 "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBVFVector@@AEAV?$TVector2@N@@_N@Z"]
+                 "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBVFVector@@AEAV?$TVector2@N@@_N@Z",
+                 "?GEngine@@3PEAVUEngine@@EA",
+                 "?GUObjectArray@@3VFUObjectArray@@A"]
         self.assertEqual(unreal_pe.exports(io.BytesIO(export_pe(names))), set(names))
         evidence = ue.symbol_evidence(SYMBOLS, set(names), "export")
         self.assertEqual(evidence["status"], "export_prefix")
         self.assertEqual({row["id"] for row in evidence["matches"]},
                          {"uobject_process_event",
-                          "ugameplaystatics_project_world_to_screen"})
+                          "ugameplaystatics_project_world_to_screen",
+                          "gengine", "guobjectarray"})
+        global_rows = [row for row in evidence["matches"]
+                       if row["symbol_kind"] == "global"]
+        self.assertEqual({row["type"] for row in global_rows},
+                         {"UEngine*", "FUObjectArray"})
         self.assertEqual(ue.symbol_evidence(SYMBOLS, set(), "export")["status"], "unknown")
         self.assertEqual(ue.symbol_evidence(SYMBOLS, None, "export"),
                          {"status": "unknown", "matches": []})
 
     def test_pe_imports(self):
         names = ["?ProcessEvent@UObject@@UEAAXPEAVUFunction@@PEAX@Z",
-                 "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBVFVector@@AEAV?$TVector2@N@@_N@Z"]
+                 "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AEBVFVector@@AEAV?$TVector2@N@@_N@Z",
+                 "?GEngine@@3PEAVUEngine@@EA",
+                 "?GUObjectArray@@3VFUObjectArray@@A"]
         rows = unreal_pe.imports(io.BytesIO(import_pe(names)))
         self.assertEqual([row["name"] for row in rows], names)
         self.assertEqual({row["module"] for row in rows},
@@ -191,7 +216,8 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(evidence["status"], "import_prefix")
         self.assertEqual({row["id"] for row in evidence["matches"]},
                          {"uobject_process_event",
-                          "ugameplaystatics_project_world_to_screen"})
+                          "ugameplaystatics_project_world_to_screen",
+                          "gengine", "guobjectarray"})
 
     def test_shared_and_disputed_versions(self):
         for gen, value, labels in [(4, 517, ["4.21", "4.22", "4.23"]),

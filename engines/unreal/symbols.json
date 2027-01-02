@@ -543,5 +543,125 @@
       "msvc_export_prefix": "?GetViewportSize@UWidgetLayoutLibrary@@",
       "itanium_prefix": "_ZN20UWidgetLayoutLibrary15GetViewportSize"
     }
+  ],
+  "globals": [
+    {
+      "id": "gengine",
+      "feature": "engine_global",
+      "qualified_name": "GEngine",
+      "name": "GEngine",
+      "type": "UEngine*",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "exported_global_variable",
+      "declaration": "extern ENGINE_API class UEngine* GEngine;",
+      "definition": "ENGINE_API UEngine* GEngine = NULL;",
+      "header": "Engine/Source/Runtime/Engine/Classes/Engine/Engine.h",
+      "definition_file": "Engine/Source/Runtime/Engine/Private/UnrealEngine.cpp",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Engine/Engine.h#L4121",
+      "definition_source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Private/UnrealEngine.cpp#L459",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_symbol": "?GEngine@@3PEAVUEngine@@EA",
+      "itanium_symbol": "GEngine",
+      "macho_symbol": "_GEngine"
+    },
+    {
+      "id": "gworld",
+      "feature": "world_global",
+      "qualified_name": "GWorld",
+      "name": "GWorld",
+      "type": "UWorldProxy",
+      "module": "Engine",
+      "api_macro": "ENGINE_API",
+      "kind": "exported_global_variable",
+      "declaration": "extern ENGINE_API class UWorldProxy GWorld;",
+      "definition": "UWorldProxy GWorld;",
+      "header": "Engine/Source/Runtime/Engine/Classes/Engine/World.h",
+      "definition_file": "Engine/Source/Runtime/Engine/Private/World.cpp",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Classes/Engine/World.h#L4478",
+      "definition_source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Engine/Private/World.cpp#L785",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_symbol": "?GWorld@@3VUWorldProxy@@A",
+      "itanium_symbol": "GWorld",
+      "macho_symbol": "_GWorld"
+    },
+    {
+      "id": "guobjectarray",
+      "feature": "uobject_array_global",
+      "qualified_name": "GUObjectArray",
+      "name": "GUObjectArray",
+      "type": "FUObjectArray",
+      "module": "CoreUObject",
+      "api_macro": "COREUOBJECT_API",
+      "kind": "exported_global_variable",
+      "declaration": "extern COREUOBJECT_API FUObjectArray GUObjectArray;",
+      "definition": "alignas(PLATFORM_CACHE_LINE_SIZE) FUObjectArray GUObjectArray;",
+      "header": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectArray.h",
+      "definition_file": "Engine/Source/Runtime/CoreUObject/Private/UObject/UObjectHash.cpp",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectArray.h#L1685",
+      "definition_source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Private/UObject/UObjectHash.cpp#L57",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_symbol": "?GUObjectArray@@3VFUObjectArray@@A",
+      "itanium_symbol": "GUObjectArray",
+      "macho_symbol": "_GUObjectArray"
+    },
+    {
+      "id": "guobjectclusters",
+      "feature": "uobject_cluster_global",
+      "qualified_name": "GUObjectClusters",
+      "name": "GUObjectClusters",
+      "type": "FUObjectClusterContainer",
+      "module": "CoreUObject",
+      "api_macro": "COREUOBJECT_API",
+      "kind": "exported_global_variable",
+      "declaration": "extern COREUOBJECT_API FUObjectClusterContainer GUObjectClusters;",
+      "definition": "FUObjectClusterContainer GUObjectClusters;",
+      "header": "Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectArray.h",
+      "definition_file": "Engine/Source/Runtime/CoreUObject/Private/UObject/UObjectArray.cpp",
+      "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectArray.h#L1686",
+      "definition_source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Private/UObject/UObjectArray.cpp#L28",
+      "verified_series": [
+        "5.9"
+      ],
+      "msvc_symbol": "?GUObjectClusters@@3VFUObjectClusterContainer@@A",
+      "itanium_symbol": "GUObjectClusters",
+      "macho_symbol": "_GUObjectClusters"
+    }
+  ],
+  "internal_data": [
+    {
+      "id": "fname_name_pool",
+      "feature": "fname_name_pool",
+      "qualified_name": "NamePoolData",
+      "name": "NamePoolData",
+      "type": "alignas(FNamePool) uint8[sizeof(FNamePool)]",
+      "module": "Core",
+      "kind": "internal_static_storage",
+      "definition": "alignas(FNamePool) static uint8 NamePoolData[sizeof(FNamePool)];",
+      "definition_file": "Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp",
+      "definition_source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2232",
+      "accessors": [
+        {
+          "name": "GetNamePool",
+          "declaration": "static FNamePool& GetNamePool()",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2237"
+        },
+        {
+          "name": "GetNamePoolPostInit",
+          "declaration": "static FNamePool& GetNamePoolPostInit()",
+          "source": "https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/Core/Private/UObject/UnrealNames.cpp#L2257"
+        }
+      ],
+      "verified_series": [
+        "5.9"
+      ],
+      "note": "UE5.9 does not export a GNames variable; the FName pool is file-local storage reached through these internal accessors."
+    }
   ]
 }

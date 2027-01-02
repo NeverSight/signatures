@@ -24,6 +24,8 @@ PROJECT = "?ProjectWorldToScreen@UGameplayStatics@@SA_NPEBVAPlayerController@@AE
 ITANIUM_PROCESS_EVENT = "_ZN7UObject12ProcessEventEP9UFunctionPv"
 ITANIUM_PROJECT_CONST = ("_ZNK17APlayerController28ProjectWorldLocationToScreen"
                          "EN2UE4Math7TVectorIdEERNS1_8TVector2IdEEb")
+GENGINE = "?GEngine@@3PEAVUEngine@@EA"
+GUOBJECT_ARRAY = "?GUObjectArray@@3VFUObjectArray@@A"
 
 
 def symbol(name: bytes, section: int, storage: int, strings: bytearray) -> bytes:
@@ -37,7 +39,9 @@ def symbol(name: bytes, section: int, storage: int, strings: bytearray) -> bytes
 
 def coff_object(names) -> bytes:
     strings = bytearray()
-    records = [symbol(name.encode("ascii"), 1, 2, strings) for name in names]
+    entries = [item if isinstance(item, tuple) else (item, 1) for item in names]
+    records = [symbol(name.encode("ascii"), section, 2, strings)
+               for name, section in entries]
     sections = [(b".text$mn", CODE), (b".data", DATA)]
     table = 20 + 40 * len(sections)
     header = struct.pack("<HHIIIHH", 0x8664, len(sections), 0, table, len(records), 0, 0)
@@ -156,6 +160,8 @@ class UnrealPatTests(unittest.TestCase):
             missing = next(row for row in result["symbols"]
                            if row["id"] == "ugameplaystatics_project_world_to_screen")
             self.assertEqual(missing["status"], "missing")
+            self.assertEqual(result["global_inputs"], [])
+            self.assertEqual({row["status"] for row in result["globals"]}, {"missing"})
 
     def test_scan_finds_cataloged_linux_definitions(self):
         with tempfile.TemporaryDirectory() as scratch:
@@ -178,6 +184,23 @@ class UnrealPatTests(unittest.TestCase):
             self.assertEqual(const_row["status"], "definitions_present")
             self.assertEqual(const_row["definitions"][0]["names"], [ITANIUM_PROJECT_CONST])
 
+
+    def test_scan_finds_cataloged_global_symbols(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "Engine.obj").write_bytes(coff_object([(GENGINE, 2)]))
+            (root / "Consumer.obj").write_bytes(coff_object([(GUOBJECT_ARRAY, 0)]))
+            result = unreal_pat.scan(root)
+            self.assertEqual(result["inputs"], [])
+            self.assertEqual([row["path"] for row in result["global_inputs"]],
+                             ["Consumer.obj", "Engine.obj"])
+            rows = {row["id"]: row for row in result["globals"]}
+            self.assertEqual(rows["gengine"]["status"], "symbols_present")
+            self.assertEqual(rows["gengine"]["occurrences"][0]["names"], [GENGINE])
+            self.assertEqual(rows["guobjectarray"]["status"], "symbols_present")
+            self.assertEqual(rows["guobjectarray"]["occurrences"][0]["names"],
+                             [GUOBJECT_ARRAY])
+            self.assertEqual(rows["gworld"]["status"], "missing")
 
     def test_scan_finds_cataloged_macho_definitions(self):
         with tempfile.TemporaryDirectory() as scratch:
@@ -226,6 +249,44 @@ class UnrealPatTests(unittest.TestCase):
             self.assertEqual(len(manifest["inputs"]), 1)
             self.assertNotIn("root", manifest)
             self.assertNotIn(str(output), manifest["sigmaker_summary"])
+
+    def test_global_lines_and_coverage(self):
+        rows = unreal_pat.unreal_db.load("symbols.json")["globals"]
+        global_line = line("?ReadEngine@@YAHXZ") + \
+            " !refs :0000 ?ReadEngine@@YAHXZ &0007 " + GENGINE
+        other_line = line("?Other@@YAXXZ", body="48895C2408") + \
+            " !refs :0000 ?Other@@YAXXZ &0007 ?OtherData@@3HA"
+        self.assertEqual(unreal_pat.data_names(global_line), [GENGINE])
+        self.assertEqual(unreal_pat.global_lines([global_line, other_line], rows),
+                         [global_line])
+        found = unreal_pat.global_coverage([global_line, other_line], rows)
+        self.assertEqual(found["gengine"], {GENGINE})
+        self.assertEqual(found["guobjectarray"], set())
+
+    def test_generate_globals_verifies_and_writes_manifest(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch) / "objects"
+            root.mkdir()
+            (root / "Engine.obj").write_bytes(coff_object([(GENGINE, 2)]))
+            output = Path(scratch) / "unreal-globals.pat"
+            global_line = line("?ReadEngine@@YAHXZ") + \
+                " !refs :0000 ?ReadEngine@@YAHXZ &0007 " + GENGINE
+            other_line = line("?Other@@YAXXZ", body="48895C2408") + \
+                " !refs :0000 ?Other@@YAXXZ &0007 ?OtherData@@3HA"
+            fake = write_fake_neverd(Path(scratch), [global_line, other_line])
+            result = unreal_pat.generate_globals(root, fake, output, "x64", 65535, False)
+            self.assertEqual(result["lines"], 1)
+            self.assertEqual(result["covered"], 1)
+            self.assertEqual(result["missing_globals"],
+                             ["guobjectarray", "guobjectclusters", "gworld"])
+            self.assertEqual(output.read_text(encoding="utf-8"), global_line + "\n")
+            manifest = json.loads((Path(scratch) / "unreal-globals.sources.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["kind"], "unreal_globals_pat_sources")
+            self.assertEqual(manifest["generated_lines"], 2)
+            self.assertEqual(manifest["output_lines"], 1)
+            self.assertEqual(manifest["covered_globals"], ["gengine"])
+            self.assertEqual(manifest["covered_names"]["gengine"], [GENGINE])
+            self.assertEqual(len(manifest["inputs"]), 1)
 
     def test_generate_requires_a_collision_settler(self):
         with tempfile.TemporaryDirectory() as scratch:

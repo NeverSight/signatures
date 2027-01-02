@@ -261,3 +261,151 @@ def code_symbols(path: Path) -> set[str]:
             names |= object_symbols(member)
         return names
     return object_symbols(data)
+
+
+def elf_object_names(data: bytes) -> set[str]:
+    """Every named symbol in one ELF object's symbol tables."""
+
+    if len(data) < 52:
+        return set()
+    wide, order = data[4] == 2, "<" if data[5] == 1 else ">"
+    if wide:
+        (shoff,) = struct.unpack_from(order + "Q", data, 40)
+        shentsize, shnum = struct.unpack_from(order + "HH", data, 58)
+    else:
+        (shoff,) = struct.unpack_from(order + "I", data, 32)
+        shentsize, shnum = struct.unpack_from(order + "HH", data, 46)
+    sections = []
+    for index in range(shnum):
+        header = shoff + index * shentsize
+        if header + shentsize > len(data):
+            raise ValueError("section table runs past the object")
+        if wide:
+            _, kind, _, _, offset, size, link, _, _, entsize = struct.unpack_from(
+                order + "IIQQQQIIQQ", data, header)
+        else:
+            _, kind, _, _, offset, size, link, _, _, entsize = struct.unpack_from(
+                order + "IIIIIIIIII", data, header)
+        sections.append((kind, offset, size, link, entsize))
+
+    names = set()
+    for kind, offset, size, link, entsize in sections:
+        if kind != SHT_SYMTAB or not entsize or link >= len(sections):
+            continue
+        strings = sections[link][1]
+        for entry in range(offset, offset + size - entsize + 1, entsize):
+            if wide:
+                (name,) = struct.unpack_from(order + "I", data, entry)
+            else:
+                (name,) = struct.unpack_from(order + "I", data, entry)
+            if not name:
+                continue
+            end = data.find(b"\x00", strings + name)
+            text = data[strings + name : end if end >= 0 else len(data)].decode(
+                "utf-8", errors="replace")
+            if text:
+                names.add(text)
+    return names
+
+
+def macho_object_names(data: bytes) -> set[str]:
+    """Every named symbol in one Mach-O object's symbol table."""
+
+    order, wide = MACHO_MAGICS[data[:4]]
+    header_size = 32 if wide else 28
+    if len(data) < header_size:
+        return set()
+    _, _, filetype, ncmds, sizeofcmds = struct.unpack_from(order + "IIIII", data, 4)
+    if filetype != MH_OBJECT or header_size + sizeofcmds > len(data):
+        return set()
+    symtab = None
+    at = header_size
+    for _ in range(ncmds):
+        if at + 8 > len(data):
+            raise ValueError("load command table runs past the object")
+        command, size = struct.unpack_from(order + "II", data, at)
+        if size < 8 or at + size > len(data):
+            raise ValueError("load command lies outside the object")
+        if command == LC_SYMTAB:
+            if size < 24:
+                raise ValueError("truncated Mach-O symbol-table command")
+            symtab = struct.unpack_from(order + "IIII", data, at + 8)
+        at += size
+    if symtab is None:
+        return set()
+    symoff, count, stroff, strsize = symtab
+    width = 16 if wide else 12
+    if symoff > len(data) or count > (len(data) - symoff) // width:
+        raise ValueError("symbol table runs past the object")
+    if stroff > len(data) or strsize > len(data) - stroff:
+        raise ValueError("string table runs past the object")
+    names = set()
+    for index in range(count):
+        entry = symoff + index * width
+        name_offset, kind = struct.unpack_from(order + "IB", data, entry)
+        if not name_offset or kind & N_STAB:
+            continue
+        if name_offset >= strsize:
+            raise ValueError("symbol name lies outside the string table")
+        start = stroff + name_offset
+        end = data.find(b"\x00", start, stroff + strsize)
+        text = data[start:end if end >= 0 else stroff + strsize].decode(
+            "utf-8", errors="replace")
+        if text:
+            names.add(text)
+    return names
+
+
+def object_names(data: bytes) -> set[str]:
+    """Every named symbol in one object, including undefined references."""
+
+    if data[:4] == ELF_MAGIC:
+        return elf_object_names(data)
+    if data[:4] in MACHO_MAGICS:
+        return macho_object_names(data)
+    if len(data) < 20:
+        return set()
+    if data[:4] == b"\x00\x00\xff\xff":
+        if len(data) < 56 or data[12:28] != BIGOBJ_CLASS_ID:
+            return set()
+        (_, symbol_table, symbols) = struct.unpack_from("<III", data, 44)
+        record = 20
+    else:
+        (_, _, symbol_table, symbols, optional) = struct.unpack_from("<HIIIH", data, 2)
+        record = 18
+        if 20 + optional > len(data):
+            raise ValueError("optional header runs past the object")
+    strings = symbol_table + record * symbols
+    if symbol_table > len(data) or strings > len(data):
+        raise ValueError("symbol table runs past the object")
+    names = set()
+    index = 0
+    while index < symbols:
+        entry = symbol_table + record * index
+        if entry + record > len(data):
+            raise ValueError("symbol table runs past the object")
+        raw = data[entry : entry + 8]
+        auxiliary = data[entry + record - 1]
+        index += 1 + auxiliary
+        if raw[:4] == b"\x00\x00\x00\x00":
+            (offset,) = struct.unpack_from("<I", raw, 4)
+            end = data.find(b"\x00", strings + offset)
+            name = data[strings + offset : end if end >= 0 else len(data)]
+        else:
+            name = raw.rstrip(b"\x00")
+        text = name.decode("utf-8", errors="replace")
+        if text and not text.startswith("."):
+            names.add(text)
+    return names
+
+
+def symbol_names(path: Path) -> set[str]:
+    """Every named symbol in a library or object, including references."""
+
+    data = path.read_bytes()
+    if data.startswith(ARCHIVE_MAGIC):
+        names: set[str] = set()
+        for member in archive_members(data):
+            names |= object_names(member)
+        return names
+    return object_names(data)

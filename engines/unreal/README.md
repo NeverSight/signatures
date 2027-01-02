@@ -15,6 +15,7 @@ python3 scripts/unreal_db.py package 5 1018
 python3 scripts/unreal_db.py package 4 519
 python3 scripts/unreal_db.py sha256 b1b0b588015bb9bd8010ae14d337e21f51462017ab7065d2a0e58e23d2dfbeb2
 python3 scripts/unreal_db.py symbol ProcessEvent
+python3 scripts/unreal_db.py symbol GEngine
 python3 scripts/unreal_db.py symbol world_to_screen
 python3 scripts/unreal_db.py file /path/to/Build.version /path/to/module.dll /path/to/example.uasset
 python3 -m unittest discover -s scripts/tests -p 'test_unreal*.py' -v
@@ -83,6 +84,9 @@ python3 scripts/unreal_pat.py scan /path/to/UnrealEngine/Engine/Intermediate/Bui
 python3 scripts/unreal_pat.py generate /path/to/UnrealEngine/Engine/Intermediate/Build/Linux/x64/UnrealGame/Development \
   --sigmaker /path/to/neverd --output unreal-api.pat --catalog-only \
   --neverd-source /path/to/NeverD
+python3 scripts/unreal_pat.py generate-globals /path/to/UnrealEngine/Engine/Intermediate/Build/Win64/x64/UnrealGame/Development \
+  --sigmaker /path/to/neverd --output unreal-globals.pat \
+  --neverd-source /path/to/NeverD
 ```
 
 The generator passes every object file containing a cataloged API definition
@@ -99,6 +103,18 @@ cover the whole catalog. Missing entries commonly mean that the method was
 inlined, compiled away, built with link-time code generation, dropped as
 ambiguous byte evidence, or belongs to a module outside the selected
 intermediates.
+
+`generate-globals` uses COFF objects whose symbol tables define or reference
+the catalogued globals `GEngine`, `GWorld`, `GUObjectArray` and
+`GUObjectClusters`. It runs `sigmaker --contextual --data-references`, keeps
+only lines carrying a `&offset name` reference to one of those exact symbols,
+settles collisions, verifies the result and writes matching source metadata.
+This produces signatures for functions that address the global; the wildcarded
+operand remains the location to resolve in a matched binary. It does not turn
+the mutable global's initial bytes into a signature. UE5.9 has no exported
+`GNames` variable: its FName pool is file-local `NamePoolData` behind
+`GetNamePool()`/`GetNamePoolPostInit()`, so it is cataloged as internal data
+but is not claimed as an exported-symbol match.
 
 A final linked DLL is not a valid PAT input even when it exports the same
 names. Its machine code no longer marks every byte the linker rewrote, and
@@ -178,14 +194,17 @@ official repository root and line numbers are one-based.
 [symbols.json](symbols.json) records pinned official UE 5.9 declarations and
 MSVC class/name prefixes for all 29 qualified native methods in the public API
 catalog: event dispatch, projection, deprojection, pixel conversion, viewport,
-canvas, HUD and widget-coordinate operations. File inspection can report these
-declarations when a PE export or import table contains the corresponding MSVC
-class/name prefix. In official sample game modules these records commonly
-appear as imports from engine DLLs; that proves a reference, not ownership of
-the implementation. These records cannot establish an executable ABI, identify
-functions in stripped binaries or authorize automatic names. No PAT files,
-machine-code patterns, engine source or sample binaries are bundled. NeverD
-CLI and GUI integration remains separate.
+canvas, HUD and widget-coordinate operations. It also records exact decorated
+names for the exported globals `GEngine`, `GWorld`, `GUObjectArray` and
+`GUObjectClusters`, plus the file-local `NamePoolData` storage used instead of
+a UE5.9 `GNames` export. File inspection can report these declarations when a
+PE export or import table contains the corresponding MSVC name. In official
+sample game modules these records commonly appear as imports from engine DLLs;
+that proves a reference, not ownership of the implementation. These records
+cannot establish an executable ABI, identify functions or data in stripped
+binaries, or authorize automatic names. No PAT files, machine-code patterns,
+engine source or sample binaries are bundled. NeverD CLI and GUI integration
+remains separate.
 
 ## Evidence and limits
 
