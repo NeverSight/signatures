@@ -88,7 +88,8 @@ two MinGW Lua packs was prompted by the held-out MinGW Lua 5.4.4 probe.
 ## OpenSSL 1.1.0 and protobuf 2.6
 
 Measured as described under [earlier measurements](#earlier-measurements).
-"Before" is revision `4d92798`. `--sig-base` selected these packs on the
+"Before" is revision `4d92798`. These measurements predate the
+`unreal-ue5.9-module` packs. `--sig-base` selected these packs on the
 four probes checked. [user-library-legacy-evidence.json](user-library-legacy-evidence.json)
 holds hashes, per-probe counts and timing samples.
 
