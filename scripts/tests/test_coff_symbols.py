@@ -151,6 +151,8 @@ class CodeSymbolTests(unittest.TestCase):
             with self.subTest(bigobj=bigobj):
                 self.assertEqual(coff_symbols.object_symbols(coff_object(bigobj)),
                                  {"?Run@@YAXXZ", "_static"})
+                self.assertEqual(coff_symbols.object_names(coff_object(bigobj)),
+                                 {"?Run@@YAXXZ", "_static", "?value@@3HA", "_extern"})
 
     def test_archives_and_import_objects(self) -> None:
         import_object = struct.pack("<HHHHIIHH", 0, 0xFFFF, 0, 0x14C, 0, 8, 0, 0) + b"_f\x00x.dll\x00"
@@ -166,6 +168,10 @@ class CodeSymbolTests(unittest.TestCase):
                     self.assertEqual(
                         coff_symbols.object_symbols(macho_object(wide, order)),
                         {"__ZN7UObject12ProcessEventEP9UFunctionPv", "_local_text"})
+                    self.assertEqual(
+                        coff_symbols.object_names(macho_object(wide, order)),
+                        {"__ZN7UObject12ProcessEventEP9UFunctionPv", "_local_text",
+                         "_data", "_undef"})
 
 
 if __name__ == "__main__":

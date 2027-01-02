@@ -91,9 +91,16 @@ def lookup(db, digest):
 
 def symbol_query(db, text):
     needle = text.casefold()
-    return [row for row in db["functions"]
-            if any(needle in str(row[key]).casefold()
-                   for key in ("id", "feature", "name", "qualified_name"))]
+    matches = []
+    for row in db["functions"]:
+        if any(needle in str(row[key]).casefold()
+               for key in ("id", "feature", "name", "qualified_name")):
+            matches.append({**row, "symbol_kind": "function"})
+    for row in db.get("globals", []):
+        if any(needle in str(row[key]).casefold()
+               for key in ("id", "feature", "name", "qualified_name")):
+            matches.append({**row, "symbol_kind": "global"})
+    return matches
 
 
 def symbol_evidence(db, names, lane):
@@ -107,6 +114,19 @@ def symbol_evidence(db, names, lane):
             matches.append({"id": row["id"],
                             "qualified_name": row["qualified_name"],
                             "feature": row["feature"],
+                            "symbol_kind": "function",
+                            "symbols": found})
+    for row in db.get("globals", []):
+        spellings = {row[key]
+                     for key in ("msvc_symbol", "itanium_symbol", "macho_symbol")
+                     if row.get(key)}
+        found = sorted(spellings & set(names))
+        if found:
+            matches.append({"id": row["id"],
+                            "qualified_name": row["qualified_name"],
+                            "feature": row["feature"],
+                            "symbol_kind": "global",
+                            "type": row["type"],
                             "symbols": found})
     return {"status": lane + "_prefix" if matches else "unknown",
             "matches": matches}

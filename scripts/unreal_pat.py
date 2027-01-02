@@ -23,6 +23,7 @@ import unreal_db
 INPUT_SUFFIXES = {".obj", ".lib", ".o", ".a"}
 FULL_COVERAGE_TAIL = 65535
 PUBLIC_NAME = re.compile(r":0000\Z")
+DATA_NAME = re.compile(r"&[0-9A-F]{4}\Z")
 
 
 def itanium_prefix(row):
@@ -46,6 +47,12 @@ def object_prefixes(row):
     return (row["msvc_export_prefix"], itanium, "_" + itanium)
 
 
+def global_spellings(row):
+    return tuple(row[key]
+                 for key in ("msvc_symbol", "itanium_symbol", "macho_symbol")
+                 if row.get(key))
+
+
 def sha256(path):
     value = hashlib.sha256()
     with path.open("rb") as stream:
@@ -67,26 +74,43 @@ def scan(root):
     root = root.resolve()
     if not root.is_dir():
         raise ValueError(f"not an object build directory: {root}")
-    rows = unreal_db.load("symbols.json")["functions"]
+    catalog = unreal_db.load("symbols.json")
+    rows = catalog["functions"]
+    global_rows = catalog.get("globals", [])
     files = input_files(root)
     if not files:
         raise ValueError("no object files or machine-code archives below the selected directory")
     inputs = []
     symbols = []
+    globals_seen = []
     for row in rows:
         symbols.append({"id": row["id"], "qualified_name": row["qualified_name"],
                         "msvc_export_prefix": row["msvc_export_prefix"],
                         "itanium_prefix": itanium_prefix(row),
                         "definitions": []})
+    for row in global_rows:
+        globals_seen.append({"id": row["id"], "qualified_name": row["qualified_name"],
+                             "msvc_symbol": row["msvc_symbol"],
+                             "itanium_symbol": row["itanium_symbol"],
+                             "macho_symbol": row["macho_symbol"],
+                             "occurrences": []})
     by_prefix = {}
     for index, row in enumerate(rows):
         for prefix in object_prefixes(row):
             if prefix in by_prefix:
                 raise ValueError(f"duplicate Unreal object symbol prefix: {prefix}")
             by_prefix[prefix] = index
+    global_spell = {}
+    for index, row in enumerate(global_rows):
+        for spelling in global_spellings(row):
+            if spelling in global_spell:
+                raise ValueError(f"duplicate Unreal global symbol spelling: {spelling}")
+            global_spell[spelling] = index
+    global_inputs = []
     for path in files:
         try:
             names = coff_symbols.code_symbols(path)
+            all_names = coff_symbols.symbol_names(path)
         except ValueError as exc:
             raise ValueError(f"{path}: {exc}") from exc
         matched = {}
@@ -94,7 +118,11 @@ def scan(root):
             found = sorted(name for name in names if name.startswith(prefix))
             if found:
                 matched[prefix] = found
-        if not matched:
+        global_found = {}
+        for spelling, index in global_spell.items():
+            if spelling in all_names:
+                global_found.setdefault(global_rows[index]["id"], []).append(spelling)
+        if not matched and not global_found:
             continue
         relative = path.relative_to(root).as_posix()
         record = {"path": relative, "size": path.stat().st_size,
@@ -104,16 +132,30 @@ def scan(root):
             row = rows[index]
             record["symbols"][row["id"]] = found
             symbols[index]["definitions"].append({"input": relative, "names": found})
-        inputs.append(record)
+        if matched:
+            inputs.append(record)
+        if global_found:
+            record["globals"] = {key: sorted(value) for key, value in sorted(global_found.items())}
+            global_inputs.append(record)
+            for global_id, found in global_found.items():
+                index = next(i for i, row in enumerate(global_rows) if row["id"] == global_id)
+                globals_seen[index]["occurrences"].append({"input": relative, "names": sorted(found)})
     for row in symbols:
         row["status"] = "definitions_present" if row["definitions"] else "missing"
+    for row in globals_seen:
+        row["status"] = "symbols_present" if row["occurrences"] else "missing"
     return {"format_version": 1, "kind": "unreal_object_scan",
             "root": str(root), "candidate_files": len(files),
-            "inputs": inputs, "symbols": symbols}
+            "inputs": inputs, "global_inputs": global_inputs,
+            "symbols": symbols, "globals": globals_seen}
 
 
 def scan_inputs(result, root):
     return [root / row["path"] for row in result["inputs"]]
+
+
+def scan_global_inputs(result, root):
+    return [root / row["path"] for row in result.get("global_inputs", [])]
 
 
 def public_names(line):
@@ -139,10 +181,36 @@ def catalog_lines(lines, symbols):
                    for prefix in object_prefixes(row))]
 
 
-def run_sigmaker(sigmaker, inputs, machine, tail, output):
+def data_names(line):
+    fields = line.split()
+    return [fields[index + 1] for index, field in enumerate(fields[:-1])
+            if DATA_NAME.fullmatch(field)]
+
+
+def global_lines(lines, symbols):
+    return [line for line in lines
+            if any(name in global_spellings(row)
+                   for name in data_names(line) for row in symbols)]
+
+
+def global_coverage(lines, symbols):
+    covered = {row["id"]: set() for row in symbols}
+    for line in lines:
+        for name in data_names(line):
+            for row in symbols:
+                if name in global_spellings(row):
+                    covered[row["id"]].add(name)
+    return covered
+
+
+def run_sigmaker(sigmaker, inputs, machine, tail, output, data_references=False):
     command = [str(sigmaker), "sigmaker", *map(str, inputs),
                "-o", str(output), "--machine", machine,
-               "--tail", str(tail), "--references"]
+               "--tail", str(tail)]
+    if data_references:
+        command += ["--contextual", "--data-references"]
+    else:
+        command.append("--references")
     result = subprocess.run(command, capture_output=True, text=True)
     if result.returncode:
         detail = (result.stderr or result.stdout).strip()
@@ -248,6 +316,58 @@ def generate(root, sigmaker, output, machine, tail, catalog_only, require_all,
             "missing_symbols": missing}
 
 
+def generate_globals(root, sigmaker, output, machine, tail, require_all,
+                     neverd_source=None):
+    root = root.resolve()
+    sigmaker = sigmaker.resolve()
+    output = output.resolve()
+    if not sigmaker.is_file():
+        raise ValueError(f"not a neverd executable: {sigmaker}")
+    if not output.parent.is_dir():
+        raise ValueError(f"output directory does not exist: {output.parent}")
+    result = scan(root)
+    inputs = scan_global_inputs(result, root)
+    if not inputs:
+        raise ValueError("no cataloged Unreal global symbols found in object input")
+    rows = unreal_db.load("symbols.json").get("globals", [])
+    if not rows:
+        raise ValueError("Unreal symbols catalog has no globals")
+    builder, builder_script = load_settler(sigmaker, neverd_source)
+    summary = run_sigmaker(sigmaker, inputs, machine, tail, output,
+                           data_references=True)
+    summary = summary.replace(str(output), output.name)
+    generated_lines = [line.rstrip("\n")
+                       for line in output.read_text(encoding="utf-8").splitlines()
+                       if line.strip()]
+    lines, settlement = settle_lines(generated_lines, builder)
+    lines = global_lines(lines, rows)
+    if not lines:
+        raise ValueError("sigmaker wrote no data-reference lines for cataloged Unreal globals")
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    verify(sigmaker, output)
+    found = global_coverage(lines, rows)
+    covered = sorted(row["id"] for row in rows if found[row["id"]])
+    missing = sorted(row["id"] for row in rows if not found[row["id"]])
+    if require_all and missing:
+        raise ValueError("cataloged Unreal globals missing PAT coverage: " + ", ".join(missing))
+    record = {"format_version": 1, "kind": "unreal_globals_pat_sources",
+              "machine": machine, "tail": tail,
+              "sigmaker_sha256": sha256(sigmaker),
+              "collision_settler": "neverd/scripts/signatures/build_msvc_signatures.py",
+              "collision_settler_sha256": sha256(builder_script),
+              "sigmaker_summary": summary, "generated_lines": len(generated_lines),
+              "settlement": settlement, "output_lines": len(lines),
+              "inputs": result["global_inputs"], "scan_globals": result["globals"],
+              "covered_globals": covered, "missing_globals": missing,
+              "covered_names": {key: sorted(value) for key, value in sorted(found.items()) if value}}
+    manifest = output.with_suffix(".sources.json")
+    manifest.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    return {"status": "generated", "output": str(output),
+            "manifest": str(manifest), "inputs": len(inputs),
+            "lines": len(lines), "covered": len(covered),
+            "missing_globals": missing}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
@@ -266,13 +386,29 @@ def main():
                      help="fail unless every cataloged API has at least one emitted public name")
     gen.add_argument("--neverd-source", type=Path,
                      help="NeverD source checkout containing scripts/signatures/build_msvc_signatures.py")
+    globals_gen = modes.add_parser("generate-globals",
+                                   help="build and verify global data-reference signatures")
+    globals_gen.add_argument("root", type=Path)
+    globals_gen.add_argument("--sigmaker", type=Path, required=True,
+                             help="trusted neverd executable; its sigmaker subcommand is used")
+    globals_gen.add_argument("--output", type=Path, required=True)
+    globals_gen.add_argument("--machine", default="x64")
+    globals_gen.add_argument("--tail", type=int, default=FULL_COVERAGE_TAIL)
+    globals_gen.add_argument("--require-all", action="store_true",
+                             help="fail unless every cataloged global has at least one data reference")
+    globals_gen.add_argument("--neverd-source", type=Path,
+                             help="NeverD source checkout containing scripts/signatures/build_msvc_signatures.py")
     args = parser.parse_args()
     if args.mode == "scan":
         result = scan(args.root)
-    else:
+    elif args.mode == "generate":
         result = generate(args.root, args.sigmaker, args.output, args.machine,
                           args.tail, args.catalog_only, args.require_all,
                           args.neverd_source)
+    else:
+        result = generate_globals(args.root, args.sigmaker, args.output,
+                                  args.machine, args.tail, args.require_all,
+                                  args.neverd_source)
     print(json.dumps(result, indent=2))
 
 
