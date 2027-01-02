@@ -386,6 +386,23 @@ class UnrealPatTests(unittest.TestCase):
                              ["GameplayStatics.obj", "Unrelated.obj"])
             self.assertNotIn("root", manifest)
 
+    def test_generate_module_compact_drops_unrepresentable_whitespace_lines(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch) / "objects"
+            root.mkdir()
+            (root / "GameplayStatics.obj").write_bytes(coff_object([PROJECT]))
+            output = Path(scratch) / "unreal-module.pat"
+            good = line(PROJECT)
+            corrupt = line("?Whitespace@@YAXXZ", body="48895C2408") + " ABC"
+            fake = write_fake_neverd(Path(scratch), [good, corrupt])
+            result = unreal_pat.generate_module(root, fake, output, "x64", 0, compact=True)
+            self.assertEqual(result["lines"], 1)
+            self.assertEqual(output.read_text(encoding="utf-8"), good + "\n")
+            manifest = json.loads((Path(scratch) / "unreal-module.sources.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["generated_lines"], 2)
+            self.assertEqual(manifest["representable_lines"], 1)
+            self.assertEqual(manifest["dropped_unrepresentable_lines"], 1)
+
     def test_merge_modules_drops_cross_pack_byte_conflicts(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)

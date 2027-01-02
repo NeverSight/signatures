@@ -292,6 +292,38 @@ def run_sigmaker(sigmaker, inputs, machine, tail, output, data_references=False,
     return result.stdout.strip()
 
 
+def compact_tail0_lines(lines):
+    """Drop lines a compact zero-tail PAT cannot represent.
+
+    Mach-O objects may contain routine symbols with whitespace or other
+    characters outside the whitespace-delimited PAT name syntax.  Current
+    sigmaker releases write those raw names, corrupting the line.  A compact
+    zero-tail line has only opening fields and public-name pairs, so any
+    trailing/non-conforming token proves the line is unrepresentable rather
+    than a real tail.
+    """
+
+    valid = []
+    dropped = 0
+    for text in lines:
+        tokens = text.split()
+        index = 4
+        representable = len(tokens) >= 6
+        while representable and index < len(tokens):
+            offset = tokens[index]
+            if (not offset.startswith(":") or len(offset) != 5 or
+                    any(char not in "0123456789abcdefABCDEF" for char in offset[1:]) or
+                    index + 1 >= len(tokens)):
+                representable = False
+                break
+            index += 2
+        if representable and index == len(tokens):
+            valid.append(text)
+        else:
+            dropped += 1
+    return valid, dropped
+
+
 def verify(sigmaker, output):
     result = subprocess.run([str(sigmaker), "sigmaker", "--verify", str(output)],
                             capture_output=True, text=True)
@@ -447,6 +479,10 @@ def generate_module(root, sigmaker, output, machine, tail, neverd_source=None,
     generated_lines = [line.rstrip("\n")
                        for line in output.read_text(encoding="utf-8").splitlines()
                        if line.strip()]
+    raw_generated_lines = len(generated_lines)
+    dropped_unrepresentable = 0
+    if compact and tail == 0:
+        generated_lines, dropped_unrepresentable = compact_tail0_lines(generated_lines)
     lines, settlement = settle_lines(generated_lines, builder)
     if not lines:
         raise ValueError("sigmaker wrote no collision-safe lines for the Unreal module objects")
@@ -454,10 +490,12 @@ def generate_module(root, sigmaker, output, machine, tail, neverd_source=None,
     verify(sigmaker, output)
     record = {"format_version": 1, "kind": "unreal_module_pat_sources",
               "machine": machine, "tail": tail, "compact": compact,
+              "dropped_unrepresentable_lines": dropped_unrepresentable,
               "sigmaker_sha256": sha256(sigmaker),
               "collision_settler": "neverd/scripts/signatures/build_msvc_signatures.py",
               "collision_settler_sha256": sha256(builder_script),
-              "sigmaker_summary": summary, "generated_lines": len(generated_lines),
+              "sigmaker_summary": summary, "generated_lines": raw_generated_lines,
+              "representable_lines": len(generated_lines),
               "settlement": settlement, "output_lines": len(lines),
               "candidate_files": len(inputs),
               "inputs": module_input_records(inputs, root)}
