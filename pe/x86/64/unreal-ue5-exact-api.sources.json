@@ -1,0 +1,192 @@
+{
+  "format_version": 1,
+  "kind": "unreal_module_pat_merge",
+  "sigmaker_sha256": "6295da4df0a89118b62fe90ba28324c65a9971c57a881ae14cc8cdd991df873c",
+  "collision_settler": "neverd/scripts/signatures/build_msvc_signatures.py",
+  "collision_settler_sha256": "4e1b3fa2225c926214054617b9ec965102a234fcd77cfa1d79bd054408e2e375",
+  "generated_lines": 280,
+  "settlement": {
+    "duplicates": 100,
+    "merged_aliases": 0,
+    "conflicting_groups": 2,
+    "conflicting_lines": 4,
+    "distinguished_lines": 4,
+    "dropped_across_files": 0,
+    "dropped_covered": 0
+  },
+  "output_lines": 176,
+  "inputs": [
+    {
+      "path": "unreal-ue5.0-api-input.pat",
+      "size": 42756,
+      "sha256": "4b440d88718070eb2d846f9a5103bc34be832751bc3a5bfe353299d48ed9c3dd",
+      "lines": 28
+    },
+    {
+      "path": "unreal-ue5.1-api-input.pat",
+      "size": 45522,
+      "sha256": "32f294a256ded0992771f90728ddb92f23cd5ae6c01eee6da8e292f0343d58c9",
+      "lines": 28
+    },
+    {
+      "path": "unreal-ue5.2-api-input.pat",
+      "size": 44512,
+      "sha256": "e7f590015bed3efa31f0b2684ca307f4dfe71735d780c2c7788fe2c3d602448c",
+      "lines": 28
+    },
+    {
+      "path": "unreal-ue5.3-api-input.pat",
+      "size": 46038,
+      "sha256": "856a3e995a6f2a4b8a5ed0d5f841f4abe904a4392bccfeee0a9117e92c217d8a",
+      "lines": 28
+    },
+    {
+      "path": "unreal-ue5.4-api-input.pat",
+      "size": 44367,
+      "sha256": "dfad198b8d9b9d1db13fa45e9e502d1547a3487922cfa5f3dcae92ceb21e47f7",
+      "lines": 28
+    },
+    {
+      "path": "unreal-ue5.5-api-input.pat",
+      "size": 36427,
+      "sha256": "7f4e099438d3c104fb5ac8cc833d8f49bc8a846db9807273b3b8e7e54d16f890",
+      "lines": 28
+    },
+    {
+      "path": "unreal-ue5.6-api-input.pat",
+      "size": 43928,
+      "sha256": "7ce3928d63b25970f67f7b36c5cd5bd5d4a7934fd9ddc9d3d10654eb920c4b0c",
+      "lines": 28
+    },
+    {
+      "path": "unreal-ue5.7-api-input.pat",
+      "size": 35024,
+      "sha256": "3f2195694779a3b7db4e3fe27e995f240bc14bd09fc7efc2f3ade9757524a303",
+      "lines": 28
+    },
+    {
+      "path": "unreal-ue5.8-api-input.pat",
+      "size": 38586,
+      "sha256": "28e0b1069cb0220cd9415f44dedc436ada0ea75c7622572fecf2a0eb4a8bd818",
+      "lines": 28
+    },
+    {
+      "path": "unreal-ue5.9-api-input.pat",
+      "size": 39219,
+      "sha256": "b3dbd4be4f5e8c3cdc3b5daec479098dd4a2b43e1040e10e6bdda91cc4d850c4",
+      "lines": 28
+    }
+  ],
+  "provenance_inputs": [
+    {
+      "series": "5.0",
+      "input_file": "unreal-ue5.0-api-input.pat",
+      "path": "/home/ubuntu/artifacts/unreal-module-pat/ue5.0-win64",
+      "sha256": "4b440d88718070eb2d846f9a5103bc34be832751bc3a5bfe353299d48ed9c3dd",
+      "bytes": 42756,
+      "lines": 28,
+      "engine_commit": "d9d435c9c280b99a6c679b517adedd3f4b02cfd7",
+      "run": "https://github.com/gmh5225/test_mac_intel/actions/runs/53286707306"
+    },
+    {
+      "series": "5.1",
+      "input_file": "unreal-ue5.1-api-input.pat",
+      "path": "/home/ubuntu/artifacts/unreal-module-pat/ue5.1-win64",
+      "sha256": "32f294a256ded0992771f90728ddb92f23cd5ae6c01eee6da8e292f0343d58c9",
+      "bytes": 45522,
+      "lines": 28,
+      "engine_commit": "5ca9da84c694c6eee288c30a547fcaa1a40aed9b",
+      "run": "https://github.com/gmh5225/test_mac_intel/actions/runs/53289573390"
+    },
+    {
+      "series": "5.2",
+      "input_file": "unreal-ue5.2-api-input.pat",
+      "path": "/home/ubuntu/artifacts/unreal-module-pat/ue5.2-win64",
+      "sha256": "e7f590015bed3efa31f0b2684ca307f4dfe71735d780c2c7788fe2c3d602448c",
+      "bytes": 44512,
+      "lines": 28,
+      "engine_commit": "463443057fb97f1af0d2951705324ce8818d2a55",
+      "run": "https://github.com/gmh5225/test_mac_intel/actions/runs/53289575577"
+    },
+    {
+      "series": "5.3",
+      "input_file": "unreal-ue5.3-api-input.pat",
+      "path": "/home/ubuntu/artifacts/unreal-module-pat/ue5.3-win64",
+      "sha256": "856a3e995a6f2a4b8a5ed0d5f841f4abe904a4392bccfeee0a9117e92c217d8a",
+      "bytes": 46038,
+      "lines": 28,
+      "engine_commit": "072300df18a94f18077ca20a14224b5d99fee872",
+      "run": "https://github.com/gmh5225/test_mac_intel/actions/runs/53289577339"
+    },
+    {
+      "series": "5.4",
+      "input_file": "unreal-ue5.4-api-input.pat",
+      "path": "/home/ubuntu/artifacts/unreal-module-pat/ue5.4-win64",
+      "sha256": "dfad198b8d9b9d1db13fa45e9e502d1547a3487922cfa5f3dcae92ceb21e47f7",
+      "bytes": 44367,
+      "lines": 28,
+      "engine_commit": "40eea367040d50aadd9f030ed5909fc890c159c2",
+      "run": "https://github.com/gmh5225/test_mac_intel/actions/runs/53289579298"
+    },
+    {
+      "series": "5.5",
+      "input_file": "unreal-ue5.5-api-input.pat",
+      "path": "/home/ubuntu/artifacts/unreal-module-pat/ue5.5-win64",
+      "sha256": "7f4e099438d3c104fb5ac8cc833d8f49bc8a846db9807273b3b8e7e54d16f890",
+      "bytes": 36427,
+      "lines": 28,
+      "engine_commit": "2d53fcab0066b1f16dd956b227720841cad0f6f7",
+      "run": "https://github.com/gmh5225/test_mac_intel/actions/runs/53287766647"
+    },
+    {
+      "series": "5.6",
+      "input_file": "unreal-ue5.6-api-input.pat",
+      "path": "/home/ubuntu/artifacts/unreal-module-pat/ue5.6-win64",
+      "sha256": "7ce3928d63b25970f67f7b36c5cd5bd5d4a7934fd9ddc9d3d10654eb920c4b0c",
+      "bytes": 43928,
+      "lines": 28,
+      "engine_commit": "6978b63c8951e57d97048d8424a0bebd637dde1d",
+      "run": "https://github.com/gmh5225/test_mac_intel/actions/runs/53287768432"
+    },
+    {
+      "series": "5.7",
+      "input_file": "unreal-ue5.7-api-input.pat",
+      "path": "/home/ubuntu/artifacts/unreal-module-pat/ue5.7-win64",
+      "sha256": "3f2195694779a3b7db4e3fe27e995f240bc14bd09fc7efc2f3ade9757524a303",
+      "bytes": 35024,
+      "lines": 28,
+      "engine_commit": "260bb2e1c5610b31c63a36206eedd289409c5f11",
+      "run": "https://github.com/gmh5225/test_mac_intel/actions/runs/53287770337"
+    },
+    {
+      "series": "5.8",
+      "input_file": "unreal-ue5.8-api-input.pat",
+      "path": "/home/ubuntu/artifacts/unreal-module-pat/ue5.8-win64",
+      "sha256": "28e0b1069cb0220cd9415f44dedc436ada0ea75c7622572fecf2a0eb4a8bd818",
+      "bytes": 38586,
+      "lines": 28,
+      "engine_commit": "f45729c0b6f097038e72b52d366a62baeca3275b",
+      "run": "https://github.com/gmh5225/test_mac_intel/actions/runs/53289147270"
+    },
+    {
+      "series": "5.9",
+      "input_file": "unreal-ue5.9-api-input.pat",
+      "path": "/home/ubuntu/artifacts/unreal-module-pat/ue5.9-win64",
+      "sha256": "b3dbd4be4f5e8c3cdc3b5daec479098dd4a2b43e1040e10e6bdda91cc4d850c4",
+      "bytes": 39219,
+      "lines": 28,
+      "engine_commit": "3eff67728f3af055923319b71972e86b39cc77bd",
+      "run": "https://github.com/gmh5225/test_mac_intel/actions/runs/53289149298"
+    }
+  ],
+  "output_sha256": "ecf597666fe097ca703f0ace446b120912466cc9ea0d0f66eabe24443bd23f35",
+  "generation": "ue5-exact",
+  "platform_dir": "win/x86/64",
+  "split_parts": [
+    {
+      "path": "unreal-ue5-exact-api.pat",
+      "size": 346505,
+      "sha256": "ecf597666fe097ca703f0ace446b120912466cc9ea0d0f66eabe24443bd23f35"
+    }
+  ]
+}
