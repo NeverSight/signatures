@@ -1,0 +1,730 @@
+{
+  "format_version": 1,
+  "kind": "unreal_api_pat_sources",
+  "machine": "x64",
+  "tail": 65535,
+  "catalog_only": true,
+  "sigmaker_sha256": "087d922d07b09c6b85a30cef4a33c000d4c3c2d8e6213e19afba297011cf56af",
+  "collision_settler": "neverd/scripts/signatures/build_msvc_signatures.py",
+  "collision_settler_sha256": "4e1b3fa2225c926214054617b9ec965102a234fcd77cfa1d79bd054408e2e375",
+  "sigmaker_summary": "Generated 24313 signatures \u2192 unreal-api-macos-x64.pat (8 objects, 1210 functions stating too few exact bytes)",
+  "generated_lines": 24313,
+  "settlement": {
+    "duplicates": 3132,
+    "merged_aliases": 0,
+    "conflicting_groups": 1173,
+    "conflicting_lines": 10422,
+    "distinguished_lines": 1337,
+    "dropped_across_files": 0,
+    "dropped_covered": 17
+  },
+  "output_lines": 27,
+  "inputs": [
+    {
+      "path": "CoreUObject/Module.CoreUObject.13.cpp.o",
+      "size": 13445392,
+      "sha256": "a5ce10adbfad3e7179abf830609da1a4d58a3e0144f928acface2c0c05f2b8bc",
+      "symbols": {
+        "uobject_process_event": [
+          "__ZN7UObject12ProcessEventEP9UFunctionPv",
+          "__ZN7UObject12ProcessEventEP9UFunctionPv.cold.1",
+          "__ZN7UObject12ProcessEventEP9UFunctionPv.cold.2",
+          "__ZN7UObject12ProcessEventEP9UFunctionPv.cold.3",
+          "__ZN7UObject12ProcessEventEP9UFunctionPv.cold.4"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.23.cpp.o",
+      "size": 37438904,
+      "sha256": "a9e8e6bcf744632a74228cfdfca89906c1efc7fb428a958f42a7cde4ae5795c0",
+      "symbols": {
+        "ugameplaystatics_project_world_to_screen": [
+          "__ZN16UGameplayStatics20ProjectWorldToScreenEPK17APlayerControllerRKN2UE4Math7TVectorIdEERNS4_8TVector2IdEEb"
+        ],
+        "ugameplaystatics_deproject_screen_to_world": [
+          "__ZN16UGameplayStatics22DeprojectScreenToWorldEPK17APlayerControllerRKN2UE4Math8TVector2IdEERNS4_7TVectorIdEESB_"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.24.cpp.o",
+      "size": 37614504,
+      "sha256": "8e0a455ae20efde76c5b6f35a26a4023b96b26c50e248914304e0da0e90938af",
+      "symbols": {
+        "ahud_project": [
+          "__ZNK4AHUD7ProjectEN2UE4Math7TVectorIdEEb"
+        ],
+        "ahud_deproject": [
+          "__ZNK4AHUD9DeprojectEffRN2UE4Math7TVectorIdEES4_"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.39.cpp.o",
+      "size": 41849504,
+      "sha256": "916366ea541ccb10d9efdc881988365a3ab88539b830e32d7abb3cbe45a2a408",
+      "symbols": {
+        "aplayercontroller_get_viewport_size": [
+          "__ZNK17APlayerController15GetViewportSizeERiS0_"
+        ],
+        "aplayercontroller_post_process_world_to_screen": [
+          "__ZNK17APlayerController24PostProcessWorldToScreenEN2UE4Math7TVectorIdEERNS1_8TVector2IdEEb"
+        ],
+        "aplayercontroller_project_world_location_to_screen": [
+          "__ZNK17APlayerController28ProjectWorldLocationToScreenEN2UE4Math7TVectorIdEERNS1_8TVector2IdEEb"
+        ],
+        "aplayercontroller_deproject_mouse_position_to_world": [
+          "__ZNK17APlayerController29DeprojectMousePositionToWorldERN2UE4Math7TVectorIdEES4_"
+        ],
+        "aplayercontroller_deproject_screen_position_to_world": [
+          "__ZNK17APlayerController30DeprojectScreenPositionToWorldEffRN2UE4Math7TVectorIdEES4_"
+        ],
+        "aplayercontroller_project_world_location_to_screen_with_distance": [
+          "__ZNK17APlayerController40ProjectWorldLocationToScreenWithDistanceEN2UE4Math7TVectorIdEERS3_b"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.43.cpp.o",
+      "size": 35539584,
+      "sha256": "565b38a10c2f40a1e5886742012ac312fc81552cc0d8be298bbda17d2bbaf03e",
+      "symbols": {
+        "fsceneview_project_world_to_screen": [
+          "__ZN10FSceneView20ProjectWorldToScreenERKN2UE4Math7TVectorIdEERKNS1_8TIntRectIiEERKNS1_7TMatrixIdEERNS1_8TVector2IdEEb"
+        ],
+        "fsceneview_deproject_screen_to_world": [
+          "__ZN10FSceneView22DeprojectScreenToWorldERKN2UE4Math8TVector2IdEERKNS1_8TIntRectIiEERKNS1_7TMatrixIdEERNS1_7TVectorIdEESG_",
+          "__ZN10FSceneView22DeprojectScreenToWorldERKN2UE4Math8TVector2IdEERKNS1_8TIntRectIiEERKNS1_7TMatrixIdEESD_RNS1_7TVectorIdEESG_"
+        ],
+        "fsceneview_pixel_to_world": [
+          "__ZNK10FSceneView12PixelToWorldEfff"
+        ],
+        "fsceneview_world_to_pixel": [
+          "__ZNK10FSceneView12WorldToPixelERKN2UE4Math7TVectorIdEERNS1_8TVector2IdEE"
+        ],
+        "fsceneview_pixel_to_screen": [
+          "__ZNK10FSceneView13PixelToScreenEfff"
+        ],
+        "fsceneview_screen_to_pixel": [
+          "__ZNK10FSceneView13ScreenToPixelERKN2UE4Math8TVector4IdEERNS1_8TVector2IdEE"
+        ],
+        "fsceneview_screen_to_world": [
+          "__ZNK10FSceneView13ScreenToWorldERKN2UE4Math8TVector4IdEE"
+        ],
+        "fsceneview_world_to_screen": [
+          "__ZNK10FSceneView13WorldToScreenERKN2UE4Math7TVectorIdEE"
+        ],
+        "fsceneview_project": [
+          "__ZNK10FSceneView7ProjectERKN2UE4Math7TVectorIdEE"
+        ],
+        "fsceneview_deproject": [
+          "__ZNK10FSceneView9DeprojectERKN2UE4Math6TPlaneIdEE"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.5.cpp.o",
+      "size": 32039656,
+      "sha256": "f627ccd4af44713060137ed7edc210a13a35f80937ec621da5ea62872004095b",
+      "symbols": {
+        "aactor_process_event": [
+          "__ZN6AActor12ProcessEventEP9UFunctionPv"
+        ]
+      }
+    },
+    {
+      "path": "Engine/Module.Engine.54.cpp.o",
+      "size": 37498456,
+      "sha256": "e58e47b8a32cd4be4ee18d899f656a1b7a9ba4c0a4d4fb9d18f12e024cbdb2c2",
+      "symbols": {
+        "ucanvas_k2_project": [
+          "__ZN7UCanvas10K2_ProjectEN2UE4Math7TVectorIdEE"
+        ],
+        "ucanvas_k2_deproject": [
+          "__ZN7UCanvas12K2_DeprojectEN2UE4Math8TVector2IdEERNS1_7TVectorIdEES6_"
+        ],
+        "ucanvas_project": [
+          "__ZNK7UCanvas7ProjectEN2UE4Math7TVectorIdEEb"
+        ],
+        "ucanvas_deproject": [
+          "__ZNK7UCanvas9DeprojectEN2UE4Math8TVector2IdEERNS1_7TVectorIdEES6_"
+        ]
+      }
+    },
+    {
+      "path": "UMG/Module.UMG.3.cpp.o",
+      "size": 34862008,
+      "sha256": "12dc24a07cf032e2d01d65eb21f1e5d7c40422475b73d1d16b000bd4a7a1d177",
+      "symbols": {
+        "uwidgetlayoutlibrary_get_viewport_size": [
+          "__ZN20UWidgetLayoutLibrary15GetViewportSizeEPK7UObject",
+          "__ZN20UWidgetLayoutLibrary15GetViewportSizeEPK7UObject.cold.1"
+        ],
+        "uwidgetlayoutlibrary_project_world_location_to_widget_position": [
+          "__ZN20UWidgetLayoutLibrary36ProjectWorldLocationToWidgetPositionEPK17APlayerControllerN2UE4Math7TVectorIdEERNS4_8TVector2IdEEb"
+        ],
+        "uwidgetlayoutlibrary_project_world_location_to_widget_position_with_distance": [
+          "__ZN20UWidgetLayoutLibrary48ProjectWorldLocationToWidgetPositionWithDistanceEPK17APlayerControllerN2UE4Math7TVectorIdEERS6_b"
+        ]
+      }
+    }
+  ],
+  "scan_symbols": [
+    {
+      "id": "uobject_process_event",
+      "qualified_name": "UObject::ProcessEvent",
+      "msvc_export_prefix": "?ProcessEvent@UObject@@",
+      "itanium_prefix": "_ZN7UObject12ProcessEvent",
+      "definitions": [
+        {
+          "input": "CoreUObject/Module.CoreUObject.13.cpp.o",
+          "names": [
+            "__ZN7UObject12ProcessEventEP9UFunctionPv",
+            "__ZN7UObject12ProcessEventEP9UFunctionPv.cold.1",
+            "__ZN7UObject12ProcessEventEP9UFunctionPv.cold.2",
+            "__ZN7UObject12ProcessEventEP9UFunctionPv.cold.3",
+            "__ZN7UObject12ProcessEventEP9UFunctionPv.cold.4"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "aactor_process_event",
+      "qualified_name": "AActor::ProcessEvent",
+      "msvc_export_prefix": "?ProcessEvent@AActor@@",
+      "itanium_prefix": "_ZN6AActor12ProcessEvent",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.5.cpp.o",
+          "names": [
+            "__ZN6AActor12ProcessEventEP9UFunctionPv"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "aplayercontroller_project_world_location_to_screen",
+      "qualified_name": "APlayerController::ProjectWorldLocationToScreen",
+      "msvc_export_prefix": "?ProjectWorldLocationToScreen@APlayerController@@",
+      "itanium_prefix": "_ZNK17APlayerController28ProjectWorldLocationToScreen",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.39.cpp.o",
+          "names": [
+            "__ZNK17APlayerController28ProjectWorldLocationToScreenEN2UE4Math7TVectorIdEERNS1_8TVector2IdEEb"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "aplayercontroller_project_world_location_to_screen_with_distance",
+      "qualified_name": "APlayerController::ProjectWorldLocationToScreenWithDistance",
+      "msvc_export_prefix": "?ProjectWorldLocationToScreenWithDistance@APlayerController@@",
+      "itanium_prefix": "_ZNK17APlayerController40ProjectWorldLocationToScreenWithDistance",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.39.cpp.o",
+          "names": [
+            "__ZNK17APlayerController40ProjectWorldLocationToScreenWithDistanceEN2UE4Math7TVectorIdEERS3_b"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "aplayercontroller_deproject_screen_position_to_world",
+      "qualified_name": "APlayerController::DeprojectScreenPositionToWorld",
+      "msvc_export_prefix": "?DeprojectScreenPositionToWorld@APlayerController@@",
+      "itanium_prefix": "_ZNK17APlayerController30DeprojectScreenPositionToWorld",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.39.cpp.o",
+          "names": [
+            "__ZNK17APlayerController30DeprojectScreenPositionToWorldEffRN2UE4Math7TVectorIdEES4_"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "aplayercontroller_post_process_world_to_screen",
+      "qualified_name": "APlayerController::PostProcessWorldToScreen",
+      "msvc_export_prefix": "?PostProcessWorldToScreen@APlayerController@@",
+      "itanium_prefix": "_ZNK17APlayerController24PostProcessWorldToScreen",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.39.cpp.o",
+          "names": [
+            "__ZNK17APlayerController24PostProcessWorldToScreenEN2UE4Math7TVectorIdEERNS1_8TVector2IdEEb"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "aplayercontroller_get_viewport_size",
+      "qualified_name": "APlayerController::GetViewportSize",
+      "msvc_export_prefix": "?GetViewportSize@APlayerController@@",
+      "itanium_prefix": "_ZNK17APlayerController15GetViewportSize",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.39.cpp.o",
+          "names": [
+            "__ZNK17APlayerController15GetViewportSizeERiS0_"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "aplayercontroller_deproject_mouse_position_to_world",
+      "qualified_name": "APlayerController::DeprojectMousePositionToWorld",
+      "msvc_export_prefix": "?DeprojectMousePositionToWorld@APlayerController@@",
+      "itanium_prefix": "_ZNK17APlayerController29DeprojectMousePositionToWorld",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.39.cpp.o",
+          "names": [
+            "__ZNK17APlayerController29DeprojectMousePositionToWorldERN2UE4Math7TVectorIdEES4_"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "ugameplaystatics_project_world_to_screen",
+      "qualified_name": "UGameplayStatics::ProjectWorldToScreen",
+      "msvc_export_prefix": "?ProjectWorldToScreen@UGameplayStatics@@",
+      "itanium_prefix": "_ZN16UGameplayStatics20ProjectWorldToScreen",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.23.cpp.o",
+          "names": [
+            "__ZN16UGameplayStatics20ProjectWorldToScreenEPK17APlayerControllerRKN2UE4Math7TVectorIdEERNS4_8TVector2IdEEb"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "ugameplaystatics_deproject_screen_to_world",
+      "qualified_name": "UGameplayStatics::DeprojectScreenToWorld",
+      "msvc_export_prefix": "?DeprojectScreenToWorld@UGameplayStatics@@",
+      "itanium_prefix": "_ZN16UGameplayStatics22DeprojectScreenToWorld",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.23.cpp.o",
+          "names": [
+            "__ZN16UGameplayStatics22DeprojectScreenToWorldEPK17APlayerControllerRKN2UE4Math8TVector2IdEERNS4_7TVectorIdEESB_"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "fsceneview_world_to_screen",
+      "qualified_name": "FSceneView::WorldToScreen",
+      "msvc_export_prefix": "?WorldToScreen@FSceneView@@",
+      "itanium_prefix": "_ZNK10FSceneView13WorldToScreen",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.43.cpp.o",
+          "names": [
+            "__ZNK10FSceneView13WorldToScreenERKN2UE4Math7TVectorIdEE"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "fsceneview_project_world_to_screen",
+      "qualified_name": "FSceneView::ProjectWorldToScreen",
+      "msvc_export_prefix": "?ProjectWorldToScreen@FSceneView@@",
+      "itanium_prefix": "_ZN10FSceneView20ProjectWorldToScreen",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.43.cpp.o",
+          "names": [
+            "__ZN10FSceneView20ProjectWorldToScreenERKN2UE4Math7TVectorIdEERKNS1_8TIntRectIiEERKNS1_7TMatrixIdEERNS1_8TVector2IdEEb"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "fsceneview_screen_to_world",
+      "qualified_name": "FSceneView::ScreenToWorld",
+      "msvc_export_prefix": "?ScreenToWorld@FSceneView@@",
+      "itanium_prefix": "_ZNK10FSceneView13ScreenToWorld",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.43.cpp.o",
+          "names": [
+            "__ZNK10FSceneView13ScreenToWorldERKN2UE4Math8TVector4IdEE"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "fsceneview_screen_to_pixel",
+      "qualified_name": "FSceneView::ScreenToPixel",
+      "msvc_export_prefix": "?ScreenToPixel@FSceneView@@",
+      "itanium_prefix": "_ZNK10FSceneView13ScreenToPixel",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.43.cpp.o",
+          "names": [
+            "__ZNK10FSceneView13ScreenToPixelERKN2UE4Math8TVector4IdEERNS1_8TVector2IdEE"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "fsceneview_project",
+      "qualified_name": "FSceneView::Project",
+      "msvc_export_prefix": "?Project@FSceneView@@",
+      "itanium_prefix": "_ZNK10FSceneView7Project",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.43.cpp.o",
+          "names": [
+            "__ZNK10FSceneView7ProjectERKN2UE4Math7TVectorIdEE"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "fsceneview_deproject",
+      "qualified_name": "FSceneView::Deproject",
+      "msvc_export_prefix": "?Deproject@FSceneView@@",
+      "itanium_prefix": "_ZNK10FSceneView9Deproject",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.43.cpp.o",
+          "names": [
+            "__ZNK10FSceneView9DeprojectERKN2UE4Math6TPlaneIdEE"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "fsceneview_deproject_screen_to_world",
+      "qualified_name": "FSceneView::DeprojectScreenToWorld",
+      "msvc_export_prefix": "?DeprojectScreenToWorld@FSceneView@@",
+      "itanium_prefix": "_ZN10FSceneView22DeprojectScreenToWorld",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.43.cpp.o",
+          "names": [
+            "__ZN10FSceneView22DeprojectScreenToWorldERKN2UE4Math8TVector2IdEERKNS1_8TIntRectIiEERKNS1_7TMatrixIdEERNS1_7TVectorIdEESG_",
+            "__ZN10FSceneView22DeprojectScreenToWorldERKN2UE4Math8TVector2IdEERKNS1_8TIntRectIiEERKNS1_7TMatrixIdEESD_RNS1_7TVectorIdEESG_"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "fsceneview_pixel_to_screen",
+      "qualified_name": "FSceneView::PixelToScreen",
+      "msvc_export_prefix": "?PixelToScreen@FSceneView@@",
+      "itanium_prefix": "_ZNK10FSceneView13PixelToScreen",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.43.cpp.o",
+          "names": [
+            "__ZNK10FSceneView13PixelToScreenEfff"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "fsceneview_world_to_pixel",
+      "qualified_name": "FSceneView::WorldToPixel",
+      "msvc_export_prefix": "?WorldToPixel@FSceneView@@",
+      "itanium_prefix": "_ZNK10FSceneView12WorldToPixel",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.43.cpp.o",
+          "names": [
+            "__ZNK10FSceneView12WorldToPixelERKN2UE4Math7TVectorIdEERNS1_8TVector2IdEE"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "fsceneview_pixel_to_world",
+      "qualified_name": "FSceneView::PixelToWorld",
+      "msvc_export_prefix": "?PixelToWorld@FSceneView@@",
+      "itanium_prefix": "_ZNK10FSceneView12PixelToWorld",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.43.cpp.o",
+          "names": [
+            "__ZNK10FSceneView12PixelToWorldEfff"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "ucanvas_project",
+      "qualified_name": "UCanvas::Project",
+      "msvc_export_prefix": "?Project@UCanvas@@",
+      "itanium_prefix": "_ZNK7UCanvas7Project",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.54.cpp.o",
+          "names": [
+            "__ZNK7UCanvas7ProjectEN2UE4Math7TVectorIdEEb"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "ucanvas_deproject",
+      "qualified_name": "UCanvas::Deproject",
+      "msvc_export_prefix": "?Deproject@UCanvas@@",
+      "itanium_prefix": "_ZNK7UCanvas9Deproject",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.54.cpp.o",
+          "names": [
+            "__ZNK7UCanvas9DeprojectEN2UE4Math8TVector2IdEERNS1_7TVectorIdEES6_"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "ucanvas_k2_project",
+      "qualified_name": "UCanvas::K2_Project",
+      "msvc_export_prefix": "?K2_Project@UCanvas@@",
+      "itanium_prefix": "_ZN7UCanvas10K2_Project",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.54.cpp.o",
+          "names": [
+            "__ZN7UCanvas10K2_ProjectEN2UE4Math7TVectorIdEE"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "ucanvas_k2_deproject",
+      "qualified_name": "UCanvas::K2_Deproject",
+      "msvc_export_prefix": "?K2_Deproject@UCanvas@@",
+      "itanium_prefix": "_ZN7UCanvas12K2_Deproject",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.54.cpp.o",
+          "names": [
+            "__ZN7UCanvas12K2_DeprojectEN2UE4Math8TVector2IdEERNS1_7TVectorIdEES6_"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "ahud_project",
+      "qualified_name": "AHUD::Project",
+      "msvc_export_prefix": "?Project@AHUD@@",
+      "itanium_prefix": "_ZNK4AHUD7Project",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.24.cpp.o",
+          "names": [
+            "__ZNK4AHUD7ProjectEN2UE4Math7TVectorIdEEb"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "ahud_deproject",
+      "qualified_name": "AHUD::Deproject",
+      "msvc_export_prefix": "?Deproject@AHUD@@",
+      "itanium_prefix": "_ZNK4AHUD9Deproject",
+      "definitions": [
+        {
+          "input": "Engine/Module.Engine.24.cpp.o",
+          "names": [
+            "__ZNK4AHUD9DeprojectEffRN2UE4Math7TVectorIdEES4_"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "uwidgetlayoutlibrary_project_world_location_to_widget_position",
+      "qualified_name": "UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPosition",
+      "msvc_export_prefix": "?ProjectWorldLocationToWidgetPosition@UWidgetLayoutLibrary@@",
+      "itanium_prefix": "_ZN20UWidgetLayoutLibrary36ProjectWorldLocationToWidgetPosition",
+      "definitions": [
+        {
+          "input": "UMG/Module.UMG.3.cpp.o",
+          "names": [
+            "__ZN20UWidgetLayoutLibrary36ProjectWorldLocationToWidgetPositionEPK17APlayerControllerN2UE4Math7TVectorIdEERNS4_8TVector2IdEEb"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "uwidgetlayoutlibrary_project_world_location_to_widget_position_with_distance",
+      "qualified_name": "UWidgetLayoutLibrary::ProjectWorldLocationToWidgetPositionWithDistance",
+      "msvc_export_prefix": "?ProjectWorldLocationToWidgetPositionWithDistance@UWidgetLayoutLibrary@@",
+      "itanium_prefix": "_ZN20UWidgetLayoutLibrary48ProjectWorldLocationToWidgetPositionWithDistance",
+      "definitions": [
+        {
+          "input": "UMG/Module.UMG.3.cpp.o",
+          "names": [
+            "__ZN20UWidgetLayoutLibrary48ProjectWorldLocationToWidgetPositionWithDistanceEPK17APlayerControllerN2UE4Math7TVectorIdEERS6_b"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    },
+    {
+      "id": "uwidgetlayoutlibrary_get_viewport_size",
+      "qualified_name": "UWidgetLayoutLibrary::GetViewportSize",
+      "msvc_export_prefix": "?GetViewportSize@UWidgetLayoutLibrary@@",
+      "itanium_prefix": "_ZN20UWidgetLayoutLibrary15GetViewportSize",
+      "definitions": [
+        {
+          "input": "UMG/Module.UMG.3.cpp.o",
+          "names": [
+            "__ZN20UWidgetLayoutLibrary15GetViewportSizeEPK7UObject",
+            "__ZN20UWidgetLayoutLibrary15GetViewportSizeEPK7UObject.cold.1"
+          ]
+        }
+      ],
+      "status": "definitions_present"
+    }
+  ],
+  "covered_symbols": [
+    "aactor_process_event",
+    "ahud_deproject",
+    "ahud_project",
+    "aplayercontroller_deproject_mouse_position_to_world",
+    "aplayercontroller_deproject_screen_position_to_world",
+    "aplayercontroller_get_viewport_size",
+    "aplayercontroller_project_world_location_to_screen",
+    "aplayercontroller_project_world_location_to_screen_with_distance",
+    "fsceneview_deproject",
+    "fsceneview_deproject_screen_to_world",
+    "fsceneview_pixel_to_screen",
+    "fsceneview_pixel_to_world",
+    "fsceneview_project",
+    "fsceneview_project_world_to_screen",
+    "fsceneview_screen_to_pixel",
+    "fsceneview_screen_to_world",
+    "fsceneview_world_to_pixel",
+    "fsceneview_world_to_screen",
+    "ucanvas_k2_project",
+    "ucanvas_project",
+    "ugameplaystatics_deproject_screen_to_world",
+    "ugameplaystatics_project_world_to_screen",
+    "uobject_process_event",
+    "uwidgetlayoutlibrary_get_viewport_size",
+    "uwidgetlayoutlibrary_project_world_location_to_widget_position",
+    "uwidgetlayoutlibrary_project_world_location_to_widget_position_with_distance"
+  ],
+  "missing_symbols": [
+    "aplayercontroller_post_process_world_to_screen",
+    "ucanvas_deproject",
+    "ucanvas_k2_deproject"
+  ],
+  "covered_names": {
+    "aactor_process_event": [
+      "__ZN6AActor12ProcessEventEP9UFunctionPv"
+    ],
+    "ahud_deproject": [
+      "__ZNK4AHUD9DeprojectEffRN2UE4Math7TVectorIdEES4_"
+    ],
+    "ahud_project": [
+      "__ZNK4AHUD7ProjectEN2UE4Math7TVectorIdEEb"
+    ],
+    "aplayercontroller_deproject_mouse_position_to_world": [
+      "__ZNK17APlayerController29DeprojectMousePositionToWorldERN2UE4Math7TVectorIdEES4_"
+    ],
+    "aplayercontroller_deproject_screen_position_to_world": [
+      "__ZNK17APlayerController30DeprojectScreenPositionToWorldEffRN2UE4Math7TVectorIdEES4_"
+    ],
+    "aplayercontroller_get_viewport_size": [
+      "__ZNK17APlayerController15GetViewportSizeERiS0_"
+    ],
+    "aplayercontroller_project_world_location_to_screen": [
+      "__ZNK17APlayerController28ProjectWorldLocationToScreenEN2UE4Math7TVectorIdEERNS1_8TVector2IdEEb"
+    ],
+    "aplayercontroller_project_world_location_to_screen_with_distance": [
+      "__ZNK17APlayerController40ProjectWorldLocationToScreenWithDistanceEN2UE4Math7TVectorIdEERS3_b"
+    ],
+    "fsceneview_deproject": [
+      "__ZNK10FSceneView9DeprojectERKN2UE4Math6TPlaneIdEE"
+    ],
+    "fsceneview_deproject_screen_to_world": [
+      "__ZN10FSceneView22DeprojectScreenToWorldERKN2UE4Math8TVector2IdEERKNS1_8TIntRectIiEERKNS1_7TMatrixIdEERNS1_7TVectorIdEESG_",
+      "__ZN10FSceneView22DeprojectScreenToWorldERKN2UE4Math8TVector2IdEERKNS1_8TIntRectIiEERKNS1_7TMatrixIdEESD_RNS1_7TVectorIdEESG_"
+    ],
+    "fsceneview_pixel_to_screen": [
+      "__ZNK10FSceneView13PixelToScreenEfff"
+    ],
+    "fsceneview_pixel_to_world": [
+      "__ZNK10FSceneView12PixelToWorldEfff"
+    ],
+    "fsceneview_project": [
+      "__ZNK10FSceneView7ProjectERKN2UE4Math7TVectorIdEE"
+    ],
+    "fsceneview_project_world_to_screen": [
+      "__ZN10FSceneView20ProjectWorldToScreenERKN2UE4Math7TVectorIdEERKNS1_8TIntRectIiEERKNS1_7TMatrixIdEERNS1_8TVector2IdEEb"
+    ],
+    "fsceneview_screen_to_pixel": [
+      "__ZNK10FSceneView13ScreenToPixelERKN2UE4Math8TVector4IdEERNS1_8TVector2IdEE"
+    ],
+    "fsceneview_screen_to_world": [
+      "__ZNK10FSceneView13ScreenToWorldERKN2UE4Math8TVector4IdEE"
+    ],
+    "fsceneview_world_to_pixel": [
+      "__ZNK10FSceneView12WorldToPixelERKN2UE4Math7TVectorIdEERNS1_8TVector2IdEE"
+    ],
+    "fsceneview_world_to_screen": [
+      "__ZNK10FSceneView13WorldToScreenERKN2UE4Math7TVectorIdEE"
+    ],
+    "ucanvas_k2_project": [
+      "__ZN7UCanvas10K2_ProjectEN2UE4Math7TVectorIdEE"
+    ],
+    "ucanvas_project": [
+      "__ZNK7UCanvas7ProjectEN2UE4Math7TVectorIdEEb"
+    ],
+    "ugameplaystatics_deproject_screen_to_world": [
+      "__ZN16UGameplayStatics22DeprojectScreenToWorldEPK17APlayerControllerRKN2UE4Math8TVector2IdEERNS4_7TVectorIdEESB_"
+    ],
+    "ugameplaystatics_project_world_to_screen": [
+      "__ZN16UGameplayStatics20ProjectWorldToScreenEPK17APlayerControllerRKN2UE4Math7TVectorIdEERNS4_8TVector2IdEEb"
+    ],
+    "uobject_process_event": [
+      "__ZN7UObject12ProcessEventEP9UFunctionPv"
+    ],
+    "uwidgetlayoutlibrary_get_viewport_size": [
+      "__ZN20UWidgetLayoutLibrary15GetViewportSizeEPK7UObject"
+    ],
+    "uwidgetlayoutlibrary_project_world_location_to_widget_position": [
+      "__ZN20UWidgetLayoutLibrary36ProjectWorldLocationToWidgetPositionEPK17APlayerControllerN2UE4Math7TVectorIdEERNS4_8TVector2IdEEb"
+    ],
+    "uwidgetlayoutlibrary_project_world_location_to_widget_position_with_distance": [
+      "__ZN20UWidgetLayoutLibrary48ProjectWorldLocationToWidgetPositionWithDistanceEPK17APlayerControllerN2UE4Math7TVectorIdEERS6_b"
+    ]
+  }
+}
