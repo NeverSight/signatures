@@ -46,9 +46,21 @@ Current integrated Win64 result: UE5.0–5.9 exact final-patch artifacts are gen
 | 5.8 | 5.8.4-release | f45729c0b6f097038e72b52d366a62baeca3275b | win64_exact_merged | pending | pending |
 | 5.9 | 5.9.0-release | 3eff67728f3af055923319b71972e86b39cc77bd | win64_exact_merged | pending | pending |
 
+
+## UE3/UDK lawful evidence notes
+
+Official Epic evidence currently establishes only these points:
+
+- [Epic previous versions](https://www.unrealengine.com/previous-versions?lang=en): Epic is no longer shipping updates for UE3 or UDK and no longer supports UDK.
+- [Epic UDK sunset announcement](https://forums.unrealengine.com/t/sunsetting-udk/80621): Epic stopped hosting UDK downloads in December 2016; existing copies may continue to be used under their terms.
+- [UDN Getting Started](https://docs.unrealengine.com/udk/Three/GettingStartedEngine.html): UDK was the binary-only edition of Unreal Engine 3 and is no longer available for download.
+- [UDK directory layout](https://docs.unrealengine.com/udk/Three/DirectoryLayout.html): Win32 and Win64 binaries were shipped with associated PDB files.
+
+Those PDB+PE artifacts are not the relocatable object files used by the current UE4/UE5 pipeline. Treat UE3/UDK as blocked until either a lawful existing UDK installation is supplied and a PE/PDB extractor is implemented, or licensed UE3 object/source output is supplied. Leaked UE3 source is not acceptable evidence.
+
 ## Current blockers and fidelity limits
 
-- UE3/UDK: no official public native object files or authorized UE3 source snapshot are present in the evidence set. Generating native module PATs requires user-supplied licensed object/source output or another lawful Epic artifact.
+- UE3/UDK: no official public native object files or authorized UE3 source snapshot are present in the evidence set. Epic documents UDK as a binary-only UE3 distribution and says the download is no longer hosted; its Win32/Win64 binaries did ship with associated PDB files. A user-owned lawful UDK installation may therefore be usable in the future, but the current PAT pipeline still needs a PE/PDB-based extraction path; generating native module PATs today requires user-supplied licensed object/source output or implementation and validation of that extractor. Do not use leaked UE3 source.
 - UE4.0–4.26: exact final-patch tags are pinned, but legacy hosted-runner toolchain probes are still in progress. UE4.27.2 Win64 is generated and verified locally but is not yet merged into a cross-version pack.
 - UE4.6–4.10 do not have official updated dependency manifests in the identified release assets; their dependency reconstruction can only reuse live official CDN blobs when SHA-1 hashes match exactly.
 - Legacy UE4 objects are built with modern hosted MSVC because era-correct VS2013/VS2015 C++ toolsets are not publicly available on the runners. They are official-source objects, but byte-level fidelity to era-correct compiler output is not guaranteed.

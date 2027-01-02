@@ -15,7 +15,7 @@
       "win64": "blocked",
       "linux": "not_applicable",
       "macos": "not_applicable",
-      "note": "No lawful official native engine object files or authorized UE3/UDK source snapshot have been identified. Do not use leaked source; requires user-supplied licensed objects/source or another lawful Epic artifact."
+      "note": "Epic documents UDK as a binary-only UE3 distribution that is no longer hosted; its Win32/Win64 binaries shipped with associated PDB files. A lawful existing UDK installation may be usable only after a PE/PDB extraction path is implemented and validated; otherwise licensed object/source output is required. Do not use leaked source."
     },
     {
       "series": "4.0",
