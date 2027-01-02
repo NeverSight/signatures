@@ -1,0 +1,453 @@
+{
+  "format_version": 1,
+  "kind": "unreal_module_pat_sources",
+  "machine": "arm64",
+  "tail": 0,
+  "compact": true,
+  "sigmaker_sha256": "319226ab24703941714e32995a985dc5ad372d410a3d4c1414af34945d7efc01",
+  "collision_settler": "neverd/scripts/signatures/build_msvc_signatures.py",
+  "collision_settler_sha256": "4e1b3fa2225c926214054617b9ec965102a234fcd77cfa1d79bd054408e2e375",
+  "sigmaker_summary": "Generated 149288 signatures \u2192 unreal-module-macos-arm64.pat (84 objects, 89888 functions stating too few exact bytes, 4612 compiler-synthesized routines left unnamed)",
+  "generated_lines": 149288,
+  "settlement": {
+    "duplicates": 30201,
+    "merged_aliases": 0,
+    "conflicting_groups": 10089,
+    "conflicting_lines": 71868,
+    "distinguished_lines": 0,
+    "dropped_across_files": 0,
+    "dropped_covered": 4810
+  },
+  "output_lines": 42409,
+  "candidate_files": 84,
+  "inputs": [
+    {
+      "path": "CoreUObject/Module.CoreUObject.1.cpp.o",
+      "size": 16122872,
+      "sha256": "d0964e1d1b3acb81cc9d69edb90aaf2d2ace8ceea97570b51d79c407aa2c9d8e"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.10.cpp.o",
+      "size": 9624600,
+      "sha256": "c8793177de737a25443204b59b2d0747e439fcb8fd4a44c58e25258b23d06462"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.11.cpp.o",
+      "size": 12807408,
+      "sha256": "a5ab846bce6a4b15f67dde16ce747db18f8a94bf757135051306ad750a1dab3b"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.12.cpp.o",
+      "size": 15129584,
+      "sha256": "9743fb8b29e77720fc7f2789e1145416cc464f66558b35337693aa62ab83cb89"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.13.cpp.o",
+      "size": 13469424,
+      "sha256": "5aae517e305a2327dff2e3893a2ca2344b19af41db979423a92bdf45e4d45521"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.14.cpp.o",
+      "size": 15443024,
+      "sha256": "274c0edf2c773f2374f526e8e05ab99c20a2ef847e98498db2cee9db66b1b5a1"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.15.cpp.o",
+      "size": 5141200,
+      "sha256": "41d58b20618f3ca2b4624e67b6512c57743d148f0e92557deb27be30b475c3d1"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.16.cpp.o",
+      "size": 6701816,
+      "sha256": "a1e5a586b430c4e6c3e7b643a010dbbb6c7bdf81d2cb80808bb6bd7ddd3ba00e"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.17.cpp.o",
+      "size": 10532480,
+      "sha256": "91cd8c335bc1874c8ed625a196b4ba7887a84e8e904ce78818a255047e927dc3"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.18.cpp.o",
+      "size": 13859072,
+      "sha256": "4c0180da6469990b94c305eedcf204c06af7bace8c1080bf92ed74eaaa94f8ba"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.2.cpp.o",
+      "size": 10852368,
+      "sha256": "6d8da4a1ceddd8d3a348cc8f906a8f452731f4926ba24642833a7b0f38b2a6b0"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.3.cpp.o",
+      "size": 9210000,
+      "sha256": "e27cc44acd7dd157e01e73d6c31d7e94f4bd30c70528e02a9cb15d3cabc746e6"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.4.cpp.o",
+      "size": 11921136,
+      "sha256": "dad1222e76136490c92de73fe67cc1c390c2d259be36df29391203437c7c42ff"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.5.cpp.o",
+      "size": 10722696,
+      "sha256": "86ddd5d413a0902d3259b65ea86259dbe6747b731ef1f0252ce04e085ce5cdac"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.6.cpp.o",
+      "size": 18428760,
+      "sha256": "3be6a3452b5d849cf6175624cf3ce5c3d30a60c72d9b80493741d2e40c655c00"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.7.cpp.o",
+      "size": 14756736,
+      "sha256": "ca876baa4de01955375442a1711e4d8a74cba7674177e594991d21ded9d1751e"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.8.cpp.o",
+      "size": 12858736,
+      "sha256": "de14c2358ef1b7463ecde851c87878e46f1c3dfaa26b56e2b348238a897d799f"
+    },
+    {
+      "path": "CoreUObject/Module.CoreUObject.9.cpp.o",
+      "size": 11897312,
+      "sha256": "de09a600a38e68273d1d02ceddabb7f7d0b2d7d23f255daa9f62d314ddfc0a73"
+    },
+    {
+      "path": "Engine/Module.Engine.1.cpp.o",
+      "size": 30646872,
+      "sha256": "fdeb14e6c2e3995857d4787682408dd6f6c9f2ca7afdd596891eda6c689ddbf2"
+    },
+    {
+      "path": "Engine/Module.Engine.10.cpp.o",
+      "size": 37918304,
+      "sha256": "142ec91c15b6f9a706bbfb7e870e750de2ddf656b51e33473952883d72a38a16"
+    },
+    {
+      "path": "Engine/Module.Engine.11.cpp.o",
+      "size": 33721696,
+      "sha256": "de9a20469695ae097a5bba66f7fd573231d64a5ebbb456a467f379dc970b5e14"
+    },
+    {
+      "path": "Engine/Module.Engine.12.cpp.o",
+      "size": 31816440,
+      "sha256": "f1653018788e375441597543cccd8e276df8ece357fb6326c551b3061f317147"
+    },
+    {
+      "path": "Engine/Module.Engine.13.cpp.o",
+      "size": 35407488,
+      "sha256": "90355023bab4e90018ad0ec4baca97cbc288cc590f9e5841049061a226576c36"
+    },
+    {
+      "path": "Engine/Module.Engine.14.cpp.o",
+      "size": 57553824,
+      "sha256": "3d494267986a936df0d00cc1227a6f578a1f7c62b4bc2b39e9f92e5f15768fa4"
+    },
+    {
+      "path": "Engine/Module.Engine.15.cpp.o",
+      "size": 29119776,
+      "sha256": "dcc0c76a1a4fc2c06468780c1bad5caa96f395f9cd39e267259989874d7aff9e"
+    },
+    {
+      "path": "Engine/Module.Engine.16.cpp.o",
+      "size": 43857712,
+      "sha256": "325ab10e96d33dd3d4ad41881ed413075f5ad6af3adb0ad58e6ec33a56cdef43"
+    },
+    {
+      "path": "Engine/Module.Engine.17.cpp.o",
+      "size": 37470728,
+      "sha256": "f7e58788ff44ca375dd3c580c4b0bba36baa2f8a8fa9d91ec4c116494ac69d3e"
+    },
+    {
+      "path": "Engine/Module.Engine.18.cpp.o",
+      "size": 37210552,
+      "sha256": "53eb9d371182d80488be980ed5d5c3931f994d8f05cdd5c34cb926ed287833bf"
+    },
+    {
+      "path": "Engine/Module.Engine.19.cpp.o",
+      "size": 39635320,
+      "sha256": "4af3b763d883e5d448aece3e42cc7a1299b4d402ca9a3d5689cabdfd9bd9637f"
+    },
+    {
+      "path": "Engine/Module.Engine.2.cpp.o",
+      "size": 23637672,
+      "sha256": "eb786802f746cff4b2b07cc9203c3c3cb5cba0554caeff92e2537d062fead13d"
+    },
+    {
+      "path": "Engine/Module.Engine.20.cpp.o",
+      "size": 37881568,
+      "sha256": "111c364ba9df417d79075eb63c278c06dacddcaf2ec93bd07a100e7fc2a4d3e1"
+    },
+    {
+      "path": "Engine/Module.Engine.21.cpp.o",
+      "size": 33522056,
+      "sha256": "a5e27e3d29f14bf06027625cbf9a4d6d2898d2ac55cad6ff92381299aab71bad"
+    },
+    {
+      "path": "Engine/Module.Engine.22.cpp.o",
+      "size": 41634864,
+      "sha256": "749aca79fd78ab30588cfff19256eaee0901ada9aea021f14691c824bc1f1fd6"
+    },
+    {
+      "path": "Engine/Module.Engine.23.cpp.o",
+      "size": 37468200,
+      "sha256": "010b5aa9a475f73db8fe7a56a0f755dd2f6dffa6a60751b8a0eacbe66ba5d47d"
+    },
+    {
+      "path": "Engine/Module.Engine.24.cpp.o",
+      "size": 37631600,
+      "sha256": "9e96c27e8224c4f82749163fd43fcebc04a2eef86ab2e0d18c70217a05d3a737"
+    },
+    {
+      "path": "Engine/Module.Engine.25.cpp.o",
+      "size": 37145144,
+      "sha256": "439714ec02314f73d8da6a2a90d891ff00ba59962e2c439cb2ecd1c0e8b1073a"
+    },
+    {
+      "path": "Engine/Module.Engine.26.cpp.o",
+      "size": 44053944,
+      "sha256": "70db0793bc59f6db311b5ab7fc5e05981ef1c2591ce6a35921fab16fd9dbf99e"
+    },
+    {
+      "path": "Engine/Module.Engine.27.cpp.o",
+      "size": 32874832,
+      "sha256": "5ef4721bf93c37c82f142c53530b2d46b4dac634897543c021fb1cf681002832"
+    },
+    {
+      "path": "Engine/Module.Engine.28.cpp.o",
+      "size": 33086872,
+      "sha256": "4a82b38a14f1c0999ad2bf65486ba52e5b86bd2ce1977288aaebcadd9acb6ac1"
+    },
+    {
+      "path": "Engine/Module.Engine.29.cpp.o",
+      "size": 23654128,
+      "sha256": "fed5b1cf2c25a936c3749a2baa89a4cef94beb0225d534a4ea68971ea1daae20"
+    },
+    {
+      "path": "Engine/Module.Engine.3.cpp.o",
+      "size": 24303624,
+      "sha256": "282b1cde7461b5dbcbd56c24cd3c5d51de6031ab4c12726e823a94df71f7c3f5"
+    },
+    {
+      "path": "Engine/Module.Engine.30.cpp.o",
+      "size": 32575832,
+      "sha256": "9eb101fc0686e0e09f479bd106a306c3c2fbad8bc94b9aeb25462e1f22b32761"
+    },
+    {
+      "path": "Engine/Module.Engine.31.cpp.o",
+      "size": 29801520,
+      "sha256": "cd4c707f5f90c11899ac9bf81352a24fb83f9f76faa6e6902a753548e4d1d865"
+    },
+    {
+      "path": "Engine/Module.Engine.32.cpp.o",
+      "size": 20935936,
+      "sha256": "6ae6dd593906e04d3a641a416cd5ab73975af45274aeb19cb2cc939b26047312"
+    },
+    {
+      "path": "Engine/Module.Engine.33.cpp.o",
+      "size": 34174272,
+      "sha256": "ea9e1ee36871132ff9a3ac038f9f251de6c6ad404149d796862d2e42a6104bde"
+    },
+    {
+      "path": "Engine/Module.Engine.34.cpp.o",
+      "size": 42413344,
+      "sha256": "86f213d834ac9a62eadca4eebbde5e5eb5b7255e0a116d36fc9b885c892233db"
+    },
+    {
+      "path": "Engine/Module.Engine.35.cpp.o",
+      "size": 35626912,
+      "sha256": "e7cf06c7518dbad82baa17eb0e0e53e51b0d2ef656d0dd50493ac32f496204c9"
+    },
+    {
+      "path": "Engine/Module.Engine.36.cpp.o",
+      "size": 40335320,
+      "sha256": "c497294f96a40e7d927447f36a80f02090baf5d42da2c4f9196df9ecf98b9173"
+    },
+    {
+      "path": "Engine/Module.Engine.37.cpp.o",
+      "size": 49555240,
+      "sha256": "2031e51b84340cb7bed67a147cefb5bfe2a98b018150c1c933c6724021837dc6"
+    },
+    {
+      "path": "Engine/Module.Engine.38.cpp.o",
+      "size": 35221632,
+      "sha256": "3b6d5f0863a36bc81fb7a326902e3a7851f3b937c30407375c28728d973b5013"
+    },
+    {
+      "path": "Engine/Module.Engine.39.cpp.o",
+      "size": 41711712,
+      "sha256": "d27c13b3b167ce6a3799f8636efcf68fd9f986754df7e31723f6ccfb69bc6ff6"
+    },
+    {
+      "path": "Engine/Module.Engine.4.cpp.o",
+      "size": 31897808,
+      "sha256": "53217ddd025d788f6c5892f51faf17f7becd2be5e4928d5b47e2c82a52a9e2b2"
+    },
+    {
+      "path": "Engine/Module.Engine.40.cpp.o",
+      "size": 35397296,
+      "sha256": "d8c15895d99ff6b97e9b07b6ce897ffb5a03c047c838c26b345adeb1adcd2052"
+    },
+    {
+      "path": "Engine/Module.Engine.41.cpp.o",
+      "size": 36372024,
+      "sha256": "e83f3775a73cceab3d6ec115383ef1c5c605c36ee678541fce4498ef90876483"
+    },
+    {
+      "path": "Engine/Module.Engine.42.cpp.o",
+      "size": 39327128,
+      "sha256": "c4dad7f4f5643cd51c594de20b0aa428c210b6403441d33fcab634d4b15be925"
+    },
+    {
+      "path": "Engine/Module.Engine.43.cpp.o",
+      "size": 35570720,
+      "sha256": "71b13e4c3001d133d7b29cd0d6e8129a30a534243cda5ebe7be379f0747df641"
+    },
+    {
+      "path": "Engine/Module.Engine.44.cpp.o",
+      "size": 31922768,
+      "sha256": "6d13ef85406ea00c67ba53b63baae314a61eb68c4aad3c9d3672edc79e437f33"
+    },
+    {
+      "path": "Engine/Module.Engine.45.cpp.o",
+      "size": 33146592,
+      "sha256": "0928cbdebd45ac50110cc147269434b3faf8f2cf26d6c53a70ee6b7a7044e640"
+    },
+    {
+      "path": "Engine/Module.Engine.46.cpp.o",
+      "size": 37699456,
+      "sha256": "c8ecfb092088585d50e782c05d08043125d851840ab433488de081673c6a1aa7"
+    },
+    {
+      "path": "Engine/Module.Engine.47.cpp.o",
+      "size": 37030096,
+      "sha256": "948395637e581580f56ac5198a81055bd90e3ee90260d4e9fa2c8a25125d57a5"
+    },
+    {
+      "path": "Engine/Module.Engine.48.cpp.o",
+      "size": 35607848,
+      "sha256": "ad73ba73dd56be13dcd757657a1b2d4d2c48d514e4a7414409ecf296ac1b1231"
+    },
+    {
+      "path": "Engine/Module.Engine.49.cpp.o",
+      "size": 35458120,
+      "sha256": "b2867cb88bdac823ba41403c51ca963ea5d301ef8e680e473d2760880176e180"
+    },
+    {
+      "path": "Engine/Module.Engine.5.cpp.o",
+      "size": 32030760,
+      "sha256": "9fc6301e48605a234ee7186c32f768a12b9d1820f8b2296b0e272213b7bb4b90"
+    },
+    {
+      "path": "Engine/Module.Engine.50.cpp.o",
+      "size": 33386160,
+      "sha256": "9ea105ad8fa873e626fbd1b093e47b1a15d96982b1f405a62ad1318eca392dbd"
+    },
+    {
+      "path": "Engine/Module.Engine.51.cpp.o",
+      "size": 44568504,
+      "sha256": "b9006a674d7e30665e2bafb63bd1b049879f0c1e2f473161c58b497740497250"
+    },
+    {
+      "path": "Engine/Module.Engine.52.cpp.o",
+      "size": 34844616,
+      "sha256": "9080384a31878cc710e388def71855dd3f07d0819811473d2035c44566d5aaf4"
+    },
+    {
+      "path": "Engine/Module.Engine.53.cpp.o",
+      "size": 27503128,
+      "sha256": "14dcbf2768ea3f98be127974340feab10a314cf9d6d9b497218907e67f17e3b0"
+    },
+    {
+      "path": "Engine/Module.Engine.54.cpp.o",
+      "size": 37532160,
+      "sha256": "16fd0927c608318b11e4ffe3b0c3ae05dfa26ecc84a2722a5d252bef492f81f1"
+    },
+    {
+      "path": "Engine/Module.Engine.55.cpp.o",
+      "size": 42003408,
+      "sha256": "ed5b64fde263772852395a38c09502fb81154c3594600ba60b47f7fff5f0d1a3"
+    },
+    {
+      "path": "Engine/Module.Engine.56.cpp.o",
+      "size": 34101592,
+      "sha256": "033025d1793bcc7f759bb6220473ecafd922a302e95104bb1c4542cd9c2c35b8"
+    },
+    {
+      "path": "Engine/Module.Engine.57.cpp.o",
+      "size": 30351664,
+      "sha256": "836b2e2ad8eb587b8f1e4d7b3c86b2da7d1f236643820283903ec6fd7d57be55"
+    },
+    {
+      "path": "Engine/Module.Engine.58.cpp.o",
+      "size": 30267328,
+      "sha256": "cab12440b70fc6a0fd2f63b7931bfd84ebb5ac0bc76f2de8390cb513799146de"
+    },
+    {
+      "path": "Engine/Module.Engine.59.cpp.o",
+      "size": 27714384,
+      "sha256": "8078d5889671c36a89776ff62f94a0cc90ce700dfda3395d89046164853dd73d"
+    },
+    {
+      "path": "Engine/Module.Engine.6.cpp.o",
+      "size": 31306760,
+      "sha256": "85890861f272313877146e26c423ad0a779fbc6ad5bb4432ef7aabc82f3f4f83"
+    },
+    {
+      "path": "Engine/Module.Engine.60.cpp.o",
+      "size": 27085248,
+      "sha256": "e0408dc9f979cb0119258fd77b4210f21748f442acdc719b0e64ddea6c5a4277"
+    },
+    {
+      "path": "Engine/Module.Engine.61.cpp.o",
+      "size": 23012104,
+      "sha256": "5f649eaadb464d61f39dbbb6216136d0e07e15107fc74a42087f276c734ea49c"
+    },
+    {
+      "path": "Engine/Module.Engine.62.cpp.o",
+      "size": 22726216,
+      "sha256": "f3ed2572acb13f196d460ac5a7ee4d8e9fdad9ff7d72a3755b574a847e586eff"
+    },
+    {
+      "path": "Engine/Module.Engine.63.cpp.o",
+      "size": 41469824,
+      "sha256": "d16e6f0201083374ac2771a4793b923834954049c0c4768416a27dbcd8a8ab81"
+    },
+    {
+      "path": "Engine/Module.Engine.7.cpp.o",
+      "size": 32600528,
+      "sha256": "4e94d8dfb07101cb603fadc1ebe1f4d4644d7f37e1c62ba9be3a7ca185199f4a"
+    },
+    {
+      "path": "Engine/Module.Engine.8.cpp.o",
+      "size": 32535896,
+      "sha256": "ae4b9954ba8475a73fbadc58fbe6e4d24c4702ef0d96431dbea3c926e3cbfb45"
+    },
+    {
+      "path": "Engine/Module.Engine.9.cpp.o",
+      "size": 37259416,
+      "sha256": "9149f41f5b0064bc859913971e09983c4d5468619faa2ec2955b6be83dc1fd72"
+    },
+    {
+      "path": "UMG/Module.UMG.1.cpp.o",
+      "size": 52292472,
+      "sha256": "718c94529f83d799736a4d7f7cd7635fcb016023b3b188edeb4beb18fce28e79"
+    },
+    {
+      "path": "UMG/Module.UMG.2.cpp.o",
+      "size": 44573136,
+      "sha256": "47883d5dcb9eabb07161124ff083f664156ba590d96e96ad61e2f74f0b221f1b"
+    },
+    {
+      "path": "UMG/Module.UMG.3.cpp.o",
+      "size": 34849336,
+      "sha256": "52d3ca7e3bdd45a0671fe534ea411aab43bf19223f6d72ff3c0e83b1dab68425"
+    }
+  ],
+  "output_sha256": "f1c4d5ac3be44263c2df20205d961b383ddc3f30e05e7da204be75ae99181c77",
+  "split_parts": [
+    {
+      "path": "unreal-ue5.9-module.pat",
+      "size": 6972588,
+      "sha256": "f1c4d5ac3be44263c2df20205d961b383ddc3f30e05e7da204be75ae99181c77"
+    }
+  ]
+}
