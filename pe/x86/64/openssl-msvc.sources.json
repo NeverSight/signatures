@@ -5,20 +5,22 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 25701,
-  "sha256": "e83c2595fad4caf89c8721ac3364245b13b2e42f9bc6b938a53b82138b8c9715",
+  "lines": 39474,
+  "sha256": "e51904d9f8618b2d2b9f772c0cc1935ea17e5b0f3021e8fd000a342f193d0a08",
   "sources": [
     {
       "archive_sha256": "0fa0e06113674989bb98133d1ac17d924f182cbd9e691bbb69eb7385d884fe24",
       "library_file": "libcrypto_static.lib",
       "kind": "library",
-      "library_version": "1.1.0"
+      "library_version": "1.1.1s",
+      "nuget_package": "openssl-native 1.1.0"
     },
     {
       "archive_sha256": "dbbd85b89f89d153d0b30daa68340bdfe70fdd90977c941aef3acefcebd8e434",
       "library_file": "libssl_static.lib",
       "kind": "library",
-      "library_version": "1.1.0"
+      "library_version": "1.1.1s",
+      "nuget_package": "openssl-native 1.1.0"
     },
     {
       "archive_sha256": "def8e26fc84ef938413bd105003da9903e3a30fc9270703efb1b98df1e015468",
@@ -91,6 +93,62 @@
       "library_file": "libssl_static_v143.lib",
       "kind": "library",
       "library_version": "3.5.9"
+    },
+    {
+      "archive_sha256": "272ae5ef236e553496e3d16291969947643e00dd70472bc89a8348f04d632399",
+      "library_file": "libcrypto_static.lib",
+      "kind": "library",
+      "library_version": "3.0.8",
+      "nuget_package": "openssl-native 3.0.8"
+    },
+    {
+      "archive_sha256": "8aeceb52192a5b6fce45d347604bfd12f33833edee9864728ac84e8c6d10e21a",
+      "library_file": "libssl_static.lib",
+      "kind": "library",
+      "library_version": "3.0.8",
+      "nuget_package": "openssl-native 3.0.8"
+    },
+    {
+      "archive_sha256": "ebfc49a645c9c383d7d7d44f491d61f265e30e005772fc69efc705cf409e5c08",
+      "library_file": "libcrypto_static_v141.lib",
+      "kind": "library",
+      "library_version": "3.5.5",
+      "nuget_package": "openssl-native 3.5.5"
+    },
+    {
+      "archive_sha256": "e4e1bca6578cf14b6221a39768313a7313d54a2b5abcddef23744c190331a225",
+      "library_file": "libcrypto_static_v142.lib",
+      "kind": "library",
+      "library_version": "3.5.5",
+      "nuget_package": "openssl-native 3.5.5"
+    },
+    {
+      "archive_sha256": "dd446a9e88bde81b5515a20b4b567d5e656be17cbaf9040bcb24e7e074efdee1",
+      "library_file": "libcrypto_static_v143.lib",
+      "kind": "library",
+      "library_version": "3.5.5",
+      "nuget_package": "openssl-native 3.5.5"
+    },
+    {
+      "archive_sha256": "ea6e27d01dbfdebeb6ab91072e3b9dc5f51cbbf1f319f8ce43e2580efd56c56e",
+      "library_file": "libssl_static_v141.lib",
+      "kind": "library",
+      "library_version": "3.5.5",
+      "nuget_package": "openssl-native 3.5.5"
+    },
+    {
+      "archive_sha256": "d737edecddb583bd489fdead145094be0b5301e8f77490cd1c88a445c121b21d",
+      "library_file": "libssl_static_v142.lib",
+      "kind": "library",
+      "library_version": "3.5.5",
+      "nuget_package": "openssl-native 3.5.5"
+    },
+    {
+      "archive_sha256": "98716d873dfe87ac7e9a8eefcefd8ad6cdd5cfe4c6515f100f70fdb0dfdbcd70",
+      "library_file": "libssl_static_v143.lib",
+      "kind": "library",
+      "library_version": "3.5.5",
+      "nuget_package": "openssl-native 3.5.5"
     }
   ],
   "filter": {
@@ -103,6 +161,19 @@
       "few_stated_bytes": 4544,
       "near_identical_sibling": 2382,
       "shared_in_other_version": 1563
+    }
+  },
+  "extension": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+    "withdrawn": 25,
+    "min_stated_bytes": 48,
+    "kept": 13798,
+    "dropped": {
+      "c_runtime": 42,
+      "few_stated_bytes": 3682,
+      "near_identical_sibling": 2710,
+      "shared_in_other_version": 1162
     }
   }
 }

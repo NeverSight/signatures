@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 5692,
-  "sha256": "bce8ef58924e4c3f1701dcfb3aaa8bf89c620e7ff223b42def2e75880b93366c",
+  "lines": 8121,
+  "sha256": "f3eceadbf2f4945fe74c425fa270e6f24e3b448ceb3b1d16abcf27affab546c9",
   "sources": [
     {
       "archive_sha256": "104224fbe1810b8cb1baec0fc9750602266b81118e9fb5b37f22ce72c1e87a9a",
@@ -583,6 +583,16 @@
       "library_file": "utf8_validity.lib",
       "kind": "library",
       "library_version": "6.33.4.2"
+    },
+    {
+      "archive_sha256": "0e4a4d048fc833b0afe3de3614c89ff2fa0514f36bed51eca40b966b744dfb8d",
+      "library_file": "pb321.lib",
+      "kind": "library",
+      "library_version": "3.21.12",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /MT",
+      "source_url": "https://github.com/protocolbuffers/protobuf/releases/download/v21.12/protobuf-cpp-3.21.12.tar.gz",
+      "source_sha256": "4eab9b524aa5913c6fffb20b2a8abf5ef7f95a80bc0701f3a6dbb4c607f73460"
     }
   ],
   "filter": {
@@ -598,6 +608,22 @@
       "opaque_name": 597,
       "shared_in_other_version": 896,
       "standard_library": 1814
+    }
+  },
+  "extension": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+    "withdrawn": 7,
+    "min_stated_bytes": 64,
+    "kept": 2436,
+    "dropped": {
+      "c_runtime": 3,
+      "exception_funclet": 181,
+      "few_stated_bytes": 1273,
+      "near_identical_sibling": 207,
+      "opaque_name": 44,
+      "shared_in_other_version": 493,
+      "standard_library": 1293
     }
   }
 }

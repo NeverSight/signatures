@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 3968,
-  "sha256": "55ec709bb904f3304ba1b539c12f37ca040b40aa7754e82df480205a69e45793",
+  "lines": 9772,
+  "sha256": "2f7514bffe9bf783ea41aae65e098e1466dd649c397a123ac3a2c966a9c82f17",
   "sources": [
     {
       "archive_sha256": "715f00841058febc0f04cb7e35debe7e45b6b5214eca4488aceeee201ce65af2",
@@ -277,6 +277,630 @@
       "library_file": "libboost_zlib-vc143-mt-s-x64-1_87.lib",
       "kind": "library",
       "library_version": "1.87.0"
+    },
+    {
+      "archive_sha256": "533d05fc83a2c805c58c72aa71514411708b72053cdd826ce4b5769fdddac20f",
+      "library_file": "libboost_atomic-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_atomic-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "b31e29403f8f1051303d5fd96740371b254fa941152ce79d1fcf52ebfe9c5eac",
+      "library_file": "libboost_chrono-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_chrono-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "1e50b340a749a6a30669f9b469099d4f41524c566c4e18a6032411176a207c44",
+      "library_file": "libboost_container-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_container-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "a6cf5ed5196c28340b4379d62f31e655f7953ab82a1e894b9379d6f771b647c9",
+      "library_file": "libboost_context-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_context-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "bb517af930ce0894a1381638f54232e59eb57fec9f0ef1c869bc91b649d3c163",
+      "library_file": "libboost_coroutine-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_coroutine-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "094fc325108179ca01b797fa4012d3dd691ccad96bb5463bace2000873ce06a3",
+      "library_file": "libboost_date_time-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_date_time-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "9091e45a1a874bf66f7129fe56bc6b06b4156a19bc00fafc80de85b30b7a84fd",
+      "library_file": "libboost_fiber-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_fiber-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "1ed6120e9fd105e7ecd1552a11b101d9a7a7df39ae74ab7b279f19b7e6174bd6",
+      "library_file": "libboost_filesystem-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_filesystem-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "6f179d8ffb3533614049cd886529e418fd2d2c624e478b622f50fead3e163b58",
+      "library_file": "libboost_graph-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_graph-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "508c853be25819139742a4d0a081567e4330040977eff8da3a9adfae9ecfa11e",
+      "library_file": "libboost_iostreams-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_iostreams-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "c4b861fb137e5319046753a68083ccae82e4a04b76727dd4958b6ece14c0ebff",
+      "library_file": "libboost_locale-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_locale-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "c3e26d13f1ee5dfe0256dba04488cbee03b8bb8f4a623501bd45058cc9c43874",
+      "library_file": "libboost_log-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_log-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "f20b0b81ed169c5aeb77ef22bcb27544c0a12b9e3d45150ee36c1c7a11b229ad",
+      "library_file": "libboost_log_setup-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_log_setup-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "7de25d41785098b43139df7c364d76b03bfa8fcffa063289a91fb1e00ec7a42c",
+      "library_file": "libboost_prg_exec_monitor-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_prg_exec_monitor-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "37945419685ac4e35f1d83cdbd8c90e7d4e49cfbcbde58299bd6edee9ccc5747",
+      "library_file": "libboost_program_options-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_program_options-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "5529caf720a25d4a2d4552b1dec296259c9c0d85f2096d07654c0fbe2fda9fa7",
+      "library_file": "libboost_random-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_random-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "3d525a95ead8d75c829d9a462d809a5de7510e81a2cbc48a5ab21a6869d7cada",
+      "library_file": "libboost_regex-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_regex-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "551e484894430d3a23cf485e0edf4966acf9b768dd157a5182562d1064f8d9bd",
+      "library_file": "libboost_serialization-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_serialization-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "b116ad6ffab265c84d2a6fb1c2ee01c4131f7eeb577556a62571a92573ed38dd",
+      "library_file": "libboost_system-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_system-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "91ce5a65305b41ccc704fc3b820dd1e461891f22b0c30209e51c0bae81ee9814",
+      "library_file": "libboost_test_exec_monitor-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_test_exec_monitor-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "5f0855f8546ee6ca30f420d3b26c670cf70bb028a243b44d0676538c5e6b2ca4",
+      "library_file": "libboost_thread-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_thread-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "7101dcff4ce7276cb45062b6c1fe5b0c506ee9a23f1ae82f35fe329f6788ebcb",
+      "library_file": "libboost_timer-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_timer-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "7ed75a2f3ba564c5b14f02f41352686deaa3f562735d223c0d9b89cb87f50a6e",
+      "library_file": "libboost_type_erasure-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_type_erasure-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "4be3882d08b0ece706098ea10daa0abcef28046398a45a3daca8ba8046b62260",
+      "library_file": "libboost_unit_test_framework-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_unit_test_framework-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "748a2f23f505d1c71ff59f0f73c19b62009c9a755dc2fc2221dd83f57b68ab99",
+      "library_file": "libboost_wave-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_wave-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "a5f500db4b913f1756beb781faa4963516666c24031dd3aa439125367294d09a",
+      "library_file": "libboost_wserialization-vc140-mt-s-1_62.lib",
+      "kind": "library",
+      "library_version": "1.62.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_wserialization-vc140 1.62.0"
+    },
+    {
+      "archive_sha256": "6ca5e08751b588895be44a648f11dc8c3d9de479815064f8a4962d8b0e338055",
+      "library_file": "libboost_atomic-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_atomic-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "0d0a6fb096aa6f01fcd4cd532e64d6805fd93e11f1d9971b966010a7c4b5bf41",
+      "library_file": "libboost_chrono-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_chrono-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "88fa2b0a2590adbefe12323421feb242c890666b21b595e72be5a62cc871a937",
+      "library_file": "libboost_container-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_container-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "e7ee7a115954189ea0d91d08337d92c2f2a23c50132c412f5bc9ae655ec52840",
+      "library_file": "libboost_context-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_context-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "53a323c2d4f23cef1398fa493de5dc16111272dbc282b84dd400f7dd21585d61",
+      "library_file": "libboost_contract-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_contract-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "4059c2c5f0a991bdc5fdb0e91cabe97ef5539cdb869af63236570204c071f0e0",
+      "library_file": "libboost_coroutine-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_coroutine-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "d170cef77533daf643cbc999da23e7c43d45bbd4bf9e55a6f19ac31fb52d9db2",
+      "library_file": "libboost_date_time-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_date_time-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "971e60a88902d3a60a5b0b3f4738ff4de8cb03f1dab047a1ca0e35f17796ee9b",
+      "library_file": "libboost_fiber-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_fiber-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "ff79b08578d81e85cb92698dda29cff4db8bacb2b40550ab4cdd34de16429e5a",
+      "library_file": "libboost_filesystem-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_filesystem-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "8b092547011cd76ad71d4cf2f3fedaa589105a4f391e6a1fa340bdd25c76462a",
+      "library_file": "libboost_graph-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_graph-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "aef4a67d6e92409bdc0b4a6dc2ab9b4a8ec6b86e19b0fc02d66c05b62d0ae0ae",
+      "library_file": "libboost_iostreams-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_iostreams-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "8880b54502c799361b7834772fe2068e3ae9c95eece758bfaeadb844c8357d6e",
+      "library_file": "libboost_locale-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_locale-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "5cde57be19f6d2660b4d027f48485e470ed5500656a22482e5afad332923bf5c",
+      "library_file": "libboost_log-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_log-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "c820d168540aea44ce581d60ddf7ec2216ee9a70f7d9520530028b8a3eb0355f",
+      "library_file": "libboost_log_setup-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_log_setup-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "328269673717350265f8fe0a51b7f5cf5fbe0976265cf2e2e45b6584a1d00fee",
+      "library_file": "libboost_prg_exec_monitor-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_prg_exec_monitor-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "ff30e894eb2c96631d72998a8ac2ace6cd2424078044451728d1e866f7a04435",
+      "library_file": "libboost_program_options-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_program_options-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "e4005c2cd1e6219ddfccaa171b0e5cf612fcb517d29f5bd8d4c4cbcd6dd9183a",
+      "library_file": "libboost_random-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_random-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "36d21b5f4be375e65c9c4dda7bfcd603e6cb19be515896ba0f1f3d3b8805d7cc",
+      "library_file": "libboost_regex-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_regex-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "fe85195723960258f7a0ada76e900cc799ef9c3a8e83b3f97cf931145866fcba",
+      "library_file": "libboost_serialization-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_serialization-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "930f539f48fdf1a806607a69c391a58ea595327bdf5e355065f4b936abe9da10",
+      "library_file": "libboost_test_exec_monitor-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_test_exec_monitor-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "c53792ac1d2abcfa560760dd2e7e6ba05e9d7830f13158d86ecc38da3cfe976c",
+      "library_file": "libboost_thread-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_thread-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "f23d40e0ee84bf9b21cf770056905bee3a0988c6486aac1036b354a584f25567",
+      "library_file": "libboost_timer-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_timer-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "501712ccc49933a6d185e9d54c689061f8b5fb8c4fa7919de96234081bc614f5",
+      "library_file": "libboost_type_erasure-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_type_erasure-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "0b44ebd01aea893f906aa9a4e621dfca0313bb22b8bbea52a6768eafdbaad36f",
+      "library_file": "libboost_unit_test_framework-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_unit_test_framework-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "18fd957563696728c51f48fbe909e317ffe43cc38924339287ac988e8c96ebb0",
+      "library_file": "libboost_wave-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_wave-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "6c1bcfcd919cd1492434d8463151ce969bc4c038e3151fb9d24d6615adf3dc6a",
+      "library_file": "libboost_wserialization-vc140-mt-s-x64-1_70.lib",
+      "kind": "library",
+      "library_version": "1.70.0",
+      "toolchain": "MSVC v140",
+      "nuget_package": "boost_wserialization-vc140 1.70.0"
+    },
+    {
+      "archive_sha256": "49547dabe373dcfcf67767eb698ce29505f62c76de7d91097f84ce6caf36aa87",
+      "library_file": "libboost_atomic-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_atomic-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "de0405f79085bfa3f2e0b161cfb701a231fd77ede5649d12b964f055c0666765",
+      "library_file": "libboost_chrono-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_chrono-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "34fe91741af8665c4e16ae97937da40eada542056938df4f47b05484dcb78d55",
+      "library_file": "libboost_container-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_container-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "cd072e2625b3c32c58eef012ef7114eb980223d61a35cf87a08233fe1d42c703",
+      "library_file": "libboost_context-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_context-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "f279a184b2ad47f4debd8a7c1402f3b87974cf07b57fd3228d686330bb1a2382",
+      "library_file": "libboost_contract-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_contract-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "3172ae192c96466ace68d4168c086ff7df924b0e0577b2abf2e2a481bc546c8b",
+      "library_file": "libboost_coroutine-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_coroutine-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "4389d6b3d70b83e9e7966a433239b87e34c4e0d29828a3febee719fb9694f65a",
+      "library_file": "libboost_date_time-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_date_time-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "88ba99831ba245f04e1d65fbeba57c96a855d48ff0466389469f2f858290eb2a",
+      "library_file": "libboost_fiber-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_fiber-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "1a9d7234ef602c3f04e3a9143038d8f578d3b05e8e00fa206c436504c2226b69",
+      "library_file": "libboost_filesystem-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_filesystem-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "91061c76b03d4b6a74a22b796cf94e7c89cfc9d3a44a9f824fe79270d085f329",
+      "library_file": "libboost_graph-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_graph-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "e181957a6e2e5e8726731fd93e045f073f8dedb7acbe062de9880297e0255ac8",
+      "library_file": "libboost_iostreams-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_iostreams-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "53ffcac415ceff3bb8eabf12f8cfde9199a65ec56736c0cf65678888afcf42ff",
+      "library_file": "libboost_locale-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_locale-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "5fee381bdc419b3001897f04e96ea92f968e024485f7edc857d920cae9a06110",
+      "library_file": "libboost_log-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_log-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "a9bcb7ec8e25b890d6263d9685496a8a5e3442ca902524feecf1a2b87703b830",
+      "library_file": "libboost_log_setup-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_log_setup-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "c19fbf7d0caf0a5e196d30eac0efa0131ae8bec63f9e5be6b1eaf61ccff24d3c",
+      "library_file": "libboost_prg_exec_monitor-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_prg_exec_monitor-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "185a970255198ddc750723c122aa5bc659a0480030687d1120628724a861cc3b",
+      "library_file": "libboost_program_options-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_program_options-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "68903c37172342402fb4605b28cb58b6d6bdc7cd44979ae4caa698cfa6bba6d8",
+      "library_file": "libboost_random-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_random-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "a5f519d914f3573afd52c520d86121a0a78ff80550167125fedc9f619725ac07",
+      "library_file": "libboost_regex-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_regex-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "58dccc88c2dc0e6125768a56525f06148fe655407613742f151615c30e8ad2a4",
+      "library_file": "libboost_serialization-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_serialization-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "417b6a7cb26eb5d703def5f1dec69d48689529e291fae5596273716fcb799293",
+      "library_file": "libboost_test_exec_monitor-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_test_exec_monitor-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "d6de0a4ab37dc34541aa18319fc7a7ebf349942f1a3450dfb28770c9461b13d7",
+      "library_file": "libboost_thread-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_thread-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "b4b6f5050fd517480ae6b68cd14074117915c17fff517ddb1fccfece144783d7",
+      "library_file": "libboost_timer-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_timer-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "afadfe95a26a9e52c5f4b4778919b44a67a89ea6ed17ab2b8898ec4d5a2dcdd7",
+      "library_file": "libboost_type_erasure-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_type_erasure-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "95f6839459573a54fbb247557307a370f6d5219cf18a4163ac899e9c4b2a5002",
+      "library_file": "libboost_unit_test_framework-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_unit_test_framework-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "3a3893c3673aa0e58930f810f999bbae4336970126f6c43d394cae7843469fd9",
+      "library_file": "libboost_wave-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_wave-vc142 1.72.0"
+    },
+    {
+      "archive_sha256": "4768c4ae3f60f8eae5b9f634440cf25235e1960737833aa62a1bf21f09576a7c",
+      "library_file": "libboost_wserialization-vc142-mt-s-x64-1_72.lib",
+      "kind": "library",
+      "library_version": "1.72.0",
+      "toolchain": "MSVC v142",
+      "nuget_package": "boost_wserialization-vc142 1.72.0"
     }
   ],
   "filter": {
@@ -292,6 +916,22 @@
       "opaque_name": 140,
       "shared_in_other_version": 1686,
       "standard_library": 1100
+    }
+  },
+  "extension": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+    "withdrawn": 75,
+    "min_stated_bytes": 64,
+    "kept": 5879,
+    "dropped": {
+      "c_runtime": 12,
+      "exception_funclet": 887,
+      "few_stated_bytes": 4856,
+      "near_identical_sibling": 375,
+      "opaque_name": 553,
+      "shared_in_other_version": 8401,
+      "standard_library": 5088
     }
   }
 }

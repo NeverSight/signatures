@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 14238,
-  "sha256": "74664c2e4f530918a2dcc2da01c4693ac58db76d0ee6276131d3d0eeab965372",
+  "lines": 24119,
+  "sha256": "76ed5bcb8ae4d811d413dc5aac50989c8b419d10fb2eeba7374b5e9e7a7112fe",
   "sources": [
     {
       "archive_sha256": "4266740e1f0b13ca8d319d2bf821d9407e08cf53a11dc9f89a04a44866d55ebc",
@@ -31,6 +31,34 @@
       "library_file": "libssl_static_v143.lib",
       "kind": "library",
       "library_version": "3.5.9"
+    },
+    {
+      "archive_sha256": "e25cff6c0bc3cdf8e02edd6d3283bbf7d3446ecf4700b86fa36024e5388857c0",
+      "library_file": "libcrypto_static_v142.lib",
+      "kind": "library",
+      "library_version": "3.5.5",
+      "nuget_package": "openssl-native 3.5.5"
+    },
+    {
+      "archive_sha256": "647cb55701a122c5321cc7e71b49d8cdcb3d2f99cb2a73d38e0761e613c05fa6",
+      "library_file": "libcrypto_static_v143.lib",
+      "kind": "library",
+      "library_version": "3.5.5",
+      "nuget_package": "openssl-native 3.5.5"
+    },
+    {
+      "archive_sha256": "e4f69114a16b96ba82aae100c4a4d922530aff8161d0b2235c034290a515ced7",
+      "library_file": "libssl_static_v142.lib",
+      "kind": "library",
+      "library_version": "3.5.5",
+      "nuget_package": "openssl-native 3.5.5"
+    },
+    {
+      "archive_sha256": "f0676f5525851ea9316abc9f060255a4660eeb9e3d58795e39051e7f791cd4b4",
+      "library_file": "libssl_static_v143.lib",
+      "kind": "library",
+      "library_version": "3.5.5",
+      "nuget_package": "openssl-native 3.5.5"
     }
   ],
   "filter": {
@@ -43,6 +71,19 @@
       "few_stated_bytes": 2607,
       "near_identical_sibling": 2891,
       "shared_in_other_version": 557
+    }
+  },
+  "extension": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+    "withdrawn": 0,
+    "min_stated_bytes": 48,
+    "kept": 9881,
+    "dropped": {
+      "c_runtime": 42,
+      "few_stated_bytes": 2812,
+      "near_identical_sibling": 2971,
+      "shared_in_other_version": 565
     }
   }
 }

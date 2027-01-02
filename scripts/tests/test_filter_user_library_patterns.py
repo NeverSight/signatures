@@ -119,6 +119,11 @@ class FilterTests(unittest.TestCase):
         shared, near = filt.rivals([line("?f@?A0x12@@YAXXZ"), line("?f@?A0x34@@YAXXZ")])
         self.assertEqual((shared, near), (set(), set()))
 
+    def test_withdraws_only_contradicted_bodies(self):
+        published = [line("old"), line("same", changed(10)), line("alone", changed(20))]
+        evidence = [line("new"), line("same", changed(10)), line("other", changed(30))]
+        self.assertEqual(filt.withdraw_conflicts(published, evidence), published[1:])
+
 
 if __name__ == "__main__":
     unittest.main()

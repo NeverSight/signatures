@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 1929,
-  "sha256": "7f6ab4f8ae5647663bc368d28b052b761caa2abe59f3a7574a271957ccc96e19",
+  "lines": 3293,
+  "sha256": "0bdbbf3b6c7f6dd7bb3dee1a6a7001ad35c607b6ea74cc30bdd1f039903cf112",
   "sources": [
     {
       "archive_sha256": "6b3c160a6905e069353839cea371d52890ce08da37d1cbbca83e970e12bd1f59",
@@ -23,6 +23,26 @@
       "build": "/O2 /MT, Schannel and SSPI, no optional dependencies",
       "source_url": "https://curl.se/download/curl-8.11.1.tar.xz",
       "source_sha256": "c7ca7db48b0909743eaef34250da02c19bc61d4f1dcedd6603f109409536ab56"
+    },
+    {
+      "archive_sha256": "6560f3276ab2acc2d98cbaeb99a5ff5c48ab4d0233b631fbd2bb87b7c294daa2",
+      "library_file": "curl765.lib",
+      "kind": "library",
+      "library_version": "7.65.1",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /MT, Schannel and SSPI, no optional dependencies",
+      "source_url": "https://curl.se/download/curl-7.65.1.tar.gz",
+      "source_sha256": "821aeb78421375f70e55381c9ad2474bf279fc454b791b7e95fc83562951c690"
+    },
+    {
+      "archive_sha256": "e587be419c00af500c5142dc128a424c507d28d42c8ddfef46ceefcf93c6e36e",
+      "library_file": "curl788.lib",
+      "kind": "library",
+      "library_version": "7.88.1",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /MT, Schannel and SSPI, no optional dependencies",
+      "source_url": "https://curl.se/download/curl-7.88.1.tar.gz",
+      "source_sha256": "cdb38b72e36bc5d33d5b8810f8018ece1baa29a8f215b4495e495ded82bbf3c7"
     }
   ],
   "filter": {
@@ -34,6 +54,19 @@
       "few_stated_bytes": 562,
       "near_identical_sibling": 22,
       "shared_in_other_version": 29
+    }
+  },
+  "extension": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+    "withdrawn": 11,
+    "min_stated_bytes": 48,
+    "kept": 1375,
+    "dropped": {
+      "c_runtime": 2,
+      "few_stated_bytes": 404,
+      "near_identical_sibling": 17,
+      "shared_in_other_version": 43
     }
   }
 }

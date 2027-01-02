@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 1990,
-  "sha256": "065bf5fa7251fd8195cf3f435cc78433023e173404f2f210db604129f727cbf3",
+  "lines": 3392,
+  "sha256": "b910914a152314293c82fc251d7b822fb184a7d22932d657976cf6b32847b6a9",
   "sources": [
     {
       "archive_sha256": "358c977d38fe92c32a52a974f96b44f95b787a06e801c9286c87bd7758f5997f",
@@ -23,6 +23,26 @@
       "build": "/O2 /MT, Schannel and SSPI, no optional dependencies",
       "source_url": "https://curl.se/download/curl-8.11.1.tar.xz",
       "source_sha256": "c7ca7db48b0909743eaef34250da02c19bc61d4f1dcedd6603f109409536ab56"
+    },
+    {
+      "archive_sha256": "4602fe38088364aa0cd23d1ab23753aa9963a1c10bc372efe75e18347a1bb607",
+      "library_file": "curl765.lib",
+      "kind": "library",
+      "library_version": "7.65.1",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /MT, Schannel and SSPI, no optional dependencies",
+      "source_url": "https://curl.se/download/curl-7.65.1.tar.gz",
+      "source_sha256": "821aeb78421375f70e55381c9ad2474bf279fc454b791b7e95fc83562951c690"
+    },
+    {
+      "archive_sha256": "6a60bc34658fbf3611b02bcb47ce45e0512e8175bdc92012e501f6450059bf3f",
+      "library_file": "curl788.lib",
+      "kind": "library",
+      "library_version": "7.88.1",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /MT, Schannel and SSPI, no optional dependencies",
+      "source_url": "https://curl.se/download/curl-7.88.1.tar.gz",
+      "source_sha256": "cdb38b72e36bc5d33d5b8810f8018ece1baa29a8f215b4495e495ded82bbf3c7"
     }
   ],
   "filter": {
@@ -35,6 +55,19 @@
       "few_stated_bytes": 386,
       "near_identical_sibling": 44,
       "shared_in_other_version": 34
+    }
+  },
+  "extension": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+    "withdrawn": 9,
+    "min_stated_bytes": 48,
+    "kept": 1411,
+    "dropped": {
+      "c_runtime": 1,
+      "few_stated_bytes": 288,
+      "near_identical_sibling": 41,
+      "shared_in_other_version": 50
     }
   }
 }

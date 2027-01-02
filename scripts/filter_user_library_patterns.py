@@ -12,6 +12,10 @@ bytes. This filter removes whole classes of such lines:
 - with `--evidence`, routines whose bytes another routine shares exactly in
   some source version, and short routines that differ from another routine
   of the same length in only a few bytes, such as a moved field offset.
+
+With `--withdraw-conflicts`, the input is an already published pack and
+`--evidence` holds newly added sources. Only published lines whose exact
+bytes another routine claims there are removed.
 """
 
 from __future__ import annotations
@@ -216,6 +220,20 @@ def rivals(evidence: list[str]) -> tuple[set[str], set[tuple]]:
     return shared, near
 
 
+def withdraw_conflicts(lines: list[str], evidence: list[str]) -> list[str]:
+    claims: dict[tuple, list[frozenset[str]]] = defaultdict(list)
+    for text in evidence:
+        parts = split(text)
+        claims[body_key(parts)].append(frozenset(identity(n) for n in parts[5]))
+    kept = []
+    for text in lines:
+        parts = split(text)
+        names = {identity(n) for n in parts[5]}
+        if all(names & claim for claim in claims.get(body_key(parts), ())):
+            kept.append(text)
+    return kept
+
+
 def reason(text: str, table: dict[str, str], min_stated: int,
            shared=frozenset(), near=frozenset()) -> str | None:
     parts = split(text)
@@ -250,13 +268,25 @@ def main(argv=None) -> int:
     parser.add_argument("--evidence", type=Path, action="append", default=[],
                         help="unfolded .pat output of the same sources")
     parser.add_argument("--undname", default="llvm-undname")
+    parser.add_argument("--withdraw-conflicts", action="store_true",
+                        help="only remove published lines that --evidence contradicts")
     args = parser.parse_args(argv)
+    if args.withdraw_conflicts and not args.evidence:
+        parser.error("--withdraw-conflicts needs --evidence")
     lines = read(args.input)
     for line in lines:
         tokens = line.split()
         if len(tokens) < 6 or not tokens[4].startswith(":"):
             print(f"{args.input}: not an ordinary pattern line: {line[:120]}", file=sys.stderr)
             return 1
+    if args.withdraw_conflicts:
+        kept = withdraw_conflicts(lines, [line for path in args.evidence for line in read(path)])
+        if not kept:
+            print(f"{args.input}: no lines left", file=sys.stderr)
+            return 1
+        args.output.write_bytes(("\n".join(kept) + "\n---\n").encode())
+        print(json.dumps({"kept": len(kept), "withdrawn": len(lines) - len(kept)}))
+        return 0
     mangled = sorted({n for line in lines for n in split(line)[5]
                       if n.startswith("?") and not FUNCLET.match(n)})
     table = demangle(args.undname, mangled)

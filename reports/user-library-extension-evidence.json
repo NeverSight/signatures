@@ -1,0 +1,4798 @@
+{
+ "engine": {
+  "version": "v3389.0.1",
+  "sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+  "host": "macOS arm64"
+ },
+ "options": "sigs --json --no-debug --no-symtab --no-map --sig-dir=<dir>",
+ "previous_revision": "3fdfb37b2db190e2781c71d00a808eb80ef4877c",
+ "directory_bytes": {
+  "pe/x86/32": {
+   "previous": 541349969,
+   "final": 566739333
+  },
+  "pe/x86/64": {
+   "previous": 525386023,
+   "final": 562427203
+  },
+  "pe/arm/64": {
+   "previous": 259865927,
+   "final": 270505703
+  }
+ },
+ "packs": {
+  "pe/x86/64/boost-msvc.pat": {
+   "sha256": "2f7514bffe9bf783ea41aae65e098e1466dd649c397a123ac3a2c966a9c82f17",
+   "bytes": 21605724,
+   "lines": 9772,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 75,
+   "min_stated_bytes": 64,
+   "kept": 5879,
+   "dropped": {
+    "c_runtime": 12,
+    "exception_funclet": 887,
+    "few_stated_bytes": 4856,
+    "near_identical_sibling": 375,
+    "opaque_name": 553,
+    "shared_in_other_version": 8401,
+    "standard_library": 5088
+   }
+  },
+  "pe/x86/32/boost-msvc.pat": {
+   "sha256": "70829e461c3d3bed73fff0436140950d80ce80c2581d98406d02f5701dce88d7",
+   "bytes": 20917113,
+   "lines": 9662,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 76,
+   "min_stated_bytes": 64,
+   "kept": 5859,
+   "dropped": {
+    "c_runtime": 13,
+    "exception_funclet": 426,
+    "few_stated_bytes": 5299,
+    "near_identical_sibling": 726,
+    "opaque_name": 604,
+    "shared_in_other_version": 7095,
+    "standard_library": 6078
+   }
+  },
+  "pe/x86/64/libcurl-msvc.pat": {
+   "sha256": "b910914a152314293c82fc251d7b822fb184a7d22932d657976cf6b32847b6a9",
+   "bytes": 3113589,
+   "lines": 3392,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 9,
+   "min_stated_bytes": 48,
+   "kept": 1411,
+   "dropped": {
+    "c_runtime": 1,
+    "few_stated_bytes": 288,
+    "near_identical_sibling": 41,
+    "shared_in_other_version": 50
+   }
+  },
+  "pe/x86/32/libcurl-msvc.pat": {
+   "sha256": "0bdbbf3b6c7f6dd7bb3dee1a6a7001ad35c607b6ea74cc30bdd1f039903cf112",
+   "bytes": 2913605,
+   "lines": 3293,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 11,
+   "min_stated_bytes": 48,
+   "kept": 1375,
+   "dropped": {
+    "c_runtime": 2,
+    "few_stated_bytes": 404,
+    "near_identical_sibling": 17,
+    "shared_in_other_version": 43
+   }
+  },
+  "pe/x86/64/lua-win.pat": {
+   "sha256": "667ccfca16bc15a5ada09543ead8659b10aeb7a2ba33800c88c35e6e438f52a6",
+   "bytes": 2748922,
+   "lines": 4186,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 12,
+   "min_stated_bytes": 48,
+   "kept": 1985,
+   "dropped": {
+    "c_runtime": 2,
+    "few_stated_bytes": 468,
+    "near_identical_sibling": 23,
+    "shared_in_other_version": 79
+   }
+  },
+  "pe/x86/32/lua-win.pat": {
+   "sha256": "1a490cdb0046115854362973d94c3a35fc8d6a4253c0dd081b3b773407da5d7d",
+   "bytes": 2519777,
+   "lines": 3931,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 11,
+   "min_stated_bytes": 48,
+   "kept": 1825,
+   "dropped": {
+    "c_runtime": 1,
+    "few_stated_bytes": 860,
+    "near_identical_sibling": 15,
+    "shared_in_other_version": 68
+   }
+  },
+  "pe/x86/64/mingw-lua.pat": {
+   "sha256": "9c78834331eb9926567eefd9877c9ead739e566fedeaee827704281ac6d83958",
+   "bytes": 361053,
+   "lines": 579,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 1
+  },
+  "pe/x86/32/mingw-lua.pat": {
+   "sha256": "10f730ac2ef25ac8953818b2f86af85a366a89806809593e9fb7aeb187718663",
+   "bytes": 387383,
+   "lines": 591,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 1
+  },
+  "pe/x86/64/mingw-lua50.pat": {
+   "sha256": "6344e965c0a03bed1d3793cde3b4d59d86464b8db6e906504225730aac0aba10",
+   "bytes": 219483,
+   "lines": 357,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 1
+  },
+  "pe/arm/64/openssl-msvc.pat": {
+   "sha256": "76ed5bcb8ae4d811d413dc5aac50989c8b419d10fb2eeba7374b5e9e7a7112fe",
+   "bytes": 23906906,
+   "lines": 24119,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 0,
+   "min_stated_bytes": 48,
+   "kept": 9881,
+   "dropped": {
+    "c_runtime": 42,
+    "few_stated_bytes": 2812,
+    "near_identical_sibling": 2971,
+    "shared_in_other_version": 565
+   }
+  },
+  "pe/x86/64/openssl-msvc.pat": {
+   "sha256": "e51904d9f8618b2d2b9f772c0cc1935ea17e5b0f3021e8fd000a342f193d0a08",
+   "bytes": 43816244,
+   "lines": 39474,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 25,
+   "min_stated_bytes": 48,
+   "kept": 13798,
+   "dropped": {
+    "c_runtime": 42,
+    "few_stated_bytes": 3682,
+    "near_identical_sibling": 2710,
+    "shared_in_other_version": 1162
+   }
+  },
+  "pe/x86/32/openssl-msvc.pat": {
+   "sha256": "24965d2aec4644b9112c9f41170d1cb472955f4ab8ef99d7e71bc7f9d135095d",
+   "bytes": 31679656,
+   "lines": 27789,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 11,
+   "min_stated_bytes": 48,
+   "kept": 7476,
+   "dropped": {
+    "c_runtime": 7,
+    "few_stated_bytes": 4362,
+    "near_identical_sibling": 1199,
+    "shared_in_other_version": 624
+   }
+  },
+  "pe/x86/64/protobuf-msvc.pat": {
+   "sha256": "f3eceadbf2f4945fe74c425fa270e6f24e3b448ceb3b1d16abcf27affab546c9",
+   "bytes": 13150127,
+   "lines": 8121,
+   "script": "scripts/filter_user_library_patterns.py",
+   "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+   "withdrawn": 7,
+   "min_stated_bytes": 64,
+   "kept": 2436,
+   "dropped": {
+    "c_runtime": 3,
+    "exception_funclet": 181,
+    "few_stated_bytes": 1273,
+    "near_identical_sibling": 207,
+    "opaque_name": 44,
+    "shared_in_other_version": 493,
+    "standard_library": 1293
+   }
+  }
+ },
+ "probes": {
+  "hello-arm64-probe": {
+   "kind": "negative",
+   "sha256": "63d20093f8ade5feee2108d7a94b16416d2cdf39680c0d5dfb40d151cafe604b",
+   "map_sha256": "7d7b7ae38d9b1c8d355a204d32cf9e6c8d8f6e0b8786d2da1e5ee021bea10935",
+   "previous": {
+    "correct": 261,
+    "wrong": 0,
+    "disputed": 6,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 436,
+   "final": {
+    "correct": 261,
+    "wrong": 0,
+    "disputed": 6,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "openssl-arm64-probe": {
+   "kind": "compatibility",
+   "sha256": "9e311f02452e895c9328be78fce702d93d6642b1b63f4bee42e432d49f2b1bfa",
+   "map_sha256": "1a5dd16a2ee4ab6af287dd81264420cfaefbd661affac8a02cc413f8fb8909b0",
+   "previous": {
+    "correct": 5035,
+    "wrong": 13,
+    "disputed": 19,
+    "new_pack_correct": {
+     "openssl-msvc": 4517
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 9603,
+   "final": {
+    "correct": 5035,
+    "wrong": 13,
+    "disputed": 19,
+    "new_pack_correct": {
+     "openssl-msvc": 4517
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "boost-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "6ba42d05828bcb2cb09c6891a3203da6889a32ab8a80a4495130d07725c71935",
+   "map_sha256": "cfdb8e3f388b8b1589d540f8fd055ad54b6d7231b5c32ab9314843e00ab8adbd",
+   "previous": {
+    "correct": 1118,
+    "wrong": 3,
+    "disputed": 18,
+    "new_pack_correct": {
+     "boost-msvc": 43
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1587,
+   "final": {
+    "correct": 1118,
+    "wrong": 3,
+    "disputed": 18,
+    "new_pack_correct": {
+     "boost-msvc": 43
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "curl-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "3a3473c490a7615cb8de5a3808fef5810776a928c68ee6ccd57ad3230154c7e2",
+   "map_sha256": "6abcf1af8a7e20f5ce36c2e59fef0422e167171d001870849317e0c041fd1c5a",
+   "previous": {
+    "correct": 3648,
+    "wrong": 1,
+    "disputed": 5,
+    "new_pack_correct": {
+     "libcurl-msvc": 521,
+     "mingw-openssl": 7,
+     "openssl-msvc": 2363
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 6161,
+   "final": {
+    "correct": 3634,
+    "wrong": 1,
+    "disputed": 5,
+    "new_pack_correct": {
+     "libcurl-msvc": 521,
+     "mingw-openssl": 7,
+     "openssl-msvc": 2349
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "hello-x64-probe": {
+   "kind": "negative",
+   "sha256": "a74c7a2982b128be4ff6a855cd7f12c43de7427c7f2f4c5b517b86cca2ed8ac0",
+   "map_sha256": "3503d12d024510410c416de149dced45c3d63237ceb89a370f2f2121945012b4",
+   "previous": {
+    "correct": 399,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 541,
+   "final": {
+    "correct": 399,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "lua-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "36d6c9dcdc3c584d269671590317ef677b1b6221c5e73324c70eafcbe5620457",
+   "map_sha256": "f3c4e7e2e1ab88bc4f229e80ed143bea094fc97dd4c3bab5e167d85a46751ad4",
+   "previous": {
+    "correct": 571,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 529
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 759,
+   "final": {
+    "correct": 571,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 529
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "openssl-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "a8ca436c4b57c00ecc12a4f3af5b3f4e70947e999236e718f341c30814289839",
+   "map_sha256": "748a5f6d89d32b7cfd0a03fe409f14b104b4e37413ed2fdb88e18e519b20fa7d",
+   "previous": {
+    "correct": 5514,
+    "wrong": 6,
+    "disputed": 6,
+    "new_pack_correct": {
+     "mingw-openssl": 6,
+     "openssl-msvc": 4780
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 10233,
+   "final": {
+    "correct": 5514,
+    "wrong": 6,
+    "disputed": 6,
+    "new_pack_correct": {
+     "mingw-openssl": 6,
+     "openssl-msvc": 4780
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "protobuf-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "b0c689f9b5eea3af4faa4f160e9d20e6e75fa70ed67e6474ff79fdddcc17e465",
+   "map_sha256": "8c0bb2efeb99c0c8d36a69fbd38d76f62b9b1e5fa44c60cfcc4acf6d28cdd7f3",
+   "previous": {
+    "correct": 116,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "protobuf-msvc": 55
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 217,
+   "final": {
+    "correct": 116,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "protobuf-msvc": 55
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "boost-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "d722eed15308827952d647b16719e860e04aea2c4ad5e8b708dfa06dcd149860",
+   "map_sha256": "3d7a087a1c6cbe5b0e17011cb3b15b93060ded8a4ebf97ba64b7f065cd537d28",
+   "previous": {
+    "correct": 906,
+    "wrong": 1,
+    "disputed": 123,
+    "new_pack_correct": {
+     "boost-msvc": 45
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 2023,
+   "final": {
+    "correct": 903,
+    "wrong": 1,
+    "disputed": 123,
+    "new_pack_correct": {
+     "boost-msvc": 42
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "curl-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "0aacace7c8eb1f382be1e6ff7afd64b2b4e1846f4c8469d41fcc73fe6e5b9196",
+   "map_sha256": "da575e8b0b36985cd2391560e7329d36d27a0e1ff7227807338f38ed3a96cda3",
+   "previous": {
+    "correct": 3436,
+    "wrong": 1,
+    "disputed": 35,
+    "new_pack_correct": {
+     "libcurl-msvc": 514,
+     "mingw-openssl": 3,
+     "openssl-msvc": 2213
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 6203,
+   "final": {
+    "correct": 3428,
+    "wrong": 1,
+    "disputed": 35,
+    "new_pack_correct": {
+     "libcurl-msvc": 514,
+     "mingw-openssl": 3,
+     "openssl-msvc": 2205
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "hello-x86-probe": {
+   "kind": "negative",
+   "sha256": "bee07866f21645f93762253427e3062926308843053824ec33d83f974f0c5a6b",
+   "map_sha256": "6226bb8491eff691b0d212133df831c195d59d6d52b26eb3c2376d077883b3d2",
+   "previous": {
+    "correct": 346,
+    "wrong": 0,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 628,
+   "final": {
+    "correct": 346,
+    "wrong": 0,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "lua-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "1f5cdb54c0fcd0c4ea08ecc9ebf7c3b1696cceb7b6b10d42a652e0a15321ca50",
+   "map_sha256": "b207ba5358a13429c7f7672c3aca210519fcd0aed20b836997e0b048167cf7d2",
+   "previous": {
+    "correct": 539,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 512
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 791,
+   "final": {
+    "correct": 539,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 512
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "openssl-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "a6d544873ebd186610eb28634cb32763faf05d6e32e309338c45669880470432",
+   "map_sha256": "690978360395eb44e1d544afb0d5b28385cd477435cc1f15d8f1aff5f87d9790",
+   "previous": {
+    "correct": 5074,
+    "wrong": 3,
+    "disputed": 36,
+    "new_pack_correct": {
+     "mingw-openssl": 5,
+     "openssl-msvc": 4391
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 10361,
+   "final": {
+    "correct": 5074,
+    "wrong": 3,
+    "disputed": 36,
+    "new_pack_correct": {
+     "mingw-openssl": 5,
+     "openssl-msvc": 4391
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldboost-x64-probe": {
+   "kind": "held_out",
+   "sha256": "4042505524c0adbfeee6e2cb3efa323b57b572c6805e2af1d4bddf066e8f7b01",
+   "map_sha256": "bfe0c013bcf27505c8dd4bf48391c454a111da670ea72760f0ad56c7f3cd6cc9",
+   "previous": {
+    "correct": 1116,
+    "wrong": 3,
+    "disputed": 18,
+    "new_pack_correct": {
+     "boost-msvc": 41
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1587,
+   "final": {
+    "correct": 1116,
+    "wrong": 3,
+    "disputed": 18,
+    "new_pack_correct": {
+     "boost-msvc": 41
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldboost-x86-probe": {
+   "kind": "held_out",
+   "sha256": "e0446b19403db0ed45b338d69f3bfde775702038a892d7967acc7749a298a0e6",
+   "map_sha256": "70e1614ef480d42061442c015d1dcf8c140c614eb9d0e030e0f3a0a057e7ae87",
+   "previous": {
+    "correct": 906,
+    "wrong": 1,
+    "disputed": 123,
+    "new_pack_correct": {
+     "boost-msvc": 45
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 2023,
+   "final": {
+    "correct": 903,
+    "wrong": 1,
+    "disputed": 123,
+    "new_pack_correct": {
+     "boost-msvc": 42
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua-x64-probe": {
+   "kind": "held_out",
+   "sha256": "2ab278bae9af135632e88cbf6dc88f1e460da602f7d92e196e194693621d62fa",
+   "map_sha256": "825e0585c0e207d5f1fd7acd50ff9b45c70cd8f2fdf1f71a478bbc5dfe38538e",
+   "previous": {
+    "correct": 516,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 474
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 719,
+   "final": {
+    "correct": 516,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 474
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua-x86-probe": {
+   "kind": "held_out",
+   "sha256": "61720a93826c821a0152ee9068bd35fa96f04994970aa0be6cd42b4a6103a602",
+   "map_sha256": "0f75865e579aef41c3899347a99316912ba7a1240a612414362326488d77963b",
+   "previous": {
+    "correct": 490,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 463
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 751,
+   "final": {
+    "correct": 490,
+    "wrong": 0,
+    "disputed": 0,
+    "new_pack_correct": {
+     "lua-win": 463
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldsrccurl-x64-probe": {
+   "kind": "held_out",
+   "sha256": "baebc2c1d1f30e442d49b7ff740c37179723039d82d05e4632bd161ded5d35c8",
+   "map_sha256": "90e33c48e17a998ec4e5bb410fd7cfb26f63db44eefb9ab1a801be77489d946a",
+   "previous": {
+    "correct": 1527,
+    "wrong": 2,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 812
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400214a0",
+      "name": "dynhds_add_custom",
+      "map": [
+       "Curl_dynhds_add_custom"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 2030,
+   "final": {
+    "correct": 1520,
+    "wrong": 2,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 805
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400214a0",
+      "name": "dynhds_add_custom",
+      "map": [
+       "Curl_dynhds_add_custom"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   }
+  },
+  "heldsrccurl-x86-probe": {
+   "kind": "held_out",
+   "sha256": "af885ac61322cfa1eaf0015bd04c709eb8f8d2020de1c194722143f3cba9251f",
+   "map_sha256": "b209959c2ab06133ef1f5f58daee919102d3664f61ec927b9b3cb232fc7f5ba0",
+   "previous": {
+    "correct": 1456,
+    "wrong": 2,
+    "disputed": 19,
+    "new_pack_correct": {
+     "libcurl-msvc": 790
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x41d600",
+      "name": "_dynhds_add_custom",
+      "map": [
+       "_Curl_dynhds_add_custom"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 2298,
+   "final": {
+    "correct": 1448,
+    "wrong": 2,
+    "disputed": 19,
+    "new_pack_correct": {
+     "libcurl-msvc": 782
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x41d600",
+      "name": "_dynhds_add_custom",
+      "map": [
+       "_Curl_dynhds_add_custom"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   }
+  },
+  "heldsrclua54-x64-probe": {
+   "kind": "held_out",
+   "sha256": "453061437851451acd88ac4b68ed1b4b85cdf5d91b9b2afe2ea94eb0d3486aff",
+   "map_sha256": "4d2787aef6dae1bf6092916210cd22b52136309dbd01267267db5a8a1742fc02",
+   "previous": {
+    "correct": 1383,
+    "wrong": 2,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 518
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x140021080",
+      "name": "tryfuncTM",
+      "map": [
+       "luaD_tryfuncTM"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140026090",
+      "name": "exp2RK",
+      "map": [
+       "luaK_exp2RK"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1937,
+   "final": {
+    "correct": 1385,
+    "wrong": 2,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 520
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x140021080",
+      "name": "tryfuncTM",
+      "map": [
+       "luaD_tryfuncTM"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140026090",
+      "name": "exp2RK",
+      "map": [
+       "luaK_exp2RK"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   }
+  },
+  "heldsrclua54-x86-probe": {
+   "kind": "held_out",
+   "sha256": "03d4dce54442ffd8cb42b453e4101ef78a1f504de21ae1535c26e85c5934da29",
+   "map_sha256": "ff5fdbf209831c01231d7cfeed9707994bef98b0ea42c3fdbddf605304d802c1",
+   "previous": {
+    "correct": 1305,
+    "wrong": 2,
+    "disputed": 16,
+    "new_pack_correct": {
+     "lua-win": 511
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x41f930",
+      "name": "_tryfuncTM",
+      "map": [
+       "_luaD_tryfuncTM"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x423b70",
+      "name": "_codeAsBx",
+      "map": [
+       "_luaK_codeAsBx"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   },
+   "library_functions": 2082,
+   "final": {
+    "correct": 1305,
+    "wrong": 2,
+    "disputed": 16,
+    "new_pack_correct": {
+     "lua-win": 511
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x41f930",
+      "name": "_tryfuncTM",
+      "map": [
+       "_luaD_tryfuncTM"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x423b70",
+      "name": "_codeAsBx",
+      "map": [
+       "_luaK_codeAsBx"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   }
+  },
+  "heldsrcprotobuf-x86-probe": {
+   "kind": "held_out",
+   "sha256": "7c01f2bb39cfd05962bed69f9c28af190e62a916691ffb890bc3595ecc99e52d",
+   "map_sha256": "a3e3c0a696854bd2ce16cbd2dfb952557d07ad936bb9759cc475e83974c564eb",
+   "previous": {
+    "correct": 1747,
+    "wrong": 26,
+    "disputed": 19,
+    "new_pack_correct": {
+     "protobuf-msvc": 1106
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 6701,
+   "final": {
+    "correct": 1747,
+    "wrong": 26,
+    "disputed": 19,
+    "new_pack_correct": {
+     "protobuf-msvc": 1106
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srccurl-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "9d4f1826b762ef8aaee23a3b528702702d78cf2604de16cddd76309b54e8aef3",
+   "map_sha256": "936bc76becbf873516c659cf94915a4e5b50bd52d54b13b68927101364ac875d",
+   "previous": {
+    "correct": 1538,
+    "wrong": 1,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 823
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 2032,
+   "final": {
+    "correct": 1531,
+    "wrong": 1,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 816
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srccurl-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "22d826006635d9f7446aa07acaedcee3cdd1205a9b08d9c4865327c4b1cabee2",
+   "map_sha256": "84938272bacd6572187a31e1171519a6d1c7eb370351dc3d60c26c060812d59d",
+   "previous": {
+    "correct": 1468,
+    "wrong": 1,
+    "disputed": 19,
+    "new_pack_correct": {
+     "libcurl-msvc": 802
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 2301,
+   "final": {
+    "correct": 1460,
+    "wrong": 1,
+    "disputed": 19,
+    "new_pack_correct": {
+     "libcurl-msvc": 794
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srclua50-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "caa59a6a49a943e3fbfc1963290e93451aa6277d10a86023bfe9951caf78d270",
+   "map_sha256": "553a10cfaae5f62e9fb485b1ce8c96aa108a48fa4025bd7899f9ec38c32a933d",
+   "previous": {
+    "correct": 1236,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 347
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1672,
+   "final": {
+    "correct": 1231,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 343
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srclua50-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "3f16bb3872355acdd8c39fd2f8350005e120343288e7dd86ef63abd6cf040ef6",
+   "map_sha256": "7c4b36aa1594aa96f94b31b4cacec94a58a9449789003e263ad90df82b69034f",
+   "previous": {
+    "correct": 1164,
+    "wrong": 1,
+    "disputed": 18,
+    "new_pack_correct": {
+     "lua-win": 334
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1801,
+   "final": {
+    "correct": 1159,
+    "wrong": 1,
+    "disputed": 18,
+    "new_pack_correct": {
+     "lua-win": 329
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srclua54-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "7714162f9367e658102b7bbba2c6f8d5063f72b47ab4ee5794f031a8c0088e77",
+   "map_sha256": "a911e81a6093e8c3061f05ce69e7cab7e661f2fbffcce16f539a84f9ac77931f",
+   "previous": {
+    "correct": 1434,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 567
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1940,
+   "final": {
+    "correct": 1429,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 562
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srclua54-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "852add616c8c1bd13f1a60f1ace868948d2e157b6a6842471cbf63f4d97aef9a",
+   "map_sha256": "e6268f5adf3c98dd9ffa5f2cd9860729169a7f951c4a34385796c79a372211e4",
+   "previous": {
+    "correct": 1354,
+    "wrong": 0,
+    "disputed": 16,
+    "new_pack_correct": {
+     "lua-win": 561
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 2081,
+   "final": {
+    "correct": 1349,
+    "wrong": 0,
+    "disputed": 16,
+    "new_pack_correct": {
+     "lua-win": 556
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "srcprotobuf-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "daf4e944c13a490fbef1e3cea1b30c465fcbcfe0e53a46b82da5d4f05c7962f3",
+   "map_sha256": "13ba610e08bcdb5311671ac9576880627fa2aa76e4e507eac6073a9faa7ea84d",
+   "previous": {
+    "correct": 1747,
+    "wrong": 26,
+    "disputed": 19,
+    "new_pack_correct": {
+     "protobuf-msvc": 1106
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 6701,
+   "final": {
+    "correct": 1747,
+    "wrong": 26,
+    "disputed": 19,
+    "new_pack_correct": {
+     "protobuf-msvc": 1106
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "boost170-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "20eed4a272a6c5a5f31409225ef09b0e15bee718c69c64be2c601f85313febe3",
+   "map_sha256": "d2eb2750e9316c2fe39449e809aefd93f1338262555f6ae75afec5f28bbe5cd4",
+   "previous": {
+    "correct": 1042,
+    "wrong": 21,
+    "disputed": 23,
+    "new_pack_correct": {
+     "boost-msvc": 2
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 3157,
+   "final": {
+    "correct": 1146,
+    "wrong": 15,
+    "disputed": 22,
+    "new_pack_correct": {
+     "boost-msvc": 105
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "curl765-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "9a4f70a04242301f8d1ca67e1d1f16197bb9bc5c7be488f6b855d42ce8e84a76",
+   "map_sha256": "4bdd19cdbb429f61873d461b2d5ba870811ec26d08c04e137b7259d700078532",
+   "previous": {
+    "correct": 744,
+    "wrong": 3,
+    "disputed": 3,
+    "new_pack_correct": {
+     "libcurl-msvc": 42
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x14002bb90",
+      "name": "tftp_strnlen",
+      "map": [
+       "Curl_strnlen"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1557,
+   "final": {
+    "correct": 1189,
+    "wrong": 1,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 482
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "curl788-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "be4f921b600eb5258637ecc24e41465f0744cbde2323623c549b4b9e706f7ffe",
+   "map_sha256": "fe8e8d071664f0134bb297db4a6949e4b94bc5e53811ff711356ea1ca0bfe096",
+   "previous": {
+    "correct": 818,
+    "wrong": 5,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 110
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x140008820",
+      "name": "free_primary_ssl_config",
+      "map": [
+       "Curl_free_primary_ssl_config"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140031020",
+      "name": "Curl_sndbuf_init",
+      "map": [
+       "Curl_sndbufset"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140037f80",
+      "name": "doh_req_encode",
+      "map": [
+       "doh_encode"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140038740",
+      "name": "doh_rdata",
+      "map": [
+       "rdata"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1657,
+   "final": {
+    "correct": 1253,
+    "wrong": 1,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 539
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldboost171-x64-probe": {
+   "kind": "held_out",
+   "sha256": "db3d7eb827e1d08a9c2269bc350b132888778cd31081a95930c62859d1eecdea",
+   "map_sha256": "5a6886f4a335cee256c41e4ffe196b7666786fc6850cedaed043c8b852575dc4",
+   "previous": {
+    "correct": 1042,
+    "wrong": 21,
+    "disputed": 23,
+    "new_pack_correct": {
+     "boost-msvc": 2
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 3157,
+   "final": {
+    "correct": 1144,
+    "wrong": 16,
+    "disputed": 22,
+    "new_pack_correct": {
+     "boost-msvc": 103
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldboost173-x64-probe": {
+   "kind": "held_out",
+   "sha256": "10b95c747ddb5b75732362037eb7141f619a01a30f4ed395cca0a79c006dfa95",
+   "map_sha256": "6740d2aa066c0147b9b719844e8998a67c8827c56ebd5cb56dae5aa36ccb7180",
+   "previous": {
+    "correct": 1052,
+    "wrong": 13,
+    "disputed": 19,
+    "new_pack_correct": {
+     "boost-msvc": 8
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 2413,
+   "final": {
+    "correct": 1114,
+    "wrong": 10,
+    "disputed": 19,
+    "new_pack_correct": {
+     "boost-msvc": 68
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldcurl765-x64-probe": {
+   "kind": "held_out",
+   "sha256": "cf90a1289f3edb12b7ab0b0c81fd84192db0b63c2f01b09a590d9e478571458c",
+   "map_sha256": "0cfed5154036ff0827c67dde5467e1af362b58d69d38bc472e0401a663bb3e50",
+   "previous": {
+    "correct": 744,
+    "wrong": 3,
+    "disputed": 3,
+    "new_pack_correct": {
+     "libcurl-msvc": 42
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x14002be20",
+      "name": "tftp_strnlen",
+      "map": [
+       "Curl_strnlen"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1562,
+   "final": {
+    "correct": 983,
+    "wrong": 1,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 277
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldcurl788-x64-probe": {
+   "kind": "held_out",
+   "sha256": "dc47db21254652d6a8e79466a427d7cb4de6730713cb834b7d7a98ac88b2bedb",
+   "map_sha256": "a14e5882f28a5575ce69fda6b839d248b55ebda34535cdd2b12dc4ca9391df20",
+   "previous": {
+    "correct": 818,
+    "wrong": 5,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 110
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x140008820",
+      "name": "free_primary_ssl_config",
+      "map": [
+       "Curl_free_primary_ssl_config"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140030fa0",
+      "name": "Curl_sndbuf_init",
+      "map": [
+       "Curl_sndbufset"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140037f00",
+      "name": "doh_req_encode",
+      "map": [
+       "doh_encode"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1400386c0",
+      "name": "doh_rdata",
+      "map": [
+       "rdata"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1657,
+   "final": {
+    "correct": 1023,
+    "wrong": 1,
+    "disputed": 2,
+    "new_pack_correct": {
+     "libcurl-msvc": 310
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua50o1-x64-probe": {
+   "kind": "held_out",
+   "sha256": "ce5b0cd8e4e83f4871c4c02db6db45a6e8dffba26354ba927a79f1f19de5931c",
+   "map_sha256": "997733403d742cd2d764207e12bb63dd45e560f318eda1044426970510e8e187",
+   "previous": {
+    "correct": 929,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 44
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1708,
+   "final": {
+    "correct": 1229,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 338
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua51-x64-probe": {
+   "kind": "held_out",
+   "sha256": "d9d5351de24f201b3c38d62794d1209ca37c5a1541a3d579714b7e69abc49f54",
+   "map_sha256": "86fdfd10bc6371e23ee8327d384cd13379c8feece4e7c66741bc37fb8633e518",
+   "previous": {
+    "correct": 947,
+    "wrong": 4,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 39
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400016b0",
+      "name": "luaV_strcmp",
+      "map": [
+       "l_strcmp"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x1400048e0",
+      "name": "luaB_foreach",
+      "map": [
+       "foreach"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140007660",
+      "name": "luaI_classend",
+      "map": [
+       "classend"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x14000ccc0",
+      "name": "io_difftime",
+      "map": [
+       "os_difftime"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1789,
+   "final": {
+    "correct": 1278,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 366
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua53-x64-probe": {
+   "kind": "held_out",
+   "sha256": "8e38db28f61b11405e695cb232fb2737b53bced273c1a3b8ecfefac1e51cc238",
+   "map_sha256": "88ed9c82acc626f057b261a28deee1a1d8a47726edc3fb35c4989dab6a24bc53",
+   "previous": {
+    "correct": 976,
+    "wrong": 5,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 111
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400015b0",
+      "name": "luaV_idiv",
+      "map": [
+       "luaV_div"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140005bd0",
+      "name": "loadNumber",
+      "map": [
+       "LoadNumber"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140006ef0",
+      "name": "tpack",
+      "map": [
+       "pack"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140006fa0",
+      "name": "tunpack",
+      "map": [
+       "unpack"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140024270",
+      "name": "luaL_typeerror",
+      "map": [
+       "typeerror"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1834,
+   "final": {
+    "correct": 1318,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 451
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua54o1-x64-probe": {
+   "kind": "held_out",
+   "sha256": "9dec4190d17c2c5e4cbc6a4349d9074fc272c4606d1bb9bae90f7b0cc958d66b",
+   "map_sha256": "ed0fff20bc104e3c1179293f95ebfb39944fe0f0003209171fb9af58ced1e030",
+   "previous": {
+    "correct": 914,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 54
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1991,
+   "final": {
+    "correct": 1368,
+    "wrong": 4,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 502
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x14000bbd4",
+      "name": "freeCI",
+      "map": [
+       "luaE_freeCI"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x14000f5ac",
+      "name": "io_remove",
+      "map": [
+       "os_remove"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140018fc8",
+      "name": "tryfuncTM",
+      "map": [
+       "luaD_tryfuncTM"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x14001d3e8",
+      "name": "exp2RK",
+      "map": [
+       "luaK_exp2RK"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   }
+  },
+  "heldpb321-x64-probe": {
+   "kind": "held_out",
+   "sha256": "7a6150cf200ffde6f50a3c2168662568e1b6ae28a3d594b13a644221eb833d20",
+   "map_sha256": "efd7ec33c20415478db14ee145faa6a4cf84648fdb19d367581ed2c788d90262",
+   "previous": {
+    "correct": 809,
+    "wrong": 27,
+    "disputed": 13,
+    "new_pack_correct": {
+     "protobuf-msvc": 15
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x14001b7c0",
+      "name": "?GetDefaultRepeatedField@RepeatedStringTypeTraits@internal@protobuf@google@@SAPEBV?$RepeatedPtrField@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@34@XZ",
+      "map": [
+       "?default_instance@UnknownFieldSet@protobuf@google@@SAAEBV123@XZ"
+      ],
+      "libraries": [
+       "protobuf-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 4536,
+   "final": {
+    "correct": 1923,
+    "wrong": 23,
+    "disputed": 11,
+    "new_pack_correct": {
+     "protobuf-msvc": 1112
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldssl111-x64-probe": {
+   "kind": "held_out",
+   "sha256": "88d63c8bd1e41a0b71273b16b28e65a4cfadea0e62bf99d27d2f18e7b5f4c7e5",
+   "map_sha256": "2b33392ed9348586265b796b4f14c1b903bcaa415a99e7225d436a01a35e80a9",
+   "previous": {
+    "correct": 2967,
+    "wrong": 1,
+    "disputed": 5,
+    "new_pack_correct": {
+     "mingw-openssl": 7,
+     "openssl-msvc": 2251
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 5234,
+   "final": {
+    "correct": 2959,
+    "wrong": 1,
+    "disputed": 5,
+    "new_pack_correct": {
+     "mingw-openssl": 7,
+     "openssl-msvc": 2243
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldssl3013-x64-probe": {
+   "kind": "held_out",
+   "sha256": "e88359b9d0069f42f4e583b9e366929e04baf89f253ae85869bc8a1b059a3e4c",
+   "map_sha256": "1d6ad8b64df8440db71f91531cfce752d1c4535f52230cc08c71e32a5139e3f8",
+   "previous": {
+    "correct": 2849,
+    "wrong": 11,
+    "disputed": 5,
+    "new_pack_correct": {
+     "mingw-openssl": 8,
+     "openssl-msvc": 2125
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400e13b0",
+      "name": "a2i_ipadd",
+      "map": [
+       "ossl_a2i_ipadd"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1400e1650",
+      "name": "name_cmp",
+      "map": [
+       "ossl_v3_name_cmp"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1400ff2e0",
+      "name": "asn1_primitive_free",
+      "map": [
+       "ossl_asn1_primitive_free"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14012d510",
+      "name": "i2c_ASN1_BIT_STRING",
+      "map": [
+       "ossl_i2c_ASN1_BIT_STRING"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401932d0",
+      "name": "X25519_public_from_private",
+      "map": [
+       "ossl_x25519_public_from_private"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14019ee60",
+      "name": "policy_node_match",
+      "map": [
+       "ossl_policy_node_match"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401d0a20",
+      "name": "BLAKE2b_Update",
+      "map": [
+       "ossl_blake2b_update"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401d2f70",
+      "name": "BLAKE2s_Update",
+      "map": [
+       "ossl_blake2s_update"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401dc5a0",
+      "name": "curve448_scalar_add",
+      "map": [
+       "ossl_curve448_scalar_add"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 8068,
+   "final": {
+    "correct": 3456,
+    "wrong": 2,
+    "disputed": 5,
+    "new_pack_correct": {
+     "mingw-openssl": 8,
+     "openssl-msvc": 2732
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldssl353-x64-probe": {
+   "kind": "held_out",
+   "sha256": "c1952f373cca8a2b01646b32e6e709868da7dded80cdcbaf5ab43f01ba1eec6c",
+   "map_sha256": "e4dbf48ee312f1338da8f15e4119ec33ed8d827b8fb73bb5a3a618f01f3dd2e8",
+   "previous": {
+    "correct": 1928,
+    "wrong": 14,
+    "disputed": 5,
+    "new_pack_correct": {
+     "mingw-openssl": 6,
+     "openssl-msvc": 1199
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1401ab5a0",
+      "name": "print_gens",
+      "map": [
+       "OSSL_GENERAL_NAMES_print"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1401ad110",
+      "name": "a2i_ipadd",
+      "map": [
+       "ossl_a2i_ipadd"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1402512a0",
+      "name": "X25519_public_from_private",
+      "map": [
+       "ossl_x25519_public_from_private"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x14027ebe0",
+      "name": "policy_node_match",
+      "map": [
+       "ossl_policy_node_match"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1402965b0",
+      "name": "gf_mul",
+      "map": [
+       "ossl_gf_mul"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140296ab0",
+      "name": "curve448_scalar_add",
+      "map": [
+       "ossl_curve448_scalar_add"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140296ec0",
+      "name": "curve448_scalar_decode_long",
+      "map": [
+       "ossl_curve448_scalar_decode_long"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140297120",
+      "name": "curve448_scalar_halve",
+      "map": [
+       "ossl_curve448_scalar_halve"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1402abe00",
+      "name": "aria_set_encrypt_key",
+      "map": [
+       "ossl_aria_set_encrypt_key"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1402b4890",
+      "name": "BLAKE2b_Update",
+      "map": [
+       "ossl_blake2b_update"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x1402b6720",
+      "name": "BLAKE2s_Update",
+      "map": [
+       "ossl_blake2s_update"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 10320,
+   "final": {
+    "correct": 3270,
+    "wrong": 5,
+    "disputed": 5,
+    "new_pack_correct": {
+     "mingw-openssl": 6,
+     "openssl-msvc": 2540
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1402965b0",
+      "name": "gf_mul",
+      "map": [
+       "ossl_gf_mul"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140297120",
+      "name": "curve448_scalar_halve",
+      "map": [
+       "ossl_curve448_scalar_halve"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   }
+  },
+  "lua50o1-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "dc29fd14cc75a9641b04123fa8f1c4ff2ec5944c6c98ec86377fc121b1314410",
+   "map_sha256": "a680e2c73e8e7740593fff98ecd65ba00933a6c52145a5000597f50e694ddccd",
+   "previous": {
+    "correct": 929,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 44
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1709,
+   "final": {
+    "correct": 1249,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 358
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "lua51-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "786de966643ffdd78d06d101d2776a21db419c79cc835021e92ffd504a93e483",
+   "map_sha256": "e31aa1a4f5af411900f41ee80711b13ecc447e0b6d52f39a30fffcb349f29e92",
+   "previous": {
+    "correct": 947,
+    "wrong": 4,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 39
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400016b0",
+      "name": "luaV_strcmp",
+      "map": [
+       "l_strcmp"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x1400047d0",
+      "name": "luaB_foreach",
+      "map": [
+       "foreach"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140007570",
+      "name": "luaI_classend",
+      "map": [
+       "classend"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x14000cbd0",
+      "name": "io_difftime",
+      "map": [
+       "os_difftime"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1789,
+   "final": {
+    "correct": 1291,
+    "wrong": 0,
+    "disputed": 2,
+    "new_pack_correct": {
+     "lua-win": 378
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "lua53-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "f16c03c0c87c87decc1e908e55ae631c8c2f5a15faeae3e31b853f7c75b538ee",
+   "map_sha256": "1302c6597a769a5a10777576c6e388d7d49f0748ce701437089edf71c6287e6f",
+   "previous": {
+    "correct": 977,
+    "wrong": 5,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 112
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1400015b0",
+      "name": "luaV_idiv",
+      "map": [
+       "luaV_div"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140005bf0",
+      "name": "loadNumber",
+      "map": [
+       "LoadNumber"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140006f80",
+      "name": "tpack",
+      "map": [
+       "pack"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140007030",
+      "name": "tunpack",
+      "map": [
+       "unpack"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x140024410",
+      "name": "luaL_typeerror",
+      "map": [
+       "typeerror"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1834,
+   "final": {
+    "correct": 1329,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 462
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "lua54o1-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "e0aa06175075e12040f25010eec6fe9ff0537c89ff372a6da3fc29672048b6c8",
+   "map_sha256": "22a4c740e0c1a087a1d1880b12bf497a492f81b26307952219afbcff86871806",
+   "previous": {
+    "correct": 922,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 62
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1996,
+   "final": {
+    "correct": 1455,
+    "wrong": 0,
+    "disputed": 1,
+    "new_pack_correct": {
+     "lua-win": 588
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "pb321-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "e8dc966ff42fbb17554a576c03f7213e3a468ce5f183e33043b440c55c9db0f6",
+   "map_sha256": "3c5930748ca0e5a3935f090b730918c0abad1e01844ae6ed39c5c054455ac9eb",
+   "previous": {
+    "correct": 809,
+    "wrong": 27,
+    "disputed": 13,
+    "new_pack_correct": {
+     "protobuf-msvc": 15
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x14001b7c0",
+      "name": "?GetDefaultRepeatedField@RepeatedStringTypeTraits@internal@protobuf@google@@SAPEBV?$RepeatedPtrField@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@34@XZ",
+      "map": [
+       "?default_instance@UnknownFieldSet@protobuf@google@@SAAEBV123@XZ"
+      ],
+      "libraries": [
+       "protobuf-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 4536,
+   "final": {
+    "correct": 1929,
+    "wrong": 23,
+    "disputed": 10,
+    "new_pack_correct": {
+     "protobuf-msvc": 1118
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "ssl355-x64-probe": {
+   "kind": "compatibility",
+   "sha256": "e2f101616782e00f0644b6c0e12c60df8010ab533fb1471caf6568b727eb2ef6",
+   "map_sha256": "784038c789b2ccc27aaeacd1fa12d8bf5fff0028b352e9f99002f3dc5809dd0f",
+   "previous": {
+    "correct": 1309,
+    "wrong": 6,
+    "disputed": 5,
+    "new_pack_correct": {
+     "mingw-openssl": 6,
+     "openssl-msvc": 581
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x1401ac430",
+      "name": "print_gens",
+      "map": [
+       "OSSL_GENERAL_NAMES_print"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x140280530",
+      "name": "policy_node_match",
+      "map": [
+       "ossl_policy_node_match"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 10255,
+   "final": {
+    "correct": 5313,
+    "wrong": 4,
+    "disputed": 5,
+    "new_pack_correct": {
+     "mingw-openssl": 6,
+     "openssl-msvc": 4581
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "boost170-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "7275c58ca7e1350528a5705d97a327223498ea0ffbf2910fe825ec06df4025d2",
+   "map_sha256": "b49b0b92e95a8f457611a5fdb16ffd712235d2798986f834cf7d5ed718342ed9",
+   "previous": {
+    "correct": 820,
+    "wrong": 8,
+    "disputed": 129,
+    "new_pack_correct": {
+     "boost-msvc": 1
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x40cee0",
+      "name": "?equal_extension@detail@filesystem@boost@@YA_NPB_WAAY04$$CB_W1@Z",
+      "map": [
+       "?equal_extension@?A0xcdf2d4f3@@YA_NPB_WAAY04$$CB_W1@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x40e6d0",
+      "name": "?do_in@windows_file_codecvt@detail@filesystem@boost@@MBEHAAU_Mbstatet@@PBD1AAPBDPA_W3AAPA_W@Z",
+      "map": [
+       "?do_in@windows_file_codecvt@@MBEHAAU_Mbstatet@@PBD1AAPBDPA_W3AAPA_W@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x40e730",
+      "name": "?do_out@windows_file_codecvt@detail@filesystem@boost@@MBEHAAU_Mbstatet@@PB_W1AAPB_WPAD3AAPAD@Z",
+      "map": [
+       "?do_out@windows_file_codecvt@@MBEHAAU_Mbstatet@@PB_W1AAPB_WPAD3AAPAD@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x41cbe0",
+      "name": "?set_additional_parser@cmdline@detail@program_options@boost@@QAEXV?$function_n@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@4@@Z",
+      "map": [
+       "?set_additional_parser@cmdline@detail@program_options@boost@@QAEXV?$function1@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@4@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 4039,
+   "final": {
+    "correct": 937,
+    "wrong": 4,
+    "disputed": 129,
+    "new_pack_correct": {
+     "boost-msvc": 118
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "curl765-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "fbe54a9f9cd837ed9370ff2eba36e124c6975850dfbcddde90aec16158d341de",
+   "map_sha256": "fc592a9d531637bb65715938717206de43dea95b8389eab74ec694b31377e35a",
+   "previous": {
+    "correct": 679,
+    "wrong": 1,
+    "disputed": 18,
+    "new_pack_correct": {
+     "libcurl-msvc": 25
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x433230",
+      "name": "_doh_skipqname",
+      "map": [
+       "_skipqname"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1804,
+   "final": {
+    "correct": 1127,
+    "wrong": 0,
+    "disputed": 18,
+    "new_pack_correct": {
+     "libcurl-msvc": 473
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "curl788-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "0a24eb135227040c088f3f2cf3984e42afa517a777b6bc8bb7de034b16ebca3e",
+   "map_sha256": "b1b9060b353a196d224127fc2c28d20df23821a84276fb91ff7c08718ec371aa",
+   "previous": {
+    "correct": 763,
+    "wrong": 5,
+    "disputed": 19,
+    "new_pack_correct": {
+     "libcurl-msvc": 99
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x4079c0",
+      "name": "_free_primary_ssl_config",
+      "map": [
+       "_Curl_free_primary_ssl_config"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x42d690",
+      "name": "_Curl_sndbuf_init",
+      "map": [
+       "_Curl_sndbufset"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x433700",
+      "name": "_doh_resp_decode",
+      "map": [
+       "_doh_decode"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x4341a0",
+      "name": "_doh_rdata",
+      "map": [
+       "_rdata"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x434360",
+      "name": "_doh_skipqname",
+      "map": [
+       "_skipqname"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1906,
+   "final": {
+    "correct": 1182,
+    "wrong": 0,
+    "disputed": 19,
+    "new_pack_correct": {
+     "libcurl-msvc": 518
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldboost171-x86-probe": {
+   "kind": "held_out",
+   "sha256": "b406f275f550c29218f63b3b5e16fe2677206d214e3dd8f42beb8ff2448530d6",
+   "map_sha256": "60810f0aa63abb4295bdcf382bc02184a322ebf85c8532558b8b7ae95db54131",
+   "previous": {
+    "correct": 820,
+    "wrong": 8,
+    "disputed": 129,
+    "new_pack_correct": {
+     "boost-msvc": 1
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x40cee0",
+      "name": "?equal_extension@detail@filesystem@boost@@YA_NPB_WAAY04$$CB_W1@Z",
+      "map": [
+       "?equal_extension@?A0x837bdf5a@@YA_NPB_WAAY04$$CB_W1@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x40e6d0",
+      "name": "?do_in@windows_file_codecvt@detail@filesystem@boost@@MBEHAAU_Mbstatet@@PBD1AAPBDPA_W3AAPA_W@Z",
+      "map": [
+       "?do_in@windows_file_codecvt@@MBEHAAU_Mbstatet@@PBD1AAPBDPA_W3AAPA_W@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x40e730",
+      "name": "?do_out@windows_file_codecvt@detail@filesystem@boost@@MBEHAAU_Mbstatet@@PB_W1AAPB_WPAD3AAPAD@Z",
+      "map": [
+       "?do_out@windows_file_codecvt@@MBEHAAU_Mbstatet@@PB_W1AAPB_WPAD3AAPAD@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x41cbe0",
+      "name": "?set_additional_parser@cmdline@detail@program_options@boost@@QAEXV?$function_n@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@4@@Z",
+      "map": [
+       "?set_additional_parser@cmdline@detail@program_options@boost@@QAEXV?$function1@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@4@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 4039,
+   "final": {
+    "correct": 936,
+    "wrong": 4,
+    "disputed": 129,
+    "new_pack_correct": {
+     "boost-msvc": 117
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldboost173-x86-probe": {
+   "kind": "held_out",
+   "sha256": "b51ad5ef1497f2459aa34ba02cf2100141b2eb4c0cd5e53b5489bd80ce5e70c7",
+   "map_sha256": "fab8f93ac259acfbc52beef0d176c6373c4612d77917aa58830200c2e44335ec",
+   "previous": {
+    "correct": 834,
+    "wrong": 7,
+    "disputed": 119,
+    "new_pack_correct": {
+     "boost-msvc": 12
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x40bc00",
+      "name": "?do_in@windows_file_codecvt@detail@filesystem@boost@@MBEHAAU_Mbstatet@@PBD1AAPBDPA_W3AAPA_W@Z",
+      "map": [
+       "?do_in@windows_file_codecvt@@MBEHAAU_Mbstatet@@PBD1AAPBDPA_W3AAPA_W@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x40bc60",
+      "name": "?do_out@windows_file_codecvt@detail@filesystem@boost@@MBEHAAU_Mbstatet@@PB_W1AAPB_WPAD3AAPAD@Z",
+      "map": [
+       "?do_out@windows_file_codecvt@@MBEHAAU_Mbstatet@@PB_W1AAPB_WPAD3AAPAD@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     },
+     {
+      "addr": "0x418ad0",
+      "name": "?set_additional_parser@cmdline@detail@program_options@boost@@QAEXV?$function_n@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@4@@Z",
+      "map": [
+       "?set_additional_parser@cmdline@detail@program_options@boost@@QAEXV?$function1@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@4@@Z"
+      ],
+      "libraries": [
+       "boost-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 3200,
+   "final": {
+    "correct": 873,
+    "wrong": 4,
+    "disputed": 119,
+    "new_pack_correct": {
+     "boost-msvc": 51
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldcurl765-x86-probe": {
+   "kind": "held_out",
+   "sha256": "0b62d84f9ffc13f0a089f91b58d0cea6f7bd4b98c29b550c3e35d451e16ec650",
+   "map_sha256": "0dd41930cd49f26231b607afe09bcf7d0fbb282f9195926a3f4e92bd778459ef",
+   "previous": {
+    "correct": 679,
+    "wrong": 1,
+    "disputed": 18,
+    "new_pack_correct": {
+     "libcurl-msvc": 25
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x433430",
+      "name": "_doh_skipqname",
+      "map": [
+       "_skipqname"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1809,
+   "final": {
+    "correct": 923,
+    "wrong": 0,
+    "disputed": 18,
+    "new_pack_correct": {
+     "libcurl-msvc": 269
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldcurl788-x86-probe": {
+   "kind": "held_out",
+   "sha256": "b918622ce404c53d6650477bf07b65becc988e091d609b68f9df7ec9fea01438",
+   "map_sha256": "cfdb5cb0d9f4487f203ed806cd488baebcd27687c6971c84e5a11a7a5be7763c",
+   "previous": {
+    "correct": 762,
+    "wrong": 5,
+    "disputed": 19,
+    "new_pack_correct": {
+     "libcurl-msvc": 98
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x4079c0",
+      "name": "_free_primary_ssl_config",
+      "map": [
+       "_Curl_free_primary_ssl_config"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x42d630",
+      "name": "_Curl_sndbuf_init",
+      "map": [
+       "_Curl_sndbufset"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x4336b0",
+      "name": "_doh_resp_decode",
+      "map": [
+       "_doh_decode"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x434150",
+      "name": "_doh_rdata",
+      "map": [
+       "_rdata"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     },
+     {
+      "addr": "0x434310",
+      "name": "_doh_skipqname",
+      "map": [
+       "_skipqname"
+      ],
+      "libraries": [
+       "libcurl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1906,
+   "final": {
+    "correct": 960,
+    "wrong": 0,
+    "disputed": 19,
+    "new_pack_correct": {
+     "libcurl-msvc": 296
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua50o1-x86-probe": {
+   "kind": "held_out",
+   "sha256": "26de92046e3eb7d9de837a9662c74d909ad4f2c4019702efccc393e6d33e3ac6",
+   "map_sha256": "1d71d46aa070d3cde76a45fc4339b784e2653987d3885d0bc9ffce2c8c553c7d",
+   "previous": {
+    "correct": 830,
+    "wrong": 1,
+    "disputed": 29,
+    "new_pack_correct": {
+     "lua-win": 5
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1916,
+   "final": {
+    "correct": 1136,
+    "wrong": 1,
+    "disputed": 28,
+    "new_pack_correct": {
+     "lua-win": 311
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua51-x86-probe": {
+   "kind": "held_out",
+   "sha256": "8b2905106259c0702c583eb27829112fc4a8931cb334d01c490e4c2a2ca85daa",
+   "map_sha256": "56c4a5ae7755530c0cabe45522fc17b6d61cd20e371cd125bca4284268e2a4c9",
+   "previous": {
+    "correct": 881,
+    "wrong": 7,
+    "disputed": 19,
+    "new_pack_correct": {
+     "lua-win": 26
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x4015f0",
+      "name": "_luaV_strcmp",
+      "map": [
+       "_l_strcmp"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x404410",
+      "name": "_luaB_foreach",
+      "map": [
+       "_foreach"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x404820",
+      "name": "_luaB_sort",
+      "map": [
+       "_sort"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x4069e0",
+      "name": "_luaI_classend",
+      "map": [
+       "_classend"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x408c90",
+      "name": "_explist",
+      "map": [
+       "_explist1"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x40b270",
+      "name": "_io_difftime",
+      "map": [
+       "_os_difftime"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1948,
+   "final": {
+    "correct": 1182,
+    "wrong": 1,
+    "disputed": 18,
+    "new_pack_correct": {
+     "lua-win": 327
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua53-x86-probe": {
+   "kind": "held_out",
+   "sha256": "aaeb4f92589b6cf01b3c34a1b9bc805f3593934a635aad24ed43a6a3a0a99462",
+   "map_sha256": "745a06d90845a461708fd421fe34634bde2735d39ca05288ff13355aab1ac63f",
+   "previous": {
+    "correct": 897,
+    "wrong": 4,
+    "disputed": 17,
+    "new_pack_correct": {
+     "lua-win": 103
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x401540",
+      "name": "_luaV_idiv",
+      "map": [
+       "_luaV_div"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x406df0",
+      "name": "_tpack",
+      "map": [
+       "_pack"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x406e60",
+      "name": "_tunpack",
+      "map": [
+       "_unpack"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x420910",
+      "name": "_luaL_typeerror",
+      "map": [
+       "_typeerror"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1963,
+   "final": {
+    "correct": 1221,
+    "wrong": 0,
+    "disputed": 16,
+    "new_pack_correct": {
+     "lua-win": 427
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldlua54o1-x86-probe": {
+   "kind": "held_out",
+   "sha256": "2028d6bd65420f38686b6d73760160f08651c96828dbc4b3cd2776d7869309f2",
+   "map_sha256": "a2e492fdebccba61a72b219051c7bc60e86399caf71c0ebe14f75328584e0b70",
+   "previous": {
+    "correct": 804,
+    "wrong": 0,
+    "disputed": 27,
+    "new_pack_correct": {
+     "lua-win": 14
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 2262,
+   "final": {
+    "correct": 1308,
+    "wrong": 2,
+    "disputed": 26,
+    "new_pack_correct": {
+     "lua-win": 518
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x40b5cf",
+      "name": "_freeCI",
+      "map": [
+       "_luaE_freeCI"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x4160a9",
+      "name": "_tryfuncTM",
+      "map": [
+       "_luaD_tryfuncTM"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   }
+  },
+  "heldpb321-x86-probe": {
+   "kind": "held_out",
+   "sha256": "2839ab3606884aad3a37924438b0c39ca7e0325e4d99c888588169856ec0d484",
+   "map_sha256": "73d6ebabe644499875717122abb0f5af4d2e99089ecf9c3421a96874b13cedc8",
+   "previous": {
+    "correct": 1747,
+    "wrong": 26,
+    "disputed": 19,
+    "new_pack_correct": {
+     "protobuf-msvc": 1106
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 6701,
+   "final": {
+    "correct": 1747,
+    "wrong": 26,
+    "disputed": 19,
+    "new_pack_correct": {
+     "protobuf-msvc": 1106
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldssl111-x86-probe": {
+   "kind": "held_out",
+   "sha256": "b7cc864d87271e5b84eb67cd00436699a63dba7aaf60b7bca128942b21e8005b",
+   "map_sha256": "94541d84dfceffed7e1ee99b88ce64d1058cf2aec979c960296e7cd62d770e75",
+   "previous": {
+    "correct": 2778,
+    "wrong": 1,
+    "disputed": 34,
+    "new_pack_correct": {
+     "mingw-openssl": 3,
+     "openssl-msvc": 2112
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 5270,
+   "final": {
+    "correct": 2778,
+    "wrong": 1,
+    "disputed": 34,
+    "new_pack_correct": {
+     "mingw-openssl": 3,
+     "openssl-msvc": 2112
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldssl3013-x86-probe": {
+   "kind": "held_out",
+   "sha256": "197abc4b8c0c5345b32b6acf3b83834ffc1aa6e195f0573af3cdd8475cdb1cc4",
+   "map_sha256": "7201918715c9c4784fd2787fb9e7a3bf821dbd5560acfb69fecb922e050e4cb2",
+   "previous": {
+    "correct": 2697,
+    "wrong": 9,
+    "disputed": 40,
+    "new_pack_correct": {
+     "mingw-openssl": 3,
+     "openssl-msvc": 2020
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x4a2400",
+      "name": "_a2i_ipadd",
+      "map": [
+       "_ossl_a2i_ipadd"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x4e2680",
+      "name": "_i2c_ASN1_BIT_STRING",
+      "map": [
+       "_ossl_i2c_ASN1_BIT_STRING"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x575be0",
+      "name": "_curve448_scalar_add",
+      "map": [
+       "_ossl_curve448_scalar_add"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x5b7090",
+      "name": "_sm2_ciphertext_size",
+      "map": [
+       "_ossl_sm2_ciphertext_size"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 8042,
+   "final": {
+    "correct": 3329,
+    "wrong": 5,
+    "disputed": 38,
+    "new_pack_correct": {
+     "mingw-openssl": 3,
+     "openssl-msvc": 2652
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "heldssl353-x86-probe": {
+   "kind": "held_out",
+   "sha256": "2524aec576213dd0f371900b648f47ece2b3887b61f244ce02ce568a6f82bf2d",
+   "map_sha256": "5002fa64e28dd8a7719bb014ecab439ea420bacf4885e95fa11b0e4805f6ee46",
+   "previous": {
+    "correct": 2629,
+    "wrong": 9,
+    "disputed": 45,
+    "new_pack_correct": {
+     "mingw-openssl": 3,
+     "openssl-msvc": 1949
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x4d6d30",
+      "name": "_a2i_ipadd",
+      "map": [
+       "_ossl_a2i_ipadd"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x59a620",
+      "name": "_gf_mul",
+      "map": [
+       "_ossl_gf_mul"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x59a950",
+      "name": "_gf_mulw_unsigned",
+      "map": [
+       "_ossl_gf_mulw_unsigned"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x59ac40",
+      "name": "_curve448_scalar_add",
+      "map": [
+       "_ossl_curve448_scalar_add"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x5a9dd0",
+      "name": "_aria_set_encrypt_key",
+      "map": [
+       "_ossl_aria_set_encrypt_key"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 10320,
+   "final": {
+    "correct": 3368,
+    "wrong": 5,
+    "disputed": 43,
+    "new_pack_correct": {
+     "mingw-openssl": 3,
+     "openssl-msvc": 2688
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x59a620",
+      "name": "_gf_mul",
+      "map": [
+       "_ossl_gf_mul"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   }
+  },
+  "lua50o1-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "83ad362b9394110657204b56417e6541e764f0d76def2e4e590bf46771e2f539",
+   "map_sha256": "f1927fb7d43667b7ae1dd705773e6dd7e05dbf0163e59a5328eaaf54626016e8",
+   "previous": {
+    "correct": 830,
+    "wrong": 1,
+    "disputed": 29,
+    "new_pack_correct": {
+     "lua-win": 5
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 1917,
+   "final": {
+    "correct": 1150,
+    "wrong": 1,
+    "disputed": 28,
+    "new_pack_correct": {
+     "lua-win": 325
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "lua51-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "c691c2e0b79cb5219900681c2f224e0bc52ffec7713c92a279e98ebd7520ce46",
+   "map_sha256": "d45af09be858b43fb7c233eb005d54d46cb6bbe5afe145a61ead5d2079ee9b58",
+   "previous": {
+    "correct": 881,
+    "wrong": 7,
+    "disputed": 19,
+    "new_pack_correct": {
+     "lua-win": 26
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x4015f0",
+      "name": "_luaV_strcmp",
+      "map": [
+       "_l_strcmp"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x404430",
+      "name": "_luaB_foreach",
+      "map": [
+       "_foreach"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x404840",
+      "name": "_luaB_sort",
+      "map": [
+       "_sort"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x406a20",
+      "name": "_luaI_classend",
+      "map": [
+       "_classend"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x408cd0",
+      "name": "_explist",
+      "map": [
+       "_explist1"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x40b2b0",
+      "name": "_io_difftime",
+      "map": [
+       "_os_difftime"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1948,
+   "final": {
+    "correct": 1192,
+    "wrong": 1,
+    "disputed": 18,
+    "new_pack_correct": {
+     "lua-win": 337
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "lua53-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "54617cac1ac2793f78d192390ef68e691a8e8237c21f14ea508e5488e0a868cd",
+   "map_sha256": "6a2ce81199382a0d3dce4c0354018f4ef7e7c28264c47f1bf7447c0371056479",
+   "previous": {
+    "correct": 898,
+    "wrong": 4,
+    "disputed": 17,
+    "new_pack_correct": {
+     "lua-win": 104
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x401540",
+      "name": "_luaV_idiv",
+      "map": [
+       "_luaV_div"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x406e60",
+      "name": "_tpack",
+      "map": [
+       "_pack"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x406ed0",
+      "name": "_tunpack",
+      "map": [
+       "_unpack"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     },
+     {
+      "addr": "0x420a10",
+      "name": "_luaL_typeerror",
+      "map": [
+       "_typeerror"
+      ],
+      "libraries": [
+       "lua-win"
+      ]
+     }
+    ]
+   },
+   "library_functions": 1963,
+   "final": {
+    "correct": 1232,
+    "wrong": 0,
+    "disputed": 16,
+    "new_pack_correct": {
+     "lua-win": 438
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "lua54o1-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "07aa685d31653bcedaabb2d2dc3b2590b7098fa4a05b73abcc43946fd5eb34c7",
+   "map_sha256": "b4a43dbca7c7107c4357bb3500230c52fbe954058111c90ae509fd807278b2d1",
+   "previous": {
+    "correct": 804,
+    "wrong": 0,
+    "disputed": 27,
+    "new_pack_correct": {
+     "lua-win": 15
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 2263,
+   "final": {
+    "correct": 1376,
+    "wrong": 0,
+    "disputed": 25,
+    "new_pack_correct": {
+     "lua-win": 587
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "ssl355-x86-probe": {
+   "kind": "compatibility",
+   "sha256": "9196e9ef2878c676645ee040058e7c67c321dd681f0e5e02d813d7cbded2d694",
+   "map_sha256": "58cf186db24fcd35d890807f4716002316945eb1fd8e770a47e6ea78dec664f1",
+   "previous": {
+    "correct": 2843,
+    "wrong": 7,
+    "disputed": 45,
+    "new_pack_correct": {
+     "mingw-openssl": 5,
+     "openssl-msvc": 2160
+    },
+    "new_pack_wrong": [
+     {
+      "addr": "0x4d5680",
+      "name": "_a2i_ipadd",
+      "map": [
+       "_ossl_a2i_ipadd"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x599560",
+      "name": "_gf_mulw_unsigned",
+      "map": [
+       "_ossl_gf_mulw_unsigned"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     },
+     {
+      "addr": "0x599850",
+      "name": "_curve448_scalar_add",
+      "map": [
+       "_ossl_curve448_scalar_add"
+      ],
+      "libraries": [
+       "openssl-msvc"
+      ]
+     }
+    ]
+   },
+   "library_functions": 10336,
+   "final": {
+    "correct": 5035,
+    "wrong": 3,
+    "disputed": 36,
+    "new_pack_correct": {
+     "mingw-openssl": 5,
+     "openssl-msvc": 4352
+    },
+    "new_pack_wrong": []
+   }
+  },
+  "vs2019-arm64-mt-o2": {
+   "kind": "negative",
+   "sha256": "cc340da3a90ebe173de2fa1ad8c80058ba8f2c94f354870e25484e3aff7e1498",
+   "map_sha256": "ec884b07839a58c3f790a09e19db0ae24ace4572815f589ad81a57f7325360dd",
+   "previous": {
+    "correct": 602,
+    "wrong": 0,
+    "disputed": 10,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 853,
+   "final": {
+    "correct": 602,
+    "wrong": 0,
+    "disputed": 10,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2019-arm64-mtd-od": {
+   "kind": "negative",
+   "sha256": "1e32bed6d23d4df183ed72cd48b77e145f41636541f4b916fe96fe9c86875892",
+   "map_sha256": "8ef11372080a5d250ae7bc86471112f55a849804bd48cc94ea690aaffb7b6726",
+   "previous": {
+    "correct": 1117,
+    "wrong": 1,
+    "disputed": 144,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1715,
+   "final": {
+    "correct": 1117,
+    "wrong": 1,
+    "disputed": 144,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2019-x64-mt-o2": {
+   "kind": "negative",
+   "sha256": "490d9801b2e239107815dec29525f241a0d16c36546a39dba0bc0ba98e797de6",
+   "map_sha256": "dcfb0853a4dd4b3f6b9c5b3ffb98074c62c5b9529b40cef650062b85be0e1675",
+   "previous": {
+    "correct": 770,
+    "wrong": 0,
+    "disputed": 6,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 927,
+   "final": {
+    "correct": 770,
+    "wrong": 0,
+    "disputed": 6,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2019-x64-mtd-od": {
+   "kind": "negative",
+   "sha256": "eeea1345792f8b481ac05dd1b6c804c86c52102783e78892cd76f8646b6c7df7",
+   "map_sha256": "d28941a93a6c44967e54ca15d46ff79ae5c9754690d6a38c82801bda00e7aa43",
+   "previous": {
+    "correct": 1070,
+    "wrong": 1,
+    "disputed": 150,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1846,
+   "final": {
+    "correct": 1070,
+    "wrong": 1,
+    "disputed": 150,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2019-x86-mt-o2": {
+   "kind": "negative",
+   "sha256": "c7ac189ebe9c096476c7991bc26e348ffe4cc6622f484af34c97b2ceee7ce6d1",
+   "map_sha256": "d39b5e9d3f9635e123669dd65587370110f6cfb55c73ab14a0ac25852507a182",
+   "previous": {
+    "correct": 702,
+    "wrong": 0,
+    "disputed": 20,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1218,
+   "final": {
+    "correct": 702,
+    "wrong": 0,
+    "disputed": 20,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2019-x86-mtd-od": {
+   "kind": "negative",
+   "sha256": "70f66182676bd67ee326d826500d1ef8793891d1f1ce48dcff9ad1058d1c8e1d",
+   "map_sha256": "ec2b2795579d978b6a8c2bfed072c22eff6a371baf7fcae631ba972959bfc6d9",
+   "previous": {
+    "correct": 1017,
+    "wrong": 13,
+    "disputed": 185,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1988,
+   "final": {
+    "correct": 1017,
+    "wrong": 13,
+    "disputed": 185,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-arm64-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "91460a0a07057b1932024a79b7dd0365436561d38510e0c06a39ae282eea0d39",
+   "map_sha256": "bdd6cc90e233d5700953011a2358956008eed9637a4b986e669213c8fba208d5",
+   "previous": {
+    "correct": 6364,
+    "wrong": 0,
+    "disputed": 229,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 9939,
+   "final": {
+    "correct": 6364,
+    "wrong": 0,
+    "disputed": 229,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-arm64-mt-o2": {
+   "kind": "negative",
+   "sha256": "846b638654630358aa8bf3b6a437377cbf32c9932f227cd77582893eaa77e19c",
+   "map_sha256": "b8ccf0a60c41e18cf12ab0e3e5d0a54d023e52eabf5a47842e9923c62a435a31",
+   "previous": {
+    "correct": 625,
+    "wrong": 0,
+    "disputed": 14,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 893,
+   "final": {
+    "correct": 625,
+    "wrong": 0,
+    "disputed": 14,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-arm64-mtd-od": {
+   "kind": "negative",
+   "sha256": "49a33431b11ae5a07fd478f03bf4f2d5f8601185ae68ae0e94b9621ebdda3b65",
+   "map_sha256": "2a8274114bed98eefc3377a6cd1a5952e1dffe3b30e3c9ae12292ebee729e917",
+   "previous": {
+    "correct": 1159,
+    "wrong": 1,
+    "disputed": 153,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1862,
+   "final": {
+    "correct": 1159,
+    "wrong": 1,
+    "disputed": 153,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x64-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "2bcadd6ff483dea2418f4a68a839a6c71a9f6e94c86dac105cefabb01483152c",
+   "map_sha256": "8d85e7ed6fa1e70b03f5e3cbb6165f07ef36275c7464a546f4b734cb47f06c40",
+   "previous": {
+    "correct": 6203,
+    "wrong": 0,
+    "disputed": 91,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 9944,
+   "final": {
+    "correct": 6203,
+    "wrong": 0,
+    "disputed": 91,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x64-mt-o2": {
+   "kind": "negative",
+   "sha256": "8639639b97e90803b0dcff909f7c7d2bd04994fcd5b23b67f797d0df94545609",
+   "map_sha256": "c2f432d67515df5bcc5d8e9de0be7dea7e13850f3b5a563c32271fbbb061287d",
+   "previous": {
+    "correct": 865,
+    "wrong": 0,
+    "disputed": 3,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1113,
+   "final": {
+    "correct": 865,
+    "wrong": 0,
+    "disputed": 3,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x64-mtd-od": {
+   "kind": "negative",
+   "sha256": "932efb3c1b8ff4d0edebe7dc7bde3b831d6c09726f5e6470742a53fd984d1c6f",
+   "map_sha256": "88cd9e8fbed287df9db113940bfeb0374910bc3dff63a6ae702642d96bba5912",
+   "previous": {
+    "correct": 1128,
+    "wrong": 2,
+    "disputed": 162,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2130,
+   "final": {
+    "correct": 1128,
+    "wrong": 2,
+    "disputed": 162,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x86-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "ee5690ce4f49f4d7a12ab41fbefee1ec3dc15423a1812f9ee1a1cefab549f503",
+   "map_sha256": "1a35c20396c5b42a96de6bdee0a1b91dba521cc5a1a8ff403435fab298c5e5c6",
+   "previous": {
+    "correct": 6365,
+    "wrong": 0,
+    "disputed": 245,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 12079,
+   "final": {
+    "correct": 6365,
+    "wrong": 0,
+    "disputed": 245,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x86-mt-o2": {
+   "kind": "negative",
+   "sha256": "d7592995282233f4326a761ca9bf40658372b54e007b68e751ea641702967aa4",
+   "map_sha256": "1f6c13b953bfc86689e40ad475badd40592386e279adb1b0fb34a778d472b148",
+   "previous": {
+    "correct": 732,
+    "wrong": 0,
+    "disputed": 16,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1225,
+   "final": {
+    "correct": 732,
+    "wrong": 0,
+    "disputed": 16,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2022-x86-mtd-od": {
+   "kind": "negative",
+   "sha256": "a5066749dc67a7f7a452064fcd3a257b2b28d3b1d62fc3ab7d692b8428d9488d",
+   "map_sha256": "91074addff673bcd6f98a5c2cdd7514f674508e369d4cccccffeb26e8ca84d7e",
+   "previous": {
+    "correct": 1062,
+    "wrong": 6,
+    "disputed": 180,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2039,
+   "final": {
+    "correct": 1062,
+    "wrong": 6,
+    "disputed": 180,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-arm64-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "cd915123a0b6a3c6be492df738f2d2320bd73d5c402e6996e15b766268260696",
+   "map_sha256": "b563866bddf73c6085061d5e66fd16634da393c253fdc8683960bb6d13669897",
+   "previous": {
+    "correct": 2483,
+    "wrong": 12,
+    "disputed": 279,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 9418,
+   "final": {
+    "correct": 2483,
+    "wrong": 12,
+    "disputed": 279,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-arm64-mt-o2": {
+   "kind": "negative",
+   "sha256": "3e4dfe167fd1698f9ddbceef8a0e1de4fd910e4f7f01dd3a753926417e296f55",
+   "map_sha256": "ca7fdcc7a07d8635d10e7399733e22858ff9574423ed5be244c0227c120a4252",
+   "previous": {
+    "correct": 565,
+    "wrong": 0,
+    "disputed": 12,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 892,
+   "final": {
+    "correct": 565,
+    "wrong": 0,
+    "disputed": 12,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-arm64-mtd-od": {
+   "kind": "negative",
+   "sha256": "41c7745647896bf35ecf9c38798c9666b5bb0db84121af86850ae95220988d18",
+   "map_sha256": "164575576f87e447e42819b548fd32a06b0a8675d7e2e101cb9292c6eee1b819",
+   "previous": {
+    "correct": 1153,
+    "wrong": 3,
+    "disputed": 156,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1884,
+   "final": {
+    "correct": 1153,
+    "wrong": 3,
+    "disputed": 156,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x64-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "6a1f47158f30083c2587a93d0baef2e0d20ea4b7853adcf01bdc6d0bec07a46b",
+   "map_sha256": "e5f9fb64d07d894856ed25305ac60f35d16cf3e827876225539e677ad3067eac",
+   "previous": {
+    "correct": 3319,
+    "wrong": 0,
+    "disputed": 122,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 9937,
+   "final": {
+    "correct": 3319,
+    "wrong": 0,
+    "disputed": 122,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x64-mt-o2": {
+   "kind": "negative",
+   "sha256": "8b23ffa717679b946189458d918f33396c6496ab75ad2cd3e9366cd7aeb04697",
+   "map_sha256": "cb7b574efd5046791c1fcce62e3b15595a5f23da3e147e7c9e0d1ee5ce7f9f34",
+   "previous": {
+    "correct": 728,
+    "wrong": 0,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1095,
+   "final": {
+    "correct": 728,
+    "wrong": 0,
+    "disputed": 5,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x64-mtd-od": {
+   "kind": "negative",
+   "sha256": "9f5934b9a86d39e7e009cd6704229abc9a7dd148032660a3ad242a71183fba70",
+   "map_sha256": "57bf72a7a0fe7c79d3adf3e7950337b4bc99a605206a0206f52e62bdbb6355a0",
+   "previous": {
+    "correct": 1112,
+    "wrong": 2,
+    "disputed": 165,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2134,
+   "final": {
+    "correct": 1112,
+    "wrong": 2,
+    "disputed": 165,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x86-mfc-mt-o2": {
+   "kind": "negative",
+   "sha256": "2774d51f9cf29658dda589f1ed8c88a345d9a2ddea9421eb2e323f49d8439e2c",
+   "map_sha256": "e2cb052cdcc346e82bc3931e051602736fe46c2664f40373730e5df1be871176",
+   "previous": {
+    "correct": 3862,
+    "wrong": 2,
+    "disputed": 279,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 12068,
+   "final": {
+    "correct": 3862,
+    "wrong": 2,
+    "disputed": 279,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x86-mt-o2": {
+   "kind": "negative",
+   "sha256": "200f0c77fce8ba9705002fc7865020f5d46933d8b9faf591388b9373337fb83c",
+   "map_sha256": "8a14f2bb3f16ed5fb25156c166fa1ae244a20e97861215b05eb7e98719288a02",
+   "previous": {
+    "correct": 674,
+    "wrong": 1,
+    "disputed": 14,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 1208,
+   "final": {
+    "correct": 674,
+    "wrong": 1,
+    "disputed": 14,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "vs2026-x86-mtd-od": {
+   "kind": "negative",
+   "sha256": "8d115d88c9a488bbbb7a041eddffcc562a3defc01ebd7ba1f5c886d1cf49dd63",
+   "map_sha256": "924f2a748553681cd98afd86b636f96a5fdd866a9475a612942be394ea7c034a",
+   "previous": {
+    "correct": 1045,
+    "wrong": 7,
+    "disputed": 183,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   },
+   "library_functions": 2033,
+   "final": {
+    "correct": 1045,
+    "wrong": 7,
+    "disputed": 183,
+    "new_pack_correct": {},
+    "new_pack_wrong": []
+   }
+  },
+  "heldssl354-arm64-probe": {
+   "kind": "held_out",
+   "sha256": "ff4ac71336ab2c8274617911fa26a1e4cec03f50a3ca5ca5b0f78dc55395c72d",
+   "map_sha256": "e7de89e2426e2f081bd094402506d7232ec3b7d243197140a7b0eeeb5385e249",
+   "previous": {
+    "correct": 1818,
+    "wrong": 32,
+    "disputed": 19,
+    "new_pack_correct": {
+     "openssl-msvc": 1303
+    },
+    "new_pack_wrong": []
+   },
+   "library_functions": 9571,
+   "final": {
+    "correct": 3311,
+    "wrong": 32,
+    "disputed": 20,
+    "new_pack_correct": {
+     "openssl-msvc": 2796
+    },
+    "new_pack_wrong": []
+   }
+  }
+ },
+ "mingw_macho_held_out": {
+  "macos-lua": {
+   "truth": 669,
+   "correct": 508,
+   "wrong": 4,
+   "disputed": 2,
+   "unmapped": 0,
+   "new_pack_wrong": [
+    [
+     "0x1000090c8",
+     "_exp2RK",
+     [
+      "_luaK_exp2RK"
+     ],
+     [
+      "macos-lua"
+     ],
+     148
+    ],
+    [
+     "0x100010224",
+     "_tryfuncTM",
+     [
+      "_luaD_tryfuncTM"
+     ],
+     [
+      "macos-lua"
+     ],
+     200
+    ],
+    [
+     "0x10002ef04",
+     "_tryfuncTM.cold.1",
+     [
+      "_luaD_tryfuncTM.cold.1"
+     ],
+     [
+      "macos-lua"
+     ],
+     100
+    ]
+   ],
+   "sha256": "327e73b1bd79ac189d00e0874affd87eba48740e21a05953a112b3c85612afd3"
+  },
+  "macos-openssl": {
+   "truth": 14200,
+   "correct": 2859,
+   "wrong": 48,
+   "disputed": 244,
+   "unmapped": 0,
+   "new_pack_wrong": [
+    [
+     "0x10000f774",
+     "_ssl_undefined_function",
+     [
+      "_ssl_undefined_function_8"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     68
+    ],
+    [
+     "0x10000f7b8",
+     "_ssl_undefined_function",
+     [
+      "_ssl_undefined_function_3"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     68
+    ],
+    [
+     "0x10000f7fc",
+     "_ssl_undefined_function",
+     [
+      "_ssl_undefined_function_4"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     68
+    ],
+    [
+     "0x10000f884",
+     "_ssl_undefined_function",
+     [
+      "_ssl_undefined_function_6"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     68
+    ],
+    [
+     "0x10000f8c8",
+     "_ssl_undefined_function",
+     [
+      "_ssl_undefined_function_7"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     68
+    ],
+    [
+     "0x1000d4618",
+     "_ossl_init_config_ossl_",
+     [
+      "_ossl_err_load_BUF_strings"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     32
+    ],
+    [
+     "0x10010b02c",
+     "_EC_GROUP_set_curve",
+     [
+      "_EC_GROUP_set_curve_GFp"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     84
+    ],
+    [
+     "0x10010b080",
+     "_EC_GROUP_get_curve",
+     [
+      "_EC_GROUP_get_curve_GFp"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     84
+    ],
+    [
+     "0x10010b0d4",
+     "_EC_GROUP_set_curve",
+     [
+      "_EC_GROUP_set_curve_GF2m"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     84
+    ],
+    [
+     "0x10010b128",
+     "_EC_GROUP_get_curve",
+     [
+      "_EC_GROUP_get_curve_GF2m"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     84
+    ],
+    [
+     "0x100135c94",
+     "_EVP_MD_free",
+     [
+      "_evp_md_free"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     52
+    ],
+    [
+     "0x100145398",
+     "_EVP_CIPHER_free",
+     [
+      "_evp_cipher_free"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     52
+    ],
+    [
+     "0x1001541ec",
+     "_evp_pkey_get0_RSA_int",
+     [
+      "_EVP_PKEY_get0_RSA"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     88
+    ],
+    [
+     "0x100154388",
+     "_evp_pkey_get0_EC_KEY_int",
+     [
+      "_EVP_PKEY_get0_EC_KEY"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     104
+    ],
+    [
+     "0x100154df8",
+     "_EVP_PKEY_parameters_eq",
+     [
+      "_EVP_PKEY_cmp_parameters"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     76
+    ],
+    [
+     "0x100155dec",
+     "_evp_pkey_get0_DSA_int",
+     [
+      "_EVP_PKEY_get0_DSA"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     80
+    ],
+    [
+     "0x100156200",
+     "_evp_pkey_get0_DH_int",
+     [
+      "_EVP_PKEY_get0_DH"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     88
+    ],
+    [
+     "0x1001afb94",
+     "_b2i_PVK_bio_ex",
+     [
+      "_b2i_PVK_bio"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     84
+    ],
+    [
+     "0x1001bfa40",
+     "_drbg_add",
+     [
+      "_drbg_seed"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     88
+    ],
+    [
+     "0x100232034",
+     "_aes_ccm_dupctx",
+     [
+      "_aes128ccm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     84
+    ],
+    [
+     "0x10023210c",
+     "_aes_ccm_dupctx",
+     [
+      "_aes192ccm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     84
+    ],
+    [
+     "0x1002321e4",
+     "_aes_ccm_dupctx",
+     [
+      "_aes256ccm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     84
+    ],
+    [
+     "0x100232550",
+     "_aes_gcm_dupctx",
+     [
+      "_aes128gcm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     92
+    ],
+    [
+     "0x100232638",
+     "_aes_gcm_dupctx",
+     [
+      "_aes192gcm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     92
+    ],
+    [
+     "0x100232720",
+     "_aes_gcm_dupctx",
+     [
+      "_aes256gcm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     92
+    ],
+    [
+     "0x10023831c",
+     "_aria_ccm_dupctx",
+     [
+      "_aria128ccm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     60
+    ],
+    [
+     "0x1002383dc",
+     "_aria_ccm_dupctx",
+     [
+      "_aria192ccm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     60
+    ],
+    [
+     "0x10023849c",
+     "_aria_ccm_dupctx",
+     [
+      "_aria256ccm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     60
+    ],
+    [
+     "0x1002385e4",
+     "_aria_gcm_dupctx",
+     [
+      "_aria128gcm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     60
+    ],
+    [
+     "0x1002386ac",
+     "_aria_gcm_dupctx",
+     [
+      "_aria192gcm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     60
+    ],
+    [
+     "0x100238774",
+     "_aria_gcm_dupctx",
+     [
+      "_aria256gcm_dupctx"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     60
+    ],
+    [
+     "0x1002466fc",
+     "_msblob2key_does_selection",
+     [
+      "_type_specific_keypair_der2rsa_does_selection"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     16
+    ],
+    [
+     "0x100246750",
+     "_msblob2key_does_selection",
+     [
+      "_RSA_der2rsa_does_selection"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     16
+    ],
+    [
+     "0x100249238",
+     "_msblob2key_does_selection",
+     [
+      "_rsa_to_type_specific_keypair_der_does_selection"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     16
+    ],
+    [
+     "0x100249dc8",
+     "_msblob2key_does_selection",
+     [
+      "_rsa_to_type_specific_keypair_pem_does_selection"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     16
+    ],
+    [
+     "0x1002583f8",
+     "_msblob2key_does_selection",
+     [
+      "_rsa_to_RSA_der_does_selection"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     16
+    ],
+    [
+     "0x1002584f4",
+     "_msblob2key_does_selection",
+     [
+      "_rsa_to_RSA_pem_does_selection"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     16
+    ],
+    [
+     "0x100259ac0",
+     "_msblob2key_does_selection",
+     [
+      "_rsa_to_PKCS1_der_does_selection"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     16
+    ],
+    [
+     "0x100259bbc",
+     "_msblob2key_does_selection",
+     [
+      "_rsa_to_PKCS1_pem_does_selection"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     16
+    ],
+    [
+     "0x100259de4",
+     "_msblob2key_does_selection",
+     [
+      "_rsapss_to_PKCS1_der_does_selection"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     16
+    ],
+    [
+     "0x100259ee0",
+     "_msblob2key_does_selection",
+     [
+      "_rsapss_to_PKCS1_pem_does_selection"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     16
+    ],
+    [
+     "0x10027d23c",
+     "_ossl_kdf_data_free",
+     [
+      "_kdf_freedata"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     56
+    ],
+    [
+     "0x1002953ac",
+     "_ml_dsa_verify",
+     [
+      "_ml_dsa_digest_verify"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     116
+    ],
+    [
+     "0x10029949c",
+     "_slh_dsa_verify",
+     [
+      "_slh_dsa_digest_verify"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     120
+    ],
+    [
+     "0x1002a5e50",
+     "_state_machine.cold.2",
+     [
+      "_state_machine.cold.3"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     52
+    ],
+    [
+     "0x1002a8b54",
+     "_evp_md_init_internal.cold.2",
+     [
+      "_evp_md_init_internal.cold.3"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     56
+    ],
+    [
+     "0x1002abad0",
+     "_OSSL_PARAM_locate",
+     [
+      "_OSSL_PARAM_locate_const"
+     ],
+     [
+      "homebrew-openssl"
+     ],
+     84
+    ]
+   ],
+   "sha256": "6ff32d18ee83f8e119d87a883903b683fb0dfccadc3f08ab404361a74a12214f"
+  },
+  "mingw-curl-x64": {
+   "truth": 1603,
+   "correct": 956,
+   "wrong": 0,
+   "disputed": 0,
+   "unmapped": 0,
+   "new_pack_wrong": [],
+   "sha256": "617267051f1fe203b19c3c5cbfbba89fd461ee4022551826f62c74a98068dabf"
+  },
+  "mingw-curl-x86": {
+   "truth": 1500,
+   "correct": 947,
+   "wrong": 5,
+   "disputed": 0,
+   "unmapped": 0,
+   "new_pack_wrong": [],
+   "sha256": "1141f7fc2959b828b3654dc5c2accac4bcc86568a0ccf7b9f1d16a667dac4acb"
+  },
+  "mingw-lua-x64": {
+   "truth": 922,
+   "correct": 375,
+   "wrong": 0,
+   "disputed": 0,
+   "unmapped": 0,
+   "new_pack_wrong": [],
+   "sha256": "87fb6ee174bad5f4fe3e8bdf2a1e75da14c2dbbf815937fb34471b594c83ebf9"
+  },
+  "mingw-lua-x86": {
+   "truth": 888,
+   "correct": 385,
+   "wrong": 0,
+   "disputed": 0,
+   "unmapped": 0,
+   "new_pack_wrong": [],
+   "sha256": "4ba53936fd3541e11c989baa30a38a42fb076200e57babbfb3a79112356d75d9"
+  },
+  "mingw-lua50-x64": {
+   "truth": 459,
+   "correct": 252,
+   "wrong": 0,
+   "disputed": 0,
+   "unmapped": 0,
+   "new_pack_wrong": [],
+   "sha256": "eb1d15ef05e96b4757500454d0724d1a8beb4c684f69c042433bb056c8176c72"
+  },
+  "mingw-lua50-x86": {
+   "truth": 429,
+   "correct": 251,
+   "wrong": 0,
+   "disputed": 0,
+   "unmapped": 0,
+   "new_pack_wrong": [],
+   "sha256": "a7ec4a8db860566c837bb713dd6f2d47fe0b8c62c600cce8984a7ef4fd36188d"
+  },
+  "mingw-openssl-x64": {
+   "truth": 10881,
+   "correct": 4890,
+   "wrong": 0,
+   "disputed": 0,
+   "unmapped": 0,
+   "new_pack_wrong": [],
+   "sha256": "ef5a1e3fc010eee90c9be6adef78959ea3be170ed2337438315a713c50b73fa5"
+  },
+  "mingw-openssl-x86": {
+   "truth": 10521,
+   "correct": 4461,
+   "wrong": 0,
+   "disputed": 7,
+   "unmapped": 0,
+   "new_pack_wrong": [],
+   "sha256": "eff547392b1a8ab6c782449f46926aa6d5496cea1cc4b38a5d8d5be4a6ce1153"
+  }
+ },
+ "auto_selection": {
+  "heldssl353-x64-probe": {
+   "mingw-openssl": 6,
+   "openssl-msvc": 2540
+  },
+  "heldcurl788-x86-probe": {
+   "libcurl-msvc": 296
+  },
+  "heldpb321-x64-probe": {
+   "protobuf-msvc": 1112
+  },
+  "heldssl354-arm64-probe": {
+   "openssl-msvc": 2796
+  },
+  "heldlua53-x64-probe": {
+   "lua-win": 452
+  },
+  "heldboost171-x64-probe": {
+   "boost-msvc": 103
+  }
+ },
+ "timing_samples": {
+  "openssl-x64-probe": {
+   "previous": [
+    {
+     "wall_s": 0.28,
+     "cpu_s": 0.46,
+     "peak_rss": 691879936
+    },
+    {
+     "wall_s": 0.29,
+     "cpu_s": 0.47,
+     "peak_rss": 686276608
+    },
+    {
+     "wall_s": 0.27,
+     "cpu_s": 0.47,
+     "peak_rss": 687833088
+    },
+    {
+     "wall_s": 0.32,
+     "cpu_s": 0.45,
+     "peak_rss": 693223424
+    },
+    {
+     "wall_s": 0.29,
+     "cpu_s": 0.5,
+     "peak_rss": 687931392
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.36,
+     "cpu_s": 0.48,
+     "peak_rss": 732119040
+    },
+    {
+     "wall_s": 0.31,
+     "cpu_s": 0.48,
+     "peak_rss": 728006656
+    },
+    {
+     "wall_s": 0.35,
+     "cpu_s": 0.48,
+     "peak_rss": 743964672
+    },
+    {
+     "wall_s": 0.33,
+     "cpu_s": 0.5,
+     "peak_rss": 734101504
+    },
+    {
+     "wall_s": 0.32,
+     "cpu_s": 0.49,
+     "peak_rss": 737542144
+    }
+   ]
+  },
+  "openssl-x86-probe": {
+   "previous": [
+    {
+     "wall_s": 0.48,
+     "cpu_s": 0.7,
+     "peak_rss": 784187392
+    },
+    {
+     "wall_s": 0.48,
+     "cpu_s": 0.73,
+     "peak_rss": 796508160
+    },
+    {
+     "wall_s": 0.49,
+     "cpu_s": 0.7,
+     "peak_rss": 788676608
+    },
+    {
+     "wall_s": 0.49,
+     "cpu_s": 0.7,
+     "peak_rss": 795295744
+    },
+    {
+     "wall_s": 0.48,
+     "cpu_s": 0.69,
+     "peak_rss": 786284544
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.47,
+     "cpu_s": 0.71,
+     "peak_rss": 814366720
+    },
+    {
+     "wall_s": 0.48,
+     "cpu_s": 0.71,
+     "peak_rss": 813301760
+    },
+    {
+     "wall_s": 0.51,
+     "cpu_s": 0.71,
+     "peak_rss": 817496064
+    },
+    {
+     "wall_s": 0.51,
+     "cpu_s": 0.67,
+     "peak_rss": 813285376
+    },
+    {
+     "wall_s": 0.48,
+     "cpu_s": 0.69,
+     "peak_rss": 819183616
+    }
+   ]
+  },
+  "openssl-arm64-probe": {
+   "previous": [
+    {
+     "wall_s": 0.18,
+     "cpu_s": 0.27,
+     "peak_rss": 373800960
+    },
+    {
+     "wall_s": 0.2,
+     "cpu_s": 0.27,
+     "peak_rss": 378404864
+    },
+    {
+     "wall_s": 0.2,
+     "cpu_s": 0.26,
+     "peak_rss": 377946112
+    },
+    {
+     "wall_s": 0.18,
+     "cpu_s": 0.27,
+     "peak_rss": 376963072
+    },
+    {
+     "wall_s": 0.19,
+     "cpu_s": 0.29,
+     "peak_rss": 384761856
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.18,
+     "cpu_s": 0.25,
+     "peak_rss": 395231232
+    },
+    {
+     "wall_s": 0.17,
+     "cpu_s": 0.27,
+     "peak_rss": 382255104
+    },
+    {
+     "wall_s": 0.19,
+     "cpu_s": 0.26,
+     "peak_rss": 389496832
+    },
+    {
+     "wall_s": 0.19,
+     "cpu_s": 0.28,
+     "peak_rss": 391561216
+    },
+    {
+     "wall_s": 0.17,
+     "cpu_s": 0.26,
+     "peak_rss": 386105344
+    }
+   ]
+  },
+  "srcprotobuf-x86-probe": {
+   "previous": [
+    {
+     "wall_s": 0.39,
+     "cpu_s": 0.58,
+     "peak_rss": 770572288
+    },
+    {
+     "wall_s": 0.4,
+     "cpu_s": 0.57,
+     "peak_rss": 768081920
+    },
+    {
+     "wall_s": 0.36,
+     "cpu_s": 0.58,
+     "peak_rss": 769720320
+    },
+    {
+     "wall_s": 0.41,
+     "cpu_s": 0.59,
+     "peak_rss": 772898816
+    },
+    {
+     "wall_s": 0.39,
+     "cpu_s": 0.59,
+     "peak_rss": 767754240
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.38,
+     "cpu_s": 0.6,
+     "peak_rss": 797507584
+    },
+    {
+     "wall_s": 0.37,
+     "cpu_s": 0.6,
+     "peak_rss": 803143680
+    },
+    {
+     "wall_s": 0.38,
+     "cpu_s": 0.56,
+     "peak_rss": 797409280
+    },
+    {
+     "wall_s": 0.4,
+     "cpu_s": 0.59,
+     "peak_rss": 803962880
+    },
+    {
+     "wall_s": 0.38,
+     "cpu_s": 0.61,
+     "peak_rss": 798375936
+    }
+   ]
+  },
+  "vs2022-x64-mfc-mt-o2": {
+   "previous": [
+    {
+     "wall_s": 0.38,
+     "cpu_s": 0.5,
+     "peak_rss": 696254464
+    },
+    {
+     "wall_s": 0.35,
+     "cpu_s": 0.51,
+     "peak_rss": 668663808
+    },
+    {
+     "wall_s": 0.38,
+     "cpu_s": 0.47,
+     "peak_rss": 674906112
+    },
+    {
+     "wall_s": 0.39,
+     "cpu_s": 0.49,
+     "peak_rss": 692076544
+    },
+    {
+     "wall_s": 0.4,
+     "cpu_s": 0.51,
+     "peak_rss": 687243264
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.35,
+     "cpu_s": 0.51,
+     "peak_rss": 733757440
+    },
+    {
+     "wall_s": 0.37,
+     "cpu_s": 0.54,
+     "peak_rss": 720060416
+    },
+    {
+     "wall_s": 0.35,
+     "cpu_s": 0.52,
+     "peak_rss": 732233728
+    },
+    {
+     "wall_s": 0.35,
+     "cpu_s": 0.53,
+     "peak_rss": 733675520
+    },
+    {
+     "wall_s": 0.35,
+     "cpu_s": 0.51,
+     "peak_rss": 736100352
+    }
+   ]
+  },
+  "vs2022-x86-mfc-mt-o2": {
+   "previous": [
+    {
+     "wall_s": 1.38,
+     "cpu_s": 1.94,
+     "peak_rss": 788627456
+    },
+    {
+     "wall_s": 1.37,
+     "cpu_s": 2.13,
+     "peak_rss": 792330240
+    },
+    {
+     "wall_s": 1.36,
+     "cpu_s": 1.94,
+     "peak_rss": 788299776
+    },
+    {
+     "wall_s": 1.38,
+     "cpu_s": 1.98,
+     "peak_rss": 799358976
+    },
+    {
+     "wall_s": 1.47,
+     "cpu_s": 1.95,
+     "peak_rss": 782860288
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 1.45,
+     "cpu_s": 1.96,
+     "peak_rss": 819544064
+    },
+    {
+     "wall_s": 1.49,
+     "cpu_s": 2.0,
+     "peak_rss": 827998208
+    },
+    {
+     "wall_s": 1.35,
+     "cpu_s": 1.97,
+     "peak_rss": 809959424
+    },
+    {
+     "wall_s": 1.37,
+     "cpu_s": 2.01,
+     "peak_rss": 815022080
+    },
+    {
+     "wall_s": 1.4,
+     "cpu_s": 2.1,
+     "peak_rss": 820789248
+    }
+   ]
+  },
+  "vs2022-arm64-mfc-mt-o2": {
+   "previous": [
+    {
+     "wall_s": 0.22,
+     "cpu_s": 0.3,
+     "peak_rss": 370098176
+    },
+    {
+     "wall_s": 0.24,
+     "cpu_s": 0.3,
+     "peak_rss": 374439936
+    },
+    {
+     "wall_s": 0.25,
+     "cpu_s": 0.31,
+     "peak_rss": 379060224
+    },
+    {
+     "wall_s": 0.22,
+     "cpu_s": 0.32,
+     "peak_rss": 371556352
+    },
+    {
+     "wall_s": 0.22,
+     "cpu_s": 0.3,
+     "peak_rss": 371703808
+    }
+   ],
+   "final": [
+    {
+     "wall_s": 0.21,
+     "cpu_s": 0.29,
+     "peak_rss": 382107648
+    },
+    {
+     "wall_s": 0.21,
+     "cpu_s": 0.3,
+     "peak_rss": 383598592
+    },
+    {
+     "wall_s": 0.32,
+     "cpu_s": 0.31,
+     "peak_rss": 381239296
+    },
+    {
+     "wall_s": 0.22,
+     "cpu_s": 0.29,
+     "peak_rss": 384991232
+    },
+    {
+     "wall_s": 0.24,
+     "cpu_s": 0.3,
+     "peak_rss": 385630208
+    }
+   ]
+  }
+ }
+}

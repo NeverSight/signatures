@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 2117,
-  "sha256": "8df847957ab44504ab044d672cd02afcae98836d4f0cb9e4bb29830f4c75d12b",
+  "lines": 3931,
+  "sha256": "1a490cdb0046115854362973d94c3a35fc8d6a4253c0dd081b3b773407da5d7d",
   "sources": [
     {
       "archive_sha256": "3e0db68ab63776f5ba5163af0db7f1970260ecca23dcd71cafafd900c5ff524b",
@@ -41,6 +41,46 @@
       "build": "/O2 /MT",
       "source_url": "https://www.lua.org/ftp/lua-5.4.7.tar.gz",
       "source_sha256": "9fbf5e28ef86c69858f6d3d34eccc32e911c1a28b4120ff3e84aaa70cfbf1e30"
+    },
+    {
+      "archive_sha256": "348d67006bcdd981cbe6370fdb30f32f6345d644e9a8014c6813467a63b07801",
+      "library_file": "lua50o1.lib",
+      "kind": "library",
+      "library_version": "5.0.3",
+      "toolchain": "MSVC v143",
+      "build": "/O1 /MT",
+      "source_url": "https://www.lua.org/ftp/lua-5.0.3.tar.gz",
+      "source_sha256": "1193a61b0e08acaa6eee0eecf29709179ee49c71baebc59b682a25c3b5a45671"
+    },
+    {
+      "archive_sha256": "ab772e3741e7c021672c2f8af9a2695e4a3e0ab30a61fd2cfa4094e6746aa022",
+      "library_file": "lua51.lib",
+      "kind": "library",
+      "library_version": "5.1.5",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /MT",
+      "source_url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz",
+      "source_sha256": "2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
+    },
+    {
+      "archive_sha256": "b678175baa39c485cff77ddcbecc444dfe58f0c91350ae1fd44bd4103b629ec9",
+      "library_file": "lua53.lib",
+      "kind": "library",
+      "library_version": "5.3.6",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /MT",
+      "source_url": "https://www.lua.org/ftp/lua-5.3.6.tar.gz",
+      "source_sha256": "fc5fd69bb8736323f026672b1b7235da613d7177e72558893a0bdcd320466d60"
+    },
+    {
+      "archive_sha256": "d068cbaad5c8d617e8bdc7d20705486a386b9428bcf566c5e3e8adcc22c3a97d",
+      "library_file": "lua54o1.lib",
+      "kind": "library",
+      "library_version": "5.4.7",
+      "toolchain": "MSVC v143",
+      "build": "/O1 /MT",
+      "source_url": "https://www.lua.org/ftp/lua-5.4.7.tar.gz",
+      "source_sha256": "9fbf5e28ef86c69858f6d3d34eccc32e911c1a28b4120ff3e84aaa70cfbf1e30"
     }
   ],
   "filter": {
@@ -53,6 +93,19 @@
       "few_stated_bytes": 496,
       "near_identical_sibling": 12,
       "shared_in_other_version": 41
+    }
+  },
+  "extension": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+    "withdrawn": 11,
+    "min_stated_bytes": 48,
+    "kept": 1825,
+    "dropped": {
+      "c_runtime": 1,
+      "few_stated_bytes": 860,
+      "near_identical_sibling": 15,
+      "shared_in_other_version": 68
     }
   }
 }
