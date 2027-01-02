@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 8121,
-  "sha256": "f3eceadbf2f4945fe74c425fa270e6f24e3b448ceb3b1d16abcf27affab546c9",
+  "lines": 10154,
+  "sha256": "9c107aeff1bde1056b07a80b5e3413fe99415a6a8d0557136e129e4be7690bb0",
   "sources": [
     {
       "archive_sha256": "104224fbe1810b8cb1baec0fc9750602266b81118e9fb5b37f22ce72c1e87a9a",
@@ -593,6 +593,35 @@
       "build": "/O2 /MT",
       "source_url": "https://github.com/protocolbuffers/protobuf/releases/download/v21.12/protobuf-cpp-3.21.12.tar.gz",
       "source_sha256": "4eab9b524aa5913c6fffb20b2a8abf5ef7f95a80bc0701f3a6dbb4c607f73460"
+    },
+    {
+      "archive_sha256": "991ca64cf261ec05c91fa27f50f469cf5c53e4b5887966d53e7a0811f5e92ce5",
+      "library_file": "libprotobuf.lib",
+      "kind": "library",
+      "library_version": "2.6.1",
+      "toolchain": "MSVC v140",
+      "build": "/MD",
+      "nuget_package": "protobuf-vc140 2.6.1.1"
+    },
+    {
+      "archive_sha256": "49842cdbcc61f9b38cba1a7776187287da74d5c1c24a2ce2487fa19ff51e1872",
+      "library_file": "pb261-libprotobuf.lib",
+      "kind": "library",
+      "library_version": "2.6.1",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /Gy /MT",
+      "source_url": "https://github.com/protocolbuffers/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz",
+      "source_sha256": "dbbd7bdd2381633995404de65a945ff1a7610b0da14593051b4738c90c6dd164"
+    },
+    {
+      "archive_sha256": "7e39f1134c4c7e6211a26a03754c3aaa37b042d963ad5da9f0c9a2c9839cb845",
+      "library_file": "pb261-libprotoc.lib",
+      "kind": "library",
+      "library_version": "2.6.1",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /Gy /MT",
+      "source_url": "https://github.com/protocolbuffers/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz",
+      "source_sha256": "dbbd7bdd2381633995404de65a945ff1a7610b0da14593051b4738c90c6dd164"
     }
   ],
   "filter": {
@@ -624,6 +653,22 @@
       "opaque_name": 44,
       "shared_in_other_version": 493,
       "standard_library": 1293
+    }
+  },
+  "legacy_extension": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+    "withdrawn": 10,
+    "min_stated_bytes": 64,
+    "kept": 2043,
+    "dropped": {
+      "c_runtime": 11,
+      "exception_funclet": 279,
+      "few_stated_bytes": 838,
+      "near_identical_sibling": 262,
+      "opaque_name": 5,
+      "shared_in_other_version": 538,
+      "standard_library": 1330
     }
   }
 }

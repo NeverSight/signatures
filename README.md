@@ -225,11 +225,11 @@ routine too.
 | `mingw-libcurl.pat` | curl 8.11.1 `libcurl.a` built with MinGW-w64 GCC (x86, x64) |
 | `mingw-lua.pat` | Lua 5.4.7 `liblua.a` built with MinGW-w64 GCC (x86, x64) |
 | `mingw-lua50.pat` | Lua 5.0.3 `liblua.a` built with MinGW-w64 GCC (x86, x64) |
-| `openssl-msvc.pat` | OpenSSL 1.1.1s, 3.0.8, 3.0.16, 3.5.5 and 3.5.9 static libraries for MSVC (x86, x64); ARM64 uses 3.5.5 and 3.5.9 v142/v143 |
+| `openssl-msvc.pat` | OpenSSL 1.1.0g, 1.1.0l, 1.1.1s, 3.0.8, 3.0.16, 3.5.5 and 3.5.9 static libraries for MSVC (x86, x64); ARM64 uses 3.5.5 and 3.5.9 v142/v143 |
 | `libcurl-msvc.pat` | curl 7.53.0 static MSVC libraries, and curl 7.65.1, 7.88.1 and 8.11.1 (Schannel) built with MSVC v143 (x86, x64) |
 | `lua-win.pat` | Lua 5.4.8 and 5.5.1 ClangCL Release `lua_static.lib`, and Lua 5.0.3, 5.1.5, 5.3.6 and 5.4.7 built with MSVC v143 (x86, x64) |
 | `boost-msvc.pat` | Boost `/MT` static release libraries: 1.62.0 and 1.70.0 for MSVC v140, 1.72.0 for v142, 1.87.0 for v143 (x86, x64). The older `supplemental-bdsboost.pat` pack is kept |
-| `protobuf-msvc.pat` | protobuf 6.33.4.2 release static libraries, including Abseil (x64); protobuf 3.21.12 built with MSVC v143 (x86, x64) |
+| `protobuf-msvc.pat` | protobuf 6.33.4.2 release static libraries, including Abseil (x64); protobuf 2.6.1 (v140, and v143 with `libprotoc`) and 3.21.12 built with MSVC v143 (x86, x64) |
 
 The Visual Studio 2005 to 2013 libraries come from Microsoft's installation
 media, which no current Windows image can install; they are unpacked on

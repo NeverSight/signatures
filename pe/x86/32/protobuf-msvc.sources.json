@@ -5,8 +5,8 @@
     "release": "local-library-objects",
     "tail": 65535
   },
-  "lines": 2498,
-  "sha256": "591d1e61fc07a9eca12d365fffc891c2b986f38826063581609a44f67650d959",
+  "lines": 4485,
+  "sha256": "27e76d8b9d67408671b763c64ec1adf009a5f247b020acd7232dfba6d42e9b77",
   "sources": [
     {
       "archive_sha256": "0ff76bdd929f6d9ada62fee4def6e62a58b9162120fb4fe3d12de417f35d65d1",
@@ -17,6 +17,35 @@
       "build": "/O2 /MT",
       "source_url": "https://github.com/protocolbuffers/protobuf/releases/download/v21.12/protobuf-cpp-3.21.12.tar.gz",
       "source_sha256": "4eab9b524aa5913c6fffb20b2a8abf5ef7f95a80bc0701f3a6dbb4c607f73460"
+    },
+    {
+      "archive_sha256": "da3a39f5380590a4fabe814e60c033548b27c8eaa462e29204e5c70a24a4e939",
+      "library_file": "libprotobuf.lib",
+      "kind": "library",
+      "library_version": "2.6.1",
+      "toolchain": "MSVC v140",
+      "build": "/MD",
+      "nuget_package": "protobuf-vc140 2.6.1.1"
+    },
+    {
+      "archive_sha256": "ff1873443d362dd4e8b9b310cfcc9a1cfde7062b3fe0e434c6e28997867532b5",
+      "library_file": "pb261-libprotobuf.lib",
+      "kind": "library",
+      "library_version": "2.6.1",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /Gy /MT",
+      "source_url": "https://github.com/protocolbuffers/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz",
+      "source_sha256": "dbbd7bdd2381633995404de65a945ff1a7610b0da14593051b4738c90c6dd164"
+    },
+    {
+      "archive_sha256": "c535e3b085062a9fbc262f3044107bab2939b7ebfd584f573c369865ab3801ed",
+      "library_file": "pb261-libprotoc.lib",
+      "kind": "library",
+      "library_version": "2.6.1",
+      "toolchain": "MSVC v143",
+      "build": "/O2 /Gy /MT",
+      "source_url": "https://github.com/protocolbuffers/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz",
+      "source_sha256": "dbbd7bdd2381633995404de65a945ff1a7610b0da14593051b4738c90c6dd164"
     }
   ],
   "filter": {
@@ -32,6 +61,22 @@
       "opaque_name": 61,
       "shared_in_other_version": 357,
       "standard_library": 1557
+    }
+  },
+  "legacy_extension": {
+    "script": "scripts/filter_user_library_patterns.py",
+    "engine_sha256": "2ccc9b885c1a444338377dc45f9c9871274476dc02e40807b9e09f5e19230be8",
+    "withdrawn": 8,
+    "min_stated_bytes": 64,
+    "kept": 1995,
+    "dropped": {
+      "c_runtime": 14,
+      "exception_funclet": 338,
+      "few_stated_bytes": 1005,
+      "near_identical_sibling": 189,
+      "opaque_name": 7,
+      "shared_in_other_version": 481,
+      "standard_library": 1563
     }
   }
 }
