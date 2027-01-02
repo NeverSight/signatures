@@ -87,6 +87,9 @@ python3 scripts/unreal_pat.py generate /path/to/UnrealEngine/Engine/Intermediate
 python3 scripts/unreal_pat.py generate-globals /path/to/UnrealEngine/Engine/Intermediate/Build/Win64/x64/UnrealGame/Development \
   --sigmaker /path/to/neverd --output unreal-globals.pat \
   --neverd-source /path/to/NeverD
+python3 scripts/unreal_pat.py generate-module /path/to/UnrealEngine/Engine/Intermediate/Build/Win64/x64/UnrealGame/Development \
+  --sigmaker /path/to/neverd --output unreal-module.pat \
+  --neverd-source /path/to/NeverD
 ```
 
 The generator passes every object file containing a cataloged API definition
@@ -103,6 +106,15 @@ cover the whole catalog. Missing entries commonly mean that the method was
 inlined, compiled away, built with link-time code generation, dropped as
 ambiguous byte evidence, or belongs to a module outside the selected
 intermediates.
+
+`generate-module` is broader: it passes every preserved `.obj`, `.lib`, `.o`
+or `.a` below the selected single-configuration intermediate directory to
+`sigmaker`, not just objects containing the small public API catalog. It is
+intended for engine-module signature packs such as the preserved Core,
+CoreUObject, Engine and UMG unity objects. The output can be large and should
+be split with the repository's `<name>.partN.pat` convention when it exceeds
+GitHub's recommended file-size limit. Its source manifest records every input
+object hash so the pack remains tied to one authorized build.
 
 `generate-globals` uses COFF objects whose symbol tables define or reference
 the catalogued globals `GEngine`, `GWorld`, `GUObjectArray` and
@@ -209,9 +221,10 @@ PE export or import table contains the corresponding MSVC name. In official
 sample game modules these records commonly appear as imports from engine DLLs;
 that proves a reference, not ownership of the implementation. These records
 cannot establish an executable ABI, identify functions or data in stripped
-binaries, or authorize automatic names. No PAT files, machine-code patterns,
-engine source or sample binaries are bundled. NeverD CLI and GUI integration
-remains separate.
+binaries, or authorize automatic names. Engine source and sample binaries are
+not bundled. Generated UE5.9 PAT files live in the repository's format trees
+and are separate evidence from these declaration records; NeverD CLI and GUI
+integration remains separate.
 
 ## Evidence and limits
 

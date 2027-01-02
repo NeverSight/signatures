@@ -362,6 +362,28 @@ class UnrealPatTests(unittest.TestCase):
             self.assertEqual(manifest["covered_internal_data"],
                              {"fname_name_pool": ["GetNamePool"]})
 
+    def test_generate_module_uses_every_object_and_writes_manifest(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch) / "objects"
+            root.mkdir()
+            (root / "GameplayStatics.obj").write_bytes(coff_object([PROJECT]))
+            (root / "Unrelated.obj").write_bytes(coff_object(["?Unrelated@@YAXXZ"]))
+            output = Path(scratch) / "unreal-module.pat"
+            lines = [line(PROJECT), line("?Unrelated@@YAXXZ", body="48895C2408")]
+            fake = write_fake_neverd(Path(scratch), lines)
+            result = unreal_pat.generate_module(root, fake, output, "x64", 65535)
+            self.assertEqual(result["inputs"], 2)
+            self.assertEqual(result["lines"], 2)
+            self.assertEqual(output.read_text(encoding="utf-8"), "\n".join(lines) + "\n")
+            manifest = json.loads((Path(scratch) / "unreal-module.sources.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["kind"], "unreal_module_pat_sources")
+            self.assertEqual(manifest["candidate_files"], 2)
+            self.assertEqual(manifest["generated_lines"], 2)
+            self.assertEqual(manifest["output_lines"], 2)
+            self.assertEqual([row["path"] for row in manifest["inputs"]],
+                             ["GameplayStatics.obj", "Unrelated.obj"])
+            self.assertNotIn("root", manifest)
+
     def test_generate_requires_a_collision_settler(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch) / "objects"
